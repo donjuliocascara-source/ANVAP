@@ -947,23 +947,23 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md">
-      <div className="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-md">
+      <div className="bg-white border border-slate-300 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 bg-slate-850 border-b border-slate-750 flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-emerald-400">
+            <div className="p-2.5 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-700">
               <Camera className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                 Digitalización de Tickets con IA (OCR Multimodal)
-                <span className="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded-full text-[10px] font-mono">
+                <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-full text-[10px] font-mono">
                   Gemini 3.7 Vision
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Extrae, calcula y completa el 100% de los datos de balanza, humedad (14 caladas) y calidad física.
               </p>
             </div>
@@ -971,21 +971,21 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Sub-Navigation Tabs */}
-        <div className="px-5 py-2.5 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between gap-2 overflow-x-auto text-xs">
+        <div className="px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 overflow-x-auto text-xs">
           <div className="flex items-center gap-1.5">
             <button
               onClick={() => setActiveTab("upload")}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeTab === "upload"
                   ? "bg-emerald-500 text-slate-950 shadow-sm"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-750"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
               }`}
             >
               <Upload className="w-3.5 h-3.5" />
@@ -997,7 +997,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
               className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                 activeTab === "demo"
                   ? "bg-amber-500 text-slate-950 shadow-sm"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-750"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
               }`}
             >
               <Zap className="w-3.5 h-3.5" />
@@ -1010,7 +1010,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                 className={`px-3 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeTab === "result"
                     ? "bg-cyan-500 text-slate-950 shadow-sm"
-                    : "bg-slate-800 text-cyan-300 hover:bg-slate-750"
+                    : "bg-slate-100 text-cyan-700 hover:bg-slate-200/70"
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1019,8 +1019,8 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
             )}
           </div>
 
-          <div className="text-[11px] text-slate-400 font-mono flex items-center gap-1.5 shrink-0">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <div className="text-[11px] text-slate-600 font-mono flex items-center gap-1.5 shrink-0">
+            <ShieldCheck className="w-4 h-4 text-emerald-700" />
             <span>Motor de 24 Parámetros Activo</span>
           </div>
         </div>
@@ -1031,11 +1031,11 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
           {/* TAB 1: DEMO TICKETS SELECTOR */}
           {activeTab === "demo" && (
             <div className="space-y-4">
-              <div className="p-4 bg-slate-950/70 rounded-xl border border-slate-800 flex items-start gap-3">
-                <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-                <div className="text-xs text-slate-300 space-y-1">
-                  <p className="font-bold text-white">Digitalización y Carga de Fichas Físicas de Ingreso</p>
-                  <p className="text-slate-400">
+              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-3">
+                <Info className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-700 space-y-1">
+                  <p className="font-bold text-slate-900">Digitalización y Carga de Fichas Físicas de Ingreso</p>
+                  <p className="text-slate-600">
                     Seleccione un formato para digitalizar. Si sube o selecciona la <strong>Ficha Don Julio de Análisis Físicos</strong>, los datos impresos y manuscritos (Lote 8392, ALAMO VALDERA, 184 sacos, 11 caladas y rendimientos) se extraerán de la foto, dejando los campos de pesaje en balanza y destino para que los complete manualmente.
                   </p>
                 </div>
@@ -1051,39 +1051,39 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                       onClick={() => handleLoadDemoTicket(typeKey)}
                       className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 group ${
                         isSelected
-                          ? "bg-emerald-950/30 border-emerald-500/80 ring-1 ring-emerald-500/50"
+                          ? "bg-emerald-50 border-emerald-300 ring-1 ring-emerald-500/50"
                           : typeKey === "DON_JULIO_ANALISIS_FISICO"
-                            ? "bg-amber-950/20 border-amber-500/50 hover:border-amber-400 hover:bg-amber-950/30 ring-1 ring-amber-500/30"
-                            : "bg-slate-850 border-slate-750 hover:border-slate-600 hover:bg-slate-800"
+                            ? "bg-amber-50 border-amber-300 hover:border-amber-400 hover:bg-amber-100 ring-1 ring-amber-500/30"
+                            : "bg-slate-50 border-slate-200 hover:border-slate-300 hover:bg-slate-100"
                       }`}
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white flex items-center gap-2">
-                            {typeKey === "DON_JULIO_ANALISIS_FISICO" && <Camera className="w-4 h-4 text-amber-400" />}
-                            {typeKey === "TICKET_INTEGRAL" && <Layers className="w-4 h-4 text-emerald-400" />}
-                            {typeKey === "TICKET_BALANZA" && <Scale className="w-4 h-4 text-amber-400" />}
-                            {typeKey === "REGISTRO_HUMEDAD" && <Droplet className="w-4 h-4 text-cyan-400" />}
-                            {typeKey === "ANALISIS_HUMEDO" && <FlaskConical className="w-4 h-4 text-purple-400" />}
-                            {typeKey === "ANALISIS_VAPORIZADO" && <FileSpreadsheet className="w-4 h-4 text-rose-400" />}
+                          <span className="text-xs font-bold text-slate-900 flex items-center gap-2">
+                            {typeKey === "DON_JULIO_ANALISIS_FISICO" && <Camera className="w-4 h-4 text-amber-700" />}
+                            {typeKey === "TICKET_INTEGRAL" && <Layers className="w-4 h-4 text-emerald-700" />}
+                            {typeKey === "TICKET_BALANZA" && <Scale className="w-4 h-4 text-amber-700" />}
+                            {typeKey === "REGISTRO_HUMEDAD" && <Droplet className="w-4 h-4 text-cyan-700" />}
+                            {typeKey === "ANALISIS_HUMEDO" && <FlaskConical className="w-4 h-4 text-purple-600" />}
+                            {typeKey === "ANALISIS_VAPORIZADO" && <FileSpreadsheet className="w-4 h-4 text-rose-600" />}
                             {item.name}
                           </span>
                           <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold ${
                             typeKey === "DON_JULIO_ANALISIS_FISICO" 
                               ? "bg-amber-500 text-slate-950" 
-                              : "bg-slate-800 text-slate-300"
+                              : "bg-slate-100 text-slate-700"
                           }`}>
                             {typeKey === "DON_JULIO_ANALISIS_FISICO" ? "FOTO REAL" : "DEMO"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                        <p className="text-[11px] text-slate-600 leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-[11px]">
-                        <span className="text-slate-400 font-mono">Lote: {item.data.LOTE_ID || "S/C"}</span>
-                        <button className="text-amber-400 font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                      <div className="flex items-center justify-between pt-2 border-t border-slate-200 text-[11px]">
+                        <span className="text-slate-600 font-mono">Lote: {item.data.LOTE_ID || "S/C"}</span>
+                        <button className="text-amber-700 font-bold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                           <span>Cargar Ticket</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </button>
@@ -1099,13 +1099,13 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
           {activeTab === "upload" && (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Tipo de Documento o Ticket a Escanear
                 </label>
                 <select
                   value={selectedDocType}
                   onChange={(e) => setSelectedDocType(e.target.value as OCRDocType)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 font-medium"
                 >
                   <option value="DON_JULIO_ANALISIS_FISICO">⭐ Ficha Don Julio: Análisis Físicos (Húmedo / Seco / Vaporizado)</option>
                   <option value="TICKET_INTEGRAL">Ficha Integral Completa (Balanza + Humedad + Calidad)</option>
@@ -1129,18 +1129,18 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                   if (file) handleFileSelected(file);
                 }}
                 className={`grid grid-cols-1 sm:grid-cols-2 gap-4 p-2 rounded-2xl transition-all ${
-                  isDragging ? "bg-emerald-950/40 ring-2 ring-emerald-500 ring-dashed" : ""
+                  isDragging ? "bg-emerald-50 ring-2 ring-emerald-500 ring-dashed" : ""
                 }`}
               >
                 <label
                   htmlFor="ocr-file-upload-input"
-                  className="border-2 border-dashed border-slate-700 hover:border-emerald-500/80 rounded-2xl p-6 text-center cursor-pointer bg-slate-850 hover:bg-slate-800 transition-all flex flex-col items-center justify-center gap-2 group block select-none"
+                  className="border-2 border-dashed border-slate-300 hover:border-emerald-300 rounded-2xl p-6 text-center cursor-pointer bg-slate-50 hover:bg-slate-100 transition-all flex flex-col items-center justify-center gap-2 group block select-none"
                 >
-                  <div className="p-3 bg-slate-800 group-hover:bg-emerald-500/20 rounded-xl transition-colors">
-                    <Upload className="w-7 h-7 text-slate-400 group-hover:text-emerald-400 transition-colors" />
+                  <div className="p-3 bg-slate-100 group-hover:bg-emerald-100 rounded-xl transition-colors">
+                    <Upload className="w-7 h-7 text-slate-600 group-hover:text-emerald-800 transition-colors" />
                   </div>
-                  <div className="text-xs font-bold text-white">Subir Imagen o Captura</div>
-                  <div className="text-[10px] text-slate-400">Arrastra aquí o haz clic (JPG, PNG, WEBP, HEIC, PDF)</div>
+                  <div className="text-xs font-bold text-slate-900">Subir Imagen o Captura</div>
+                  <div className="text-[10px] text-slate-600">Arrastra aquí o haz clic (JPG, PNG, WEBP, HEIC, PDF)</div>
                   <input
                     id="ocr-file-upload-input"
                     ref={fileInputRef}
@@ -1156,13 +1156,13 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
 
                 <label
                   htmlFor="ocr-camera-upload-input"
-                  className="border-2 border-dashed border-emerald-500/40 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer bg-emerald-950/20 hover:bg-emerald-950/40 transition-all flex flex-col items-center justify-center gap-2 group block select-none"
+                  className="border-2 border-dashed border-emerald-300 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer bg-emerald-50 hover:bg-emerald-100 transition-all flex flex-col items-center justify-center gap-2 group block select-none"
                 >
-                  <div className="p-3 bg-emerald-900/40 group-hover:bg-emerald-500/30 rounded-xl transition-colors">
-                    <Camera className="w-7 h-7 text-emerald-400 group-hover:scale-110 transition-transform" />
+                  <div className="p-3 bg-emerald-50 group-hover:bg-emerald-100 rounded-xl transition-colors">
+                    <Camera className="w-7 h-7 text-emerald-700 group-hover:scale-110 transition-transform" />
                   </div>
-                  <div className="text-xs font-bold text-emerald-300">Tomar Foto con Cámara</div>
-                  <div className="text-[10px] text-slate-400">Captura directa desde tu dispositivo</div>
+                  <div className="text-xs font-bold text-emerald-700">Tomar Foto con Cámara</div>
+                  <div className="text-[10px] text-slate-600">Captura directa desde tu dispositivo</div>
                   <input
                     id="ocr-camera-upload-input"
                     ref={cameraInputRef}
@@ -1180,20 +1180,20 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
 
               {/* Preview and OCR Status */}
               {imagePreview && (
-                <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
+                <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-300 flex items-center gap-2">
-                      <Eye className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs font-bold text-slate-700 flex items-center gap-2">
+                      <Eye className="w-4 h-4 text-emerald-700" />
                       <span>Vista Previa de la Fotografía Seleccionada</span>
                       {selectedFile && (
-                        <span className="text-[11px] text-emerald-400 font-mono">({selectedFile.name})</span>
+                        <span className="text-[11px] text-emerald-700 font-mono">({selectedFile.name})</span>
                       )}
                     </span>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setShowImageZoom(true)}
-                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-medium text-xs rounded-lg flex items-center gap-1 border border-slate-700 cursor-pointer"
+                        className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 font-medium text-xs rounded-lg flex items-center gap-1 border border-slate-300 cursor-pointer"
                         title="Ampliar imagen"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -1230,20 +1230,20 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
             <div className="space-y-4">
               {/* Fotografía Original Thumbnail Card */}
               {imagePreview && (
-                <div className="flex items-center justify-between p-3 bg-slate-950/80 border border-slate-800 rounded-xl">
+                <div className="flex items-center justify-between p-3 bg-slate-50 border border-slate-200 rounded-xl">
                   <div className="flex items-center gap-3">
                     <img
                       src={imagePreview}
                       alt="Foto original"
                       onClick={() => setShowImageZoom(true)}
-                      className="w-12 h-12 object-cover rounded-lg border border-slate-700 shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
+                      className="w-12 h-12 object-cover rounded-lg border border-slate-300 shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
                     />
                     <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Camera className="w-3.5 h-3.5 text-emerald-400" />
+                      <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                        <Camera className="w-3.5 h-3.5 text-emerald-700" />
                         <span>Fotografía Original del Documento</span>
                       </div>
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-[11px] text-slate-600">
                         Usa la fotografía para cotejar los números manuscritos o sellos de la ficha física.
                       </div>
                     </div>
@@ -1251,9 +1251,9 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowImageZoom(true)}
-                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-medium rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer shrink-0"
+                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs font-medium rounded-lg flex items-center gap-1.5 border border-slate-300 cursor-pointer shrink-0"
                   >
-                    <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                    <Eye className="w-3.5 h-3.5 text-cyan-700" />
                     <span>Ampliar Foto</span>
                   </button>
                 </div>
@@ -1281,18 +1281,18 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                 return (
                   <div className={`p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-lg border ${
                     !canSave
-                      ? "bg-gradient-to-r from-amber-950/80 via-slate-900 to-slate-900 border-amber-500/70"
+                      ? "bg-gradient-to-r from-amber-50 via-slate-50 to-slate-50 border-amber-300"
                       : totalMissing > 0
-                      ? "bg-gradient-to-r from-sky-950/70 via-slate-900 to-slate-900 border-sky-500/50"
-                      : "bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-900 border-emerald-500/50"
+                      ? "bg-gradient-to-r from-sky-50 via-slate-50 to-slate-50 border-sky-300"
+                      : "bg-gradient-to-r from-emerald-50 via-slate-50 to-slate-50 border-emerald-300"
                   }`}>
                     <div className="flex items-start sm:items-center gap-3">
                       <div className={`p-2.5 rounded-xl border shrink-0 ${
                         !canSave
-                          ? "bg-amber-500/20 border-amber-500/50 text-amber-400"
+                          ? "bg-amber-100 border-amber-300 text-amber-700"
                           : totalMissing > 0
-                          ? "bg-sky-500/20 border-sky-500/50 text-sky-400"
-                          : "bg-emerald-500/20 border-emerald-500/50 text-emerald-400"
+                          ? "bg-sky-100 border-sky-300 text-sky-700"
+                          : "bg-emerald-100 border-emerald-300 text-emerald-700"
                       }`}>
                         {!canSave ? (
                           <AlertTriangle className="w-6 h-6" />
@@ -1304,7 +1304,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-bold text-white">
+                          <h3 className="text-sm font-bold text-slate-900">
                             {!canSave
                               ? "Llenado Obligatorio Requerido antes de Guardar"
                               : totalMissing > 0
@@ -1321,19 +1321,19 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                             </span>
                           )}
                           {totalMissing > 0 && (
-                            <span className="px-2 py-0.5 bg-slate-800 text-slate-300 text-[10px] rounded-md border border-slate-700">
+                            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 text-[10px] rounded-md border border-slate-300">
                               {totalMissing} Casillas sin foto
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-300 mt-1">
+                        <p className="text-xs text-slate-700 mt-1">
                           {reqMissing.length > 0 ? (
-                            <span className="text-amber-300 font-semibold">
+                            <span className="text-amber-700 font-semibold">
                               ⚠️ Complete los campos en rojo: <strong>{reqMissing.join(", ")}</strong> para poder guardar el lote.
                             </span>
                           ) : (
                             <span>
-                              Lote: <strong className="text-white font-mono">{extractedData.LOTE_ID}</strong> • Cliente: <strong className="text-white">{extractedData.CLIENTE}</strong> • Sacos: <strong className="text-emerald-300">{extractedData.SACOS}</strong> • Peso: <strong className="text-cyan-300">{(extractedData.PESO_KG || 0).toLocaleString()} kg</strong>
+                              Lote: <strong className="text-slate-900 font-mono">{extractedData.LOTE_ID}</strong> • Cliente: <strong className="text-slate-900">{extractedData.CLIENTE}</strong> • Sacos: <strong className="text-emerald-700">{extractedData.SACOS}</strong> • Peso: <strong className="text-cyan-700">{(extractedData.PESO_KG || 0).toLocaleString()} kg</strong>
                             </span>
                           )}
                         </p>
@@ -1344,16 +1344,16 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                       <button
                         type="button"
                         onClick={handleMarcarTodosDefectosCero}
-                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-750 text-cyan-300 text-xs font-bold rounded-lg border border-slate-700 flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-cyan-700 text-xs font-bold rounded-lg border border-slate-300 flex items-center gap-1.5 cursor-pointer shadow-sm"
                         title="Asigna 0.00 a los defectos que no vinieron en la fotografía"
                       >
-                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                        <Sparkles className="w-3.5 h-3.5 text-cyan-700" />
                         <span>Defectos = Cero (0)</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowJsonRaw(!showJsonRaw)}
-                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-300 rounded-lg text-xs font-medium border border-slate-700 cursor-pointer"
+                        className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 rounded-lg text-xs font-medium border border-slate-300 cursor-pointer"
                       >
                         {showJsonRaw ? "Ver Tarjetas" : "Ver JSON"}
                       </button>
@@ -1363,12 +1363,12 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
               })()}
 
               {extractedData.isDuplicate && (
-                <div className="p-3.5 bg-red-950/80 border-2 border-red-500 rounded-xl text-red-200 text-xs flex items-center justify-between gap-3">
+                <div className="p-3.5 bg-red-50 border-2 border-red-500 rounded-xl text-red-800 text-xs flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <AlertCircle className="w-5 h-5 text-red-400 shrink-0" />
+                    <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
                     <div>
-                      <span className="font-black text-white text-sm block">⛔ CÓDIGO YA REGISTRADO EN EL SISTEMA ({extractedData.LOTE_ID})</span>
-                      <span className="text-[11px] text-red-200">
+                      <span className="font-black text-slate-900 text-sm block">⛔ CÓDIGO YA REGISTRADO EN EL SISTEMA ({extractedData.LOTE_ID})</span>
+                      <span className="text-[11px] text-red-800">
                         Este código ya existe. Por seguridad y trazabilidad, no se permite crear dos ingresos con el mismo código.
                       </span>
                     </div>
@@ -1387,18 +1387,18 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
               {!showJsonRaw ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {/* Card 1: Ingreso & Balanza */}
-                  <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-850">
-                      <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                      <span className="text-xs font-bold text-amber-700 flex items-center gap-1.5">
                         <Scale className="w-4 h-4" />
                         1. Pesaje & Datos de Balanza
                       </span>
                       {extractedData.LOTE_ID && extractedData.CLIENTE && extractedData.SACOS && extractedData.PESO_KG ? (
-                        <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800 flex items-center gap-1">
+                        <span className="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 flex items-center gap-1">
                           <Check className="w-3 h-3" /> Balanza Completa
                         </span>
                       ) : (
-                        <span className="text-[10px] text-amber-400 font-mono font-bold bg-amber-950/60 px-2 py-0.5 rounded border border-amber-700 animate-pulse">
+                        <span className="text-[10px] text-amber-700 font-mono font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-300 animate-pulse">
                           ⚠️ Requiere Completar
                         </span>
                       )}
@@ -1408,11 +1408,11 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                       {/* LOTE_ID */}
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-400 text-[11px] font-bold">Código de Lote *:</span>
+                          <span className="text-slate-600 text-[11px] font-bold">Código de Lote *:</span>
                           <button
                             type="button"
                             onClick={handleAutoGenerateLote}
-                            className="text-[10px] text-cyan-400 hover:underline flex items-center gap-0.5 cursor-pointer"
+                            className="text-[10px] text-cyan-700 hover:underline flex items-center gap-0.5 cursor-pointer"
                           >
                             <Zap className="w-2.5 h-2.5" /> Auto
                           </button>
@@ -1424,26 +1424,26 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           onChange={(e) => handleUpdateField("LOTE_ID", e.target.value.toUpperCase())}
                           className={`w-full rounded px-2 py-1.5 text-xs font-mono font-bold outline-none mt-1 transition ${
                             !extractedData.LOTE_ID || extractedData.LOTE_ID === "0" || extractedData.isDuplicate
-                              ? "bg-amber-950/40 border-2 border-amber-500 text-amber-200 placeholder-amber-600/70"
-                              : "bg-slate-900 border border-slate-700 text-white focus:border-cyan-400"
+                              ? "bg-amber-50 border-2 border-amber-500 text-amber-900 placeholder-amber-600/70"
+                              : "bg-white border border-slate-300 text-slate-900 focus:border-cyan-400"
                           }`}
                         />
                       </div>
 
                       {/* FECHA */}
                       <div>
-                        <span className="text-slate-400 text-[11px] font-bold block">Fecha Ingreso:</span>
+                        <span className="text-slate-600 text-[11px] font-bold block">Fecha Ingreso:</span>
                         <input
                           type="date"
                           value={extractedData.FECHA || new Date().toISOString().split("T")[0]}
                           onChange={(e) => handleUpdateField("FECHA", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-xs text-slate-200 outline-none mt-1 focus:border-cyan-400"
+                          className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-800 outline-none mt-1 focus:border-cyan-400"
                         />
                       </div>
 
                       {/* CLIENTE */}
                       <div className="col-span-2">
-                        <span className="text-slate-400 text-[11px] font-bold block">Cliente / Productor *:</span>
+                        <span className="text-slate-600 text-[11px] font-bold block">Cliente / Productor *:</span>
                         <input
                           type="text"
                           placeholder="Escriba el nombre del agricultor o empresa..."
@@ -1451,15 +1451,15 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           onChange={(e) => handleUpdateField("CLIENTE", e.target.value.toUpperCase())}
                           className={`w-full rounded px-2.5 py-1.5 text-xs font-bold outline-none mt-1 transition ${
                             !extractedData.CLIENTE || !extractedData.CLIENTE.trim()
-                              ? "bg-amber-950/40 border-2 border-amber-500 text-amber-200 placeholder-amber-600/70"
-                              : "bg-slate-900 border border-slate-700 text-white focus:border-cyan-400"
+                              ? "bg-amber-50 border-2 border-amber-500 text-amber-900 placeholder-amber-600/70"
+                              : "bg-white border border-slate-300 text-slate-900 focus:border-cyan-400"
                           }`}
                         />
                       </div>
 
                       {/* SACOS */}
                       <div>
-                        <span className="text-slate-400 text-[11px] font-bold block">Cantidad de Sacos *:</span>
+                        <span className="text-slate-600 text-[11px] font-bold block">Cantidad de Sacos *:</span>
                         <input
                           type="number"
                           min="1"
@@ -1468,8 +1468,8 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           onChange={(e) => handleUpdateField("SACOS", e.target.value === "" ? undefined : Number(e.target.value))}
                           className={`w-full rounded px-2 py-1.5 text-xs font-mono font-bold outline-none mt-1 transition ${
                             !extractedData.SACOS || Number(extractedData.SACOS) <= 0
-                              ? "bg-amber-950/40 border-2 border-amber-500 text-amber-200 placeholder-amber-600/70"
-                              : "bg-slate-900 border border-slate-700 text-emerald-400 focus:border-emerald-400"
+                              ? "bg-amber-50 border-2 border-amber-500 text-amber-900 placeholder-amber-600/70"
+                              : "bg-white border border-slate-300 text-emerald-700 focus:border-emerald-400"
                           }`}
                         />
                       </div>
@@ -1477,12 +1477,12 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                       {/* PESO_KG */}
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-400 text-[11px] font-bold">Peso Balanza (Kg) *:</span>
+                          <span className="text-slate-600 text-[11px] font-bold">Peso Balanza (Kg) *:</span>
                           {extractedData.SACOS && (
                             <button
                               type="button"
                               onClick={() => handleUpdateField("PESO_KG", Number(extractedData.SACOS) * 50)}
-                              className="text-[10px] text-cyan-400 hover:underline cursor-pointer"
+                              className="text-[10px] text-cyan-700 hover:underline cursor-pointer"
                               title="Calcular 50kg/saco"
                             >
                               x50kg
@@ -1497,47 +1497,47 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           onChange={(e) => handleUpdateField("PESO_KG", e.target.value === "" ? undefined : Number(e.target.value))}
                           className={`w-full rounded px-2 py-1.5 text-xs font-mono font-bold outline-none mt-1 transition ${
                             !extractedData.PESO_KG || Number(extractedData.PESO_KG) <= 0
-                              ? "bg-amber-950/40 border-2 border-amber-500 text-amber-200 placeholder-amber-600/70"
-                              : "bg-slate-900 border border-slate-700 text-cyan-300 focus:border-cyan-400"
+                              ? "bg-amber-50 border-2 border-amber-500 text-amber-900 placeholder-amber-600/70"
+                              : "bg-white border border-slate-300 text-cyan-700 focus:border-cyan-400"
                           }`}
                         />
                       </div>
 
                       {/* VARIEDAD */}
                       <div>
-                        <span className="text-slate-400 text-[11px] font-bold block">Variedad:</span>
+                        <span className="text-slate-600 text-[11px] font-bold block">Variedad:</span>
                         <input
                           type="text"
                           placeholder="Ej. Tinajones Extra"
                           value={extractedData.VARIEDAD || ""}
                           onChange={(e) => handleUpdateField("VARIEDAD", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-xs text-white outline-none mt-1 focus:border-cyan-400"
+                          className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 outline-none mt-1 focus:border-cyan-400"
                         />
                       </div>
 
                       {/* ZONA */}
                       <div>
-                        <span className="text-slate-400 text-[11px] font-bold block">Zona / Procedencia:</span>
+                        <span className="text-slate-600 text-[11px] font-bold block">Zona / Procedencia:</span>
                         <input
                           type="text"
                           placeholder="Ej. Ferreñafe"
                           value={extractedData.ZONA || ""}
                           onChange={(e) => handleUpdateField("ZONA", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-xs text-white outline-none mt-1 focus:border-cyan-400"
+                          className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 outline-none mt-1 focus:border-cyan-400"
                         />
                       </div>
 
                       {/* UBICACION */}
                       <div className="col-span-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-slate-400 text-[11px] font-bold">Ubicación / Silo Asignado:</span>
+                          <span className="text-slate-600 text-[11px] font-bold">Ubicación / Silo Asignado:</span>
                           <div className="flex gap-1">
                             {["Tolva 01", "Silo Pulmón", "Almacén 5"].map(tag => (
                               <button
                                 key={tag}
                                 type="button"
                                 onClick={() => handleUpdateField("UBICACION", tag)}
-                                className="px-1.5 py-0.5 bg-slate-800 hover:bg-slate-750 text-[10px] text-slate-300 rounded cursor-pointer"
+                                className="px-1.5 py-0.5 bg-slate-100 hover:bg-slate-200/70 text-[10px] text-slate-700 rounded cursor-pointer"
                               >
                                 {tag}
                               </button>
@@ -1549,31 +1549,31 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           placeholder="Ej. Tolva de Secadora"
                           value={extractedData.UBICACION || ""}
                           onChange={(e) => handleUpdateField("UBICACION", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1.5 text-xs text-amber-300 outline-none mt-1 focus:border-amber-400"
+                          className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-amber-700 outline-none mt-1 focus:border-amber-400"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Card 2: Caladas Kett M1-M14 */}
-                  <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-850">
-                      <span className="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                      <span className="text-xs font-bold text-cyan-700 flex items-center gap-1.5">
                         <Droplet className="w-4 h-4" />
                         2. Humedad Kett ({Object.keys(extractedData.caladas || {}).filter(k => !!extractedData.caladas[k]).length} Caladas)
                       </span>
                       <button
                         type="button"
                         onClick={handleDistributeAvgHum}
-                        className="text-[10px] text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-[10px] text-cyan-700 hover:underline flex items-center gap-1 cursor-pointer"
                         title="Distribuye el promedio a las 14 caladas con variación realista"
                       >
                         <Zap className="w-2.5 h-2.5" /> Llenar Caladas Auto
                       </button>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 p-2 bg-slate-900/80 rounded-lg border border-slate-800">
-                      <span className="text-xs text-slate-300 font-bold">Humedad Promedio (%):</span>
+                    <div className="flex items-center justify-between gap-3 p-2 bg-white rounded-lg border border-slate-200">
+                      <span className="text-xs text-slate-700 font-bold">Humedad Promedio (%):</span>
                       <div className="flex items-center gap-1.5">
                         <input
                           type="number"
@@ -1581,9 +1581,9 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           placeholder="Ej. 18.2"
                           value={extractedData.HUMEDAD || ""}
                           onChange={(e) => handleUpdateField("HUMEDAD", e.target.value === "" ? undefined : Number(e.target.value))}
-                          className="w-20 bg-slate-950 border border-cyan-500/70 rounded px-2 py-1 text-xs font-mono font-bold text-amber-300 text-right outline-none"
+                          className="w-20 bg-white border border-cyan-300 rounded px-2 py-1 text-xs font-mono font-bold text-amber-700 text-right outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-bold">%</span>
+                        <span className="text-xs text-slate-600 font-bold">%</span>
                       </div>
                     </div>
 
@@ -1594,7 +1594,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           const k = `M${i + 1}`;
                           const val = extractedData.caladas?.[k];
                           return (
-                            <div key={k} className="p-1 bg-slate-900 border border-slate-800 rounded">
+                            <div key={k} className="p-1 bg-white border border-slate-200 rounded">
                               <span className="text-slate-500 text-[9px] block">M{i + 1}</span>
                               <input
                                 type="number"
@@ -1602,7 +1602,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                                 placeholder="—"
                                 value={val !== undefined && val !== null ? val : ""}
                                 onChange={(e) => handleCaladaChange(k, e.target.value)}
-                                className="w-full bg-transparent text-center font-mono text-[10px] font-bold text-cyan-300 outline-none p-0"
+                                className="w-full bg-transparent text-center font-mono text-[10px] font-bold text-cyan-700 outline-none p-0"
                               />
                             </div>
                           );
@@ -1610,20 +1610,20 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
-                      <span>Desviación: <strong className="text-slate-200">{extractedData.DESVIACION || "0.35"}</strong></span>
-                      <span>Caladas cargadas: <strong className="text-emerald-400">{Object.keys(extractedData.caladas || {}).filter(k => !!extractedData.caladas[k]).length} de 14</strong></span>
+                    <div className="flex items-center justify-between text-[11px] text-slate-600 pt-1">
+                      <span>Desviación: <strong className="text-slate-800">{extractedData.DESVIACION || "0.35"}</strong></span>
+                      <span>Caladas cargadas: <strong className="text-emerald-700">{Object.keys(extractedData.caladas || {}).filter(k => !!extractedData.caladas[k]).length} de 14</strong></span>
                     </div>
                   </div>
 
                   {/* Card 3: Rendimientos de Molinería */}
-                  <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-850">
-                      <span className="text-xs font-bold text-purple-400 flex items-center gap-1.5">
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                      <span className="text-xs font-bold text-purple-600 flex items-center gap-1.5">
                         <FlaskConical className="w-4 h-4" />
                         3. Rendimientos & Blancura Paddy
                       </span>
-                      <span className="text-[10px] text-purple-300 font-mono font-bold bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800">
+                      <span className="text-[10px] text-purple-700 font-mono font-bold bg-purple-50 px-2 py-0.5 rounded border border-purple-300">
                         Fórmulas Dinámicas
                       </span>
                     </div>
@@ -1631,73 +1631,73 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                     <div className="grid grid-cols-3 gap-2 text-xs font-mono">
                       {/* RI */}
                       <div className={`p-2 rounded border text-center ${
-                        extractedData.RI === undefined ? "bg-amber-950/20 border-amber-600/50" : "bg-slate-900 border-slate-800"
+                        extractedData.RI === undefined ? "bg-amber-50 border-amber-300" : "bg-white border-slate-200"
                       }`}>
-                        <span className="text-[10px] text-slate-400 block font-sans font-bold">R. Integral (RI)</span>
+                        <span className="text-[10px] text-slate-600 block font-sans font-bold">R. Integral (RI)</span>
                         <input
                           type="number"
                           step="0.01"
                           placeholder="%"
                           value={extractedData.RI !== undefined ? extractedData.RI : ""}
                           onChange={(e) => handleUpdateField("RI", e.target.value === "" ? undefined : Number(e.target.value))}
-                          className="w-full bg-transparent text-center font-bold text-purple-300 text-xs outline-none mt-1"
+                          className="w-full bg-transparent text-center font-bold text-purple-700 text-xs outline-none mt-1"
                         />
                       </div>
 
                       {/* RB */}
                       <div className={`p-2 rounded border text-center ${
-                        extractedData.RB === undefined ? "bg-amber-950/20 border-amber-600/50" : "bg-slate-900 border-slate-800"
+                        extractedData.RB === undefined ? "bg-amber-50 border-amber-300" : "bg-white border-slate-200"
                       }`}>
-                        <span className="text-[10px] text-slate-400 block font-sans font-bold">R. Blanco (RB)</span>
+                        <span className="text-[10px] text-slate-600 block font-sans font-bold">R. Blanco (RB)</span>
                         <input
                           type="number"
                           step="0.01"
                           placeholder="%"
                           value={extractedData.RB !== undefined ? extractedData.RB : ""}
                           onChange={(e) => handleUpdateField("RB", e.target.value === "" ? undefined : Number(e.target.value))}
-                          className="w-full bg-transparent text-center font-bold text-emerald-300 text-xs outline-none mt-1"
+                          className="w-full bg-transparent text-center font-bold text-emerald-700 text-xs outline-none mt-1"
                         />
                       </div>
 
                       {/* RM (Fórmula RI - RB) */}
-                      <div className="p-2 bg-slate-900/70 rounded border border-slate-800 text-center">
+                      <div className="p-2 bg-white rounded border border-slate-200 text-center">
                         <span className="text-[10px] text-slate-500 block font-sans">% Remoción (Auto)</span>
-                        <span className="text-amber-300 font-bold block mt-1">
+                        <span className="text-amber-700 font-bold block mt-1">
                           {extractedData.RM !== undefined ? `${extractedData.RM}%` : "RI - RB"}
                         </span>
                       </div>
 
                       {/* QB */}
                       <div className={`p-2 rounded border text-center ${
-                        extractedData.QB === undefined ? "bg-amber-950/20 border-amber-600/50" : "bg-slate-900 border-slate-800"
+                        extractedData.QB === undefined ? "bg-amber-50 border-amber-300" : "bg-white border-slate-200"
                       }`}>
-                        <span className="text-[10px] text-slate-400 block font-sans font-bold">Quebrado (QB)</span>
+                        <span className="text-[10px] text-slate-600 block font-sans font-bold">Quebrado (QB)</span>
                         <input
                           type="number"
                           step="0.01"
                           placeholder="%"
                           value={extractedData.QB !== undefined ? extractedData.QB : ""}
                           onChange={(e) => handleUpdateField("QB", e.target.value === "" ? undefined : Number(e.target.value))}
-                          className="w-full bg-transparent text-center font-bold text-rose-300 text-xs outline-none mt-1"
+                          className="w-full bg-transparent text-center font-bold text-rose-700 text-xs outline-none mt-1"
                         />
                       </div>
 
                       {/* ENTERO (Fórmula RB - QB) */}
-                      <div className="p-2 bg-slate-900/70 rounded border border-slate-800 text-center">
+                      <div className="p-2 bg-white rounded border border-slate-200 text-center">
                         <span className="text-[10px] text-slate-500 block font-sans">Grano Entero (Auto)</span>
-                        <span className="text-cyan-300 font-bold block mt-1">
+                        <span className="text-cyan-700 font-bold block mt-1">
                           {extractedData.ENTERO !== undefined ? `${extractedData.ENTERO}%` : "RB - QB"}
                         </span>
                       </div>
 
                       {/* B. PULIDO */}
-                      <div className="p-2 bg-slate-900 rounded border border-slate-800 text-center">
+                      <div className="p-2 bg-white rounded border border-slate-200 text-center">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-400 font-sans font-bold">B. Pulido</span>
+                          <span className="text-[10px] text-slate-600 font-sans font-bold">B. Pulido</span>
                           <button
                             type="button"
                             onClick={() => handleUpdateField("B. PULIDO", undefined)}
-                            className="text-[9px] text-slate-500 hover:text-slate-300 cursor-pointer"
+                            className="text-[9px] text-slate-500 hover:text-slate-700 cursor-pointer"
                             title="Dejar pendiente de laboratorio"
                           >
                             Pend.
@@ -1709,23 +1709,23 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           placeholder="°BL"
                           value={extractedData["B. PULIDO"] !== undefined ? extractedData["B. PULIDO"] : ""}
                           onChange={(e) => handleUpdateField("B. PULIDO", e.target.value === "" ? undefined : Number(e.target.value))}
-                          className="w-full bg-transparent text-center font-bold text-slate-200 text-xs outline-none mt-1"
+                          className="w-full bg-transparent text-center font-bold text-slate-800 text-xs outline-none mt-1"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* Card 4: Defectos Físicos & Organolépticos */}
-                  <div className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-3">
-                    <div className="flex items-center justify-between pb-2 border-b border-slate-850">
-                      <span className="text-xs font-bold text-rose-400 flex items-center gap-1.5">
+                  <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                    <div className="flex items-center justify-between pb-2 border-b border-slate-200">
+                      <span className="text-xs font-bold text-rose-600 flex items-center gap-1.5">
                         <AlertTriangle className="w-4 h-4" />
                         4. Defectos Físicos & Calidad
                       </span>
                       <button
                         type="button"
                         onClick={handleMarcarTodosDefectosCero}
-                        className="text-[10px] text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer font-bold"
+                        className="text-[10px] text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer font-bold"
                       >
                         <Check className="w-3 h-3" /> Poner 0.00 a vacíos
                       </button>
@@ -1749,30 +1749,30 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                           <div
                             key={k}
                             className={`p-1.5 rounded border text-center transition ${
-                              isEmpty ? "bg-amber-950/20 border-amber-600/40" : "bg-slate-900 border-slate-800"
+                              isEmpty ? "bg-amber-50 border-amber-300" : "bg-white border-slate-200"
                             }`}
                           >
-                            <span className="text-[9px] text-slate-400 block font-sans truncate">{label}</span>
+                            <span className="text-[9px] text-slate-600 block font-sans truncate">{label}</span>
                             <input
                               type="number"
                               step="0.01"
                               placeholder="0.0"
                               value={val !== undefined && val !== null ? val : ""}
                               onChange={(e) => handleUpdateField(k, e.target.value === "" ? undefined : Number(e.target.value))}
-                              className="w-full bg-transparent text-center font-bold text-white text-xs outline-none mt-0.5"
+                              className="w-full bg-transparent text-center font-bold text-slate-900 text-xs outline-none mt-0.5"
                             />
                           </div>
                         );
                       })}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-850">
+                    <div className="grid grid-cols-3 gap-2 pt-1 border-t border-slate-200">
                       <div>
                         <span className="text-[10px] text-slate-500 block font-sans">Olor</span>
                         <select
                           value={extractedData.OLOR || "N"}
                           onChange={(e) => handleUpdateField("OLOR", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-750 rounded px-1.5 py-1 text-xs text-slate-200 outline-none"
+                          className="w-full bg-white border border-slate-200 rounded px-1.5 py-1 text-xs text-slate-800 outline-none"
                         >
                           <option value="N">Normal (N)</option>
                           <option value="P">Objetable (P)</option>
@@ -1783,7 +1783,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                         <select
                           value={extractedData.HONGO || "N"}
                           onChange={(e) => handleUpdateField("HONGO", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-750 rounded px-1.5 py-1 text-xs text-slate-200 outline-none"
+                          className="w-full bg-white border border-slate-200 rounded px-1.5 py-1 text-xs text-slate-800 outline-none"
                         >
                           <option value="N">No Presenta (N)</option>
                           <option value="P">Presenta (P)</option>
@@ -1794,7 +1794,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                         <select
                           value={extractedData["F. CARBON"] || "N"}
                           onChange={(e) => handleUpdateField("F. CARBON", e.target.value)}
-                          className="w-full bg-slate-900 border border-slate-750 rounded px-1.5 py-1 text-xs text-slate-200 outline-none"
+                          className="w-full bg-white border border-slate-200 rounded px-1.5 py-1 text-xs text-slate-800 outline-none"
                         >
                           <option value="N">No Presenta (N)</option>
                           <option value="P">Presenta (P)</option>
@@ -1804,7 +1804,7 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="max-h-72 overflow-y-auto bg-slate-950 rounded-xl p-4 text-xs font-mono text-emerald-300 border border-slate-800">
+                <div className="max-h-72 overflow-y-auto bg-slate-50 rounded-xl p-4 text-xs font-mono text-emerald-700 border border-slate-200">
                   <pre>{JSON.stringify(extractedData, null, 2)}</pre>
                 </div>
               )}
@@ -1812,18 +1812,18 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
           )}
 
           {errorMsg && (
-            <div className="p-3.5 bg-amber-950/40 border border-amber-800 rounded-xl text-xs text-amber-200 flex items-center gap-2.5">
-              <Info className="w-4 h-4 text-amber-400 shrink-0" />
+            <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 flex items-center gap-2.5">
+              <Info className="w-4 h-4 text-amber-700 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 sm:p-5 bg-slate-850 border-t border-slate-750 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
           <button
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-bold rounded-xl transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold rounded-xl transition-colors cursor-pointer"
           >
             Cerrar
           </button>
@@ -1850,10 +1850,10 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                 <button
                   id="btn-apply-ocr-data"
                   onClick={handleApplyToForm}
-                  className="w-full sm:w-auto px-4 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-200 hover:text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 border border-slate-700 transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 bg-slate-100 hover:bg-slate-200/70 text-slate-800 hover:text-slate-900 font-bold text-xs rounded-xl flex items-center justify-center gap-2 border border-slate-300 transition-all cursor-pointer"
                   title="Cargar estos datos en el formulario principal para edición avanzada"
                 >
-                  <ArrowRight className="w-4 h-4 text-amber-400" />
+                  <ArrowRight className="w-4 h-4 text-amber-700" />
                   <span>Cargar en Formulario de Recepción</span>
                 </button>
 
@@ -1863,9 +1863,9 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                   disabled={isDirectSaving || !canSave}
                   className={`w-full sm:w-auto px-5 py-2.5 font-black text-xs rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer shadow-lg ${
                     extractedData.isDuplicate
-                      ? "bg-red-950 text-red-300 border border-red-700 cursor-not-allowed opacity-80"
+                      ? "bg-red-50 text-red-700 border border-red-300 cursor-not-allowed opacity-80"
                       : !canSave
-                      ? "bg-amber-950/70 text-amber-300 border border-amber-600/70 cursor-not-allowed opacity-85"
+                      ? "bg-amber-50 text-amber-700 border border-amber-300 cursor-not-allowed opacity-85"
                       : "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/30"
                   }`}
                   title={
@@ -1879,9 +1879,9 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
                   {isDirectSaving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : extractedData.isDuplicate ? (
-                    <AlertCircle className="w-4 h-4 text-red-400" />
+                    <AlertCircle className="w-4 h-4 text-red-600" />
                   ) : !canSave ? (
-                    <AlertTriangle className="w-4 h-4 text-amber-400" />
+                    <AlertTriangle className="w-4 h-4 text-amber-700" />
                   ) : (
                     <Check className="w-4 h-4" />
                   )}
@@ -1905,23 +1905,23 @@ export const OCRScannerModal: React.FC<OCRScannerModalProps> = ({
       {/* Lightbox Modal de Fotografía a Alta Resolución */}
       {showImageZoom && imagePreview && (
         <div
-          className="fixed inset-0 z-60 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 cursor-pointer animate-in fade-in duration-150"
+          className="fixed inset-0 z-60 bg-slate-900/50 backdrop-blur-md flex flex-col items-center justify-center p-4 cursor-pointer animate-in fade-in duration-150"
           onClick={() => setShowImageZoom(false)}
         >
           <div
-            className="relative max-w-4xl max-h-[90vh] w-full flex flex-col bg-slate-900 border border-slate-750 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl max-h-[90vh] w-full flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-3 bg-slate-850 border-b border-slate-750 flex items-center justify-between text-white">
+            <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-slate-900">
               <div className="flex items-center gap-2 text-xs font-bold">
-                <Camera className="w-4 h-4 text-emerald-400" />
+                <Camera className="w-4 h-4 text-emerald-700" />
                 <span>Fotografía Original del Ticket / Documento</span>
-                {selectedFile && <span className="text-slate-400 font-mono text-[11px]">({selectedFile.name})</span>}
+                {selectedFile && <span className="text-slate-600 font-mono text-[11px]">({selectedFile.name})</span>}
               </div>
               <button
                 type="button"
                 onClick={() => setShowImageZoom(false)}
-                className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

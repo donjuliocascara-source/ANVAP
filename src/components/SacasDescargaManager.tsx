@@ -583,8 +583,8 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
     <div
       className={
         isLight
-          ? "border-2 border-emerald-800 rounded-lg overflow-hidden bg-white text-slate-900 shadow-sm mt-4"
-          : "bg-slate-900 border border-slate-750 rounded-2xl p-5 text-white shadow-xl space-y-5"
+          ? "border-2 border-emerald-300 rounded-lg overflow-hidden bg-white text-slate-900 shadow-sm mt-4"
+          : "bg-white border border-slate-200 rounded-2xl p-5 text-slate-900 shadow-xl space-y-5"
       }
     >
       {/* CABECERA DE LA SECCIÓN */}
@@ -592,22 +592,22 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
         className={
           isLight
             ? "bg-[#1e4620] text-white font-bold py-2 px-3.5 text-xs tracking-wide uppercase flex flex-wrap items-center justify-between gap-2"
-            : "flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-4"
+            : "flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4"
         }
       >
         <div className="flex items-center gap-2.5">
           <div
             className={
               isLight
-                ? "p-1.5 rounded bg-amber-400/20 text-amber-300"
-                : "p-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400"
+                ? "p-1.5 rounded bg-amber-100 text-amber-700"
+                : "p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-700"
             }
           >
             <Scale className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className={isLight ? "text-xs font-black text-white" : "text-base sm:text-lg font-black text-white"}>
+              <h3 className={isLight ? "text-xs font-black text-slate-900" : "text-base sm:text-lg font-black text-slate-900"}>
                 {isLight
                   ? `REGISTRO DE SACAS DE DESCARGA (BIG BAGS) POR BALANZA & COMPARACIÓN CON PESO PROYECTADO (± ${PORCENTAJE_TOLERANCIA_DESCARGA}% = ± ${toleranciaCalculadaKg.toLocaleString("en-US", { maximumFractionDigits: 2 })} KG)`
                   : `Registro de Sacas de Descarga (Big Bags) — Batch ${correlativo || batchId}`}
@@ -632,7 +632,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               )}
             </div>
             {!isLight && (
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 La <strong>Humedad Promedio</strong> y el <strong>Peso de Ingreso</strong> son valores fijos del batch solicitado. Indique el <strong>número de sacas de descarga</strong> para habilitar su pesaje o subir con foto la ficha de pesos.
               </p>
             )}
@@ -657,7 +657,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
 
       <div className={isLight ? "p-3.5 space-y-4 bg-slate-50" : "space-y-5"}>
         {saveMessage && (
-          <div className="p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-2">
+          <div className="p-2.5 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700 dark:text-emerald-700 text-xs font-bold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
             <span>{saveMessage}</span>
           </div>
@@ -668,17 +668,17 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
           className={
             isLight
               ? "bg-white border border-slate-300 rounded-xl p-3.5 shadow-2xs space-y-3"
-              : "bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3"
+              : "bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"
           }
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2.5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-200 pb-2.5">
             <div className="flex items-center gap-2">
-              <Calculator className={isLight ? "w-4 h-4 text-emerald-700" : "w-4 h-4 text-amber-400"} />
+              <Calculator className={isLight ? "w-4 h-4 text-emerald-700" : "w-4 h-4 text-amber-700"} />
               <span
                 className={
                   isLight
                     ? "text-xs font-black uppercase text-slate-800"
-                    : "text-xs font-black uppercase tracking-wider text-amber-300"
+                    : "text-xs font-black uppercase tracking-wider text-amber-700"
                 }
               >
                 Datos Fijos del Batch {correlativo || batchId} & Cálculo del Peso Proyectado (Base 12% Humedad)
@@ -688,7 +688,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "text-[11px] font-mono bg-amber-50 border border-amber-300 text-amber-950 px-2.5 py-1 rounded-lg font-bold"
-                  : "text-[11px] font-mono bg-amber-500/10 border border-amber-500/30 text-amber-200 px-3 py-1 rounded-lg font-bold"
+                  : "text-[11px] font-mono bg-amber-50 border border-amber-300 text-amber-900 px-3 py-1 rounded-lg font-bold"
               }
             >
               PESO PROYECTADO (kg) = ((100 - Hum. Prom. Ingreso) / (100 - 12)) × Peso de Ingreso
@@ -698,7 +698,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
           {/* Desglose de lotes de ingreso y su humedad de análisis */}
           {datosBase.lotesDetalle.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-[11px]">
-              <span className={isLight ? "font-bold text-slate-600" : "font-bold text-slate-400"}>
+              <span className={isLight ? "font-bold text-slate-600" : "font-bold text-slate-600"}>
                 Lotes del Batch ({datosBase.lotesDetalle.length}{" "}
                 {datosBase.lotesDetalle.length === 1 ? "lote" : "lotes"}):
               </span>
@@ -708,12 +708,12 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "px-2 py-0.5 rounded bg-slate-100 border border-slate-300 text-slate-800 font-mono text-[10.5px]"
-                      : "px-2.5 py-0.5 rounded-md bg-slate-900 border border-slate-700 text-slate-200 font-mono text-[11px]"
+                      : "px-2.5 py-0.5 rounded-md bg-white border border-slate-300 text-slate-800 font-mono text-[11px]"
                   }
                   title={`Fuente: ${l.fuenteHumedad}`}
                 >
                   <strong>{l.loteId}</strong>: {l.pesoKg.toLocaleString()} kg · Hum. Ingreso:{" "}
-                  <strong className={isLight ? "text-emerald-700" : "text-cyan-300"}>
+                  <strong className={isLight ? "text-emerald-700" : "text-cyan-700"}>
                     {l.humedadIngreso.toFixed(1)}%
                   </strong>
                 </span>
@@ -728,7 +728,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "p-2.5 rounded-lg bg-slate-100 border border-slate-300"
-                  : "p-3 rounded-xl bg-slate-900/90 border border-slate-800"
+                  : "p-3 rounded-xl bg-white/95 border border-slate-200"
               }
             >
               <div className="flex items-center justify-between gap-1 mb-1">
@@ -736,12 +736,12 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "text-[10px] font-black uppercase text-slate-600"
-                      : "text-[10px] font-black uppercase text-slate-400"
+                      : "text-[10px] font-black uppercase text-slate-600"
                   }
                 >
                   1. Humedad Promedio del Batch
                 </span>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[9px] font-bold border border-slate-700">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-amber-700 text-[9px] font-bold border border-slate-300">
                   <Lock className="w-2.5 h-2.5" /> Fijo Batch
                 </span>
               </div>
@@ -749,13 +749,13 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "w-full bg-slate-200/70 border border-slate-300 rounded px-2.5 py-1.5 text-base font-black text-slate-900 font-mono flex items-center justify-between"
-                    : "w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-base font-black text-cyan-300 font-mono flex items-center justify-between"
+                    : "w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-base font-black text-cyan-700 font-mono flex items-center justify-between"
                 }
               >
                 <span>{humedadPromedioIngreso.toFixed(1)}%</span>
                 <span className="text-[10px] font-normal text-slate-500">Análisis Ingreso</span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-1 font-mono">
+              <span className="text-[10px] text-slate-600 block mt-1 font-mono">
                 100 - {humedadPromedioIngreso.toFixed(1)} = {(100 - humedadPromedioIngreso).toFixed(1)}
               </span>
             </div>
@@ -765,7 +765,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "p-2.5 rounded-lg bg-slate-100 border border-slate-300"
-                  : "p-3 rounded-xl bg-slate-900/90 border border-slate-800"
+                  : "p-3 rounded-xl bg-white/95 border border-slate-200"
               }
             >
               <div className="flex items-center justify-between gap-1 mb-1">
@@ -773,12 +773,12 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "text-[10px] font-black uppercase text-slate-600"
-                      : "text-[10px] font-black uppercase text-slate-400"
+                      : "text-[10px] font-black uppercase text-slate-600"
                   }
                 >
                   2. Peso de Ingreso del Batch
                 </span>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[9px] font-bold border border-slate-700">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-amber-700 text-[9px] font-bold border border-slate-300">
                   <Lock className="w-2.5 h-2.5" /> Fijo Batch
                 </span>
               </div>
@@ -786,15 +786,15 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "w-full bg-slate-200/70 border border-slate-300 rounded px-2.5 py-1.5 text-base font-black text-slate-900 font-mono flex items-center justify-between"
-                    : "w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-base font-black text-white font-mono flex items-center justify-between"
+                    : "w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-base font-black text-slate-900 font-mono flex items-center justify-between"
                 }
               >
                 <span>{pesoIngresoKg.toLocaleString("en-US")} kg</span>
-                <span className="text-[10px] font-normal text-emerald-400">
+                <span className="text-[10px] font-normal text-emerald-700">
                   {(pesoIngresoKg / 1000).toFixed(2)} TN
                 </span>
               </div>
-              <span className="text-[10px] text-slate-400 block mt-1 font-mono">
+              <span className="text-[10px] text-slate-600 block mt-1 font-mono">
                 Factor (100 - 12) = 88
               </span>
             </div>
@@ -804,14 +804,14 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "p-2.5 rounded-lg bg-amber-50 border-2 border-amber-400"
-                  : "p-3 rounded-xl bg-amber-500/10 border-2 border-amber-500/40"
+                  : "p-3 rounded-xl bg-amber-50 border-2 border-amber-300"
               }
             >
               <span
                 className={
                   isLight
                     ? "block text-[10px] font-black uppercase text-amber-900"
-                    : "block text-[10px] font-black uppercase text-amber-300"
+                    : "block text-[10px] font-black uppercase text-amber-700"
                 }
               >
                 3. PESO PROYECTADO (kg)
@@ -820,7 +820,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "text-lg font-black text-amber-950 font-mono mt-0.5"
-                    : "text-xl font-black text-amber-300 font-mono mt-0.5"
+                    : "text-xl font-black text-amber-700 font-mono mt-0.5"
                 }
               >
                 {evaluacion.pesoProyectadoKg.toLocaleString("en-US", {
@@ -833,7 +833,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "text-[10px] text-amber-800 font-mono block mt-0.5"
-                    : "text-[10px] text-amber-200/80 font-mono block mt-0.5"
+                    : "text-[10px] text-amber-900 font-mono block mt-0.5"
                 }
               >
                 = ((100 - {humedadPromedioIngreso.toFixed(1)}) / 88) ×{" "}
@@ -846,14 +846,14 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "p-2.5 rounded-lg bg-emerald-50 border border-emerald-300"
-                  : "p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30"
+                  : "p-3 rounded-xl bg-emerald-50 border border-emerald-300"
               }
             >
               <span
                 className={
                   isLight
                     ? "block text-[10px] font-black uppercase text-emerald-900"
-                    : "block text-[10px] font-black uppercase text-emerald-300"
+                    : "block text-[10px] font-black uppercase text-emerald-700"
                 }
               >
                 4. Rango Permitido (± {PORCENTAJE_TOLERANCIA_DESCARGA}% Peso Ingreso)
@@ -862,7 +862,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "text-sm font-black text-emerald-800 font-mono mt-0.5"
-                    : "text-base font-black text-emerald-300 font-mono mt-0.5"
+                    : "text-base font-black text-emerald-700 font-mono mt-0.5"
                 }
               >
                 Valor Rango: ±{" "}
@@ -876,7 +876,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "text-[9.5px] text-emerald-800 font-mono block"
-                    : "text-[9.5px] text-emerald-400/90 font-mono block"
+                    : "text-[9.5px] text-emerald-700 font-mono block"
                 }
               >
                 ({PORCENTAJE_TOLERANCIA_DESCARGA}% × {pesoIngresoKg.toLocaleString("en-US")} kg = ±{" "}
@@ -890,7 +890,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "text-[11px] font-black text-emerald-950 font-mono mt-1 pt-1 border-t border-emerald-200"
-                    : "text-[11px] font-black text-emerald-200 font-mono mt-1 pt-1 border-t border-emerald-500/20"
+                    : "text-[11px] font-black text-emerald-800 font-mono mt-1 pt-1 border-t border-emerald-300"
                 }
               >
                 Mín (-{toleranciaCalculadaKg.toLocaleString("en-US", { maximumFractionDigits: 2 })}):{" "}
@@ -900,7 +900,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 className={
                   isLight
                     ? "text-[11px] font-black text-emerald-950 font-mono"
-                    : "text-[11px] font-black text-emerald-200 font-mono"
+                    : "text-[11px] font-black text-emerald-800 font-mono"
                 }
               >
                 Máx (+{toleranciaCalculadaKg.toLocaleString("en-US", { maximumFractionDigits: 2 })}):{" "}
@@ -915,33 +915,33 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
           className={
             isLight
               ? "bg-white border border-slate-300 rounded-xl p-3.5 space-y-3"
-              : "bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-4"
+              : "bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4"
           }
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-3">
             <div>
               <h4
                 className={
                   isLight
                     ? "text-xs font-black uppercase text-slate-800 flex items-center gap-1.5"
-                    : "text-xs sm:text-sm font-black uppercase tracking-wider text-white flex items-center gap-1.5"
+                    : "text-xs sm:text-sm font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5"
                 }
               >
-                <Package className="w-4 h-4 text-purple-400" />
+                <Package className="w-4 h-4 text-purple-600" />
                 <span>Lista de Sacas de Descarga (Big Bags) — Pesaje Independiente por Balanza</span>
               </h4>
             </div>
 
             {sacas.length > 0 && (
               <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                <span className="px-3 py-1 rounded-xl bg-purple-950/80 border border-purple-500/40 text-purple-200 font-mono text-xs font-black">
+                <span className="px-3 py-1 rounded-xl bg-purple-50 border border-purple-300 text-purple-800 font-mono text-xs font-black">
                   Habilitadas: {sacas.length} {sacas.length === 1 ? "Saca" : "Sacas"}
                 </span>
                 <span
                   className={`px-3 py-1 rounded-xl font-mono text-xs font-black border ${
                     sacasConPesoCount === sacas.length
-                      ? "bg-emerald-950/80 border-emerald-500/40 text-emerald-300"
-                      : "bg-amber-950/80 border-amber-500/40 text-amber-300"
+                      ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                      : "bg-amber-50 border-amber-300 text-amber-700"
                   }`}
                 >
                   Pesadas en Balanza: {sacasConPesoCount} / {sacas.length}
@@ -956,12 +956,12 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
             className={
               isLight
                 ? "flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-purple-50 border border-purple-300 p-3 rounded-xl print:hidden"
-                : "flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-slate-900/95 border-2 border-purple-500/40 p-3.5 rounded-xl print:hidden"
+                : "flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-white/95 border-2 border-purple-300 p-3.5 rounded-xl print:hidden"
             }
           >
             <div className="space-y-1.5 flex-1">
-              <label className="text-xs font-black text-purple-300 flex items-center gap-1.5 uppercase tracking-wide">
-                <Hash className="w-4 h-4 text-purple-400" />
+              <label className="text-xs font-black text-purple-700 flex items-center gap-1.5 uppercase tracking-wide">
+                <Hash className="w-4 h-4 text-purple-600" />
                 <span>Paso 1: ¿Cuántas Sacas de Descarga (Big Bags) tiene este Batch?</span>
               </label>
 
@@ -970,28 +970,28 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 <button
                   type="button"
                   onClick={() => handleAplicarFraccionRapida("1/4")}
-                  className="px-2 py-0.5 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-[11px] font-bold text-purple-200 cursor-pointer transition-all active:scale-95"
+                  className="px-2 py-0.5 rounded bg-purple-50 hover:bg-purple-100 border border-purple-300 text-[11px] font-bold text-purple-800 cursor-pointer transition-all active:scale-95"
                 >
                   + ¼
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAplicarFraccionRapida("1/2")}
-                  className="px-2 py-0.5 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-[11px] font-bold text-purple-200 cursor-pointer transition-all active:scale-95"
+                  className="px-2 py-0.5 rounded bg-purple-50 hover:bg-purple-100 border border-purple-300 text-[11px] font-bold text-purple-800 cursor-pointer transition-all active:scale-95"
                 >
                   + ½
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAplicarFraccionRapida("3/4")}
-                  className="px-2 py-0.5 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/50 text-[11px] font-bold text-purple-200 cursor-pointer transition-all active:scale-95"
+                  className="px-2 py-0.5 rounded bg-purple-50 hover:bg-purple-100 border border-purple-300 text-[11px] font-bold text-purple-800 cursor-pointer transition-all active:scale-95"
                 >
                   + ¾
                 </button>
                 <button
                   type="button"
                   onClick={() => handleAplicarFraccionRapida("entero")}
-                  className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-medium text-slate-300 cursor-pointer transition-all active:scale-95"
+                  className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-medium text-slate-700 cursor-pointer transition-all active:scale-95"
                 >
                   Entero
                 </button>
@@ -1008,7 +1008,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "w-full bg-white border-2 border-purple-500 rounded-lg px-3 py-1.5 text-sm font-black text-slate-900 font-mono text-center shadow-inner"
-                      : "w-full bg-slate-950 border-2 border-purple-500/70 rounded-xl px-3 py-2 text-sm font-black text-white font-mono text-center focus:outline-none focus:border-purple-400 shadow-inner"
+                      : "w-full bg-white border-2 border-purple-300 rounded-xl px-3 py-2 text-sm font-black text-slate-900 font-mono text-center focus:outline-none focus:border-purple-400 shadow-inner"
                   }
                 />
               </div>
@@ -1034,12 +1034,12 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "bg-cyan-50/70 border-2 border-cyan-400 rounded-xl p-3.5 space-y-3"
-                  : "bg-slate-900/95 border-2 border-cyan-500/40 rounded-xl p-4 space-y-3"
+                  : "bg-white/95 border-2 border-cyan-300 rounded-xl p-4 space-y-3"
               }
             >
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <div className="p-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 shrink-0">
+                  <div className="p-2 rounded-xl bg-cyan-50 border border-cyan-300 text-cyan-700 shrink-0">
                     <Camera className="w-5 h-5" />
                   </div>
                   <div>
@@ -1048,20 +1048,20 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                         className={
                           isLight
                             ? "text-xs font-black uppercase text-cyan-950"
-                            : "text-xs sm:text-sm font-black uppercase tracking-wide text-cyan-300"
+                            : "text-xs sm:text-sm font-black uppercase tracking-wide text-cyan-700"
                         }
                       >
                         Paso 2: Subir con Foto la Ficha de los Pesos de las Sacas ({sacas.length}{" "}
                         {sacas.length === 1 ? "Saca" : "Sacas"})
                       </span>
                       {fotoFichaPesosUrl && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Ficha Fotográfica Adjunta
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-[11px] text-slate-600 mt-0.5">
                       Tome una foto con la cámara o suba la imagen de la <strong>Ficha de Pesos de las Sacas de Descarga</strong> para respaldar y cargar los pesos de las {sacas.length} sacas habilitadas.
                     </p>
                   </div>
@@ -1109,7 +1109,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                     type="button"
                     onClick={() => fotoFileInputRef.current?.click()}
                     disabled={isExtractingFoto}
-                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-60 text-cyan-200 border border-cyan-500/40 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all"
+                    className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-60 text-cyan-800 border border-cyan-300 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-all"
                   >
                     <Upload className="w-4 h-4" />
                     <span>{fotoFichaPesosUrl ? "Cambiar Foto de Ficha" : "Subir Foto de Ficha"}</span>
@@ -1122,14 +1122,14 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 <div
                   className={`p-2.5 rounded-xl border text-xs flex items-center gap-2 ${
                     isExtractingFoto
-                      ? "bg-cyan-950/60 border-cyan-500/40 text-cyan-200"
-                      : "bg-emerald-950/50 border-emerald-500/40 text-emerald-200"
+                      ? "bg-cyan-50 border-cyan-300 text-cyan-800"
+                      : "bg-emerald-50 border-emerald-300 text-emerald-800"
                   }`}
                 >
                   {isExtractingFoto ? (
-                    <Loader2 className="w-4 h-4 animate-spin text-cyan-400 shrink-0" />
+                    <Loader2 className="w-4 h-4 animate-spin text-cyan-700 shrink-0" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                   )}
                   <span>{fotoStatusMsg}</span>
                 </div>
@@ -1137,11 +1137,11 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
 
               {/* Vista previa de la Foto de la Ficha de Pesos de las Sacas si ya fue subida */}
               {fotoFichaPesosUrl && (
-                <div className="p-3 rounded-xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div
                       onClick={() => setShowFotoZoomModal(true)}
-                      className="w-20 h-20 rounded-lg overflow-hidden border-2 border-cyan-500/50 bg-slate-900 shrink-0 cursor-pointer relative group"
+                      className="w-20 h-20 rounded-lg overflow-hidden border-2 border-cyan-300 bg-white shrink-0 cursor-pointer relative group"
                       title="Clic para ampliar la foto de la ficha de pesos"
                     >
                       <img
@@ -1150,21 +1150,21 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                        <Eye className="w-5 h-5 text-white" />
+                        <Eye className="w-5 h-5 text-slate-900" />
                       </div>
                     </div>
 
                     <div className="space-y-1">
-                      <div className="flex items-center gap-1.5 text-xs font-black text-white">
-                        <FileImage className="w-4 h-4 text-cyan-400" />
+                      <div className="flex items-center gap-1.5 text-xs font-black text-slate-900">
+                        <FileImage className="w-4 h-4 text-cyan-700" />
                         <span>{fotoFichaNombre || `Ficha de Pesos — Batch ${correlativo || batchId}`}</span>
                       </div>
                       {fotoFichaFecha && (
-                        <div className="text-[11px] text-slate-400 font-mono">
+                        <div className="text-[11px] text-slate-600 font-mono">
                           Fecha de carga: {fotoFichaFecha}
                         </div>
                       )}
-                      <div className="text-[11px] text-cyan-300">
+                      <div className="text-[11px] text-cyan-700">
                         Respaldo fotográfico de las {sacas.length} sacas de descarga del Batch {correlativo || batchId}
                       </div>
                     </div>
@@ -1174,9 +1174,9 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowFotoZoomModal(true)}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold border border-slate-300 flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                      <Eye className="w-3.5 h-3.5 text-cyan-700" />
                       <span>Ver Ficha Completa</span>
                     </button>
 
@@ -1190,16 +1190,16 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                           fecha: fotoFichaFecha
                         })
                       }
-                      className="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-200 text-xs font-bold border border-cyan-500/40 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-cyan-100 hover:bg-cyan-100 text-cyan-800 text-xs font-bold border border-cyan-300 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-700" />
                       <span>Extraer Pesos de la Foto</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleEliminarFotoFicha}
-                      className="p-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 cursor-pointer"
+                      className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 cursor-pointer"
                       title="Quitar foto de la ficha"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -1216,14 +1216,14 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               className={
                 isLight
                   ? "p-6 text-center bg-slate-50 border border-dashed border-slate-300 rounded-lg text-xs text-slate-500"
-                  : "p-7 text-center bg-slate-900/50 border border-dashed border-slate-700 rounded-xl text-xs text-slate-400 space-y-1.5"
+                  : "p-7 text-center bg-white border border-dashed border-slate-300 rounded-xl text-xs text-slate-600 space-y-1.5"
               }
             >
-              <Scale className="w-8 h-8 mx-auto mb-1 text-purple-400 opacity-80" />
-              <p className="font-black text-slate-200 text-sm">
+              <Scale className="w-8 h-8 mx-auto mb-1 text-purple-600 opacity-80" />
+              <p className="font-black text-slate-800 text-sm">
                 Indique arriba el Número de Sacas de Descarga del Batch {correlativo || batchId}
               </p>
-              <p className="text-[11px] text-slate-400 max-w-lg mx-auto">
+              <p className="text-[11px] text-slate-600 max-w-lg mx-auto">
                 Al ingresar cuántas sacas son de descarga y presionar <strong>Habilitar Sacas para Balanza</strong>, se habilitará la opción para <strong>subir con foto la ficha de los pesos de las sacas</strong> y la lista enumerada para el registro en balanza.
               </p>
             </div>
@@ -1235,7 +1235,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                     className={
                       isLight
                         ? "bg-slate-200 text-slate-800 border-b border-slate-400 text-[10.5px] uppercase font-black"
-                        : "bg-slate-900 text-slate-300 border-b border-slate-700 text-[11px] uppercase font-black"
+                        : "bg-white text-slate-700 border-b border-slate-300 text-[11px] uppercase font-black"
                     }
                   >
                     <th className="py-2.5 px-3 text-center w-16">N° Saca</th>
@@ -1249,7 +1249,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                 </thead>
                 <tbody
                   className={
-                    isLight ? "divide-y divide-slate-200" : "divide-y divide-slate-800/80"
+                    isLight ? "divide-y divide-slate-200" : "divide-y divide-slate-200"
                   }
                 >
                   {sacas.map((saca, idx) => {
@@ -1276,25 +1276,25 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                               ? "bg-amber-50/80 border-l-4 border-l-amber-500 hover:bg-amber-100/70 transition-colors"
                               : "hover:bg-slate-100/80 transition-colors"
                             : isParcial
-                            ? "bg-amber-950/25 border-l-4 border-l-amber-500 hover:bg-amber-950/35 transition-colors"
+                            ? "bg-amber-50 border-l-4 border-l-amber-500 hover:bg-amber-100 transition-colors"
                             : tienePeso
-                            ? "bg-emerald-950/10 hover:bg-slate-900/60 transition-colors"
-                            : "hover:bg-slate-900/60 transition-colors"
+                            ? "bg-emerald-50 hover:bg-slate-100 transition-colors"
+                            : "hover:bg-slate-100 transition-colors"
                         }
                       >
-                        <td className="py-2 px-3 text-center font-mono font-black text-amber-400">
+                        <td className="py-2 px-3 text-center font-mono font-black text-amber-700">
                           <div>#{idx + 1}</div>
                           {isParcial && (
-                            <span className="text-[8.5px] font-black text-amber-300 uppercase tracking-tighter block">
+                            <span className="text-[8.5px] font-black text-amber-700 uppercase tracking-tighter block">
                               PARCIAL
                             </span>
                           )}
                         </td>
-                        <td className="py-2 px-3 font-mono font-bold text-white">
+                        <td className="py-2 px-3 font-mono font-bold text-slate-900">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span>{saca.codigoSaca || `SACA BIG BAG #${String(idx + 1).padStart(2, "0")}`}</span>
                             {isParcial && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-amber-500/25 border border-amber-500/40 text-amber-300 font-sans flex items-center gap-1 shadow-xs">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-black bg-amber-100 border border-amber-300 text-amber-700 font-sans flex items-center gap-1 shadow-xs">
                                 <Sparkles className="w-2.5 h-2.5" />
                                 Saca Parcial ({fraccionEtiqueta})
                               </span>
@@ -1331,36 +1331,36 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                                   : `w-36 text-right rounded-lg px-2.5 py-1.5 font-mono font-black text-sm focus:outline-none ${
                                       isParcial
                                         ? tienePeso
-                                          ? "bg-slate-900 border-2 border-amber-400 text-amber-200 focus:border-amber-300"
-                                          : "bg-slate-950 border-2 border-amber-500/80 text-amber-200 placeholder-amber-500/60 focus:border-amber-400"
+                                          ? "bg-white border-2 border-amber-400 text-amber-900 focus:border-amber-300"
+                                          : "bg-white border-2 border-amber-300 text-amber-900 placeholder-amber-500/60 focus:border-amber-400"
                                         : tienePeso
-                                        ? "bg-slate-900 border-2 border-emerald-500/60 text-emerald-300 focus:border-emerald-400"
-                                        : "bg-slate-950 border-2 border-amber-500/50 text-amber-200 placeholder-slate-500 focus:border-amber-400"
+                                        ? "bg-white border-2 border-emerald-300 text-emerald-700 focus:border-emerald-400"
+                                        : "bg-white border-2 border-amber-300 text-amber-900 placeholder-slate-400 focus:border-amber-400"
                                     }`
                               }
                             />
-                            <span className="text-[11px] font-mono text-slate-400 font-bold">kg</span>
+                            <span className="text-[11px] font-mono text-slate-600 font-bold">kg</span>
                           </div>
                         </td>
                         <td className="py-2 px-3 text-center">
                           {tienePeso ? (
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black ${
                               isParcial
-                                ? "bg-amber-500/25 border border-amber-500/40 text-amber-300"
-                                : "bg-emerald-500/20 border border-emerald-500/40 text-emerald-300"
+                                ? "bg-amber-100 border border-amber-300 text-amber-700"
+                                : "bg-emerald-100 border border-emerald-300 text-emerald-700"
                             }`}>
                               <CheckCircle2 className="w-3 h-3" /> {isParcial ? "Pesada (Parcial)" : "Pesada"}
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-700 text-[10px] font-bold">
                               Pendiente
                             </span>
                           )}
                         </td>
-                        <td className="py-2 px-3 text-center font-mono text-slate-400">
+                        <td className="py-2 px-3 text-center font-mono text-slate-600">
                           {pct}%
                         </td>
-                        <td className="py-2 px-3 text-center font-mono text-[11px] text-slate-400">
+                        <td className="py-2 px-3 text-center font-mono text-[11px] text-slate-600">
                           {saca.horaPesaje || "--:--"}
                         </td>
                         <td className="py-2 px-3">
@@ -1374,7 +1374,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                             className={
                               isLight
                                 ? "w-full bg-transparent border-b border-transparent focus:border-slate-400 outline-none text-slate-700 text-xs"
-                                : "w-full bg-transparent border-b border-slate-800 focus:border-slate-600 outline-none text-slate-300 text-xs py-0.5"
+                                : "w-full bg-transparent border-b border-slate-200 focus:border-slate-300 outline-none text-slate-700 text-xs py-0.5"
                             }
                           />
                         </td>
@@ -1386,8 +1386,8 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   <tr
                     className={
                       isLight
-                        ? "bg-emerald-100 border-t-2 border-emerald-700 font-black text-emerald-950"
-                        : "bg-emerald-950/60 border-t-2 border-emerald-500/50 font-black text-emerald-200"
+                        ? "bg-emerald-100 border-t-2 border-emerald-300 font-black text-emerald-950"
+                        : "bg-emerald-50 border-t-2 border-emerald-300 font-black text-emerald-800"
                     }
                   >
                     <td className="py-2.5 px-3 text-center font-mono">{sacas.length}</td>
@@ -1429,19 +1429,19 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
             evaluacion.estadoComparacion === "CONFORME"
               ? isLight
                 ? "bg-emerald-50 border-emerald-500 text-emerald-950"
-                : "bg-emerald-950/30 border-emerald-500/60 text-white"
+                : "bg-emerald-50 border-emerald-300 text-slate-900"
               : evaluacion.alarmaAceptada
               ? isLight
                 ? "bg-amber-50 border-amber-500 text-amber-950"
-                : "bg-amber-950/30 border-amber-500/60 text-white"
+                : "bg-amber-50 border-amber-300 text-slate-900"
               : evaluacion.estadoComparacion === "FALTANTE" ||
                 evaluacion.estadoComparacion === "EXCESO"
               ? isLight
                 ? "bg-rose-50 border-rose-500 text-rose-950"
-                : "bg-rose-950/30 border-rose-500/60 text-white"
+                : "bg-rose-50 border-rose-300 text-slate-900"
               : isLight
               ? "bg-slate-100 border-slate-300 text-slate-800"
-              : "bg-slate-950/90 border-slate-800 text-slate-200"
+              : "bg-slate-50 border-slate-200 text-slate-800"
           }`}
         >
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
@@ -1495,16 +1495,16 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   evaluacion.estadoComparacion === "CONFORME"
                     ? isLight
                       ? "text-emerald-700"
-                      : "text-emerald-400"
+                      : "text-emerald-700"
                     : evaluacion.alarmaAceptada
                     ? isLight
                       ? "text-amber-700"
-                      : "text-amber-300"
+                      : "text-amber-700"
                     : evaluacion.estadoComparacion === "SIN_REGISTRO"
                     ? ""
                     : isLight
                     ? "text-rose-700"
-                    : "text-rose-400"
+                    : "text-rose-600"
                 }`}
               >
                 {evaluacion.pesoRealDescargaKg > 0
@@ -1527,8 +1527,8 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
             {/* Dictamen de Tolerancia (±1.5% del Peso de Ingreso) */}
             <div className="flex flex-col justify-center">
               {evaluacion.estadoComparacion === "SIN_REGISTRO" && (
-                <div className="p-2.5 rounded-xl bg-slate-800/60 border border-slate-700 text-xs text-slate-300 flex items-center gap-2">
-                  <Info className="w-4 h-4 text-amber-400 shrink-0" />
+                <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-300 text-xs text-slate-700 flex items-center gap-2">
+                  <Info className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>
                     Indique el número de sacas y registre sus pesos en balanza o suba la foto de la ficha para comparar con el Peso Proyectado.
                   </span>
@@ -1540,7 +1540,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "p-2.5 rounded-xl bg-emerald-600 text-white text-xs font-black flex items-center gap-2 shadow"
-                      : "p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-xs font-black flex items-center gap-2"
+                      : "p-3 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700 text-xs font-black flex items-center gap-2"
                   }
                 >
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
@@ -1562,10 +1562,10 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "p-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-black flex items-center gap-2 shadow"
-                      : "p-3 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-200 text-xs font-black flex items-center gap-2"
+                      : "p-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black flex items-center gap-2"
                   }
                 >
-                  <ShieldCheck className="w-5 h-5 shrink-0 text-amber-400" />
+                  <ShieldCheck className="w-5 h-5 shrink-0 text-amber-700" />
                   <div>
                     <div className="uppercase">
                       ALARMA RETIRADA — ACEPTADO CON SUSTENTO
@@ -1582,10 +1582,10 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "p-2.5 rounded-xl bg-rose-600 text-white text-xs font-black flex items-center gap-2 shadow animate-pulse"
-                      : "p-3 rounded-xl bg-rose-500/25 border-2 border-rose-500 text-rose-200 text-xs font-black flex items-center gap-2 animate-pulse"
+                      : "p-3 rounded-xl bg-rose-100 border-2 border-rose-500 text-rose-800 text-xs font-black flex items-center gap-2 animate-pulse"
                   }
                 >
-                  <BellRing className="w-5 h-5 shrink-0 text-rose-400" />
+                  <BellRing className="w-5 h-5 shrink-0 text-rose-600" />
                   <div>
                     <div className="uppercase">
                       ALARMA EN BATCH: FUERA DE RANGO (MENOR EN MÁS DE{" "}
@@ -1607,10 +1607,10 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "p-2.5 rounded-xl bg-rose-600 text-white text-xs font-black flex items-center gap-2 shadow animate-pulse"
-                      : "p-3 rounded-xl bg-rose-500/25 border-2 border-rose-500 text-rose-200 text-xs font-black flex items-center gap-2 animate-pulse"
+                      : "p-3 rounded-xl bg-rose-100 border-2 border-rose-500 text-rose-800 text-xs font-black flex items-center gap-2 animate-pulse"
                   }
                 >
-                  <BellRing className="w-5 h-5 shrink-0 text-rose-400" />
+                  <BellRing className="w-5 h-5 shrink-0 text-rose-600" />
                   <div>
                     <div className="uppercase">
                       ALARMA EN BATCH: FUERA DE RANGO (SUPERA EN MÁS DE{" "}
@@ -1632,13 +1632,13 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
           {/* SECCIÓN DE ALARMA DEL BATCH Y SUSTENTO DE OBSERVACIÓN PARA ACEPTAR Y RETIRAR ALARMA */}
           {(evaluacion.estadoComparacion === "FALTANTE" ||
             evaluacion.estadoComparacion === "EXCESO") && (
-            <div className="mt-4 pt-4 border-t border-rose-500/30">
+            <div className="mt-4 pt-4 border-t border-rose-300">
               {evaluacion.alarmaActiva || isEditingSustento ? (
                 <div
                   className={
                     isLight
                       ? "bg-white border-2 border-rose-600 rounded-xl p-4 space-y-3 shadow-md"
-                      : "bg-slate-950/95 border-2 border-rose-500/80 rounded-xl p-4 space-y-3 shadow-xl shadow-rose-950/40"
+                      : "bg-slate-50 border-2 border-rose-300 rounded-xl p-4 space-y-3 shadow-xl shadow-rose-500/20"
                   }
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1651,7 +1651,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                           className={
                             isLight
                               ? "text-xs sm:text-sm font-black uppercase text-rose-800"
-                              : "text-xs sm:text-sm font-black uppercase text-rose-300"
+                              : "text-xs sm:text-sm font-black uppercase text-rose-700"
                           }
                         >
                           Alarma Activa en Batch {correlativo || batchId}: Lote Fuera del Rango de Peso Proyectado (±{PORCENTAJE_TOLERANCIA_DESCARGA}%)
@@ -1660,7 +1660,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                           className={
                             isLight
                               ? "text-[11px] text-slate-600 mt-0.5"
-                              : "text-[11px] text-slate-300 mt-0.5"
+                              : "text-[11px] text-slate-700 mt-0.5"
                           }
                         >
                           El Peso Real de Descarga (<strong>{evaluacion.pesoRealDescargaKg.toLocaleString()} kg</strong>) se encuentra fuera del rango permitido (
@@ -1672,7 +1672,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
 
                   {/* Motivos rápidos sugeridos para facilitar el sustento */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-[10px] font-bold uppercase text-slate-400 mr-1">
+                    <span className="text-[10px] font-bold uppercase text-slate-600 mr-1">
                       Motivos frecuentes:
                     </span>
                     {[
@@ -1689,7 +1689,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                             prev.trim() ? `${prev.trim()}. ${motivo}` : motivo
                           )
                         }
-                        className="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[10.5px] text-slate-300 hover:text-amber-300 transition-colors cursor-pointer"
+                        className="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[10.5px] text-slate-700 hover:text-amber-800 transition-colors cursor-pointer"
                       >
                         + {motivo}
                       </button>
@@ -1701,7 +1701,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                       className={
                         isLight
                           ? "block text-[11px] font-black uppercase text-slate-800"
-                          : "block text-[11px] font-black uppercase text-amber-300"
+                          : "block text-[11px] font-black uppercase text-amber-700"
                       }
                     >
                       Sustento de Observación del Batch (Obligatorio para aceptar y retirar alarma):
@@ -1714,7 +1714,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                       className={
                         isLight
                           ? "w-full rounded-lg border-2 border-slate-300 focus:border-emerald-600 bg-white px-3 py-2 text-xs font-medium text-slate-900 outline-none"
-                          : "w-full rounded-xl border-2 border-rose-500/40 focus:border-amber-400 bg-slate-900 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none"
+                          : "w-full rounded-xl border-2 border-rose-300 focus:border-amber-400 bg-white px-3.5 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none"
                       }
                     />
                   </div>
@@ -1724,7 +1724,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsEditingSustento(false)}
-                        className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold cursor-pointer"
+                        className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
                       >
                         Cancelar
                       </button>
@@ -1745,20 +1745,20 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   className={
                     isLight
                       ? "bg-white border-2 border-amber-500 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                      : "bg-slate-950/90 border border-amber-500/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      : "bg-slate-50 border border-amber-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   }
                 >
                   <div className="flex items-start gap-3">
-                    <div className="p-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 shrink-0">
+                    <div className="p-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700 shrink-0">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div className="space-y-1">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-black uppercase text-emerald-400">
+                        <span className="text-xs font-black uppercase text-emerald-700">
                           Alarma Retirada — Observación Sustentada y Aceptada
                         </span>
                         {evaluacion.fechaAceptacionAlarma && (
-                          <span className="text-[10.5px] font-mono text-slate-400">
+                          <span className="text-[10.5px] font-mono text-slate-600">
                             • {evaluacion.aceptadoPor || "Supervisor"} ({evaluacion.fechaAceptacionAlarma})
                           </span>
                         )}
@@ -1767,7 +1767,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                         className={
                           isLight
                             ? "text-xs text-slate-800 font-medium bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200"
-                            : "text-xs text-amber-200 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800"
+                            : "text-xs text-amber-900 bg-white/95 px-3 py-1.5 rounded-lg border border-slate-200"
                         }
                       >
                         <strong>Sustento registrado:</strong> "{evaluacion.sustentoObservacionAlarma}"
@@ -1778,7 +1778,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsEditingSustento(true)}
-                    className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-bold flex items-center gap-1.5 shrink-0 self-end sm:self-center cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-amber-700 text-xs font-bold flex items-center gap-1.5 shrink-0 self-end sm:self-center cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Editar Sustento</span>
@@ -1793,22 +1793,22 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
       {/* MODAL PARA VER LA FOTO DE LA FICHA DE PESOS DE LAS SACAS EN PANTALLA COMPLETA */}
       {showFotoZoomModal && fotoFichaPesosUrl && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn"
           onClick={() => setShowFotoZoomModal(false)}
         >
           <div
-            className="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
+            className="bg-white border border-slate-300 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+            <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-2">
-                <FileImage className="w-5 h-5 text-cyan-400" />
+                <FileImage className="w-5 h-5 text-cyan-700" />
                 <div>
-                  <h4 className="text-sm font-black text-white">
+                  <h4 className="text-sm font-black text-slate-900">
                     Ficha Fotográfica de Pesos de Sacas — Batch {correlativo || batchId}
                   </h4>
                   {fotoFichaFecha && (
-                    <p className="text-[11px] text-slate-400 font-mono">
+                    <p className="text-[11px] text-slate-600 font-mono">
                       Registrada: {fotoFichaFecha}
                     </p>
                   )}
@@ -1817,7 +1817,7 @@ export const SacasDescargaManager: React.FC<SacasDescargaManagerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowFotoZoomModal(false)}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1849,19 +1849,19 @@ export const SacasDescargaModal: React.FC<SacasDescargaModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-slate-900 border-2 border-amber-500/40 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white border-2 border-amber-300 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400">
+            <div className="p-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-700">
               <Scale className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black text-white">
+              <h2 className="text-base sm:text-lg font-black text-slate-900">
                 Control de Balanza: Sacas de Descarga (Big Bags) — Batch{" "}
                 {managerProps.correlativo || managerProps.batchId}
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 {managerProps.cliente || "Cliente"} • Variedad: {managerProps.variedad || "General"}
               </p>
             </div>
@@ -1870,7 +1870,7 @@ export const SacasDescargaModal: React.FC<SacasDescargaModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white cursor-pointer"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1878,11 +1878,11 @@ export const SacasDescargaModal: React.FC<SacasDescargaModalProps> = ({
 
         <SacasDescargaManager {...managerProps} variant="dark" />
 
-        <div className="flex justify-end pt-2 border-t border-slate-800">
+        <div className="flex justify-end pt-2 border-t border-slate-200">
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-black border border-slate-700 cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-black border border-slate-300 cursor-pointer"
           >
             Cerrar Ventana
           </button>

@@ -150,8 +150,20 @@ export function normalizeBatchKey(code?: string): string {
     .toString()
     .trim()
     .toUpperCase()
-    .replace(/^(BATCH|BAT|B|LOTE|COD)[\s\-_:]*/i, "")
+    .replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|LOTE|COD)[\s\-_:]*/i, "")
+    .replace(/^V(?=\d)/i, "")
+    .replace(/^B(?=\d)/i, "")
     .replace(/[\s\-_]/g, "");
+}
+
+export function sameBatchKey(a?: string, b?: string): boolean {
+  if (!a || !b) return false;
+  const ua = a.toString().trim().toUpperCase();
+  const ub = b.toString().trim().toUpperCase();
+  if (ua === ub) return true;
+  const na = normalizeBatchKey(ua);
+  const nb = normalizeBatchKey(ub);
+  return Boolean(na && nb && na === nb);
 }
 
 export interface LocalDatabaseSchema {
@@ -443,6 +455,8 @@ export function addDeletedProgramacionTombstone(keys: string | string[]): void {
   }
 }
 
+
+
 export function removeDeletedProgramacionTombstone(keys: string | string[]): void {
   if (typeof window === "undefined" || !window.localStorage) return;
   try {
@@ -457,6 +471,10 @@ export function removeDeletedProgramacionTombstone(keys: string | string[]): voi
       if (norm && set.delete(norm)) changed = true;
       if (set.delete(`PROG-${clean}`)) changed = true;
       if (set.delete(`BATCH-${clean}`)) changed = true;
+      if (set.delete(`NORM_${clean}`)) changed = true;
+      if (norm && set.delete(`NORM_${norm}`)) changed = true;
+      const withoutDash = clean.replace(/[\s\-_]/g, "");
+      if (withoutDash && set.delete(withoutDash)) changed = true;
     });
     if (changed) {
       window.localStorage.setItem(DELETED_PROGRAMACIONES_TOMBSTONE_KEY, JSON.stringify(Array.from(set)));
@@ -470,10 +488,10 @@ export function isProgramacionTombstoned(p: any): boolean {
   if (!p) return false;
   const tombstones = getDeletedProgramacionesTombstones();
   if (tombstones.size === 0) return false;
+  // Solo verificar identificadores únicos de batch o de programación (NUNCA p.caso)
   const candidates: (string | undefined)[] = [
     p?.id,
     p?.batch,
-    p?.caso,
     p?.PROGRAMACION_ID,
     p?.CORRELATIVO,
     p?.BATCH_ID
@@ -912,8 +930,11 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
         blMap.set(dedupKey, bl);
       } else {
         const prev = blMap.get(dedupKey);
-        if ((Number(bl.SACOS) || 0) > (Number(prev.SACOS) || 0)) prev.SACOS = bl.SACOS;
-        if ((Number(bl.PESO_KG) || 0) > (Number(prev.PESO_KG) || 0)) prev.PESO_KG = bl.PESO_KG;
+        const prevTime = new Date(prev?.updatedAt || 0).getTime();
+        const curTime = new Date(bl?.updatedAt || 0).getTime();
+        if (curTime >= prevTime) {
+          blMap.set(dedupKey, { ...prev, ...bl });
+        }
       }
     });
     db.batchLotes = Array.from(blMap.values());
@@ -1055,6 +1076,7 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
         const parsed = JSON.parse(rawProd);
         if (Array.isArray(parsed)) {
           parsed.forEach((p: any) => {
+            if (!p || isProgramacionTombstoned(p)) return;
             const k = normalizeBatchKey(p?.batch || p?.id);
             if (!k) return;
             const existing = pMap.get(k);
@@ -1180,20 +1202,23 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
 
 
 
-  // Reconciliación general para evitar pérdida de códigos en cualquier unión o saldo:
-  // Si db.batchLotes tiene lotes asignados para un batch pero filasLote perdió alguno de ellos, restaurarlo
+  // Reconciliación general para evitar pérdida de códigos únicamente cuando filasLote está vacío o un batchLote es estrictamente más reciente
   if (Array.isArray(db.programacionesOficiales)) {
     db.programacionesOficiales.forEach((prog: any) => {
       if (!prog) return;
       const bCode = (prog.batch || prog.id || "").toString().trim();
       if (!bCode) return;
       if (!Array.isArray(prog.filasLote)) prog.filasLote = [];
+      const progTime = prog.updatedAt ? new Date(prog.updatedAt).getTime() : 0;
       const blsMatch = (db.batchLotes || []).filter((bl: any) => sameBatchKey(bl.BATCH_ID, bCode));
       blsMatch.forEach((bl: any) => {
         const lid = sanitizeLoteCode(bl.LOTE_ID);
         if (!lid) return;
         const inFilas = prog.filasLote.some((f: any) => compareLoteCodes(f?.loteId || f?.LOTE_ID, lid));
         if (!inFilas) {
+          const blTime = bl.updatedAt ? new Date(bl.updatedAt).getTime() : 0;
+          const shouldRestore = prog.filasLote.length === 0 || (blTime > 0 && blTime > progTime);
+          if (!shouldRestore) return;
           const foundLot = findLoteByCode(lid);
           const sacCount = Number(bl.SACOS || foundLot?.SACOS || 0);
           const unitW = (foundLot?.PESO_KG && foundLot?.SACOS && Number(foundLot.SACOS) > 0)
@@ -1501,9 +1526,24 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
       const estBatchUpper = (b.ESTADO_BATCH || "").toString().trim().toUpperCase();
       const hasRealSheetData = tieneInformacionEnHojaVaporizado(ctrl);
 
-      // Si aún no se ha subido ningún tipo de información en su hoja y no cuenta con análisis de descarga ni cocción:
+      const estCtrlUpper = (ctrl?.ESTADO_PROCESO || "").toString().trim().toUpperCase();
+      const isMarkedLiquidatedOrClosed =
+        Boolean((b as any).liquidado) ||
+        Boolean((ctrl as any)?.liquidado) ||
+        Boolean((b as any).cerroCompletamente) ||
+        Boolean((ctrl as any)?.cerroCompletamente) ||
+        estBatchUpper === "VAPORIZADO" ||
+        estBatchUpper === "LIQUIDADO" ||
+        estBatchUpper === "ANALISIS_FINAL" ||
+        estBatchUpper === "EVALUADO" ||
+        estBatchUpper === "CERRADO" ||
+        estCtrlUpper === "LIQUIDADO" ||
+        estCtrlUpper === "VAPORIZADO" ||
+        estCtrlUpper === "CERRADO";
+
+      // Si aún no se ha subido ningún tipo de información en su hoja y no cuenta con análisis de descarga ni cocción ni está liquidado/cerrado:
       // El batch es 100% PROGRAMADO activo (e.g. V371, V372, V373...)
-      if (!hasRealSheetData && !hasDescarga && !hasCoccion) {
+      if (!hasRealSheetData && !hasDescarga && !hasCoccion && !isMarkedLiquidatedOrClosed) {
         b.ESTADO_BATCH = "PROGRAMADO";
         delete (b as any).cerroCompletamente;
         delete (b as any).cerroPorJefatura;
@@ -1515,7 +1555,9 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
         delete (b as any).ESTADO_COCCION;
         delete (b as any).coccionPendiente;
         if (prog) {
-          prog.estado = "PROGRAMADO";
+          if (prog.estado !== "OBSERVADO") {
+            prog.estado = "PROGRAMADO";
+          }
           delete (prog as any).cerroCompletamente;
           delete (prog as any).cerroPorJefatura;
           delete (prog as any).liquidado;
@@ -1663,7 +1705,18 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
       // - Si tiene Paso 1 y Paso 2 completos: ANALIZADO
       if (linkedBatches.length === 0 && linkedBatchKeys.size === 0) {
         unfreezeLoteWaitingDays(lote);
-        if (currentEst === "EXPERIMENTAL" || currentEst === "DESAPROBADO") {
+        delete (lote as any).BATCH_ID;
+        delete (lote as any).batchId;
+        delete (lote as any).cerroCompletamente;
+        delete (lote as any).cerroPorJefatura;
+        delete (lote as any).CERRADO_COMPLETO;
+        delete (lote as any).cerradoTotal;
+        delete (lote as any).liquidado;
+        delete (lote as any).saldoPendienteKg;
+        delete (lote as any).SALDO_PENDIENTE_KG;
+        delete (lote as any).sacosPendientes;
+        delete (lote as any).SACOS_PENDIENTES;
+        if (currentEst === "EXPERIMENTAL" || currentEst === "DESAPROBADO" || currentEst === "RECHAZADO") {
           return;
         }
         lote.ESTADO_LOTE = tienePaso1YPaso2 ? "ANALIZADO" : "INGRESADO";
@@ -1938,21 +1991,182 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
 
     const beforeLen = JSON.stringify(db.programacionesOficiales);
 
+    // 6.6a Des-tombstonar automáticamente cualquier batch activo presente en batchesVaporizado, batchLotes o programaciones
+    const activeUnTombstoneKeys: string[] = [];
+    (db.batchesVaporizado || []).forEach((b: any) => {
+      const st = (b?.ESTADO_BATCH || "").toString().trim().toUpperCase();
+      if (st !== "CERRADO" && st !== "COMPLETADO") {
+        if (b.BATCH_ID) activeUnTombstoneKeys.push(b.BATCH_ID);
+        if (b.CORRELATIVO) activeUnTombstoneKeys.push(b.CORRELATIVO);
+      }
+    });
+    (db.batchLotes || []).forEach((bl: any) => {
+      if (bl?.BATCH_ID) activeUnTombstoneKeys.push(bl.BATCH_ID);
+    });
+    (db.programacionesOficiales || []).forEach((p: any) => {
+      if (p?.batch) activeUnTombstoneKeys.push(p.batch);
+      if (p?.id) activeUnTombstoneKeys.push(p.id);
+    });
+    if (activeUnTombstoneKeys.length > 0) {
+      removeDeletedProgramacionTombstone(activeUnTombstoneKeys);
+    }
+
+    // 6.6b Sincronizar batchesVaporizado activos hacia db.programacionesOficiales si aún no están registrados
+    if (Array.isArray(db.batchesVaporizado)) {
+      if (!Array.isArray(db.programacionesOficiales)) db.programacionesOficiales = [];
+      db.batchesVaporizado.forEach((b: any) => {
+        if (!b) return;
+        const bCode = (b.BATCH_ID || b.CORRELATIVO || "").toString().trim();
+        if (!bCode) return;
+        const bEst = (b.ESTADO_BATCH || "").toString().trim().toUpperCase();
+        if (bEst === "CERRADO" || bEst === "COMPLETADO" || Boolean(b.cerroCompletamente)) return;
+
+        const existsInProg = db.programacionesOficiales.some((p: any) =>
+          sameBatchKey(p?.batch, bCode) || sameBatchKey(p?.id, bCode)
+        );
+
+        if (!existsInProg) {
+          const bls = (db.batchLotes || []).filter((bl: any) => sameBatchKey(bl?.BATCH_ID, bCode));
+          const filas = bls.map((bl: any) => {
+            const lot = findLoteByCode(bl.LOTE_ID);
+            const sac = Number(bl.SACOS || lot?.SACOS || 0);
+            const peso = Number(bl.PESO_KG || lot?.PESO_KG || (sac * 50));
+            const hum = Number((lot as any)?.HUMEDAD || 14.0);
+            return {
+              loteId: bl.LOTE_ID,
+              cliente: bl.CLIENTE || b.CLIENTE || lot?.CLIENTE || "Cliente",
+              variedad: bl.VARIEDAD || b.VARIEDAD || lot?.VARIEDAD || "TINAJONES",
+              sacos: sac,
+              peso: peso,
+              sacProg: sac,
+              pesoProg: peso,
+              ph: hum,
+              desv: 1.2,
+              blInt: 21.5,
+              blBlanco: 39.0,
+              qi: Number((lot as any)?.QI ?? 7.5),
+              qb: Number((lot as any)?.QB ?? 15.5),
+              tt: 1.5,
+              tp: 2.5,
+              tpun: 4.5,
+              m: 0.8,
+              triz: 1.8,
+              condicion: "APTO" as const,
+              tipoServicio: bl.TIPO_SERVICIO || b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+            };
+          });
+
+          const totalSacos = b.TOTAL_SACOS || bls.reduce((sum: number, bl: any) => sum + (Number(bl.SACOS) || 0), 0) || 360;
+          const pesoTotalKg = b.TOTAL_PESO_KG || b.PESO_TOTAL_KG || bls.reduce((sum: number, bl: any) => sum + (Number(bl.PESO_KG) || 0), 0) || (totalSacos * 50);
+
+          const newProg: any = {
+            id: `PROG-BATCH-${bCode.replace(/[\s\-_]/g, "")}`,
+            batch: bCode,
+            caso: b.CORRELATIVO || bCode,
+            fecha: b.FECHA_PROGRAMADA || new Date().toISOString().split("T")[0],
+            turno: (b.TURNO || "").toString().toUpperCase().includes("NOCHE") ? "NOCHE" : "DIA",
+            clientePrincipal: b.CLIENTE || filas[0]?.cliente || "MOLINO DON JULIO S.A.C.",
+            variedadPrincipal: b.VARIEDAD || filas[0]?.variedad || "TINAJONES",
+            tipoServicio: b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT",
+            totalSacosProg: totalSacos,
+            pesoTotalKg: pesoTotalKg,
+            filasLote: filas.length > 0 ? filas : [{
+              loteId: bCode,
+              cliente: b.CLIENTE || "MOLINO DON JULIO S.A.C.",
+              variedad: b.VARIEDAD || "TINAJONES",
+              sacos: totalSacos,
+              peso: pesoTotalKg,
+              sacProg: totalSacos,
+              pesoProg: pesoTotalKg,
+              ph: 14.0,
+              desv: 1.2,
+              blInt: 21.5,
+              blBlanco: 39.0,
+              qi: 7.5,
+              qb: 15.5,
+              tt: 1.5,
+              tp: 2.5,
+              tpun: 4.5,
+              m: 0.8,
+              triz: 1.8,
+              condicion: "APTO",
+              tipoServicio: b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+            }],
+            promedios: b.promedios || {
+              ph: 14.0, desv: 1.2, blInt: 21.5, blBlanco: 39.0, qi: 7.5, qb: 15.5, tt: 1.5, tp: 2.5, tpun: 4.5, m: 0.8, triz: 1.8, condicion: "APTO"
+            },
+            parametrosDeterminados: b.parametrosDeterminados || {
+              presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+            },
+            parametrosRecomendadosIA: b.parametrosRecomendadosIA || {
+              presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+            },
+            observacion: b.OBSERVACIONES || "",
+            estado: bEst === "OBSERVADO" ? "OBSERVADO" : "PROGRAMADO",
+            updatedAt: b.updatedAt || new Date().toISOString()
+          };
+
+          db.programacionesOficiales.push(newProg);
+        }
+      });
+    }
+
+    // 6.6c Asegurar que las filasLote de cada programación oficial se sincronicen con db.batchLotes
+    db.programacionesOficiales.forEach((p: any) => {
+      if (!p) return;
+      const bCode = (p.batch || p.id || "").toString().trim();
+      if (!Array.isArray(p.filasLote) || p.filasLote.length === 0) {
+        const bls = (db.batchLotes || []).filter((bl: any) => sameBatchKey(bl?.BATCH_ID, bCode));
+        if (bls.length > 0) {
+          p.filasLote = bls.map((bl: any) => {
+            const lot = findLoteByCode(bl.LOTE_ID);
+            const sac = Number(bl.SACOS || lot?.SACOS || 0);
+            const peso = Number(bl.PESO_KG || lot?.PESO_KG || (sac * 50));
+            return {
+              loteId: bl.LOTE_ID,
+              cliente: bl.CLIENTE || p.clientePrincipal || lot?.CLIENTE || "Cliente",
+              variedad: bl.VARIEDAD || p.variedadPrincipal || lot?.VARIEDAD || "TINAJONES",
+              sacos: sac,
+              peso: peso,
+              sacProg: sac,
+              pesoProg: peso,
+              ph: Number((lot as any)?.HUMEDAD || 14.0),
+              desv: 1.2,
+              blInt: 21.5,
+              blBlanco: 39.0,
+              qi: Number((lot as any)?.QI ?? 7.5),
+              qb: Number((lot as any)?.QB ?? 15.5),
+              tt: 1.5,
+              tp: 2.5,
+              tpun: 4.5,
+              m: 0.8,
+              triz: 1.8,
+              condicion: "APTO" as const,
+              tipoServicio: bl.TIPO_SERVICIO || p.tipoServicio || "VAPORIZADO Y SECADO EN APIT"
+            };
+          });
+          if (!p.totalSacosProg || p.totalSacosProg <= 0) {
+            p.totalSacosProg = bls.reduce((sum: number, bl: any) => sum + (Number(bl.SACOS) || 0), 0);
+          }
+          if (!p.pesoTotalKg || p.pesoTotalKg <= 0) {
+            p.pesoTotalKg = bls.reduce((sum: number, bl: any) => sum + (Number(bl.PESO_KG) || 0), 0);
+          }
+        }
+      }
+    });
+
     // Asegurar que todos los batches programados (activos, en proceso o cerrados) queden registrados en db.batchesVaporizado
     db.programacionesOficiales.forEach((p: any) => {
       if (!p) return;
       const kBatch = normalizeBatchKey(p.batch);
-      const kId = normalizeBatchKey(p.id);
       const isProgClosed =
         ((p.estado || "").toString().trim().toUpperCase() === "CERRADO" && Boolean((p as any).cerroPorJefatura)) ||
-        Boolean(kBatch && closedBatchKeys.has(kBatch)) ||
-        Boolean(kId && closedBatchKeys.has(kId));
+        Boolean(kBatch && closedBatchKeys.has(kBatch));
 
       const isProgVaporized =
         !isProgClosed &&
         ((p.estado || "").toString().trim().toUpperCase() === "VAPORIZADO" ||
-        Boolean(kBatch && vaporizedBatchKeys.has(kBatch)) ||
-        Boolean(kId && vaporizedBatchKeys.has(kId)));
+        Boolean(kBatch && vaporizedBatchKeys.has(kBatch)));
 
       if (isProgClosed) {
         const bCode = (p.batch || p.id || "").toString().trim();
@@ -2129,6 +2343,10 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
                 const bl = db.batchLotes.find((x: any) => sameBatchKey(x?.BATCH_ID, bCode) && sanitizeLoteCode(x?.LOTE_ID) === lid);
                 if (bl) {
                   bl.ESTADO = "PROGRAMADO";
+                  bl.SACOS = f.sacProg || f.sacos || bl.SACOS;
+                  bl.PESO_KG = f.pesoProg || f.peso || bl.PESO_KG;
+                  bl.CLIENTE = f.cliente || p.clientePrincipal || bl.CLIENTE;
+                  bl.VARIEDAD = f.variedad || p.variedadPrincipal || bl.VARIEDAD;
                 } else {
                   db.batchLotes.push({
                     BATCH_LOTE_ID: `BL-${bCode}-${lid}`,
@@ -2154,12 +2372,15 @@ export function deduplicateAndMigrateLotes(db: LocalDatabaseSchema): void {
         const st = (p.estado || "").toString().trim().toUpperCase();
         if (st === "CERRADO" || st === "VAPORIZADO" || st === "COMPLETADO") return false;
         const kBatch = normalizeBatchKey(p.batch);
-        const kId = normalizeBatchKey(p.id);
-        if ((kBatch && (closedBatchKeys.has(kBatch) || vaporizedBatchKeys.has(kBatch))) ||
-            (kId && (closedBatchKeys.has(kId) || vaporizedBatchKeys.has(kId)))) return false;
+        if (kBatch && (closedBatchKeys.has(kBatch) || vaporizedBatchKeys.has(kBatch))) return false;
         return true;
       })
-      .filter((p: any) => !Array.isArray(p.filasLote) || p.filasLote.length > 0)
+      .filter((p: any) => {
+        if (Array.isArray(p.filasLote) && p.filasLote.length > 0) return true;
+        // Si tiene lotes vinculados en db.batchLotes, no descartar
+        const bCode = (p.batch || p.id || "").toString().trim();
+        return (db.batchLotes || []).some((bl: any) => sameBatchKey(bl?.BATCH_ID, bCode));
+      })
       .sort((a: any, b: any) => {
         // 1. Criterio Principal: FECHA (cronológico ascendente)
         const timeA = parseFechaTs(a.fecha);
@@ -2257,6 +2478,19 @@ export function hasLotePaso1AndPaso2(lote: any, db: LocalDatabaseSchema): boolea
 
 export function tieneInformacionEnHojaVaporizado(ctrl: any): boolean {
   if (!ctrl) return false;
+  const estProcUp = (ctrl.ESTADO_PROCESO || "").toString().trim().toUpperCase();
+  if (
+    Boolean(ctrl.liquidado) ||
+    Boolean(ctrl.cerroCompletamente) ||
+    Boolean(ctrl.conformidadCierre) ||
+    estProcUp === "LIQUIDADO" ||
+    estProcUp === "VAPORIZADO" ||
+    estProcUp === "CERRADO" ||
+    estProcUp === "FINALIZADO" ||
+    estProcUp === "COMPLETADO"
+  ) {
+    return true;
+  }
   const isNonEmptyStr = (v: any) => v !== undefined && v !== null && String(v).trim() !== "" && String(v).trim() !== "0";
   const isFilledNum = (v: any) => v !== undefined && v !== null && String(v).trim() !== "" && !isNaN(Number(v)) && Number(v) > 0;
 
@@ -2432,16 +2666,26 @@ export function evaluateControlSheetStages(ctrl: any): {
     (Array.isArray(ctrl.pasesSecado) && ctrl.pasesSecado.length > 0);
 
   const estProcUpper = (ctrl.ESTADO_PROCESO || "").toString().trim().toUpperCase();
-  const hasAnyActualOperationalData = hasDatosVapFields || hasEtapaReposoFields || hasEtapaSecadoFields || (isNonEmptyStr(ctrl.FECHA_HORA_FIN) && ctrl.FECHA_HORA_FIN !== ctrl.FECHA_HORA_INICIO);
-
-  const isLiquidado = hasAnyActualOperationalData && Boolean(
+  const explicitClosedOrLiquidated = Boolean(
     ctrl.liquidado ||
     ctrl.cerroCompletamente ||
-    (isNonEmptyStr(ctrl.FECHA_HORA_FIN) && ctrl.FECHA_HORA_FIN !== ctrl.FECHA_HORA_INICIO) ||
+    ctrl.conformidadCierre ||
     estProcUpper === "LIQUIDADO" ||
     estProcUpper === "VAPORIZADO" ||
     estProcUpper === "FINALIZADO" ||
-    estProcUpper === "CERRADO"
+    estProcUpper === "CERRADO" ||
+    estProcUpper === "COMPLETADO"
+  );
+  const hasAnyActualOperationalData =
+    explicitClosedOrLiquidated ||
+    hasDatosVapFields ||
+    hasEtapaReposoFields ||
+    hasEtapaSecadoFields ||
+    (isNonEmptyStr(ctrl.FECHA_HORA_FIN) && ctrl.FECHA_HORA_FIN !== ctrl.FECHA_HORA_INICIO);
+
+  const isLiquidado = Boolean(
+    explicitClosedOrLiquidated ||
+    (hasAnyActualOperationalData && (isNonEmptyStr(ctrl.FECHA_HORA_FIN) && ctrl.FECHA_HORA_FIN !== ctrl.FECHA_HORA_INICIO))
   );
 
   const hasSheetSaved = Boolean(
@@ -2473,11 +2717,12 @@ export interface CloudSyncBridge {
   syncAnalisisSeco(asData: AnalisisSeco): Promise<void>;
   syncBatch(batch: BatchVaporizado): Promise<void>;
   syncBatchLotes?(batchLotesList: BatchLote[]): Promise<void>;
+  replaceBatchLotesInCloud?(batchCode: string, batchLotesList: BatchLote[], originalBatchCode?: string): Promise<void>;
   deleteBatchFromCloud(batchId: string): Promise<void>;
   syncControl(control: ControlVaporizado): Promise<void>;
   syncAnalisisVaporizado(av: AnalisisVaporizado): Promise<void>;
   deleteAnalisisVaporizadoFromCloud(id: string): Promise<void>;
-  syncProgramacion(prog: any): Promise<void>;
+  syncProgramacion(prog: any, options?: { cleanupDuplicates?: boolean }): Promise<void>;
   deleteProgramacionFromCloud(id: string): Promise<void>;
   syncCoccion(record: any): Promise<void>;
   deleteCoccionFromCloud(id: string): Promise<void>;
@@ -2488,6 +2733,7 @@ class LocalDBService {
   private isIndexedDBHydrated: boolean = false;
   private persistDebounceTimer: any = null;
   private cloudBridge: CloudSyncBridge | null = null;
+  private localMutationSeq: number = 0;
 
   public setCloudSyncBridge(bridge: CloudSyncBridge) {
     this.cloudBridge = bridge;
@@ -2767,8 +3013,28 @@ class LocalDBService {
     try {
       const idbState = await loadFromIndexedDB<LocalDatabaseSchema>();
       if (idbState && this.cache) {
-        const idbLotes = Array.isArray(idbState.lotes) ? idbState.lotes : [];
-        const currentLotes = Array.isArray(this.cache.lotes) ? this.cache.lotes : [];
+        const deletedLoteTombstones = getDeletedLotesTombstones();
+        const progTombstones = getDeletedProgramacionesTombstones();
+        const isNotTombstonedLote = (l: any) => {
+          const code = formatLoteCode(l?.LOTE_ID);
+          return Boolean(code && !deletedLoteTombstones.has(code));
+        };
+        const isNotTombstonedBatchItem = (item: any) => {
+          if (!item) return false;
+          if (isProgramacionTombstoned(item)) return false;
+          const keys = [item.BATCH_ID, item.CORRELATIVO, item.batch, item.id, item.PROGRAMACION_ID];
+          for (const raw of keys) {
+            if (!raw) continue;
+            const c = raw.toString().trim().toUpperCase();
+            const norm = c.replace(/^(BATCH|BAT|B|PROG|PROG-BATCH)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+            if (progTombstones.has(c) || (norm && progTombstones.has(norm))) return false;
+          }
+          return true;
+        };
+
+        const idbLotes = (Array.isArray(idbState.lotes) ? idbState.lotes : []).filter(isNotTombstonedLote);
+        const currentLotes = (Array.isArray(this.cache.lotes) ? this.cache.lotes : []).filter(isNotTombstonedLote);
+        const hasLocalMutations = this.localMutationSeq > 0;
         
         const isPrunedInLocalStorage = Boolean(
           (this.cache as any)._hasFullStorageInIndexedDB ||
@@ -2779,27 +3045,44 @@ class LocalDBService {
         const shouldHydrate =
           isPrunedInLocalStorage ||
           idbLotes.length > currentLotes.length ||
-          (idbState.batchesVaporizado?.length || 0) > (this.cache.batchesVaporizado?.length || 0) ||
-          (idbState.controlVaporizado?.length || 0) > (this.cache.controlVaporizado?.length || 0) ||
-          (idbState.registroHumedad?.length || 0) > (this.cache.registroHumedad?.length || 0);
+          (!hasLocalMutations && (
+            (idbState.batchesVaporizado?.length || 0) > (this.cache.batchesVaporizado?.length || 0) ||
+            (idbState.controlVaporizado?.length || 0) > (this.cache.controlVaporizado?.length || 0) ||
+            (idbState.registroHumedad?.length || 0) > (this.cache.registroHumedad?.length || 0)
+          ));
 
         if (shouldHydrate) {
-          // Unir lotes sin perder los que pudieran haberse agregado en memoria ni los datos iniciales
-          const idbMap = new Map(idbLotes.map((l) => [l.LOTE_ID, l]));
-          for (const curLote of currentLotes) {
-            if (curLote?.LOTE_ID && !idbMap.has(curLote.LOTE_ID)) {
-              idbLotes.unshift(curLote);
+          // Unir lotes sin perder ediciones/reversiones locales recientes ni datos en memoria
+          const mergedLotesMap = new Map<string, Lote>();
+          idbLotes.forEach((l) => {
+            const k = formatLoteCode(l?.LOTE_ID) || l?.LOTE_ID;
+            if (k) mergedLotesMap.set(k, { ...l, LOTE_ID: k });
+          });
+          currentLotes.forEach((curLote) => {
+            const k = formatLoteCode(curLote?.LOTE_ID) || curLote?.LOTE_ID;
+            if (!k) return;
+            const existing = mergedLotesMap.get(k);
+            if (!existing) {
+              mergedLotesMap.set(k, { ...curLote, LOTE_ID: k });
+            } else {
+              const curTime = (curLote as any).updatedAt ? new Date((curLote as any).updatedAt).getTime() : 0;
+              const idbTime = (existing as any).updatedAt ? new Date((existing as any).updatedAt).getTime() : 0;
+              if (hasLocalMutations || curTime >= idbTime) {
+                mergedLotesMap.set(k, { ...curLote, LOTE_ID: k });
+              }
             }
-          }
+          });
           for (const initLote of INITIAL_DATA.lotes) {
-            if (initLote?.LOTE_ID && !idbMap.has(initLote.LOTE_ID)) {
-              idbLotes.push(initLote);
+            const k = formatLoteCode(initLote?.LOTE_ID);
+            if (k && !mergedLotesMap.has(k) && !deletedLoteTombstones.has(k)) {
+              mergedLotesMap.set(k, initLote);
             }
           }
+          const finalLotes = Array.from(mergedLotesMap.values());
 
           const humMap = new Map((idbState.registroHumedad || []).map((h) => [h.LOTE_ID, h]));
           (this.cache.registroHumedad || []).forEach((h) => {
-            if (h.LOTE_ID && !humMap.has(h.LOTE_ID)) humMap.set(h.LOTE_ID, h);
+            if (h.LOTE_ID && (!humMap.has(h.LOTE_ID) || hasLocalMutations)) humMap.set(h.LOTE_ID, h);
           });
           INITIAL_DATA.registroHumedad.forEach((h) => {
             if (h.LOTE_ID && !humMap.has(h.LOTE_ID)) humMap.set(h.LOTE_ID, h);
@@ -2807,41 +3090,47 @@ class LocalDBService {
 
           const ahMap = new Map((idbState.analisisHumedo || []).map((a) => [a.LOTE_ID, a]));
           (this.cache.analisisHumedo || []).forEach((a) => {
-            if (a.LOTE_ID && !ahMap.has(a.LOTE_ID)) ahMap.set(a.LOTE_ID, a);
+            if (a.LOTE_ID && (!ahMap.has(a.LOTE_ID) || hasLocalMutations)) ahMap.set(a.LOTE_ID, a);
           });
           INITIAL_DATA.analisisHumedo.forEach((a) => {
             if (a.LOTE_ID && !ahMap.has(a.LOTE_ID)) ahMap.set(a.LOTE_ID, a);
           });
 
+          const safeIdbBatches = (idbState.batchesVaporizado || []).filter(isNotTombstonedBatchItem);
+          const safeIdbControles = (idbState.controlVaporizado || []).filter(isNotTombstonedBatchItem);
+          const safeIdbBatchLotes = (idbState.batchLotes || []).filter(isNotTombstonedBatchItem);
+          const safeIdbAnalisisVap = (idbState.analisisVaporizado || []).filter(isNotTombstonedBatchItem);
+          const safeIdbProgs = (idbState.programacionesOficiales || []).filter(isNotTombstonedBatchItem);
+
           this.cache = {
             ...this.cache,
             ...idbState,
-            lotes: idbLotes.length > 0 ? idbLotes : currentLotes,
+            lotes: finalLotes.length > 0 ? finalLotes : currentLotes,
             registroHumedad: Array.from(humMap.values()),
             analisisHumedo: Array.from(ahMap.values()),
-            batchesVaporizado: (idbState.batchesVaporizado?.length || 0) >= (this.cache.batchesVaporizado?.length || 0)
-              ? idbState.batchesVaporizado
+            batchesVaporizado: (!hasLocalMutations && safeIdbBatches.length > (this.cache.batchesVaporizado?.length || 0))
+              ? safeIdbBatches
               : this.cache.batchesVaporizado,
-            controlVaporizado: (idbState.controlVaporizado?.length || 0) >= (this.cache.controlVaporizado?.length || 0)
-              ? idbState.controlVaporizado
+            controlVaporizado: (!hasLocalMutations && safeIdbControles.length > (this.cache.controlVaporizado?.length || 0))
+              ? safeIdbControles
               : this.cache.controlVaporizado,
-            batchLotes: (idbState.batchLotes?.length || 0) >= (this.cache.batchLotes?.length || 0)
-              ? idbState.batchLotes
+            batchLotes: (!hasLocalMutations && safeIdbBatchLotes.length > (this.cache.batchLotes?.length || 0))
+              ? safeIdbBatchLotes
               : this.cache.batchLotes,
-            analisisVaporizado: (idbState.analisisVaporizado?.length || 0) >= (this.cache.analisisVaporizado?.length || 0)
-              ? idbState.analisisVaporizado
+            analisisVaporizado: (!hasLocalMutations && safeIdbAnalisisVap.length > (this.cache.analisisVaporizado?.length || 0))
+              ? safeIdbAnalisisVap
               : this.cache.analisisVaporizado,
-            presecado: (idbState.presecado?.length || 0) >= (this.cache.presecado?.length || 0)
+            presecado: (!hasLocalMutations && (idbState.presecado?.length || 0) > (this.cache.presecado?.length || 0))
               ? idbState.presecado
               : this.cache.presecado,
-            analisisSeco: (idbState.analisisSeco?.length || 0) >= (this.cache.analisisSeco?.length || 0)
+            analisisSeco: (!hasLocalMutations && (idbState.analisisSeco?.length || 0) > (this.cache.analisisSeco?.length || 0))
               ? idbState.analisisSeco
               : this.cache.analisisSeco,
-            programacionApit: (idbState.programacionApit?.length || 0) >= (this.cache.programacionApit?.length || 0)
+            programacionApit: (!hasLocalMutations && (idbState.programacionApit?.length || 0) > (this.cache.programacionApit?.length || 0))
               ? idbState.programacionApit
               : this.cache.programacionApit,
-            programacionesOficiales: (idbState.programacionesOficiales?.length || 0) >= (this.cache.programacionesOficiales?.length || 0)
-              ? idbState.programacionesOficiales
+            programacionesOficiales: (!hasLocalMutations && safeIdbProgs.length > (this.cache.programacionesOficiales?.length || 0))
+              ? safeIdbProgs
               : this.cache.programacionesOficiales,
             equipos: idbState.equipos && idbState.equipos.length > 0 ? idbState.equipos : this.cache.equipos,
             estadosLote: idbState.estadosLote && idbState.estadosLote.length > 0 ? idbState.estadosLote : this.cache.estadosLote,
@@ -3005,6 +3294,7 @@ class LocalDBService {
    */
   private persist(immediate: boolean = false) {
     if (!this.cache || typeof window === "undefined") return;
+    this.localMutationSeq++;
 
     if (immediate) {
       this.flush();
@@ -3203,7 +3493,8 @@ class LocalDBService {
         HUM: parsedHum,
         HUMEDAD: parsedHum,
         SACOS: rawSacos,
-        PESO_KG: rawPeso
+        PESO_KG: rawPeso,
+        updatedAt: new Date().toISOString()
       } as any;
       db.lotes[existingIdx] = savedLote;
       if (cleanLoteInput.OBSERVACIONES !== undefined) {
@@ -3233,6 +3524,7 @@ class LocalDBService {
         ZONA: toUpperStr(cleanLoteInput.ZONA, ""),
         ESTADO_LOTE: cleanLoteInput.ESTADO_LOTE ? toUpperStr(cleanLoteInput.ESTADO_LOTE, "INGRESADO") : "INGRESADO",
         OBSERVACIONES: toUpperStr(cleanLoteInput.OBSERVACIONES, ""),
+        updatedAt: new Date().toISOString(),
         _recienIngresado: true
       } as any;
       db.lotes.unshift(savedLote);
@@ -3357,23 +3649,67 @@ class LocalDBService {
 
   public bulkUpdateLotesStatus(loteIds: string[], nuevoEstado: string, user: string = "Operador"): number {
     const db = this.load();
-    const normIds = new Set(loteIds.map(sanitizeLoteCode));
+    const cleanIds = (loteIds || [])
+      .filter((id) => Boolean(id) && !/^V\s*\d+(?:-\d+)?$/i.test(String(id).trim()))
+      .map(sanitizeLoteCode)
+      .filter(Boolean);
+    const normIds = new Set(cleanIds);
+    if (normIds.size === 0) return 0;
+
     let count = 0;
+    const nowIso = new Date().toISOString();
+    const updatedLotes: Lote[] = [];
+    const estU = (nuevoEstado || "").trim().toUpperCase();
+    const revertingToPending = estU === "INGRESADO" || estU === "ANALIZADO" || estU === "PENDIENTE";
+
     db.lotes.forEach(l => {
-      if (normIds.has(sanitizeLoteCode(l.LOTE_ID))) {
-        l.ESTADO_LOTE = nuevoEstado;
-        const estU = (nuevoEstado || "").trim().toUpperCase();
-        if (estU === "INGRESADO" || estU === "ANALIZADO" || estU === "PENDIENTE") {
+      const normL = sanitizeLoteCode(l.LOTE_ID);
+      if (normIds.has(normL)) {
+        if (revertingToPending) {
+          const stillInRemainingBatch =
+            (db.batchLotes || []).some(bl => sanitizeLoteCode(bl?.LOTE_ID) === normL) ||
+            (db.programacionesOficiales || []).some((p: any) =>
+              !isProgramacionTombstoned(p) &&
+              ((Array.isArray(p?.filasLote) && p.filasLote.some((f: any) => sanitizeLoteCode(f?.loteId || f?.LOTE_ID) === normL)) ||
+               (Array.isArray(p?.lotes) && p.lotes.some((x: any) => sanitizeLoteCode(x?.LOTE_ID || x?.loteId || x) === normL)))
+            );
+          if (stillInRemainingBatch) {
+            return;
+          }
+          const curEst = (l.ESTADO_LOTE || "").toString().trim().toUpperCase();
+          if (curEst !== "EXPERIMENTAL" && curEst !== "DESAPROBADO" && curEst !== "RECHAZADO") {
+            l.ESTADO_LOTE = estU === "ANALIZADO"
+              ? (hasLotePaso1AndPaso2(l, db) ? "ANALIZADO" : "INGRESADO")
+              : nuevoEstado;
+          }
+          delete (l as any).BATCH_ID;
+          delete (l as any).batchId;
+          delete (l as any).cerroCompletamente;
+          delete (l as any).cerroPorJefatura;
+          delete (l as any).CERRADO_COMPLETO;
+          delete (l as any).cerradoTotal;
+          delete (l as any).liquidado;
+          delete (l as any).saldoPendienteKg;
+          delete (l as any).SALDO_PENDIENTE_KG;
+          delete (l as any).sacosPendientes;
+          delete (l as any).SACOS_PENDIENTES;
           unfreezeLoteWaitingDays(l);
         } else {
+          l.ESTADO_LOTE = nuevoEstado;
           freezeLoteWaitingDays(l);
         }
+        (l as any).updatedAt = nowIso;
+        updatedLotes.push(l);
         count++;
       }
     });
     if (count > 0) {
+      this.localMutationSeq++;
       this.addAuditLog(`Actualización masiva de estado a ${nuevoEstado} para ${count} lotes`, user);
-      this.persist();
+      this.persist(true);
+      updatedLotes.forEach(ul => {
+        this.cloudBridge?.syncLote(ul).catch(() => {});
+      });
     }
     return count;
   }
@@ -3849,11 +4185,14 @@ class LocalDBService {
     const existingIdx = db.batchesVaporizado.findIndex(b => b.BATCH_ID === rawBatchId || b.CORRELATIVO === rawBatchId);
     let savedBatch: BatchVaporizado;
 
+    const nowIso = (batchData as any).updatedAt || new Date().toISOString();
+
     if (existingIdx !== -1) {
       savedBatch = {
         ...db.batchesVaporizado[existingIdx],
         ...batchData,
         BATCH_ID: rawBatchId,
+        CASO: (batchData as any).CASO !== undefined ? (batchData as any).CASO : (db.batchesVaporizado[existingIdx] as any).CASO,
         PROCESO_PADRE: batchData.PROCESO_PADRE || db.batchesVaporizado[existingIdx].PROCESO_PADRE,
         SUB_BATCH: batchData.SUB_BATCH || db.batchesVaporizado[existingIdx].SUB_BATCH,
         ES_SUB_BATCH: batchData.ES_SUB_BATCH !== undefined ? batchData.ES_SUB_BATCH : db.batchesVaporizado[existingIdx].ES_SUB_BATCH,
@@ -3864,14 +4203,16 @@ class LocalDBService {
         OPERADOR: batchData.OPERADOR ? toUpperStr(batchData.OPERADOR) : db.batchesVaporizado[existingIdx].OPERADOR,
         ESTADO_BATCH: batchData.ESTADO_BATCH ? toUpperStr(batchData.ESTADO_BATCH) : db.batchesVaporizado[existingIdx].ESTADO_BATCH,
         TIPO_SERVICIO: batchData.TIPO_SERVICIO || db.batchesVaporizado[existingIdx].TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT",
-        OBSERVACIONES: batchData.OBSERVACIONES !== undefined ? toUpperStr(batchData.OBSERVACIONES) : db.batchesVaporizado[existingIdx].OBSERVACIONES
-      };
+        OBSERVACIONES: batchData.OBSERVACIONES !== undefined ? String(batchData.OBSERVACIONES).trim() : db.batchesVaporizado[existingIdx].OBSERVACIONES,
+        updatedAt: nowIso
+      } as BatchVaporizado;
       db.batchesVaporizado[existingIdx] = savedBatch;
     } else {
       savedBatch = {
         ...batchData,
         BATCH_ID: rawBatchId,
         CORRELATIVO: batchData.CORRELATIVO || rawBatchId,
+        CASO: (batchData as any).CASO,
         PROCESO_PADRE: batchData.PROCESO_PADRE,
         SUB_BATCH: batchData.SUB_BATCH || batchData.CORRELATIVO,
         ES_SUB_BATCH: batchData.ES_SUB_BATCH,
@@ -3883,27 +4224,28 @@ class LocalDBService {
         OPERADOR: toUpperStr(batchData.OPERADOR, user),
         ESTADO_BATCH: toUpperStr(batchData.ESTADO_BATCH, "PROGRAMADO"),
         TIPO_SERVICIO: batchData.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT",
-        OBSERVACIONES: toUpperStr(batchData.OBSERVACIONES, "")
+        OBSERVACIONES: batchData.OBSERVACIONES !== undefined ? String(batchData.OBSERVACIONES).trim() : "",
+        updatedAt: nowIso
       } as BatchVaporizado;
       db.batchesVaporizado.push(savedBatch);
     }
 
     // Process lotes assignment
     if (assignedLotes.length > 0) {
-      db.batchLotes = db.batchLotes.filter(bl => bl.BATCH_ID !== rawBatchId);
+      db.batchLotes = db.batchLotes.filter(bl => !sameBatchKey(bl.BATCH_ID, rawBatchId));
       assignedLotes.forEach((loteItem: any, idx: number) => {
         const normLoteId = sanitizeLoteCode(
           typeof loteItem === "string" 
             ? loteItem 
             : (loteItem?.LOTE_ID || loteItem?.loteId || loteItem?.id || "")
         );
-        let sacos = typeof loteItem === "object" ? Number(loteItem?.SACOS || loteItem?.SACOS_ASIGNADOS || loteItem?.sacos) || 0 : 0;
-        let pesoKg = typeof loteItem === "object" ? Number(loteItem?.PESO_KG || loteItem?.KG_ASIGNADOS || loteItem?.pesoKg) || 0 : 0;
+        let sacos = typeof loteItem === "object" ? Number(loteItem?.SACOS ?? loteItem?.SACOS_ASIGNADOS ?? loteItem?.sacos) || 0 : 0;
+        let pesoKg = typeof loteItem === "object" ? Number(loteItem?.PESO_KG ?? loteItem?.KG_ASIGNADOS ?? loteItem?.pesoKg) || 0 : 0;
 
         const foundL = db.lotes.find(l => sanitizeLoteCode(l.LOTE_ID) === normLoteId);
         if (foundL) {
-          if (!sacos) sacos = Number(foundL.SACOS) || 0;
-          if (!pesoKg) pesoKg = Number(foundL.PESO_KG) || 0;
+          if (sacos <= 0) sacos = Number(foundL.SACOS) || 0;
+          if (pesoKg <= 0) pesoKg = Number(foundL.PESO_KG) || (sacos * 50);
         }
 
         const clienteLote = (typeof loteItem === "object" && loteItem?.CLIENTE && loteItem.CLIENTE !== "Sin Cliente")
@@ -3936,8 +4278,9 @@ class LocalDBService {
           TOTAL_PARTES: typeof loteItem === "object" ? Number(loteItem?.TOTAL_PARTES || loteItem?.totalPartes || 1) : 1,
           ORDEN: typeof loteItem === "object" ? Number(loteItem?.ORDEN || loteItem?.ORDEN_MEZCLA || loteItem?.orden) || (idx + 1) : (idx + 1),
           ESTADO: (typeof loteItem === "object" && loteItem?.ESTADO) || "ASIGNADO",
-          OBSERVACIONES: (typeof loteItem === "object" && loteItem?.OBSERVACIONES) || ""
-        });
+          OBSERVACIONES: (typeof loteItem === "object" && loteItem?.OBSERVACIONES) || "",
+          updatedAt: nowIso
+        } as any);
          if (normLoteId) {
           removeUnlinkedNewLote(normLoteId);
         }
@@ -3966,13 +4309,183 @@ class LocalDBService {
       if (!savedBatch.PESO_TOTAL_KG && calcKg > 0) savedBatch.PESO_TOTAL_KG = calcKg;
     }
 
+    // Des-tombstonar el batch para garantizar que sea visible en programación oficial
+    removeDeletedProgramacionTombstone([rawBatchId, savedBatch.BATCH_ID, savedBatch.CORRELATIVO].filter(Boolean) as string[]);
+
+    // Sincronizar en db.programacionesOficiales si está en estado activo/programado
+    if (savedBatch.ESTADO_BATCH !== "CERRADO" && savedBatch.ESTADO_BATCH !== "COMPLETADO") {
+      if (!Array.isArray(db.programacionesOficiales)) db.programacionesOficiales = [];
+      const batchCode = (savedBatch.BATCH_ID || rawBatchId).toString().trim();
+      const progIdx = db.programacionesOficiales.findIndex((p: any) =>
+        sameBatchKey(p?.batch, batchCode) || sameBatchKey(p?.id, batchCode)
+      );
+
+      const existingProg = progIdx >= 0 ? db.programacionesOficiales[progIdx] : null;
+      const batchBls = (db.batchLotes || []).filter(bl => sameBatchKey(bl.BATCH_ID, batchCode));
+
+      // Si batchData ya trae filasLote explícitas (por ejemplo desde ProgramacionBatchOficialView), respetarlas fielmente
+      const explicitFilas = Array.isArray((batchData as any).filasLote) && (batchData as any).filasLote.length > 0
+        ? (batchData as any).filasLote
+        : (Array.isArray((savedBatch as any).filasLote) && (savedBatch as any).filasLote.length > 0 ? (savedBatch as any).filasLote : null);
+
+      let filas: any[] = [];
+      if (explicitFilas) {
+        filas = explicitFilas.map((ef: any) => ({ ...ef }));
+      } else if (existingProg && Array.isArray(existingProg.filasLote) && existingProg.filasLote.length > 0) {
+        // Preservar exactamente los parámetros editados por el usuario (ph, desv, blInt, qi, qb, tt, tp, tpun, m, triz, etc.)
+        filas = existingProg.filasLote.map((ef: any) => {
+          const matchingBl = batchBls.find(bl => sanitizeLoteCode(bl.LOTE_ID) === sanitizeLoteCode(ef.loteId || ef.LOTE_ID));
+          const sac = Number(matchingBl?.SACOS ?? ef.sacProg ?? ef.sacos ?? 0);
+          const peso = Number(matchingBl?.PESO_KG ?? ef.pesoProg ?? ef.peso ?? (sac * 50));
+          return {
+            ...ef,
+            sacProg: sac,
+            pesoProg: peso,
+            sacos: sac,
+            peso: peso,
+            tipoServicio: matchingBl?.TIPO_SERVICIO || ef.tipoServicio || savedBatch.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+          };
+        });
+      } else {
+        filas = batchBls.map((bl: any) => {
+          const lot = (db.lotes || []).find((l: any) => sanitizeLoteCode(l?.LOTE_ID) === sanitizeLoteCode(bl?.LOTE_ID));
+          const sac = Number(bl.SACOS || lot?.SACOS || 0);
+          const peso = Number(bl.PESO_KG || lot?.PESO_KG || (sac * 50));
+          return {
+            loteId: bl.LOTE_ID,
+            cliente: bl.CLIENTE || savedBatch.CLIENTE || lot?.CLIENTE || "Cliente",
+            variedad: bl.VARIEDAD || savedBatch.VARIEDAD || lot?.VARIEDAD || "TINAJONES",
+            sacos: sac,
+            peso: peso,
+            sacProg: sac,
+            pesoProg: peso,
+            ph: Number((lot as any)?.HUMEDAD || 14.0),
+            desv: 1.2,
+            blInt: 21.5,
+            blBlanco: 39.0,
+            qi: Number((lot as any)?.QI ?? 7.5),
+            qb: Number((lot as any)?.QB ?? 15.5),
+            tt: 1.5,
+            tp: 2.5,
+            tpun: 4.5,
+            m: 0.8,
+            triz: 1.8,
+            condicion: "APTO" as const,
+            tipoServicio: bl.TIPO_SERVICIO || savedBatch.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+          };
+        });
+      }
+
+      const totalSacos = savedBatch.TOTAL_SACOS || filas.reduce((acc, f) => acc + (Number(f.sacProg || f.sacos) || 0), 0) || 360;
+      const totalKg = savedBatch.TOTAL_PESO_KG || savedBatch.PESO_TOTAL_KG || filas.reduce((acc, f) => acc + (Number(f.pesoProg || f.peso) || 0), 0) || (totalSacos * 50);
+
+      // Calcular promedios reales ponderados desde las filas editadas
+      let calcPromedios = (existingProg && existingProg.promedios) || (batchData as any).promedios || (savedBatch as any).promedios;
+      if (filas.length > 0 && (!calcPromedios || explicitFilas)) {
+        const sumKg = filas.reduce((acc, f) => acc + (Number(f.pesoProg || f.peso) || 0), 0) || 1;
+        const wAvg = (getter: (f: any) => number) => {
+          const sum = filas.reduce((acc, f) => acc + (Number(getter(f)) || 0) * (Number(f.pesoProg || f.peso) || 0), 0);
+          return Number((sum / sumKg).toFixed(1));
+        };
+        calcPromedios = {
+          ph: wAvg(f => f.ph ?? 14.0),
+          desv: wAvg(f => f.desv ?? 1.2),
+          blInt: wAvg(f => f.blInt ?? 21.5),
+          blBlanco: wAvg(f => f.blBlanco ?? 39.0),
+          qi: wAvg(f => f.qi ?? 7.5),
+          qb: wAvg(f => f.qb ?? 15.5),
+          tt: wAvg(f => f.tt ?? 1.5),
+          tp: wAvg(f => f.tp ?? 2.5),
+          tpun: wAvg(f => f.tpun ?? 4.5),
+          m: wAvg(f => f.m ?? 0.8),
+          triz: wAvg(f => f.triz ?? 1.8),
+          condicion: filas.some(f => f.condicion === "NO APTO") ? "NO APTO" : (filas.some(f => f.condicion === "OBSERVADO") ? "OBSERVADO" : "APTO")
+        };
+      }
+
+      const progPayload: any = {
+        id: existingProg ? existingProg.id : `PROG-BATCH-${batchCode.replace(/[\s\-_]/g, "")}`,
+        batch: batchCode,
+        caso: (batchData as any).CASO || (savedBatch as any).CASO || (existingProg && existingProg.caso) || savedBatch.CORRELATIVO || batchCode,
+        fecha: savedBatch.FECHA_PROGRAMADA || (existingProg && existingProg.fecha) || new Date().toISOString().split("T")[0],
+        turno: (savedBatch.TURNO || (existingProg && existingProg.turno) || "").toString().toUpperCase().includes("NOCHE") ? "NOCHE" : "DIA",
+        clientePrincipal: savedBatch.CLIENTE || (existingProg && existingProg.clientePrincipal) || filas[0]?.cliente || "MOLINO DON JULIO S.A.C.",
+        variedadPrincipal: savedBatch.VARIEDAD || (existingProg && existingProg.variedadPrincipal) || filas[0]?.variedad || "TINAJONES",
+        tipoServicio: savedBatch.TIPO_SERVICIO || (existingProg && existingProg.tipoServicio) || "VAPORIZADO Y SECADO EN APIT",
+        totalSacosProg: totalSacos,
+        pesoTotalKg: totalKg,
+        filasLote: filas.length > 0 ? filas : (existingProg && existingProg.filasLote?.length > 0 ? existingProg.filasLote : [{
+          loteId: batchCode,
+          cliente: savedBatch.CLIENTE || "MOLINO DON JULIO S.A.C.",
+          variedad: savedBatch.VARIEDAD || "TINAJONES",
+          sacos: totalSacos,
+          peso: totalKg,
+          sacProg: totalSacos,
+          pesoProg: totalKg,
+          ph: 14.0,
+          desv: 1.2,
+          blInt: 21.5,
+          blBlanco: 39.0,
+          qi: 7.5,
+          qb: 15.5,
+          tt: 1.5,
+          tp: 2.5,
+          tpun: 4.5,
+          m: 0.8,
+          triz: 1.8,
+          condicion: "APTO",
+          tipoServicio: savedBatch.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+        }]),
+        promedios: calcPromedios || (existingProg && existingProg.promedios) || {
+          ph: 14.0, desv: 1.2, blInt: 21.5, blBlanco: 39.0, qi: 7.5, qb: 15.5, tt: 1.5, tp: 2.5, tpun: 4.5, m: 0.8, triz: 1.8, condicion: "APTO"
+        },
+        parametrosDeterminados: (batchData as any).parametrosDeterminados || (existingProg && existingProg.parametrosDeterminados) || (savedBatch as any).parametrosDeterminados || {
+          presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+        },
+        parametrosRecomendadosIA: (batchData as any).parametrosRecomendadosIA || (existingProg && existingProg.parametrosRecomendadosIA) || (savedBatch as any).parametrosRecomendadosIA || {
+          presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+        },
+        observacion: (batchData as any).OBSERVACIONES !== undefined
+          ? String((batchData as any).OBSERVACIONES)
+          : (savedBatch.OBSERVACIONES !== undefined ? savedBatch.OBSERVACIONES : ((existingProg && existingProg.observacion) || "")),
+        estado: savedBatch.ESTADO_BATCH === "OBSERVADO" ? "OBSERVADO" : ((existingProg && existingProg.estado) || "PROGRAMADO"),
+        updatedAt: nowIso
+      };
+
+      if (progIdx >= 0) {
+        db.programacionesOficiales[progIdx] = { ...db.programacionesOficiales[progIdx], ...progPayload };
+      } else {
+        db.programacionesOficiales.push(progPayload);
+      }
+      db.programacionApit = db.programacionesOficiales;
+
+      // Sincronizar localStorage v5_prod ANTES de deduplicateAndMigrateLotes para evitar fusiones con caché antiguo
+      if (typeof window !== "undefined" && window.localStorage) {
+        try {
+          window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", JSON.stringify(db.programacionesOficiales));
+        } catch {
+          // ignore
+        }
+      }
+
+      // Mantener sincronizado en savedBatch
+      savedBatch.TOTAL_SACOS = totalSacos;
+      savedBatch.TOTAL_PESO_KG = totalKg;
+      savedBatch.PESO_TOTAL_KG = totalKg;
+      (savedBatch as any).filasLote = filas;
+      (savedBatch as any).promedios = progPayload.promedios;
+      (savedBatch as any).parametrosDeterminados = progPayload.parametrosDeterminados;
+    }
+
     deduplicateAndMigrateLotes(db);
 
     this.addAuditLog(`Guardado de Batch ${rawBatchId} (${savedBatch.ESTADO_BATCH})`, user);
-    this.persist();
+    this.persist(true);
     this.cloudBridge?.syncBatch(savedBatch).catch(() => {});
-    const batchBlsToSync = db.batchLotes.filter(bl => bl.BATCH_ID === rawBatchId);
-    if (batchBlsToSync.length > 0) {
+    const batchBlsToSync = db.batchLotes.filter(bl => sameBatchKey(bl.BATCH_ID, rawBatchId));
+    if (this.cloudBridge?.replaceBatchLotesInCloud) {
+      this.cloudBridge.replaceBatchLotesInCloud(rawBatchId, batchBlsToSync).catch(() => {});
+    } else if (batchBlsToSync.length > 0) {
       this.cloudBridge?.syncBatchLotes?.(batchBlsToSync).catch(() => {});
     }
     return savedBatch;
@@ -3990,32 +4503,48 @@ class LocalDBService {
       return Boolean(normTarget && n === normTarget);
     };
 
+    const nowIso = new Date().toISOString();
     const idx = db.batchesVaporizado.findIndex(b => matchesTarget(b.BATCH_ID) || matchesTarget(b.CORRELATIVO));
     if (idx !== -1) {
       db.batchesVaporizado[idx] = {
         ...db.batchesVaporizado[idx],
         ...patch,
-        updatedAt: new Date().toISOString()
+        updatedAt: nowIso
       };
     }
 
     if (Array.isArray(db.programacionesOficiales)) {
       const pIdx = db.programacionesOficiales.findIndex((p: any) => matchesTarget(p?.batch) || matchesTarget(p?.id));
       if (pIdx !== -1) {
-        const pObj = db.programacionesOficiales[pIdx];
+        const pObj = { ...db.programacionesOficiales[pIdx] };
+        if ((patch as any).CASO) pObj.caso = (patch as any).CASO;
         if (patch.FECHA_PROGRAMADA) pObj.fecha = patch.FECHA_PROGRAMADA;
         if (patch.TURNO) pObj.turno = patch.TURNO.toUpperCase().includes("NOCHE") ? "NOCHE" : "DIA";
         if (patch.OBSERVACIONES !== undefined) pObj.observacion = patch.OBSERVACIONES;
         if (patch.CLIENTE) pObj.clientePrincipal = patch.CLIENTE;
         if (patch.VARIEDAD) pObj.variedadPrincipal = patch.VARIEDAD;
-        pObj.updatedAt = new Date().toISOString();
-        db.programacionesOficiales[pIdx] = { ...pObj };
+        if (patch.TOTAL_SACOS !== undefined) pObj.totalSacosProg = patch.TOTAL_SACOS;
+        if (patch.TOTAL_PESO_KG !== undefined) pObj.pesoTotalKg = patch.TOTAL_PESO_KG;
+        if (patch.PESO_TOTAL_KG !== undefined) pObj.pesoTotalKg = patch.PESO_TOTAL_KG;
+        if (Array.isArray((patch as any).filasLote)) pObj.filasLote = (patch as any).filasLote;
+        if ((patch as any).promedios) pObj.promedios = (patch as any).promedios;
+        if ((patch as any).parametrosDeterminados) pObj.parametrosDeterminados = (patch as any).parametrosDeterminados;
+        pObj.updatedAt = nowIso;
+        db.programacionesOficiales[pIdx] = pObj;
         db.programacionApit = db.programacionesOficiales;
+
+        if (typeof window !== "undefined" && window.localStorage) {
+          try {
+            window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", JSON.stringify(db.programacionesOficiales));
+          } catch {
+            // ignore
+          }
+        }
       }
     }
 
     this.addAuditLog(`Actualización de Batch ${batchId}`, user);
-    this.persist();
+    this.persist(true);
     if (idx !== -1) {
       this.cloudBridge?.syncBatch(db.batchesVaporizado[idx]).catch(() => {});
     }
@@ -4027,82 +4556,124 @@ class LocalDBService {
     const rawId = (batchId || "").toString().trim().toUpperCase();
     if (!rawId) return false;
 
-    // Collect all aliases and keys for this batch
+    const normalizeKey = (val?: string) =>
+      (val || "")
+        .toString()
+        .trim()
+        .toUpperCase()
+        .replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B|CTRL|AV)[\s\-_:]*/i, "")
+        .replace(/[\s\-_]/g, "");
+
+    const rawNorm = normalizeKey(rawId);
+
+    // Collect ONLY unique batch/programacion identifiers (NEVER numeric p.caso)
     const matchedKeys = new Set<string>([rawId]);
-    db.batchesVaporizado.forEach(b => {
-      const bId = (b.BATCH_ID || "").toString().trim().toUpperCase();
-      const bCorr = (b.CORRELATIVO || "").toString().trim().toUpperCase();
-      const bInternalId = ((b as any).id || "").toString().trim().toUpperCase();
-      if (bId === rawId || bCorr === rawId || bInternalId === rawId) {
-        if (bId) matchedKeys.add(bId);
-        if (bCorr) matchedKeys.add(bCorr);
-        if (bInternalId) matchedKeys.add(bInternalId);
+    const matchedNormKeys = new Set<string>(rawNorm ? [rawNorm] : []);
+
+    const isSameKey = (candidate?: string) => {
+      if (!candidate) return false;
+      const upper = candidate.toString().trim().toUpperCase();
+      if (!upper) return false;
+      if (matchedKeys.has(upper)) return true;
+      const norm = normalizeKey(upper);
+      return Boolean(norm && matchedNormKeys.has(norm));
+    };
+
+    const registerKey = (val?: string) => {
+      if (!val) return;
+      const upper = val.toString().trim().toUpperCase();
+      if (!upper) return;
+      matchedKeys.add(upper);
+      const norm = normalizeKey(upper);
+      if (norm) matchedNormKeys.add(norm);
+    };
+
+    (db.batchesVaporizado || []).forEach(b => {
+      const candidates = [b.BATCH_ID, b.CORRELATIVO, (b as any).id];
+      if (candidates.some(isSameKey)) {
+        candidates.forEach(registerKey);
       }
     });
 
     if (Array.isArray(db.programacionesOficiales)) {
       db.programacionesOficiales.forEach((p: any) => {
-        const pId = (p.id || "").toString().trim().toUpperCase();
-        const pBatch = (p.batch || "").toString().trim().toUpperCase();
-        const pCaso = (p.caso || "").toString().trim().toUpperCase();
-        if (pId === rawId || pBatch === rawId || pCaso === rawId || matchedKeys.has(pId) || matchedKeys.has(pBatch)) {
-          if (pId) matchedKeys.add(pId);
-          if (pBatch) matchedKeys.add(pBatch);
-          if (pCaso) matchedKeys.add(pCaso);
+        const candidates = [p?.id, p?.batch, p?.PROGRAMACION_ID, p?.CORRELATIVO, p?.BATCH_ID];
+        if (candidates.some(isSameKey)) {
+          candidates.forEach(registerKey);
         }
       });
     }
 
-    const matchesBatch = (id?: string) => {
-      if (!id) return false;
-      return matchedKeys.has(id.toString().trim().toUpperCase());
-    };
+    const matchesBatch = (id?: string) => isSameKey(id);
 
     // Validar si existen controles de vaporizado asociados antes de eliminar
     if (!force) {
-      const associatedControles = (db.controlVaporizado || []).filter(c => 
-        matchesBatch(c.BATCH_ID) || matchesBatch(c.CORRELATIVO) || matchesBatch(c.CODIGO_INTERNO)
+      const associatedControles = (db.controlVaporizado || []).filter(c =>
+        matchesBatch(c.BATCH_ID) || matchesBatch(c.CORRELATIVO) || matchesBatch(c.CODIGO_INTERNO) || matchesBatch((c as any).datosIngreso?.codigo)
       );
       if (associatedControles.length > 0) {
         throw new Error(`Acción no permitida: El batch tiene ${associatedControles.length} registro(s) de control de vaporizado asociado(s). Debe eliminarlos manualmente antes de eliminar el batch.`);
       }
     }
 
-    // Find all lotes assigned to this batch to revert their status back to ANALIZADO
+    const addLoteIfValid = (targetSet: Set<string>, rawLoteId?: any) => {
+      if (!rawLoteId) return;
+      const str = String(rawLoteId).trim().toUpperCase();
+      if (!str || matchesBatch(str) || /^V\s*\d+(?:-\d+)?$/i.test(str)) return;
+      const norm = sanitizeLoteCode(str);
+      if (norm) targetSet.add(norm);
+    };
+
+    // Find ALL lotes assigned to this batch across all collections before filtering
     const lotesInBatch = new Set<string>();
-    db.batchLotes.filter(bl => matchesBatch(bl.BATCH_ID) || matchesBatch((bl as any).correlativo)).forEach(bl => {
-      if (bl.LOTE_ID) lotesInBatch.add(sanitizeLoteCode(bl.LOTE_ID));
+    (db.batchLotes || [])
+      .filter(bl => matchesBatch(bl.BATCH_ID) || matchesBatch((bl as any).correlativo))
+      .forEach(bl => addLoteIfValid(lotesInBatch, bl.LOTE_ID));
+
+    (db.batchesVaporizado || []).forEach((b: any) => {
+      if (matchesBatch(b?.BATCH_ID) || matchesBatch(b?.CORRELATIVO) || matchesBatch(b?.id)) {
+        addLoteIfValid(lotesInBatch, b?.LOTE_ID);
+        for (const arrKey of ["LOTES_UNION", "LOTES_ASIGNADOS", "lotesAsignados", "lotes"]) {
+          if (Array.isArray(b?.[arrKey])) {
+            b[arrKey].forEach((item: any) => {
+              const lid = typeof item === "string" ? item : (item?.LOTE_ID || item?.loteId || item?.codigo);
+              addLoteIfValid(lotesInBatch, lid);
+            });
+          }
+        }
+      }
     });
 
     if (Array.isArray(db.programacionesOficiales)) {
       db.programacionesOficiales.forEach((p: any) => {
-        if (matchesBatch(p.id) || matchesBatch(p.batch) || matchesBatch(p.caso)) {
+        if (matchesBatch(p?.id) || matchesBatch(p?.batch) || matchesBatch(p?.PROGRAMACION_ID)) {
           if (Array.isArray(p.filasLote)) {
-            p.filasLote.forEach((f: any) => {
-              if (f?.loteId) lotesInBatch.add(sanitizeLoteCode(f.loteId));
-            });
+            p.filasLote.forEach((f: any) => addLoteIfValid(lotesInBatch, f?.loteId || f?.LOTE_ID));
           }
           if (Array.isArray(p.lotes)) {
-            p.lotes.forEach((l: any) => {
-              const lid = l?.LOTE_ID || l?.loteId;
-              if (lid) lotesInBatch.add(sanitizeLoteCode(lid));
-            });
+            p.lotes.forEach((l: any) => addLoteIfValid(lotesInBatch, l?.LOTE_ID || l?.loteId || l));
           }
         }
       });
     }
 
+    (db.lotes || []).forEach((l: any) => {
+      if (matchesBatch(l?.BATCH_ID) || matchesBatch(l?.batchId)) {
+        addLoteIfValid(lotesInBatch, l?.LOTE_ID);
+      }
+    });
+
     // Filter out batch from all collections
-    db.batchesVaporizado = db.batchesVaporizado.filter(b => !matchesBatch(b.BATCH_ID) && !matchesBatch(b.CORRELATIVO) && !matchesBatch((b as any).id));
-    db.batchLotes = db.batchLotes.filter(bl => !matchesBatch(bl.BATCH_ID) && !matchesBatch((bl as any).correlativo));
-    db.controlVaporizado = db.controlVaporizado.filter(c => 
-      !matchesBatch(c.BATCH_ID) && 
-      !matchesBatch(c.CORRELATIVO) && 
+    db.batchesVaporizado = (db.batchesVaporizado || []).filter(b => !matchesBatch(b.BATCH_ID) && !matchesBatch(b.CORRELATIVO) && !matchesBatch((b as any).id));
+    db.batchLotes = (db.batchLotes || []).filter(bl => !matchesBatch(bl.BATCH_ID) && !matchesBatch((bl as any).correlativo));
+    db.controlVaporizado = (db.controlVaporizado || []).filter(c =>
+      !matchesBatch(c.BATCH_ID) &&
+      !matchesBatch(c.CORRELATIVO) &&
       !matchesBatch(c.CODIGO_INTERNO) &&
       !matchesBatch((c as any).datosIngreso?.codigo)
     );
-    db.analisisVaporizado = db.analisisVaporizado.filter(a => 
-      !matchesBatch(a.BATCH_ID) && 
+    db.analisisVaporizado = (db.analisisVaporizado || []).filter(a =>
+      !matchesBatch(a.BATCH_ID) &&
       !matchesBatch((a as any).CORRELATIVO)
     );
     if (db.programacionApit) {
@@ -4110,16 +4681,24 @@ class LocalDBService {
     }
 
     if (Array.isArray(db.programacionesOficiales)) {
-      db.programacionesOficiales = db.programacionesOficiales.filter(p => !matchesBatch(p.id) && !matchesBatch(p.batch) && !matchesBatch(p.caso));
+      db.programacionesOficiales = db.programacionesOficiales.filter(p =>
+        !matchesBatch(p.id) &&
+        !matchesBatch(p.batch) &&
+        !matchesBatch(p.PROGRAMACION_ID)
+      );
     }
 
-    // Clean from all localStorage versions of programaciones
+    // Registrar tombstones para todos los identificadores únicos del batch ANTES de actualizar localStorage / deduplicate
+    addDeletedProgramacionTombstone(Array.from(matchedKeys));
+
+    // Clean from all localStorage versions of programaciones (including v5_prod)
     if (typeof window !== "undefined" && window.localStorage) {
       try {
         const serialized = JSON.stringify(db.programacionesOficiales);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", serialized);
         window.localStorage.setItem("programaciones_batch_oficial_v1", serialized);
-        window.localStorage.setItem("molino_programaciones_batch_oficiales_v3", serialized);
         window.localStorage.setItem("molino_programaciones_batch_oficiales_v4", serialized);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v3", serialized);
         window.localStorage.setItem("molino_programaciones_batch_oficiales_v2", serialized);
         window.localStorage.setItem("molino_programaciones_batch_oficiales_v1", serialized);
         window.dispatchEvent(new CustomEvent("programaciones-oficiales-updated", { detail: db.programacionesOficiales }));
@@ -4128,24 +4707,71 @@ class LocalDBService {
       }
     }
 
-    // Registrar tombstones para todos los identificadores del batch para que nunca resucite en nube o local
-    addDeletedProgramacionTombstone(Array.from(matchedKeys));
+    // Re-reconcile states and inspect remaining batch links for every affected lot
+    const nowIso = new Date().toISOString();
+    const lotesToSync: Lote[] = [];
 
-    // Revert lotes back to ANALIZADO and clear any batch references
     lotesInBatch.forEach(normLoteId => {
       const lIdx = db.lotes.findIndex(l => sanitizeLoteCode(l.LOTE_ID) === normLoteId);
-      if (lIdx !== -1) {
-        if (db.lotes[lIdx].ESTADO_LOTE === "PROGRAMADO" || db.lotes[lIdx].ESTADO_LOTE === "EN PROCESO") {
-          db.lotes[lIdx].ESTADO_LOTE = "ANALIZADO";
-          unfreezeLoteWaitingDays(db.lotes[lIdx]);
+      if (lIdx === -1) return;
+      const lote = db.lotes[lIdx];
+
+      // Check if this lot is still referenced by another remaining active batch
+      const remainingBatchKeys: string[] = [];
+      (db.batchLotes || []).forEach((bl: any) => {
+        if (sanitizeLoteCode(bl?.LOTE_ID) === normLoteId && bl?.BATCH_ID) {
+          remainingBatchKeys.push(String(bl.BATCH_ID).trim());
         }
-        delete (db.lotes[lIdx] as any).BATCH_ID;
-        delete (db.lotes[lIdx] as any).batchId;
+      });
+      (db.programacionesOficiales || []).forEach((p: any) => {
+        const inFilas = Array.isArray(p?.filasLote) && p.filasLote.some((f: any) => sanitizeLoteCode(f?.loteId || f?.LOTE_ID) === normLoteId);
+        const inLotes = Array.isArray(p?.lotes) && p.lotes.some((x: any) => sanitizeLoteCode(x?.LOTE_ID || x?.loteId || x) === normLoteId);
+        if ((inFilas || inLotes) && (p?.batch || p?.id)) {
+          remainingBatchKeys.push(String(p.batch || p.id).trim());
+        }
+      });
+      (db.batchesVaporizado || []).forEach((b: any) => {
+        const inUnion = Array.isArray(b?.LOTES_UNION) && b.LOTES_UNION.some((u: any) => sanitizeLoteCode(typeof u === "string" ? u : u?.LOTE_ID) === normLoteId);
+        const inAsig = Array.isArray(b?.lotesAsignados) && b.lotesAsignados.some((u: any) => sanitizeLoteCode(typeof u === "string" ? u : u?.LOTE_ID) === normLoteId);
+        if ((inUnion || inAsig || sanitizeLoteCode(b?.LOTE_ID) === normLoteId) && (b?.BATCH_ID || b?.CORRELATIVO)) {
+          remainingBatchKeys.push(String(b.BATCH_ID || b.CORRELATIVO).trim());
+        }
+      });
+
+      if (remainingBatchKeys.length === 0) {
+        const curEst = (lote.ESTADO_LOTE || "").toString().trim().toUpperCase();
+        unfreezeLoteWaitingDays(lote);
+        delete (lote as any).BATCH_ID;
+        delete (lote as any).batchId;
+        delete (lote as any).cerroCompletamente;
+        delete (lote as any).cerroPorJefatura;
+        delete (lote as any).CERRADO_COMPLETO;
+        delete (lote as any).cerradoTotal;
+        delete (lote as any).liquidado;
+        delete (lote as any).saldoPendienteKg;
+        delete (lote as any).SALDO_PENDIENTE_KG;
+        delete (lote as any).sacosPendientes;
+        delete (lote as any).SACOS_PENDIENTES;
+        if (curEst !== "EXPERIMENTAL" && curEst !== "DESAPROBADO" && curEst !== "RECHAZADO") {
+          lote.ESTADO_LOTE = hasLotePaso1AndPaso2(lote, db) ? "ANALIZADO" : "INGRESADO";
+        }
+      } else if (matchesBatch((lote as any).BATCH_ID) || matchesBatch((lote as any).batchId)) {
+        (lote as any).BATCH_ID = remainingBatchKeys[0];
+        delete (lote as any).batchId;
       }
+
+      (lote as any).updatedAt = nowIso;
+      lotesToSync.push(lote);
     });
 
+    deduplicateAndMigrateLotes(db);
+    this.localMutationSeq++;
     this.addAuditLog(`Eliminación del Batch ${rawId}`, user);
-    this.persist();
+    this.persist(true);
+
+    lotesToSync.forEach(lote => {
+      this.cloudBridge?.syncLote(lote).catch(() => {});
+    });
     matchedKeys.forEach(k => {
       this.cloudBridge?.deleteBatchFromCloud(k).catch(() => {});
       this.cloudBridge?.deleteProgramacionFromCloud(k).catch(() => {});
@@ -4211,18 +4837,25 @@ class LocalDBService {
   public liquidarBatch(batchCode: string, controlPayload?: any, user: string = "Operador"): { batch?: BatchVaporizado; updatedLotes: Lote[] } {
     const db = this.load();
     const cleanCode = (batchCode || "").trim().toUpperCase();
-    const normTarget = cleanCode.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+    const normTarget = cleanCode.replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
     const matchesTarget = (val?: string) => {
       if (!val) return false;
       const u = val.toString().trim().toUpperCase();
       if (u === cleanCode) return true;
-      const n = u.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+      const n = u.replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
       return Boolean(normTarget && n === normTarget);
     };
+    const nowIso = new Date().toISOString();
 
-    const batch = db.batchesVaporizado.find(b => matchesTarget(b.BATCH_ID) || matchesTarget(b.CORRELATIVO));
+    const matchedProg = (db.programacionesOficiales || []).find(
+      (p: any) => matchesTarget(p?.batch) || matchesTarget(p?.id)
+    );
+
+    let batch = db.batchesVaporizado.find(b => matchesTarget(b.BATCH_ID) || matchesTarget(b.CORRELATIVO));
     if (batch) {
       batch.ESTADO_BATCH = "VAPORIZADO";
+      (batch as any).liquidado = true;
+      (batch as any).updatedAt = nowIso;
       delete (batch as any).cerroCompletamente;
       delete (batch as any).cerroPorJefatura;
       delete (batch as any).CERRADO_COMPLETO;
@@ -4234,6 +4867,40 @@ class LocalDBService {
       (batch as any).conformidadCierre = controlPayload?.conformidadCierre ?? true;
       (batch as any).conformidadDescarga = controlPayload?.conformidadDescarga ?? true;
       (batch as any).observacionesProceso = controlPayload?.observacionesProceso || controlPayload?.observacionCierre || "";
+    } else if (matchedProg || batchCode) {
+      const bCode = matchedProg?.batch || batchCode;
+      const newVapBatch: any = {
+        BATCH_ID: bCode,
+        CORRELATIVO: bCode,
+        FECHA_PROGRAMADA: matchedProg?.fecha || new Date().toISOString().split("T")[0],
+        EQUIPO: "APIT",
+        ESTADO_BATCH: "VAPORIZADO",
+        liquidado: true,
+        TON_PROGRAMADAS: ((matchedProg?.pesoTotalKg || 18000) / 1000),
+        TON_PROCESADAS: ((matchedProg?.pesoTotalKg || 18000) / 1000),
+        PESO_TOTAL_KG: matchedProg?.pesoTotalKg || 18000,
+        TOTAL_PESO_KG: matchedProg?.pesoTotalKg || 18000,
+        TOTAL_SACOS: matchedProg?.totalSacosProg || 360,
+        CLIENTE: matchedProg?.clientePrincipal || "MOLINO DON JULIO S.A.C.",
+        VARIEDAD: matchedProg?.variedadPrincipal || "TINAJONES",
+        TURNO: matchedProg?.turno === "DIA" ? "Turno Día" : "Turno Noche",
+        OPERADOR: user || "Operario de Planta",
+        OBSERVACIONES: matchedProg?.observacion || "",
+        ESTADO_ANALISIS_DESCARGA: "PENDIENTE",
+        analisisDescargaPendiente: true,
+        ESTADO_COCCION: "PENDIENTE",
+        coccionPendiente: true,
+        conformidadCierre: controlPayload?.conformidadCierre ?? true,
+        conformidadDescarga: controlPayload?.conformidadDescarga ?? true,
+        observacionesProceso: controlPayload?.observacionesProceso || controlPayload?.observacionCierre || "",
+        filasLote: matchedProg?.filasLote,
+        promedios: matchedProg?.promedios,
+        parametrosDeterminados: matchedProg?.parametrosDeterminados,
+        parametrosRecomendadosIA: matchedProg?.parametrosRecomendadosIA,
+        updatedAt: nowIso
+      };
+      db.batchesVaporizado.push(newVapBatch);
+      batch = newVapBatch;
     }
 
     if (controlPayload) {
@@ -4247,7 +4914,7 @@ class LocalDBService {
           conformidadDescarga: controlPayload.conformidadDescarga ?? true,
           observacionesProceso: controlPayload.observacionesProceso || controlPayload.observacionCierre || "",
           ESTADO_ANALISIS_DESCARGA: "PENDIENTE",
-          FECHA_HORA_FIN: controlPayload.FECHA_HORA_FIN || new Date().toISOString()
+          FECHA_HORA_FIN: controlPayload.FECHA_HORA_FIN || nowIso
         },
         user
       );
@@ -4259,7 +4926,7 @@ class LocalDBService {
         (db.controlVaporizado[ctrlIdx] as any).conformidadDescarga = true;
         (db.controlVaporizado[ctrlIdx] as any).ESTADO_ANALISIS_DESCARGA = "PENDIENTE";
         db.controlVaporizado[ctrlIdx].ESTADO_PROCESO = "LIQUIDADO" as any;
-        db.controlVaporizado[ctrlIdx].FECHA_HORA_FIN = db.controlVaporizado[ctrlIdx].FECHA_HORA_FIN || new Date().toISOString();
+        db.controlVaporizado[ctrlIdx].FECHA_HORA_FIN = db.controlVaporizado[ctrlIdx].FECHA_HORA_FIN || nowIso;
       }
     }
 
@@ -4270,23 +4937,67 @@ class LocalDBService {
         if (bl.LOTE_ID) assignedLoteIds.add(sanitizeLoteCode(bl.LOTE_ID));
       });
 
+    const removedProgKeys = new Set<string>([cleanCode]);
+    if (batch?.BATCH_ID) removedProgKeys.add(batch.BATCH_ID);
+    if (batch?.CORRELATIVO) removedProgKeys.add(batch.CORRELATIVO);
+
     (db.programacionesOficiales || []).forEach((p: any) => {
       if (matchesTarget(p?.batch) || matchesTarget(p?.id)) {
         p.estado = "VAPORIZADO";
+        (p as any).liquidado = true;
+        if (p.id) removedProgKeys.add(String(p.id).trim());
+        if (p.batch) removedProgKeys.add(String(p.batch).trim());
+        if (p.PROGRAMACION_ID) removedProgKeys.add(String(p.PROGRAMACION_ID).trim());
         if (Array.isArray(p.filasLote)) {
           p.filasLote.forEach((f: any) => {
             const lid = sanitizeLoteCode(f?.loteId || f?.LOTE_ID);
-            if (lid) assignedLoteIds.add(lid);
+            if (lid) {
+              assignedLoteIds.add(lid);
+              const bCode = p.batch || batch?.BATCH_ID || batchCode;
+              const existsInBl = db.batchLotes.some(
+                bl => (matchesTarget(bl.BATCH_ID) || bl.BATCH_ID === bCode) && sanitizeLoteCode(bl.LOTE_ID) === lid
+              );
+              if (!existsInBl) {
+                db.batchLotes.push({
+                  BATCH_LOTE_ID: `BL-${bCode}-${lid}`,
+                  BATCH_ID: bCode,
+                  LOTE_ID: lid,
+                  SACOS: Number(f.sacProg || f.sacos || 0),
+                  PESO_KG: Number(f.pesoProg || f.peso || 0),
+                  CLIENTE: f.cliente || p.clientePrincipal,
+                  VARIEDAD: f.variedad || p.variedadPrincipal,
+                  ESTADO: "VAPORIZADO",
+                  updatedAt: nowIso
+                } as any);
+              }
+            }
           });
         }
       }
     });
 
-    // Salir inmediatamente de programación para que continúe con el siguiente lote/batch
+    // Salir inmediatamente de programación oficial (memoria y todas las claves de localStorage)
     db.programacionesOficiales = (db.programacionesOficiales || []).filter(
-      (p: any) => !matchesTarget(p?.batch) && !matchesTarget(p?.id) && (p.estado || "").toString().trim().toUpperCase() !== "VAPORIZADO"
+      (p: any) => {
+        const estP = (p?.estado || "").toString().trim().toUpperCase();
+        return !matchesTarget(p?.batch) && !matchesTarget(p?.id) && estP !== "VAPORIZADO" && estP !== "LIQUIDADO" && !Boolean((p as any)?.liquidado);
+      }
     );
     db.programacionApit = db.programacionesOficiales;
+
+    if (typeof window !== "undefined" && window.localStorage) {
+      try {
+        const serialized = JSON.stringify(db.programacionesOficiales);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", serialized);
+        window.localStorage.setItem("programaciones_batch_oficial_v1", serialized);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v4", serialized);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v3", serialized);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v2", serialized);
+        window.localStorage.setItem("molino_programaciones_batch_oficiales_v1", serialized);
+      } catch {
+        // ignore
+      }
+    }
 
     // Registrar análisis final de descarga en analisisVaporizado únicamente si contiene datos de laboratorio reales (cargados por analista)
     const af = controlPayload?.analisisFinal;
@@ -4337,6 +5048,7 @@ class LocalDBService {
         db.lotes[lIdx].ESTADO_LOTE = "VAPORIZADO";
         delete (db.lotes[lIdx] as any).cerroCompletamente;
         delete (db.lotes[lIdx] as any).cerroPorJefatura;
+        (db.lotes[lIdx] as any).updatedAt = nowIso;
         updatedLotes.push(db.lotes[lIdx]);
       }
     });
@@ -4345,16 +5057,31 @@ class LocalDBService {
       .filter(bl => matchesTarget(bl.BATCH_ID) || (batch && (bl.BATCH_ID === batch.BATCH_ID || bl.BATCH_ID === batch.CORRELATIVO)))
       .forEach(bl => {
         bl.ESTADO = "VAPORIZADO";
+        (bl as any).updatedAt = nowIso;
       });
 
     this.addAuditLog(`Liquidación de proceso de vaporizado para Batch ${batchCode} (Estado: VAPORIZADO - Salida de programación)`, user);
     deduplicateAndMigrateLotes(db);
-    this.persist();
+    this.localMutationSeq++;
+    this.persist(true);
+
+    if (batch) {
+      this.cloudBridge?.syncBatch(batch).catch(() => {});
+    }
+    updatedLotes.forEach(ul => {
+      this.cloudBridge?.syncLote(ul).catch(() => {});
+    });
+    const bLotesToSync = db.batchLotes.filter(
+      bl => matchesTarget(bl.BATCH_ID) || (batch && (bl.BATCH_ID === batch.BATCH_ID || bl.BATCH_ID === batch.CORRELATIVO))
+    );
+    if (bLotesToSync.length > 0) {
+      this.cloudBridge?.syncBatchLotes?.(bLotesToSync).catch(() => {});
+    }
+    removedProgKeys.forEach(k => {
+      this.cloudBridge?.deleteProgramacionFromCloud(k).catch(() => {});
+    });
 
     if (typeof window !== "undefined") {
-      try {
-        window.localStorage.setItem("programaciones_batch_oficial_v1", JSON.stringify(db.programacionesOficiales));
-      } catch {}
       window.dispatchEvent(new CustomEvent("programaciones-oficiales-updated", { detail: db.programacionesOficiales }));
       window.dispatchEvent(new CustomEvent("batch-vaporizado-updated", { detail: batch }));
     }
@@ -4536,6 +5263,12 @@ class LocalDBService {
       });
 
     // Sacar inmediatamente el batch y los lotes cerrados de la lista de programación
+    const removedProgKeys = new Set<string>([cleanCode]);
+    if (batch?.BATCH_ID) removedProgKeys.add(batch.BATCH_ID);
+    if (batch?.CORRELATIVO) removedProgKeys.add(batch.CORRELATIVO);
+    if (matchedProg?.id) removedProgKeys.add(String(matchedProg.id).trim());
+    if (matchedProg?.batch) removedProgKeys.add(String(matchedProg.batch).trim());
+
     if (Array.isArray(db.programacionesOficiales)) {
       db.programacionesOficiales = db.programacionesOficiales
         .filter((p: any) => !matchesTarget(p?.batch) && !matchesTarget(p?.id) && (p?.estado || "").toUpperCase() !== "CERRADO")
@@ -4554,8 +5287,12 @@ class LocalDBService {
       if (typeof window !== "undefined" && window.localStorage) {
         try {
           const serialized = JSON.stringify(db.programacionesOficiales);
+          window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", serialized);
           window.localStorage.setItem("programaciones_batch_oficial_v1", serialized);
+          window.localStorage.setItem("molino_programaciones_batch_oficiales_v4", serialized);
           window.localStorage.setItem("molino_programaciones_batch_oficiales_v3", serialized);
+          window.localStorage.setItem("molino_programaciones_batch_oficiales_v2", serialized);
+          window.localStorage.setItem("molino_programaciones_batch_oficiales_v1", serialized);
           window.dispatchEvent(new CustomEvent("programaciones-oficiales-updated", { detail: db.programacionesOficiales }));
         } catch {
           // ignore
@@ -4565,7 +5302,18 @@ class LocalDBService {
 
     this.addAuditLog(`Cierre completo del Batch ${batchCode} y lotes marcados como CERRADO (retirados de programación)`, user);
     deduplicateAndMigrateLotes(db);
-    this.persist();
+    this.localMutationSeq++;
+    this.persist(true);
+
+    if (batch) {
+      this.cloudBridge?.syncBatch(batch).catch(() => {});
+    }
+    updatedLotes.forEach(ul => {
+      this.cloudBridge?.syncLote(ul).catch(() => {});
+    });
+    removedProgKeys.forEach(k => {
+      this.cloudBridge?.deleteProgramacionFromCloud(k).catch(() => {});
+    });
     return { batch, updatedLotes };
   }
 
@@ -4641,6 +5389,25 @@ class LocalDBService {
         let nextStage = currentBatchEst;
         if (stages.isLiquidado) {
           nextStage = "VAPORIZADO";
+          (batch as any).liquidado = true;
+          (batch as any).updatedAt = new Date().toISOString();
+          const bNorm = normalizeBatchKey(batch.BATCH_ID || batch.CORRELATIVO || batchId);
+          if (Array.isArray(db.programacionesOficiales)) {
+            db.programacionesOficiales = db.programacionesOficiales.filter((p: any) => {
+              const pNorm = normalizeBatchKey(p?.batch || p?.id);
+              return !pNorm || pNorm !== bNorm;
+            });
+            db.programacionApit = db.programacionesOficiales;
+            if (typeof window !== "undefined" && window.localStorage) {
+              try {
+                const serialized = JSON.stringify(db.programacionesOficiales);
+                window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", serialized);
+                window.localStorage.setItem("programaciones_batch_oficial_v1", serialized);
+              } catch {}
+            }
+          }
+          this.cloudBridge?.syncBatch(batch).catch(() => {});
+          this.cloudBridge?.deleteProgramacionFromCloud(batch.BATCH_ID || batchId).catch(() => {});
         } else if (stages.hasEtapaSecado) {
           nextStage = "EN SECADO";
         } else if (stages.hasEtapaReposo) {
@@ -5138,8 +5905,9 @@ class LocalDBService {
       return (
         pId === targetId ||
         (targetOriginalId && pId === targetOriginalId) ||
-        (targetBatch && pBatch === targetBatch) ||
-        (targetOriginalBatch && pBatch === targetOriginalBatch)
+        (targetBatch && (pBatch === targetBatch || sameBatchKey(pBatch, targetBatch))) ||
+        (targetOriginalBatch && (pBatch === targetOriginalBatch || sameBatchKey(pBatch, targetOriginalBatch))) ||
+        (targetBatch && sameBatchKey(pId, targetBatch))
       );
     });
 
@@ -5160,13 +5928,14 @@ class LocalDBService {
     if (progObj.batch) {
       if (!Array.isArray(db.batchesVaporizado)) db.batchesVaporizado = [];
       const bIdx = db.batchesVaporizado.findIndex(b => 
-        (b.BATCH_ID && b.BATCH_ID.toUpperCase() === targetBatch) ||
-        (targetOriginalBatch && b.BATCH_ID && b.BATCH_ID.toUpperCase() === targetOriginalBatch) ||
-        (b.CORRELATIVO && b.CORRELATIVO.toUpperCase() === targetBatch)
+        (b.BATCH_ID && (b.BATCH_ID.toUpperCase() === targetBatch || sameBatchKey(b.BATCH_ID, targetBatch))) ||
+        (targetOriginalBatch && b.BATCH_ID && (b.BATCH_ID.toUpperCase() === targetOriginalBatch || sameBatchKey(b.BATCH_ID, targetOriginalBatch))) ||
+        (b.CORRELATIVO && (b.CORRELATIVO.toUpperCase() === targetBatch || sameBatchKey(b.CORRELATIVO, targetBatch)))
       );
       const batchPayload: Partial<BatchVaporizado> = {
         BATCH_ID: progObj.batch,
         CORRELATIVO: progObj.batch,
+        CASO: progObj.caso,
         FECHA_PROGRAMADA: progObj.fecha,
         TURNO: progObj.turno === "DIA" ? "Turno Día" : "Turno Noche",
         CLIENTE: progObj.clientePrincipal,
@@ -5176,8 +5945,12 @@ class LocalDBService {
         PESO_TOTAL_KG: progObj.pesoTotalKg,
         TON_PROGRAMADAS: Number(((progObj.pesoTotalKg || 0) / 1000).toFixed(2)),
         OBSERVACIONES: progObj.observacion,
+        promedios: progObj.promedios,
+        parametrosDeterminados: progObj.parametrosDeterminados,
+        parametrosRecomendadosIA: progObj.parametrosRecomendadosIA,
+        filasLote: progObj.filasLote,
         updatedAt: nowIso
-      };
+      } as any;
       if (bIdx !== -1) {
         db.batchesVaporizado[bIdx] = { ...db.batchesVaporizado[bIdx], ...batchPayload };
       }
@@ -5194,7 +5967,7 @@ class LocalDBService {
 
       // Revertir a ANALIZADO lotes retirados del batch
       db.batchLotes
-        .filter(bl => (bl.BATCH_ID === progObj.batch || (targetOriginalBatch && bl.BATCH_ID === targetOriginalBatch)))
+        .filter(bl => (sameBatchKey(bl.BATCH_ID, progObj.batch) || (targetOriginalBatch && sameBatchKey(bl.BATCH_ID, targetOriginalBatch))))
         .forEach(bl => {
           const lCode = sanitizeLoteCode(bl.LOTE_ID);
           if (lCode && !currentAssignedLoteIds.has(lCode)) {
@@ -5209,7 +5982,8 @@ class LocalDBService {
 
       // Limpiar antiguos batchLotes para este batch antes de registrar la mezcla actualizada
       db.batchLotes = db.batchLotes.filter(bl => 
-        bl.BATCH_ID !== progObj.batch && (!targetOriginalBatch || bl.BATCH_ID !== targetOriginalBatch)
+        !sameBatchKey(bl.BATCH_ID, progObj.batch) &&
+        (!targetOriginalBatch || !sameBatchKey(bl.BATCH_ID, targetOriginalBatch))
       );
 
       if (Array.isArray(progObj.filasLote) && progObj.filasLote.length > 0) {
@@ -5246,10 +6020,12 @@ class LocalDBService {
     }
 
     deduplicateAndMigrateLotes(db);
-    this.persist();
-    this.cloudBridge?.syncProgramacion(progObj).catch(() => {});
-    const progBls = db.batchLotes.filter(bl => bl.BATCH_ID === progObj.batch);
-    if (progBls.length > 0) {
+    this.persist(true);
+    this.cloudBridge?.syncProgramacion(progObj, { cleanupDuplicates: true }).catch(() => {});
+    const progBls = db.batchLotes.filter(bl => sameBatchKey(bl.BATCH_ID, progObj.batch));
+    if (this.cloudBridge?.replaceBatchLotesInCloud) {
+      this.cloudBridge.replaceBatchLotesInCloud(progObj.batch, progBls, targetOriginalBatch).catch(() => {});
+    } else if (progBls.length > 0) {
       this.cloudBridge?.syncBatchLotes?.(progBls).catch(() => {});
     }
     return progObj;
@@ -5967,6 +6743,32 @@ class LocalDBService {
           const canonical = formatLoteCode(l?.LOTE_ID) || l?.LOTE_ID;
           if (!canonical || tombstones.has(canonical)) return;
           const prev = mergedMap.get(canonical);
+          const localTime = (prev as any)?.updatedAt ? new Date((prev as any).updatedAt).getTime() : 0;
+          const cloudTime = (l as any)?.updatedAt ? new Date((l as any).updatedAt).getTime() : 0;
+          const prevEstUpper = (prev?.ESTADO_LOTE || "").toString().trim().toUpperCase();
+          const localWasReverted =
+            Boolean(prev) &&
+            localTime > cloudTime &&
+            !["PROGRAMADO", "EN PROCESO", "EN_PROCESO", "EN EJECUCION", "EN REPOSO", "EN SECADO", "VAPORIZADO", "ANALISIS_FINAL", "EVALUADO", "CERRADO", "TERMINADO", "FINALIZADO", "ARCHIVADO"].includes(prevEstUpper);
+
+          if (localWasReverted && prev) {
+            const cleanedLocal: any = {
+              ...l,
+              ...prev,
+              LOTE_ID: canonical,
+              SACOS: (Number(prev.SACOS) || 0) > 0 ? Number(prev.SACOS) : (Number(l.SACOS) || 0),
+              PESO_KG: (Number(prev.PESO_KG) || 0) > 0 ? Number(prev.PESO_KG) : (Number(l.PESO_KG) || 0),
+              HUM: (Number(prev.HUM || prev.HUMEDAD) || 0) > 0 ? Number(prev.HUM || prev.HUMEDAD) : (Number(l.HUM || l.HUMEDAD) || 0),
+              ESTADO_LOTE: prev.ESTADO_LOTE
+            };
+            if (!(prev as any).BATCH_ID) delete cleanedLocal.BATCH_ID;
+            if (!(prev as any).batchId) delete cleanedLocal.batchId;
+            if (!(prev as any).cerroCompletamente) delete cleanedLocal.cerroCompletamente;
+            if (!(prev as any).cerroPorJefatura) delete cleanedLocal.cerroPorJefatura;
+            mergedMap.set(canonical, cleanedLocal);
+            return;
+          }
+
           const bestEstado =
             prev && rankEstado(prev.ESTADO_LOTE) > rankEstado(l.ESTADO_LOTE)
               ? prev.ESTADO_LOTE
@@ -6027,34 +6829,123 @@ class LocalDBService {
       }
       case "batchesVaporizado": {
         const bTombstones = getDeletedProgramacionesTombstones();
-        db.batchesVaporizado = (items || []).filter((b: any) => {
-          const bId = (b?.BATCH_ID || b?.CORRELATIVO || b?.id || "").toString().trim().toUpperCase();
+        const bMap = new Map<string, any>();
+        const localBatches = db.batchesVaporizado || [];
+        (items || []).forEach((cb: any) => {
+          const bId = (cb?.BATCH_ID || cb?.CORRELATIVO || cb?.id || "").toString().trim().toUpperCase();
           const bNorm = bId.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
-          return !bTombstones.has(bId) && (!bNorm || !bTombstones.has(bNorm));
+          if (!bId || bTombstones.has(bId) || (bNorm && bTombstones.has(bNorm))) return;
+          const k = bNorm || bId;
+          bMap.set(k, cb);
         });
+        // Preservar ediciones locales más recientes que el snapshot de la nube
+        localBatches.forEach((lb: any) => {
+          const bId = (lb?.BATCH_ID || lb?.CORRELATIVO || lb?.id || "").toString().trim().toUpperCase();
+          const bNorm = bId.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+          if (!bId || bTombstones.has(bId) || (bNorm && bTombstones.has(bNorm))) return;
+          const k = bNorm || bId;
+          const cloudItem = bMap.get(k);
+          const localTime = lb?.updatedAt ? new Date(lb.updatedAt).getTime() : 0;
+          if (!cloudItem) {
+            // Si fue creado/editado localmente hace menos de 30s, conservar mientras termina de subir a Firestore
+            if (localTime > 0 && (Date.now() - localTime) < 30000) {
+              bMap.set(k, lb);
+            }
+          } else {
+            const cloudTime = cloudItem?.updatedAt ? new Date(cloudItem.updatedAt).getTime() : 0;
+            if (localTime > cloudTime) {
+              bMap.set(k, { ...cloudItem, ...lb });
+            }
+          }
+        });
+        db.batchesVaporizado = Array.from(bMap.values());
         deduplicateAndMigrateLotes(db);
         break;
       }
       case "batchLotes": {
         const bTombstones = getDeletedProgramacionesTombstones();
-        db.batchLotes = (items || []).filter((bl: any) => {
+        const incomingBls = (items || []).filter((bl: any) => {
           const bId = (bl?.BATCH_ID || bl?.correlativo || "").toString().trim().toUpperCase();
           const bNorm = bId.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
           return !bTombstones.has(bId) && (!bNorm || !bTombstones.has(bNorm));
         });
+
+        // Verificar si algún batch tiene una programación/batch local más reciente que el snapshot entrante de batchLotes
+        const protectedBatchTimes = new Map<string, number>();
+        (db.programacionesOficiales || []).forEach((p: any) => {
+          const k = normalizeBatchKey(p?.batch || p?.id);
+          const t = p?.updatedAt ? new Date(p.updatedAt).getTime() : 0;
+          if (k && t > 0) protectedBatchTimes.set(k, Math.max(protectedBatchTimes.get(k) || 0, t));
+        });
+        (db.batchesVaporizado || []).forEach((b: any) => {
+          const k = normalizeBatchKey(b?.BATCH_ID || b?.CORRELATIVO);
+          const t = b?.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+          if (k && t > 0) protectedBatchTimes.set(k, Math.max(protectedBatchTimes.get(k) || 0, t));
+        });
+
+        const cloudMaxTimeByBatch = new Map<string, number>();
+        incomingBls.forEach((bl: any) => {
+          const k = normalizeBatchKey(bl?.BATCH_ID || bl?.correlativo);
+          const t = bl?.updatedAt ? new Date(bl.updatedAt).getTime() : 0;
+          if (k) cloudMaxTimeByBatch.set(k, Math.max(cloudMaxTimeByBatch.get(k) || 0, t));
+        });
+
+        const batchesUsingLocal = new Set<string>();
+        protectedBatchTimes.forEach((localTime, k) => {
+          const cloudTime = cloudMaxTimeByBatch.get(k) || 0;
+          if (localTime > cloudTime) {
+            batchesUsingLocal.add(k);
+          }
+        });
+
+        const mergedBls = incomingBls.filter((bl: any) => {
+          const k = normalizeBatchKey(bl?.BATCH_ID || bl?.correlativo);
+          return !k || !batchesUsingLocal.has(k);
+        });
+        if (batchesUsingLocal.size > 0) {
+          (db.batchLotes || []).forEach((localBl: any) => {
+            const k = normalizeBatchKey(localBl?.BATCH_ID || localBl?.correlativo);
+            if (k && batchesUsingLocal.has(k)) {
+              mergedBls.push(localBl);
+            }
+          });
+        }
+
+        db.batchLotes = mergedBls;
         deduplicateAndMigrateLotes(db);
         break;
       }
       case "controlesVaporizado": {
-        db.controlVaporizado = items || [];
+        const bTombstones = getDeletedProgramacionesTombstones();
+        const filteredCtrls = (items || []).filter((c: any) => {
+          const candidates = [c?.BATCH_ID, c?.CORRELATIVO, c?.CODIGO_INTERNO, c?.datosIngreso?.codigo];
+          for (const raw of candidates) {
+            if (!raw) continue;
+            const upper = raw.toString().trim().toUpperCase();
+            const norm = upper.replace(/^(BATCH|BAT|B|PROG|PROG-BATCH|CTRL)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+            if (bTombstones.has(upper) || (norm && bTombstones.has(norm))) return false;
+          }
+          return true;
+        });
+        db.controlVaporizado = filteredCtrls;
         deduplicateAndMigrateLotes(db);
         if (typeof window !== "undefined") {
-          window.dispatchEvent(new CustomEvent("control_vaporizado_updated", { detail: items }));
+          window.dispatchEvent(new CustomEvent("control_vaporizado_updated", { detail: filteredCtrls }));
         }
         break;
       }
       case "analisisVaporizados": {
-        db.analisisVaporizado = items || [];
+        const bTombstones = getDeletedProgramacionesTombstones();
+        db.analisisVaporizado = (items || []).filter((a: any) => {
+          const candidates = [a?.BATCH_ID, a?.CORRELATIVO];
+          for (const raw of candidates) {
+            if (!raw) continue;
+            const upper = raw.toString().trim().toUpperCase();
+            const norm = upper.replace(/^(BATCH|BAT|B|PROG|PROG-BATCH)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+            if (bTombstones.has(upper) || (norm && bTombstones.has(norm))) return false;
+          }
+          return true;
+        });
         break;
       }
       case "cocciones": {
@@ -6097,8 +6988,49 @@ class LocalDBService {
       case "programaciones": {
         const cloudProgs = items || [];
         const progMap = new Map<string, any>();
+        const liquidatedOrClosedBatchNorms = new Set<string>();
+        const NON_PROGRAMMED_BATCH_STATES = new Set([
+          "VAPORIZADO",
+          "LIQUIDADO",
+          "ANALISIS_FINAL",
+          "EVALUADO",
+          "CERRADO",
+          "COMPLETADO",
+          "TERMINADO",
+          "FINALIZADO"
+        ]);
+        (db.batchesVaporizado || []).forEach((b: any) => {
+          const bEst = (b?.ESTADO_BATCH || "").toString().trim().toUpperCase();
+          if (Boolean(b?.liquidado) || Boolean(b?.cerroCompletamente) || NON_PROGRAMMED_BATCH_STATES.has(bEst)) {
+            const k1 = normalizeBatchKey(b?.BATCH_ID);
+            const k2 = normalizeBatchKey(b?.CORRELATIVO);
+            if (k1) liquidatedOrClosedBatchNorms.add(k1);
+            if (k2) liquidatedOrClosedBatchNorms.add(k2);
+          }
+        });
+        (db.controlVaporizado || []).forEach((c: any) => {
+          if (!tieneInformacionEnHojaVaporizado(c)) return;
+          const cEst = (c?.ESTADO_PROCESO || "").toString().trim().toUpperCase();
+          if (Boolean(c?.liquidado) || Boolean(c?.cerroCompletamente) || NON_PROGRAMMED_BATCH_STATES.has(cEst)) {
+            const k1 = normalizeBatchKey(c?.BATCH_ID);
+            const k2 = normalizeBatchKey(c?.CORRELATIVO);
+            const k3 = normalizeBatchKey(c?.datosIngreso?.codigo);
+            if (k1) liquidatedOrClosedBatchNorms.add(k1);
+            if (k2) liquidatedOrClosedBatchNorms.add(k2);
+            if (k3) liquidatedOrClosedBatchNorms.add(k3);
+          }
+        });
+
+        const isLiquidatedOrClosedProg = (p: any) => {
+          const est = (p?.estado || "").toString().trim().toUpperCase();
+          if (Boolean(p?.liquidado) || Boolean(p?.cerroCompletamente) || NON_PROGRAMMED_BATCH_STATES.has(est)) return true;
+          const kBatch = normalizeBatchKey(p?.batch);
+          const kId = normalizeBatchKey(p?.id);
+          return Boolean((kBatch && liquidatedOrClosedBatchNorms.has(kBatch)) || (kId && liquidatedOrClosedBatchNorms.has(kId)));
+        };
+
         (db.programacionesOficiales || []).forEach((p: any) => {
-          if (!isProgramacionTombstoned(p)) {
+          if (!isProgramacionTombstoned(p) && !isLiquidatedOrClosedProg(p)) {
             const k = normalizeBatchKey(p?.batch || p?.id || p?.PROGRAMACION_ID);
             if (k) progMap.set(k, p);
           }
@@ -6106,6 +7038,11 @@ class LocalDBService {
         cloudProgs.forEach((cp: any) => {
           if (isProgramacionTombstoned(cp)) {
             // Si Firestore nos envía un registro que fue eliminado por el usuario, purgarlo
+            const purgeId = cp?.id || cp?.batch || cp?.PROGRAMACION_ID;
+            if (purgeId) this.cloudBridge?.deleteProgramacionFromCloud(purgeId).catch(() => {});
+            return;
+          }
+          if (isLiquidatedOrClosedProg(cp)) {
             const purgeId = cp?.id || cp?.batch || cp?.PROGRAMACION_ID;
             if (purgeId) this.cloudBridge?.deleteProgramacionFromCloud(purgeId).catch(() => {});
             return;
@@ -6125,12 +7062,13 @@ class LocalDBService {
             }
           }
         });
-        const mergedProgs = Array.from(progMap.values()).filter(p => !isProgramacionTombstoned(p));
+        const mergedProgs = Array.from(progMap.values()).filter(p => !isProgramacionTombstoned(p) && !isLiquidatedOrClosedProg(p));
         db.programacionesOficiales = mergedProgs;
         db.programacionApit = mergedProgs;
         if (typeof window !== "undefined" && window.localStorage) {
           try {
             const serialized = JSON.stringify(mergedProgs);
+            window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", serialized);
             window.localStorage.setItem("programaciones_batch_oficial_v1", serialized);
             window.localStorage.setItem("molino_programaciones_batch_oficiales_v3", serialized);
             window.localStorage.setItem("molino_programaciones_batch_oficiales_v4", serialized);
@@ -6180,6 +7118,32 @@ class LocalDBService {
         const canonical = formatLoteCode(cl?.LOTE_ID) || cl?.LOTE_ID;
         if (!canonical || tombstones.has(canonical)) return;
         const prev = existingMap.get(canonical);
+        const localTime = (prev as any)?.updatedAt ? new Date((prev as any).updatedAt).getTime() : 0;
+        const cloudTime = (cl as any)?.updatedAt ? new Date((cl as any).updatedAt).getTime() : 0;
+        const prevEstUpper = (prev?.ESTADO_LOTE || "").toString().trim().toUpperCase();
+        const localWasReverted =
+          Boolean(prev) &&
+          localTime > cloudTime &&
+          !["PROGRAMADO", "EN PROCESO", "EN_PROCESO", "EN EJECUCION", "EN REPOSO", "EN SECADO", "VAPORIZADO", "ANALISIS_FINAL", "EVALUADO", "CERRADO", "TERMINADO", "FINALIZADO", "ARCHIVADO"].includes(prevEstUpper);
+
+        if (localWasReverted && prev) {
+          const cleanedLocal: any = {
+            ...cl,
+            ...prev,
+            LOTE_ID: canonical,
+            SACOS: (Number(prev.SACOS) || 0) > 0 ? Number(prev.SACOS) : (Number(cl.SACOS) || 0),
+            PESO_KG: (Number(prev.PESO_KG) || 0) > 0 ? Number(prev.PESO_KG) : (Number(cl.PESO_KG) || 0),
+            HUM: (Number(prev.HUM || prev.HUMEDAD) || 0) > 0 ? Number(prev.HUM || prev.HUMEDAD) : (Number(cl.HUM || cl.HUMEDAD) || 0),
+            ESTADO_LOTE: prev.ESTADO_LOTE
+          };
+          if (!(prev as any).BATCH_ID) delete cleanedLocal.BATCH_ID;
+          if (!(prev as any).batchId) delete cleanedLocal.batchId;
+          if (!(prev as any).cerroCompletamente) delete cleanedLocal.cerroCompletamente;
+          if (!(prev as any).cerroPorJefatura) delete cleanedLocal.cerroPorJefatura;
+          existingMap.set(canonical, cleanedLocal);
+          return;
+        }
+
         const bestEstado =
           prev && rankEstado(prev.ESTADO_LOTE) > rankEstado(cl.ESTADO_LOTE)
             ? prev.ESTADO_LOTE
@@ -6267,13 +7231,25 @@ class LocalDBService {
       (db.batchesVaporizado || []).forEach((item: any) => {
         const k = (item?.BATCH_ID || item?.CORRELATIVO || "").toString().trim().toUpperCase();
         const kNorm = k.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
-        if (k && !bTombstones.has(k) && (!kNorm || !bTombstones.has(kNorm))) map.set(k, item);
+        if (k && !bTombstones.has(k) && (!kNorm || !bTombstones.has(kNorm))) map.set(kNorm || k, item);
       });
       cloudData.batchesVaporizado.forEach((item: any) => {
         const k = (item?.BATCH_ID || item?.CORRELATIVO || "").toString().trim().toUpperCase();
         const kNorm = k.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
         if (k && !bTombstones.has(k) && (!kNorm || !bTombstones.has(kNorm))) {
-          map.set(k, { ...map.get(k), ...item });
+          const mapKey = kNorm || k;
+          const localItem = map.get(mapKey);
+          if (!localItem) {
+            map.set(mapKey, item);
+          } else {
+            const localTime = localItem.updatedAt ? new Date(localItem.updatedAt).getTime() : 0;
+            const cloudTime = item.updatedAt ? new Date(item.updatedAt).getTime() : 0;
+            if (localTime > cloudTime) {
+              map.set(mapKey, { ...item, ...localItem });
+            } else {
+              map.set(mapKey, { ...localItem, ...item });
+            }
+          }
         }
       });
       db.batchesVaporizado = Array.from(map.values());
@@ -6287,7 +7263,7 @@ class LocalDBService {
         const bId = (item?.BATCH_ID || item?.correlativo || "").toString().trim().toUpperCase();
         const bNorm = bId.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
         if (bId && !bTombstones.has(bId) && (!bNorm || !bTombstones.has(bNorm))) {
-          const k = `${item?.BATCH_ID || ""}_${formatLoteCode(item?.LOTE_ID) || item?.LOTE_ID || ""}`;
+          const k = `${bNorm || bId}_${formatLoteCode(item?.LOTE_ID) || item?.LOTE_ID || ""}`;
           if (k !== "_") map.set(k, item);
         }
       });
@@ -6295,8 +7271,21 @@ class LocalDBService {
         const bId = (item?.BATCH_ID || item?.correlativo || "").toString().trim().toUpperCase();
         const bNorm = bId.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
         if (bId && !bTombstones.has(bId) && (!bNorm || !bTombstones.has(bNorm))) {
-          const k = `${item?.BATCH_ID || ""}_${formatLoteCode(item?.LOTE_ID) || item?.LOTE_ID || ""}`;
-          if (k !== "_") map.set(k, { ...map.get(k), ...item });
+          const k = `${bNorm || bId}_${formatLoteCode(item?.LOTE_ID) || item?.LOTE_ID || ""}`;
+          if (k !== "_") {
+            const localItem = map.get(k);
+            if (!localItem) {
+              map.set(k, item);
+            } else {
+              const localTime = localItem.updatedAt ? new Date(localItem.updatedAt).getTime() : 0;
+              const cloudTime = item.updatedAt ? new Date(item.updatedAt).getTime() : 0;
+              if (localTime > cloudTime) {
+                map.set(k, { ...item, ...localItem });
+              } else {
+                map.set(k, { ...localItem, ...item });
+              }
+            }
+          }
         }
       });
       db.batchLotes = Array.from(map.values());
@@ -6335,25 +7324,24 @@ class LocalDBService {
       const progMap = new Map<string, any>();
       (db.programacionesOficiales || []).forEach((p: any) => {
         if (!isProgramacionTombstoned(p)) {
-          const key = p?.PROGRAMACION_ID || p?.id || p?.fecha || p?.FECHA || p?.batch || p?.CORRELATIVO;
-          if (key) progMap.set(String(key).trim().toUpperCase(), p);
+          const k = normalizeBatchKey(p?.batch || p?.id || p?.PROGRAMACION_ID || p?.CORRELATIVO);
+          if (k) progMap.set(k, p);
         }
       });
       cloudData.programacionesOficiales.forEach((cp: any) => {
         if (isProgramacionTombstoned(cp)) return;
-        const key = cp?.PROGRAMACION_ID || cp?.id || cp?.fecha || cp?.FECHA || cp?.batch || cp?.CORRELATIVO;
-        if (key) {
-          const kUpper = String(key).trim().toUpperCase();
-          const localItem = progMap.get(kUpper);
+        const k = normalizeBatchKey(cp?.batch || cp?.id || cp?.PROGRAMACION_ID || cp?.CORRELATIVO);
+        if (k) {
+          const localItem = progMap.get(k);
           if (!localItem) {
-            progMap.set(kUpper, cp);
+            progMap.set(k, cp);
           } else {
             const localTime = localItem.updatedAt ? new Date(localItem.updatedAt).getTime() : 0;
             const cloudTime = cp.updatedAt ? new Date(cp.updatedAt).getTime() : 0;
             if (localTime > cloudTime) {
-              progMap.set(kUpper, { ...cp, ...localItem });
+              progMap.set(k, { ...cp, ...localItem });
             } else {
-              progMap.set(kUpper, { ...localItem, ...cp });
+              progMap.set(k, { ...localItem, ...cp });
             }
           }
         }
@@ -6364,6 +7352,7 @@ class LocalDBService {
       if (typeof window !== "undefined" && window.localStorage) {
         try {
           const serialized = JSON.stringify(finalProgs);
+          window.localStorage.setItem("molino_programaciones_batch_oficiales_v5_prod", serialized);
           window.localStorage.setItem("programaciones_batch_oficial_v1", serialized);
           window.localStorage.setItem("molino_programaciones_batch_oficiales_v3", serialized);
           window.localStorage.setItem("molino_programaciones_batch_oficiales_v4", serialized);
@@ -6536,7 +7525,8 @@ if (typeof window !== "undefined" && typeof window.fetch === "function") {
         } else if (pathname.match(/^\/api\/batches\/([^/]+)$/)) {
           const m = pathname.match(/^\/api\/batches\/([^/]+)$/);
           const batchId = decodeURIComponent(m![1]);
-          if (method === "DELETE") result = { success: localDB.deleteBatch(batchId, userParam) };
+          const forceParam = urlObj.searchParams.get("force") === "true";
+          if (method === "DELETE") result = { success: localDB.deleteBatch(batchId, userParam, forceParam) };
           else if (method === "PUT") result = localDB.saveBatch({ ...reqBody, BATCH_ID: batchId }, userParam);
         } else if (pathname === "/api/batch-lotes") {
           if (method === "GET") result = localDB.getBatchLotes();

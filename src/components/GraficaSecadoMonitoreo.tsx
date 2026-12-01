@@ -55,48 +55,48 @@ export const GraficaSecadoMonitoreo: React.FC<GraficaSecadoMonitoreoProps> = ({
     .join(" ");
 
   return (
-    <div className="bg-slate-900 border border-slate-750 rounded-2xl p-5 space-y-6 shadow-xl text-white">
+    <div className="bg-white border border-slate-200 rounded-2xl p-5 space-y-6 shadow-xl text-slate-900">
       {/* Header Metrics */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <TrendingDown className="w-5 h-5 text-emerald-400" />
-            <h3 className="text-base font-bold text-white">Curva de Secado Dinámica & Monitoreo Térmico</h3>
+            <TrendingDown className="w-5 h-5 text-emerald-700" />
+            <h3 className="text-base font-bold text-slate-900">Curva de Secado Dinámica & Monitoreo Térmico</h3>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600">
             Batch {batchCorrelativo} ({variedad}) — Evolución de humedad por perfiles horarios y régimen térmico
           </p>
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl text-center">
-            <span className="text-[10px] text-slate-400 block uppercase font-bold">Humedad Inicial</span>
-            <span className="text-base font-black text-amber-400">{initialMoisture}%</span>
+          <div className="bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-xl text-center">
+            <span className="text-[10px] text-slate-600 block uppercase font-bold">Humedad Inicial</span>
+            <span className="text-base font-black text-amber-700">{initialMoisture}%</span>
           </div>
 
-          <div className="bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl text-center">
-            <span className="text-[10px] text-slate-400 block uppercase font-bold">Humedad Final</span>
-            <span className="text-base font-black text-emerald-400">{currentMoisture}%</span>
+          <div className="bg-slate-100 border border-slate-300 px-3 py-1.5 rounded-xl text-center">
+            <span className="text-[10px] text-slate-600 block uppercase font-bold">Humedad Final</span>
+            <span className="text-base font-black text-emerald-700">{currentMoisture}%</span>
           </div>
 
-          <div className="bg-slate-800/90 border border-emerald-500/40 px-3 py-1.5 rounded-xl text-center">
-            <span className="text-[10px] text-emerald-300 block uppercase font-bold">Δ Descenso</span>
-            <span className="text-base font-black text-cyan-300">-{moistureDrop}%</span>
+          <div className="bg-slate-100 border border-emerald-300 px-3 py-1.5 rounded-xl text-center">
+            <span className="text-[10px] text-emerald-700 block uppercase font-bold">Δ Descenso</span>
+            <span className="text-base font-black text-cyan-700">-{moistureDrop}%</span>
           </div>
         </div>
       </div>
 
       {/* SVG Interactive Moisture Curve Chart */}
-      <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 overflow-x-auto">
+      <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
         <div className="min-w-[700px]">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-2 px-2">
-            <span className="font-bold text-amber-300 flex items-center gap-1.5">
+          <div className="flex items-center justify-between text-xs text-slate-600 mb-2 px-2">
+            <span className="font-bold text-amber-700 flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span>
               Curva de Humedad Real (% H vs Perfil / Tiempo)
             </span>
             <div className="flex items-center gap-4 text-[11px]">
-              <span className="text-emerald-400 font-bold">Meta Objetivo: 12.0% - 12.5%</span>
-              <span className="text-slate-400">Total Perfiles Registrados: {dataPoints.length}</span>
+              <span className="text-emerald-700 font-bold">Meta Objetivo: 12.0% - 12.5%</span>
+              <span className="text-slate-600">Total Perfiles Registrados: {dataPoints.length}</span>
             </div>
           </div>
 
@@ -212,45 +212,45 @@ export const GraficaSecadoMonitoreo: React.FC<GraficaSecadoMonitoreoProps> = ({
       {/* Temperature & Burner Profile Summary Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Thermal Balance */}
-        <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 space-y-3">
-          <div className="flex items-center gap-2 text-rose-400 font-bold text-xs uppercase">
+        <div className="bg-slate-100 border border-slate-300 rounded-xl p-4 space-y-3">
+          <div className="flex items-center gap-2 text-rose-600 font-bold text-xs uppercase">
             <Flame className="w-4 h-4" />
             <span>Régimen de Quemadores (A1 / A2) & T° Programada</span>
           </div>
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between items-center bg-slate-900/60 p-2 rounded-lg">
-              <span className="text-slate-400">T° Entrada Inicial (Perfiles 0-4):</span>
-              <span className="font-bold text-rose-300">75°C - 81°C (A1: 65° / A2: 75°-81°)</span>
+            <div className="flex justify-between items-center bg-white p-2 rounded-lg">
+              <span className="text-slate-600">T° Entrada Inicial (Perfiles 0-4):</span>
+              <span className="font-bold text-rose-700">75°C - 81°C (A1: 65° / A2: 75°-81°)</span>
             </div>
-            <div className="flex justify-between items-center bg-slate-900/60 p-2 rounded-lg">
-              <span className="text-slate-400">T° Meseta Media (Perfiles 5-8):</span>
-              <span className="font-bold text-amber-300">79°C - 75°C (A1: 65° / A2: 75°)</span>
+            <div className="flex justify-between items-center bg-white p-2 rounded-lg">
+              <span className="text-slate-600">T° Meseta Media (Perfiles 5-8):</span>
+              <span className="font-bold text-amber-700">79°C - 75°C (A1: 65° / A2: 75°)</span>
             </div>
-            <div className="flex justify-between items-center bg-slate-900/60 p-2 rounded-lg">
-              <span className="text-slate-400">T° Enfriamiento / Acabado (Perfiles 9-12):</span>
-              <span className="font-bold text-emerald-300">73°C - 69°C (A1: 59° / A2: 69°)</span>
+            <div className="flex justify-between items-center bg-white p-2 rounded-lg">
+              <span className="text-slate-600">T° Enfriamiento / Acabado (Perfiles 9-12):</span>
+              <span className="font-bold text-emerald-700">73°C - 69°C (A1: 59° / A2: 69°)</span>
             </div>
           </div>
         </div>
 
         {/* Paddy Grain Equilibrium */}
-        <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-4 space-y-3">
-          <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs uppercase">
+        <div className="bg-slate-100 border border-slate-300 rounded-xl p-4 space-y-3">
+          <div className="flex items-center gap-2 text-cyan-700 font-bold text-xs uppercase">
             <Thermometer className="w-4 h-4" />
             <span>T° del Grano & T° Real en Cámara de Secado</span>
           </div>
           <div className="space-y-2 text-xs">
-            <div className="flex justify-between items-center bg-slate-900/60 p-2 rounded-lg">
-              <span className="text-slate-400">T° Promedio Grano:</span>
-              <span className="font-bold text-cyan-300">31.2°C (Gradiente seguro &lt; 35°C)</span>
+            <div className="flex justify-between items-center bg-white p-2 rounded-lg">
+              <span className="text-slate-600">T° Promedio Grano:</span>
+              <span className="font-bold text-cyan-700">31.2°C (Gradiente seguro &lt; 35°C)</span>
             </div>
-            <div className="flex justify-between items-center bg-slate-900/60 p-2 rounded-lg">
-              <span className="text-slate-400">T° Real en Cámara:</span>
-              <span className="font-bold text-white">28.4°C - 32.0°C</span>
+            <div className="flex justify-between items-center bg-white p-2 rounded-lg">
+              <span className="text-slate-600">T° Real en Cámara:</span>
+              <span className="font-bold text-slate-900">28.4°C - 32.0°C</span>
             </div>
-            <div className="flex justify-between items-center bg-slate-900/60 p-2 rounded-lg">
-              <span className="text-slate-400">Prevención de Tizado / Trizado:</span>
-              <span className="font-bold text-emerald-400 flex items-center gap-1">
+            <div className="flex justify-between items-center bg-white p-2 rounded-lg">
+              <span className="text-slate-600">Prevención de Tizado / Trizado:</span>
+              <span className="font-bold text-emerald-700 flex items-center gap-1">
                 <CheckCircle className="w-3.5 h-3.5" />
                 Control de estrés térmico óptimo
               </span>

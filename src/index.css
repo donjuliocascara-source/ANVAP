@@ -10,9 +10,9 @@
 @layer base {
   html,
   body {
-    background-color: #020617;
-    color: #f8fafc;
-    color-scheme: dark;
+    background-color: #f8fafc;
+    color: #0f172a;
+    color-scheme: light;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -20,7 +20,7 @@
   input,
   select,
   textarea {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   table,

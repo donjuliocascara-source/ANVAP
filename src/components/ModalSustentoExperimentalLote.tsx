@@ -156,27 +156,27 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
       <div 
         id="modal-sustento-experimental"
-        className="relative w-full max-w-2xl bg-slate-900 border border-slate-750 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-6 animate-in fade-in duration-200"
+        className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden flex flex-col my-6 animate-in fade-in duration-200"
       >
         {/* HEADER */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-orange-950/80 via-slate-900 to-slate-900 border-b border-orange-900/40">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-orange-50 via-slate-50 to-slate-50 border-b border-orange-300">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-orange-600/20 text-orange-400 border border-orange-500/30 rounded-xl">
+            <div className="p-2 bg-orange-100 text-orange-600 border border-orange-300 rounded-xl">
               <FlaskConical className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-sm sm:text-base font-black text-white uppercase tracking-wide">
+                <h3 className="text-sm sm:text-base font-black text-slate-900 uppercase tracking-wide">
                   Validación de Sustento Técnico
                 </h3>
-                <span className="font-mono text-xs px-2 py-0.5 rounded font-black bg-orange-500/20 text-orange-300 border border-orange-500/40">
+                <span className="font-mono text-xs px-2 py-0.5 rounded font-black bg-orange-100 text-orange-700 border border-orange-300">
                   {lote.LOTE_ID}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600">
                 Lote Experimental: Verifique, edite o rechace el sustento antes de autorizar su programación en Batch.
               </p>
             </div>
@@ -184,7 +184,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
             title="Cerrar"
           >
             <X className="w-5 h-5" />
@@ -194,24 +194,24 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
         {/* BODY */}
         <div className="p-5 space-y-4 overflow-y-auto max-h-[75vh]">
           {/* LOTE SUMMARY CARD */}
-          <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
             <div>
               <span className="text-slate-500 block text-[10px] uppercase font-bold">Cliente</span>
-              <span className="font-semibold text-white truncate block">{lote.CLIENTE || "Sin cliente"}</span>
+              <span className="font-semibold text-slate-900 truncate block">{lote.CLIENTE || "Sin cliente"}</span>
             </div>
             <div>
               <span className="text-slate-500 block text-[10px] uppercase font-bold">Variedad</span>
-              <span className="font-semibold text-emerald-400 truncate block">{lote.VARIEDAD || "Sin variedad"}</span>
+              <span className="font-semibold text-emerald-700 truncate block">{lote.VARIEDAD || "Sin variedad"}</span>
             </div>
             <div>
               <span className="text-slate-500 block text-[10px] uppercase font-bold">Sacos / Peso</span>
-              <span className="font-semibold text-slate-200">
+              <span className="font-semibold text-slate-800">
                 {Number(lote.SACOS || 0).toLocaleString()} sacos ({(Number(lote.PESO_KG || 0) / 1000).toFixed(1)} TN)
               </span>
             </div>
             <div>
               <span className="text-slate-500 block text-[10px] uppercase font-bold">Humedad</span>
-              <span className="font-mono font-bold text-cyan-400">
+              <span className="font-mono font-bold text-cyan-700">
                 {Number(analisisHumedo?.HUMEDADES ?? lote.HUM ?? lote.HUMEDAD ?? 14.0).toFixed(1)}%
               </span>
             </div>
@@ -220,18 +220,18 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
           {/* ESTADO ACTUAL DEL SUSTENTO */}
           <div className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
             estaAprobado 
-              ? "bg-emerald-950/30 border-emerald-700/50 text-emerald-200" 
+              ? "bg-emerald-50 border-emerald-300 text-emerald-800" 
               : estaRechazado
-              ? "bg-rose-950/30 border-rose-700/50 text-rose-200"
-              : "bg-amber-950/30 border-amber-700/50 text-amber-200"
+              ? "bg-rose-50 border-rose-300 text-rose-800"
+              : "bg-amber-50 border-amber-300 text-amber-900"
           }`}>
             <div className="flex items-center gap-2">
               {estaAprobado ? (
-                <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
               ) : estaRechazado ? (
-                <ShieldAlert className="w-4 h-4 text-rose-400 shrink-0" />
+                <ShieldAlert className="w-4 h-4 text-rose-600 shrink-0" />
               ) : (
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
               )}
               <div>
                 <span className="font-bold">
@@ -242,12 +242,12 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                     : "Estado: SUSTENTO PENDIENTE DE APROBACIÓN (Requiere validación)"}
                 </span>
                 {auth?.fechaAprobacion && estaAprobado && (
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-[10px] text-slate-600">
                     Aprobado por {auth.aprobadoPor || "Jefe de Planta"} el {new Date(auth.fechaAprobacion).toLocaleDateString("es-PE")} {new Date(auth.fechaAprobacion).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" })}
                   </p>
                 )}
                 {auth?.motivoRechazo && estaRechazado && (
-                  <p className="text-[10px] text-rose-300">
+                  <p className="text-[10px] text-rose-700">
                     Motivo: "{auth.motivoRechazo}"
                   </p>
                 )}
@@ -256,10 +256,10 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
             <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
               estaAprobado 
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" 
+                ? "bg-emerald-100 text-emerald-700 border border-emerald-300" 
                 : estaRechazado
-                ? "bg-rose-500/20 text-rose-300 border border-rose-500/40"
-                : "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                ? "bg-rose-100 text-rose-700 border border-rose-300"
+                : "bg-amber-100 text-amber-700 border border-amber-300"
             }`}>
               {estaAprobado ? "APROBADO" : estaRechazado ? "RECHAZADO" : "PENDIENTE"}
             </span>
@@ -267,21 +267,21 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
           {/* DETALLES DE CALIDAD / MOTIVO EXPERIMENTAL */}
           {evalResult && (
-            <div className="p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs space-y-1">
-              <div className="flex items-center justify-between text-slate-300">
-                <span className="font-bold text-amber-400 flex items-center gap-1">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-1">
+              <div className="flex items-center justify-between text-slate-700">
+                <span className="font-bold text-amber-700 flex items-center gap-1">
                   <Info className="w-3.5 h-3.5" />
                   Calidad de Recepción: {evalResult.porcentajeAprobacion}% (Criterio Activo)
                 </span>
-                <span className="font-mono text-[10px] text-slate-400">
+                <span className="font-mono text-[10px] text-slate-600">
                   {evalResult.tieneVetoCritico ? "Presenta Vetos Técnicos" : "Condición Subestándar"}
                 </span>
               </div>
               {evalResult.motivosVeto?.length > 0 && (
                 <div className="space-y-0.5 pt-0.5">
                   {evalResult.motivosVeto.map((m: any, i: number) => (
-                    <p key={i} className="text-[11px] text-slate-400">
-                      • <strong className="text-slate-300">{m.parametro}:</strong> {m.descripcion}
+                    <p key={i} className="text-[11px] text-slate-600">
+                      • <strong className="text-slate-700">{m.parametro}:</strong> {m.descripcion}
                     </p>
                   ))}
                 </div>
@@ -290,14 +290,14 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
           )}
 
           {/* SELECTOR DE ACCIÓN / PESTAÑAS (APROBAR / EDITAR / RECHAZAR) */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800 text-xs">
+          <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-50 rounded-xl border border-slate-200 text-xs">
             <button
               type="button"
               onClick={() => { setModo("aprobar"); setErrorMsg(null); }}
               className={`py-2 px-3 rounded-lg font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 modo === "aprobar"
                   ? "bg-emerald-600 text-white shadow"
-                  : "text-slate-400 hover:text-emerald-300 hover:bg-slate-850"
+                  : "text-slate-600 hover:text-emerald-800 hover:bg-slate-100"
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -310,7 +310,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
               className={`py-2 px-3 rounded-lg font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 modo === "editar"
                   ? "bg-amber-600 text-white shadow"
-                  : "text-slate-400 hover:text-amber-300 hover:bg-slate-850"
+                  : "text-slate-600 hover:text-amber-800 hover:bg-slate-100"
               }`}
             >
               <Edit3 className="w-3.5 h-3.5" />
@@ -323,7 +323,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
               className={`py-2 px-3 rounded-lg font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 modo === "rechazar"
                   ? "bg-rose-600 text-white shadow"
-                  : "text-slate-400 hover:text-rose-300 hover:bg-slate-850"
+                  : "text-slate-600 hover:text-rose-800 hover:bg-slate-100"
               }`}
             >
               <XCircle className="w-3.5 h-3.5" />
@@ -334,25 +334,25 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
           {/* CONTENIDO SEGÚN MODO SELECCIONADO */}
           {modo === "aprobar" && (
             <div className="space-y-3.5 animate-in fade-in duration-150">
-              <div className="p-3 bg-emerald-950/20 border border-emerald-800/40 rounded-xl text-xs space-y-2">
-                <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
+              <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs space-y-2">
+                <div className="flex items-center gap-1.5 text-emerald-700 font-bold">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Aprobación Técnica de Sustento para Programación</span>
                 </div>
-                <p className="text-slate-300 text-[11px] leading-relaxed">
+                <p className="text-slate-700 text-[11px] leading-relaxed">
                   Al aprobar este sustento, se certifica que la justificación técnica es correcta y válida para la formulación de Batch. El lote quedará de inmediato habilitado para <strong>PROGRAMAR LOTE</strong>.
                 </p>
               </div>
 
               {/* Condición de Uso */}
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-300">
+                <label className="text-[11px] font-bold text-slate-700">
                   Condición de Uso / Protocolo Experimental:
                 </label>
                 <select
                   value={condicionUso}
                   onChange={(e) => setCondicionUso(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-emerald-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none"
                 >
                   {CONDICIONES_USO.map((c, i) => (
                     <option key={i} value={c}>{c}</option>
@@ -363,10 +363,10 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
               {/* Sustento a Aprobar */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <label className="text-[11px] font-bold text-slate-300">
+                  <label className="text-[11px] font-bold text-slate-700">
                     Sustento Técnico que será Aprobado:
                   </label>
-                  <span className={`text-[10px] font-mono ${sustentoValido ? "text-emerald-400 font-bold" : "text-amber-400"}`}>
+                  <span className={`text-[10px] font-mono ${sustentoValido ? "text-emerald-700 font-bold" : "text-amber-700"}`}>
                     {sustentoTexto.trim().length} / {minChars} car. mín.
                   </span>
                 </div>
@@ -378,18 +378,18 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                   }}
                   rows={3}
                   placeholder="Escriba o confirme el sustento técnico explicativo..."
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-emerald-500 focus:outline-none"
                 />
 
                 {!sustentoTexto.trim() && (
                   <div className="flex flex-wrap gap-1 pt-1">
-                    <span className="text-[10px] text-slate-400 block w-full">Sugerir plantilla rápida:</span>
+                    <span className="text-[10px] text-slate-600 block w-full">Sugerir plantilla rápida:</span>
                     {PLANTILLAS_SUSTENTO.slice(0, 3).map((p, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => setSustentoTexto(p)}
-                        className="text-[10px] bg-slate-800 hover:bg-slate-750 text-slate-300 px-2 py-1 rounded cursor-pointer transition-colors"
+                        className="text-[10px] bg-slate-100 hover:bg-slate-200/70 text-slate-700 px-2 py-1 rounded cursor-pointer transition-colors"
                       >
                         + {p.slice(0, 45)}...
                       </button>
@@ -399,12 +399,12 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
               </div>
 
               {/* Info de quién aprueba */}
-              <div className="p-2.5 bg-slate-950/80 rounded-xl border border-slate-800 text-[11px] flex items-center justify-between text-slate-400">
+              <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-[11px] flex items-center justify-between text-slate-600">
                 <span className="flex items-center gap-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Aprobado por: <strong className="text-white">{currentUser?.nombre || "Jefe de Planta / Programador"}</strong></span>
+                  <UserCheck className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>Aprobado por: <strong className="text-slate-900">{currentUser?.nombre || "Jefe de Planta / Programador"}</strong></span>
                 </span>
-                <span className="font-mono text-emerald-400 font-bold">
+                <span className="font-mono text-emerald-700 font-bold">
                   {currentUser?.rol || "JEFE_PLANTA"}
                 </span>
               </div>
@@ -413,25 +413,25 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
           {modo === "editar" && (
             <div className="space-y-3.5 animate-in fade-in duration-150">
-              <div className="p-3 bg-amber-950/20 border border-amber-800/40 rounded-xl text-xs space-y-1">
-                <div className="flex items-center gap-1.5 text-amber-400 font-bold">
+              <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs space-y-1">
+                <div className="flex items-center gap-1.5 text-amber-700 font-bold">
                   <Edit3 className="w-4 h-4" />
                   <span>Edición y Corrección de Sustento Técnico</span>
                 </div>
-                <p className="text-slate-300 text-[11px]">
+                <p className="text-slate-700 text-[11px]">
                   Modifique la redacción técnica o condición de uso para corregir inconsistencias antes de programar en Batch.
                 </p>
               </div>
 
               {/* Condición de Uso */}
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-300">
+                <label className="text-[11px] font-bold text-slate-700">
                   Condición de Uso / Protocolo Experimental:
                 </label>
                 <select
                   value={condicionUso}
                   onChange={(e) => setCondicionUso(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
                 >
                   {CONDICIONES_USO.map((c, i) => (
                     <option key={i} value={c}>{c}</option>
@@ -441,7 +441,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
               {/* Plantillas Rápidas con 1 Clic */}
               <div className="space-y-1">
-                <span className="text-[10px] text-slate-400 block font-medium">
+                <span className="text-[10px] text-slate-600 block font-medium">
                   💡 Plantillas industriales de sustento (clic para autocompletar):
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -450,7 +450,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                       key={i}
                       type="button"
                       onClick={() => setSustentoTexto(tpl)}
-                      className="text-[10px] bg-slate-850 hover:bg-amber-950/60 hover:text-amber-200 hover:border-amber-600/70 border border-slate-750 text-slate-300 px-2 py-1 rounded transition-all text-left cursor-pointer"
+                      className="text-[10px] bg-slate-50 hover:bg-amber-100 hover:text-amber-800 hover:border-amber-300 border border-slate-200 text-slate-700 px-2 py-1 rounded transition-all text-left cursor-pointer"
                     >
                       + {tpl}
                     </button>
@@ -461,10 +461,10 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
               {/* Textarea de edición */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <label className="text-[11px] font-bold text-slate-300">
+                  <label className="text-[11px] font-bold text-slate-700">
                     Redacción del Sustento Técnico:
                   </label>
-                  <span className={`text-[10px] font-mono ${sustentoValido ? "text-emerald-400 font-bold" : "text-amber-400"}`}>
+                  <span className={`text-[10px] font-mono ${sustentoValido ? "text-emerald-700 font-bold" : "text-amber-700"}`}>
                     {sustentoTexto.trim().length} / {minChars} car. mín.
                   </span>
                 </div>
@@ -476,7 +476,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                   }}
                   rows={4}
                   placeholder="Redacte el sustento técnico corregido que justifica la excepción industrial..."
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -484,22 +484,22 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
           {modo === "rechazar" && (
             <div className="space-y-3.5 animate-in fade-in duration-150">
-              <div className="p-3 bg-rose-950/40 border border-rose-800/60 rounded-xl text-xs space-y-2 text-rose-200">
-                <div className="flex items-center gap-1.5 text-rose-400 font-bold text-sm">
+              <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-xs space-y-2 text-rose-800">
+                <div className="flex items-center gap-1.5 text-rose-600 font-bold text-sm">
                   <ShieldAlert className="w-4 h-4" />
                   <span>Rechazo de Sustento y Bloqueo de Programación</span>
                 </div>
-                <p className="text-[11px] text-slate-200 leading-relaxed">
+                <p className="text-[11px] text-slate-800 leading-relaxed">
                   Si el sustento es <strong>erróneo, insuficiente o inapropiado</strong> para la calidad de la planta, al rechazarlo el lote perderá su condición experimental y pasará a estado <strong>DESAPROBADO</strong>.
                 </p>
-                <div className="p-2 bg-rose-950/60 rounded-lg border border-rose-700/60 text-[10px] text-rose-300 font-bold">
+                <div className="p-2 bg-rose-50 rounded-lg border border-rose-300 text-[10px] text-rose-700 font-bold">
                   🚫 El lote será excluido de la lista de pendientes y NO PODRÁ ser programado en ningún batch.
                 </div>
               </div>
 
               {/* Plantillas de motivo de rechazo */}
               <div className="space-y-1">
-                <span className="text-[10px] text-slate-400 block font-medium">
+                <span className="text-[10px] text-slate-600 block font-medium">
                   Motivos sugeridos de rechazo rápido:
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -508,7 +508,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                       key={i}
                       type="button"
                       onClick={() => setMotivoRechazo(tpl)}
-                      className="text-[10px] bg-slate-850 hover:bg-rose-950/60 hover:text-rose-200 hover:border-rose-600/70 border border-slate-750 text-slate-300 px-2 py-1 rounded transition-all text-left cursor-pointer"
+                      className="text-[10px] bg-slate-50 hover:bg-rose-100 hover:text-rose-800 hover:border-rose-300 border border-slate-200 text-slate-700 px-2 py-1 rounded transition-all text-left cursor-pointer"
                     >
                       + {tpl}
                     </button>
@@ -518,7 +518,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
               {/* Input motivo de rechazo */}
               <div className="space-y-1.5">
-                <label className="text-[11px] font-bold text-slate-300">
+                <label className="text-[11px] font-bold text-slate-700">
                   Motivo o Justificación del Rechazo:
                 </label>
                 <textarea
@@ -529,7 +529,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                   }}
                   rows={3}
                   placeholder="Explique el motivo por el cual se rechaza el sustento (ej. sustento técnico erróneo, defectos inaceptables)..."
-                  className="w-full bg-slate-950 border border-rose-800/80 rounded-xl p-2.5 text-xs text-white placeholder-slate-500 focus:border-rose-500 focus:outline-none"
+                  className="w-full bg-white border border-rose-300 rounded-xl p-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-rose-500 focus:outline-none"
                 />
               </div>
             </div>
@@ -537,19 +537,19 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
 
           {/* MENSAJE DE ERROR */}
           {errorMsg && (
-            <div className="p-2.5 bg-rose-950/70 border border-rose-700 rounded-xl text-xs text-rose-200 flex items-center gap-2 animate-in fade-in">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+            <div className="p-2.5 bg-rose-50 border border-rose-300 rounded-xl text-xs text-rose-800 flex items-center gap-2 animate-in fade-in">
+              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
         </div>
 
         {/* FOOTER */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-950 border-t border-slate-800">
+        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-50 border-t border-slate-200">
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-bold rounded-xl transition cursor-pointer"
+            className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-bold rounded-xl transition cursor-pointer"
           >
             Cancelar
           </button>
@@ -562,11 +562,11 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                 disabled={!sustentoValido}
                 className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all cursor-pointer shadow-lg active:scale-95 ${
                   sustentoValido
-                    ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/40"
-                    : "bg-emerald-950 text-emerald-400/50 border border-emerald-800/40 cursor-not-allowed"
+                    ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-500/20"
+                    : "bg-emerald-50 text-emerald-700 border border-emerald-300 cursor-not-allowed"
                 }`}
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-200" />
+                <CheckCircle2 className="w-4 h-4 text-emerald-800" />
                 <span>Aprobar Sustento Técnico</span>
               </button>
             )}
@@ -577,9 +577,9 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
                   type="button"
                   onClick={() => handleEjecutarGuardarEdicion(false)}
                   disabled={!sustentoValido}
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-750 text-slate-200 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
                 >
-                  <Save className="w-3.5 h-3.5 text-amber-400" />
+                  <Save className="w-3.5 h-3.5 text-amber-700" />
                   <span>Guardar Cambios</span>
                 </button>
                 <button
@@ -598,7 +598,7 @@ export const ModalSustentoExperimentalLote: React.FC<ModalSustentoExperimentalLo
               <button
                 type="button"
                 onClick={handleEjecutarRechazo}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-black flex items-center gap-1.5 transition cursor-pointer shadow-lg shadow-rose-950/50 active:scale-95"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-xl text-xs font-black flex items-center gap-1.5 transition cursor-pointer shadow-lg shadow-rose-500/20 active:scale-95"
               >
                 <XCircle className="w-4 h-4 text-rose-200" />
                 <span>Rechazar Sustento y Desaprobar Lote</span>

@@ -243,13 +243,13 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Header Banner */}
-      <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <FlaskConical className="w-5 h-5 text-emerald-400" />
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <FlaskConical className="w-5 h-5 text-emerald-700" />
             Módulo de Análisis de Calidad y Rendimientos
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Registro oficial de parámetros físicos, rendimientos de pilado y defectos organolépticos.
           </p>
         </div>
@@ -258,17 +258,17 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
           <button
             type="button"
             onClick={handleFillReference}
-            className="px-3 py-2 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
+            className="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer transition-colors"
             title="Rellenar campos con valores típicos estándar de laboratorio para pruebas o agilidad"
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+            <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
             <span>Valores de Referencia</span>
           </button>
 
           <button
             type="button"
             onClick={handleResetForm}
-            className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             title="Limpiar campos a valores vacíos"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -279,41 +279,41 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
             id="btn-ocr-analisis-humedo"
             type="button"
             onClick={onOpenOCR}
-            className="px-3.5 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-semibold flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+            className="px-3.5 py-2 bg-emerald-100 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-2 self-start sm:self-auto cursor-pointer"
           >
-            <Camera className="w-4 h-4 text-emerald-400" />
+            <Camera className="w-4 h-4 text-emerald-700" />
             Escanear Hoja con IA
           </button>
         </div>
       </div>
 
       {validationError && (
-        <div className="p-3 bg-rose-950/90 border border-rose-500 rounded-xl flex items-center gap-2.5 text-rose-200 text-xs">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+        <div className="p-3 bg-rose-50 border border-rose-500 rounded-xl flex items-center gap-2.5 text-rose-800 text-xs">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{validationError}</span>
         </div>
       )}
 
       {saveSuccess && (
-        <div className="p-3 bg-emerald-950/90 border border-emerald-500 rounded-xl flex items-center gap-2.5 text-emerald-200 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3 bg-emerald-50 border border-emerald-500 rounded-xl flex items-center gap-2.5 text-emerald-800 text-xs">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
           <span>¡Análisis de calidad guardado correctamente en el sistema para el lote <strong>{selectedLoteId}</strong>!</span>
         </div>
       )}
 
       {/* Lot Selector */}
-      <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
+      <div className="bg-slate-100 rounded-xl border border-slate-300 p-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
-              Seleccionar Lote a Analizar <span className="text-amber-400">*</span>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Seleccionar Lote a Analizar <span className="text-amber-700">*</span>
             </label>
             <select
               id="select-analisis-lote"
               aria-label="Seleccionar lote a analizar"
               value={selectedLoteId}
               onChange={(e) => handleSelectLote(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-semibold"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 font-semibold"
             >
               <option value="">-- Seleccionar Lote --</option>
               {lotes.map((l) => (
@@ -325,7 +325,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               Fecha de Análisis (Automática / Hoy)
             </label>
             <input
@@ -333,7 +333,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
               type="date"
               value={formData.FECHA_ANALISIS || new Date().toISOString().split("T")[0]}
               onChange={(e) => handleChange("FECHA_ANALISIS", e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-emerald-500 font-medium"
             />
           </div>
         </div>
@@ -345,7 +345,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
         return (
           <div className={`p-4 rounded-xl border ${liveEval.colorEstado} flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-sm`}>
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl flex flex-col items-center justify-center bg-slate-950 border-2 border-current font-black shrink-0">
+              <div className="w-12 h-12 rounded-xl flex flex-col items-center justify-center bg-slate-50 border-2 border-current font-black shrink-0">
                 <span className="text-base leading-none">{liveEval.porcentajeAprobacion}%</span>
                 <span className="text-[8px] uppercase tracking-tight opacity-75">Aprob.</span>
               </div>
@@ -354,7 +354,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                   <ShieldCheck className="w-4 h-4" />
                   <span>Dictamen Oficial de Aprobación: LOTE {liveEval.estadoAprobacion}</span>
                 </div>
-                <p className="text-[11px] text-slate-300">
+                <p className="text-[11px] text-slate-700">
                   {liveEval.items.filter(i => i.cumple).length} de 24 parámetros cumplidos ({liveEval.puntajeTotal}/100 pts)
                 </p>
               </div>
@@ -363,9 +363,9 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
             <button
               type="button"
               onClick={() => setModalFichaOpen(true)}
-              className="px-3.5 py-2 bg-slate-900 hover:bg-slate-850 text-white font-bold rounded-lg border border-slate-700 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-lg border border-slate-300 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <FileText className="w-4 h-4 text-amber-400" />
+              <FileText className="w-4 h-4 text-amber-700" />
               <span>Ver Ficha Unificada & Matriz</span>
             </button>
           </div>
@@ -374,23 +374,23 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* SECCIÓN 1: RENDIMIENTOS Y DEFECTOS DE CALIDAD (16 PARÁMETROS) */}
-        <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-400 uppercase tracking-wider">
+        <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-300 pb-3 mb-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider">
               <Scale className="w-4 h-4" />
               <span>1. Rendimientos y Defectos de Calidad (16 Parámetros)</span>
             </div>
-            <span className="text-[11px] text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-750">
+            <span className="text-[11px] text-slate-600 bg-white px-2.5 py-1 rounded border border-slate-200">
               NOMBRE Y ABREVIATURA OFICIAL
             </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3.5">
             {/* 1. R. INTEGRAL (R. I) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-emerald-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-emerald-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">R. INTEGRAL</span>
-                <span className="text-[10px] font-mono font-black text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">R. INTEGRAL</span>
+                <span className="text-[10px] font-mono font-black text-emerald-700 bg-emerald-50 border border-emerald-300 px-1.5 py-0.5 rounded">
                   R. I
                 </span>
               </div>
@@ -402,15 +402,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.RI !== undefined ? formData.RI : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("RI", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-emerald-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             {/* 2. R. BLANCO (R. B) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-emerald-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-emerald-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">R. BLANCO</span>
-                <span className="text-[10px] font-mono font-black text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">R. BLANCO</span>
+                <span className="text-[10px] font-mono font-black text-emerald-700 bg-emerald-50 border border-emerald-300 px-1.5 py-0.5 rounded">
                   R. B
                 </span>
               </div>
@@ -422,20 +422,20 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.RB !== undefined ? formData.RB : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("RB", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-emerald-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             {/* 3. %REMOCION (% REM.) - Cálculo Automático */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-cyan-800/40 bg-cyan-950/10">
+            <div className="bg-white p-3 rounded-lg border border-cyan-300 bg-cyan-50">
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-white">%REMOCION</span>
-                  <span title="Cálculo automático bloqueado"><Lock className="w-2.5 h-2.5 text-cyan-400" /></span>
+                  <span className="text-[11px] font-bold text-slate-900">%REMOCION</span>
+                  <span title="Cálculo automático bloqueado"><Lock className="w-2.5 h-2.5 text-cyan-700" /></span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[8px] font-bold text-cyan-400 bg-cyan-950 border border-cyan-800/60 px-1 py-0.2 rounded uppercase">Auto</span>
-                  <span className="text-[10px] font-mono font-black text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-1.5 py-0.5 rounded">
+                  <span className="text-[8px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-300 px-1 py-0.2 rounded uppercase">Auto</span>
+                  <span className="text-[10px] font-mono font-black text-cyan-700 bg-cyan-50 border border-cyan-300 px-1.5 py-0.5 rounded">
                     % REM.
                   </span>
                 </div>
@@ -446,9 +446,9 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 readOnly
                 tabIndex={-1}
                 value={autoRemocion !== undefined ? `${autoRemocion}%` : "— (Ingrese R.I y R.B)"}
-                className="w-full bg-slate-950/90 border border-cyan-800/50 rounded-lg px-2.5 py-1.5 text-xs text-cyan-300 font-mono font-bold cursor-not-allowed select-none shadow-inner"
+                className="w-full bg-white border border-cyan-300 rounded-lg px-2.5 py-1.5 text-xs text-cyan-700 font-mono font-bold cursor-not-allowed select-none shadow-inner"
               />
-              <div className="flex items-center justify-between mt-1 text-[9px] text-cyan-400/80 font-medium">
+              <div className="flex items-center justify-between mt-1 text-[9px] text-cyan-700 font-medium">
                 <span>Fórmula: R.I - R.B</span>
                 {autoRemocion !== undefined && (
                   <span className="font-mono">{formData.RI ?? "?"} - {formData.RB ?? "?"}</span>
@@ -457,10 +457,10 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
             </div>
 
             {/* 4. QUEBRADO INTEGRAL (%Q. INT.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">QUEBRADO INTEGRAL</span>
-                <span className="text-[10px] font-mono font-black text-amber-400 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">QUEBRADO INTEGRAL</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   %Q. INT.
                 </span>
               </div>
@@ -472,15 +472,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.QI !== undefined ? formData.QI : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("QI", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-amber-700 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 5. QUEBRADO BLANCO (% Q. BL.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">QUEBRADO BLANCO</span>
-                <span className="text-[10px] font-mono font-black text-amber-400 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">QUEBRADO BLANCO</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   % Q. BL.
                 </span>
               </div>
@@ -492,20 +492,20 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.QB !== undefined ? formData.QB : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("QB", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-amber-700 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 6. % DE GRANO ENTERO (% ENTERO) - Cálculo Automático */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-emerald-800/40 bg-emerald-950/10">
+            <div className="bg-white p-3 rounded-lg border border-emerald-300 bg-emerald-50">
               <div className="flex items-center justify-between mb-1.5">
                 <div className="flex items-center gap-1">
-                  <span className="text-[11px] font-bold text-white">% DE GRANO ENTERO</span>
-                  <span title="Cálculo automático bloqueado"><Lock className="w-2.5 h-2.5 text-emerald-400" /></span>
+                  <span className="text-[11px] font-bold text-slate-900">% DE GRANO ENTERO</span>
+                  <span title="Cálculo automático bloqueado"><Lock className="w-2.5 h-2.5 text-emerald-700" /></span>
                 </div>
                 <div className="flex items-center gap-1">
-                  <span className="text-[8px] font-bold text-emerald-400 bg-emerald-950 border border-emerald-800/60 px-1 py-0.2 rounded uppercase">Auto</span>
-                  <span className="text-[10px] font-mono font-black text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded">
+                  <span className="text-[8px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-1 py-0.2 rounded uppercase">Auto</span>
+                  <span className="text-[10px] font-mono font-black text-emerald-700 bg-emerald-50 border border-emerald-300 px-1.5 py-0.5 rounded">
                     % ENTERO
                   </span>
                 </div>
@@ -516,9 +516,9 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 readOnly
                 tabIndex={-1}
                 value={autoEntero !== undefined ? `${autoEntero}%` : "— (Ingrese R.B y Quebrado)"}
-                className="w-full bg-slate-950/90 border border-emerald-800/50 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono font-bold cursor-not-allowed select-none shadow-inner"
+                className="w-full bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-xs text-emerald-700 font-mono font-bold cursor-not-allowed select-none shadow-inner"
               />
-              <div className="flex items-center justify-between mt-1 text-[9px] text-emerald-400/80 font-medium">
+              <div className="flex items-center justify-between mt-1 text-[9px] text-emerald-700 font-medium">
                 <span>Fórmula: R.B - % Quebrado</span>
                 {autoEntero !== undefined && (
                   <span className="font-mono">{formData.RB ?? "?"} - {quebradoBlanco ?? "?"}</span>
@@ -527,10 +527,10 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
             </div>
 
             {/* 7. TIZA TOTAL (% T. TOT.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">TIZA TOTAL</span>
-                <span className="text-[10px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">TIZA TOTAL</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   % T. TOT.
                 </span>
               </div>
@@ -542,15 +542,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.TT !== undefined ? formData.TT : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("TT", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 8. TIZA PARCIAL (%T. PARC.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">TIZA PARCIAL</span>
-                <span className="text-[10px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">TIZA PARCIAL</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   %T. PARC.
                 </span>
               </div>
@@ -562,15 +562,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.TP !== undefined ? formData.TP : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("TP", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 9. TIZA PUNTUAL (%T. PUNT.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">TIZA PUNTUAL</span>
-                <span className="text-[10px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">TIZA PUNTUAL</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   %T. PUNT.
                 </span>
               </div>
@@ -582,15 +582,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData["T. PUNT."] !== undefined ? formData["T. PUNT."] : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("T. PUNT.", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 10. MANCHA (% M) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">MANCHA</span>
-                <span className="text-[10px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">MANCHA</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   % M
                 </span>
               </div>
@@ -602,15 +602,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.M !== undefined ? formData.M : (formData.MANCHADO !== undefined ? formData.MANCHADO : "")}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("M", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 11. TRIZADO (% TZ) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-rose-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-rose-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">TRIZADO</span>
-                <span className="text-[10px] font-mono font-black text-rose-400 bg-rose-950/60 border border-rose-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">TRIZADO</span>
+                <span className="text-[10px] font-mono font-black text-rose-600 bg-rose-50 border border-rose-300 px-1.5 py-0.5 rounded">
                   % TZ
                 </span>
               </div>
@@ -622,15 +622,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.TZ !== undefined ? formData.TZ : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("TZ", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-rose-300 font-mono font-bold focus:outline-none focus:border-rose-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-rose-700 font-mono font-bold focus:outline-none focus:border-rose-500"
               />
             </div>
 
             {/* 12. GRANO ROJO (% G. R) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">GRANO ROJO</span>
-                <span className="text-[10px] font-mono font-black text-rose-300 bg-rose-950/60 border border-rose-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">GRANO ROJO</span>
+                <span className="text-[10px] font-mono font-black text-rose-700 bg-rose-50 border border-rose-300 px-1.5 py-0.5 rounded">
                   % G. R
                 </span>
               </div>
@@ -642,15 +642,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.GR !== undefined ? formData.GR : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("GR", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 13. GRANO INMADURO (% G. INM.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-amber-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-amber-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">GRANO INMADURO</span>
-                <span className="text-[10px] font-mono font-black text-amber-300 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">GRANO INMADURO</span>
+                <span className="text-[10px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1.5 py-0.5 rounded">
                   % G. INM.
                 </span>
               </div>
@@ -662,15 +662,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.GI !== undefined ? formData.GI : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("GI", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
               />
             </div>
 
             {/* 14. GRANO VERDE (% G. V) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-emerald-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-emerald-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">GRANO VERDE</span>
-                <span className="text-[10px] font-mono font-black text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">GRANO VERDE</span>
+                <span className="text-[10px] font-mono font-black text-emerald-700 bg-emerald-50 border border-emerald-300 px-1.5 py-0.5 rounded">
                   % G. V
                 </span>
               </div>
@@ -682,15 +682,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData.GV !== undefined ? formData.GV : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("GV", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-emerald-300 font-mono font-bold focus:outline-none focus:border-emerald-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-emerald-700 font-mono font-bold focus:outline-none focus:border-emerald-500"
               />
             </div>
 
             {/* 15. BLANCURA INTEGRAL (BL. INT.) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-cyan-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-cyan-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">BLANCURA INTEGRAL</span>
-                <span className="text-[10px] font-mono font-black text-cyan-300 bg-cyan-950/60 border border-cyan-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">BLANCURA INTEGRAL</span>
+                <span className="text-[10px] font-mono font-black text-cyan-700 bg-cyan-50 border border-cyan-300 px-1.5 py-0.5 rounded">
                   BL. INT.
                 </span>
               </div>
@@ -702,15 +702,15 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData["B.INTEGRAL"] !== undefined ? formData["B.INTEGRAL"] : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("B.INTEGRAL", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono font-bold focus:outline-none focus:border-cyan-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono font-bold focus:outline-none focus:border-cyan-500"
               />
             </div>
 
             {/* 16. BLANCURA DE PULIDO (B. PULIDO) */}
-            <div className="bg-slate-900/80 p-3 rounded-lg border border-slate-750 hover:border-cyan-500/50 transition-colors">
+            <div className="bg-white p-3 rounded-lg border border-slate-200 hover:border-cyan-300 transition-colors">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold text-white">BLANCURA DE PULIDO</span>
-                <span className="text-[10px] font-mono font-black text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-1.5 py-0.5 rounded">
+                <span className="text-[11px] font-bold text-slate-900">BLANCURA DE PULIDO</span>
+                <span className="text-[10px] font-mono font-black text-cyan-700 bg-cyan-50 border border-cyan-300 px-1.5 py-0.5 rounded">
                   B. PULIDO
                 </span>
               </div>
@@ -722,20 +722,20 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
                 value={formData["B. PULIDO"] !== undefined ? formData["B. PULIDO"] : ""}
                 onFocus={(e) => e.target.select()}
                 onChange={(e) => handleChange("B. PULIDO", e.target.value === "" ? undefined : parseFloat(e.target.value))}
-                className="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-cyan-300 font-mono font-bold focus:outline-none focus:border-cyan-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-cyan-700 font-mono font-bold focus:outline-none focus:border-cyan-500"
               />
             </div>
           </div>
         </div>
 
         {/* SECCIÓN 2: PARÁMETROS ORGANOLÉPTICOS (6 PARÁMETROS) */}
-        <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+        <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm">
+          <div className="flex items-center justify-between border-b border-slate-300 pb-3 mb-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
               <Eye className="w-4 h-4" />
               <span>2. Parámetros Organolépticos</span>
             </div>
-            <span className="text-[11px] text-slate-400 bg-slate-900 px-2.5 py-1 rounded border border-slate-750">
+            <span className="text-[11px] text-slate-600 bg-white px-2.5 py-1 rounded border border-slate-200">
               PALOTE, VANO, IMPUREZA, OLOR, FALSO CARBÓN, HONGO
             </span>
           </div>
@@ -809,8 +809,8 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
           </div>
 
           {/* Observaciones de Laboratorio */}
-          <div className="mt-4 pt-3 border-t border-slate-750">
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+          <div className="mt-4 pt-3 border-t border-slate-200">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               Observaciones de Laboratorio / Dictamen
             </label>
             <textarea
@@ -818,7 +818,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
               rows={2}
               value={formData.OBSERVACIONES || ""}
               onChange={(e) => handleChange("OBSERVACIONES", e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder-slate-400"
               placeholder="Detalles sobre uniformidad del grano, dictamen de calidad, recomendaciones..."
             />
           </div>
@@ -827,7 +827,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
         {/* Submit Action Bar */}
         <div className="flex items-center justify-between pt-2">
           {saveSuccess && (
-            <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold animate-fade-in">
+            <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold animate-fade-in">
               <CheckCircle2 className="w-4 h-4" />
               Análisis físico registrado exitosamente. Formulario preparado para nuevo registro.
             </div>
@@ -836,7 +836,7 @@ export const AnalisisHumedoView: React.FC<AnalisisHumedoViewProps> = ({
             <button
               type="button"
               onClick={handleResetForm}
-              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+              className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-300 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               Limpiar Campos

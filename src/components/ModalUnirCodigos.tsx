@@ -348,26 +348,26 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[94vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+      <div className="bg-white border border-slate-200 rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[94vh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3 flex-shrink-0">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/30 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-300 text-amber-700">
               <GitMerge className="w-6 h-6 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base sm:text-lg font-bold text-white">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900">
                   Módulo de Unión de Códigos y Planificación de Sub-Batches
                 </h3>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800/60 rounded-full flex items-center gap-1">
-                  <Layers className="w-3 h-3 text-amber-400" />
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-300 rounded-full flex items-center gap-1">
+                  <Layers className="w-3 h-3 text-amber-700" />
                   APIT Industrial 35 TN
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Une códigos con parámetros similares y mismo cliente en un solo Proceso Maestro dividido en Sub-Batches. Los saldos quedan habilitados y reservados exclusivamente para el grupo seleccionado.
               </p>
             </div>
@@ -375,7 +375,7 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -383,15 +383,15 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
 
         {/* Notifications */}
         {errorMessage && (
-          <div className="p-3 bg-red-950/80 border border-red-500/50 rounded-xl text-red-200 text-xs flex items-center gap-2 animate-in fade-in">
-            <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+          <div className="p-3 bg-red-50 border border-red-300 rounded-xl text-red-800 text-xs flex items-center gap-2 animate-in fade-in">
+            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="p-3 bg-emerald-950/80 border border-emerald-500/50 rounded-xl text-emerald-200 text-xs flex items-center gap-2 animate-in fade-in">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-800 text-xs flex items-center gap-2 animate-in fade-in">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>{successMessage}</span>
           </div>
         )}
@@ -400,15 +400,15 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
         <div className="space-y-4 overflow-y-auto flex-1 pr-1">
 
           {/* 1. Selección de Lotes a Unir */}
-          <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-3">
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-[10px]">
                   1
                 </span>
                 Códigos de Lote Seleccionados para Unión ({selectedLoteIds.length})
               </h4>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-[11px] text-slate-600 font-mono">
                 Solo lotes con saldo disponible
               </span>
             </div>
@@ -426,31 +426,31 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
                     onClick={() => handleToggleLote(l.LOTE_ID)}
                     className={`p-3 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "bg-amber-950/40 border-amber-500 shadow-md shadow-amber-950/20"
-                        : "bg-slate-900 border-slate-750 hover:border-slate-600 opacity-80"
+                        ? "bg-amber-50 border-amber-500 shadow-md shadow-amber-500/20"
+                        : "bg-white border-slate-200 hover:border-slate-300 opacity-80"
                     }`}
                   >
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="font-mono font-bold text-sm text-white flex items-center gap-1.5">
+                      <span className="font-mono font-bold text-sm text-slate-900 flex items-center gap-1.5">
                         <span className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
-                          isSelected ? "bg-amber-500 border-amber-400 text-slate-950" : "border-slate-600 bg-slate-800"
+                          isSelected ? "bg-amber-500 border-amber-400 text-slate-950" : "border-slate-300 bg-slate-100"
                         }`}>
                           {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                         </span>
                         {l.LOTE_ID}
                       </span>
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
                         {l.VARIEDAD || "VALOR"}
                       </span>
                     </div>
 
-                    <div className="text-[11px] text-slate-300 truncate font-medium">
+                    <div className="text-[11px] text-slate-700 truncate font-medium">
                       {l.CLIENTE || "Cliente General"}
                     </div>
 
-                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-800/80 text-[11px] font-mono">
-                      <span className="text-slate-400">Saldo:</span>
-                      <span className="font-bold text-amber-300">
+                    <div className="flex items-center justify-between mt-2 pt-2 border-t border-slate-200 text-[11px] font-mono">
+                      <span className="text-slate-600">Saldo:</span>
+                      <span className="font-bold text-amber-700">
                         {(saldoKg / 1000).toFixed(1)} TN ({saldoSacos} scs)
                       </span>
                     </div>
@@ -461,76 +461,76 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
           </div>
 
           {/* 2. Verificación de Compatibilidad y Criterios Oficiales */}
-          <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-3">
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+              <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-[10px]">
                   2
                 </span>
                 Validación de Requisitos y Criterios de Mezcla
               </h4>
               {evaluacionCompatibilidad.esCompatible ? (
-                <span className="px-2.5 py-1 bg-emerald-950 text-emerald-300 border border-emerald-500/50 rounded-lg text-xs font-bold flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   REQUISITOS CUMPLIDOS (100% COMPATIBLES)
                 </span>
               ) : (
-                <span className="px-2.5 py-1 bg-red-950 text-red-300 border border-red-500/50 rounded-lg text-xs font-bold flex items-center gap-1.5">
-                  <ShieldAlert className="w-4 h-4 text-red-400" />
+                <span className="px-2.5 py-1 bg-red-50 text-red-700 border border-red-300 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                  <ShieldAlert className="w-4 h-4 text-red-600" />
                   INCOMPATIBILIDAD DETECTADA
                 </span>
               )}
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-              <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Mismo Cliente</div>
-                <div className="font-bold text-white mt-1 flex items-center gap-1">
+              <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                <div className="text-[10px] text-slate-600 uppercase font-semibold">Mismo Cliente</div>
+                <div className="font-bold text-slate-900 mt-1 flex items-center gap-1">
                   {evaluacionCompatibilidad.mismoCliente ? (
-                    <span className="text-emerald-400 flex items-center gap-1">
+                    <span className="text-emerald-700 flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> {evaluacionCompatibilidad.clienteComun || "Mismo Cliente"}
                     </span>
                   ) : (
-                    <span className="text-red-400">Clientes Diferentes</span>
+                    <span className="text-red-600">Clientes Diferentes</span>
                   )}
                 </div>
               </div>
 
-              <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Misma Variedad</div>
-                <div className="font-bold text-white mt-1 flex items-center gap-1">
+              <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                <div className="text-[10px] text-slate-600 uppercase font-semibold">Misma Variedad</div>
+                <div className="font-bold text-slate-900 mt-1 flex items-center gap-1">
                   {evaluacionCompatibilidad.mismaVariedad ? (
-                    <span className="text-emerald-400 flex items-center gap-1">
+                    <span className="text-emerald-700 flex items-center gap-1">
                       <Check className="w-3.5 h-3.5" /> {evaluacionCompatibilidad.variedadComun || "Misma Variedad"}
                     </span>
                   ) : (
-                    <span className="text-amber-400">Variedades Distintas</span>
+                    <span className="text-amber-700">Variedades Distintas</span>
                   )}
                 </div>
               </div>
 
-              <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Dispersión Humedad</div>
-                <div className="font-mono font-bold text-white mt-1">
+              <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                <div className="text-[10px] text-slate-600 uppercase font-semibold">Dispersión Humedad</div>
+                <div className="font-mono font-bold text-slate-900 mt-1">
                   {evaluacionUnionOficial.desviacionesPorParametro.find(p => p.parametro === "humedad") ? (
-                    <span className="text-emerald-400">
+                    <span className="text-emerald-700">
                       Δ {(evaluacionUnionOficial.desviacionesPorParametro.find(p => p.parametro === "humedad")?.desviacionMaximaObservada || 0).toFixed(1)} pp (Permitido ≤ {criteriosConfig.toleranciaHumedad} pp)
                     </span>
                   ) : "Parámetro homogéneo"}
                 </div>
               </div>
 
-              <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Dispersión Quebrado / Def.</div>
-                <div className="font-mono font-bold text-emerald-400 mt-1">
+              <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                <div className="text-[10px] text-slate-600 uppercase font-semibold">Dispersión Quebrado / Def.</div>
+                <div className="font-mono font-bold text-emerald-700 mt-1">
                   Dentro de tolerancia (≤ 2.0 pp)
                 </div>
               </div>
             </div>
 
             {/* Regla de Oro: Reserva de Saldos */}
-            <div className="p-3 bg-indigo-950/30 border border-indigo-500/30 rounded-lg text-xs text-indigo-200 flex items-start gap-2">
-              <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+            <div className="p-3 bg-indigo-50 border border-indigo-300 rounded-lg text-xs text-indigo-800 flex items-start gap-2">
+              <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
               <div>
                 <strong>Regla de Reserva Exclusiva de Saldos:</strong> Al confirmar la unión de los códigos seleccionados ({selectedLoteIds.join(", ")}), los saldos remanentes de cada código (como el sobrante de C08434) quedan habilitados y bloqueados para unirse <em>únicamente</em> entre los códigos de este grupo, evitando mezclas no autorizadas con lotes externos.
               </div>
@@ -538,37 +538,37 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
           </div>
 
           {/* 3. Desglose de Sub-Batches y Control de Sobrantes */}
-          <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-black flex items-center justify-center text-[10px]">
                     3
                   </span>
                   Configuración del Proceso Maestro y Sub-Batches ({subBatches.length})
                 </h4>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-[11px] text-slate-600 mt-0.5">
                   Cada sub-batch se cargará al autoclave APIT de 35 TN. Edita los kilogramos asignados o utiliza el balanceo automático.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
-                <div className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-750">
-                  <span className="text-[11px] text-slate-400 font-semibold">Proceso:</span>
+                <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200">
+                  <span className="text-[11px] text-slate-600 font-semibold">Proceso:</span>
                   <input
                     type="text"
                     value={macroProceso}
                     onChange={(e) => setMacroProceso(e.target.value.toUpperCase())}
-                    className="w-16 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-amber-300 font-mono font-bold"
+                    className="w-16 bg-white border border-slate-300 rounded px-1.5 py-0.5 text-xs text-amber-700 font-mono font-bold"
                   />
                 </div>
 
                 <button
                   type="button"
                   onClick={handleAgregarSubBatch}
-                  className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
-                  <Plus className="w-3.5 h-3.5 text-amber-400" />
+                  <Plus className="w-3.5 h-3.5 text-amber-700" />
                   Agregar Sub-Batch
                 </button>
               </div>
@@ -582,26 +582,26 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
                 const esOptimo = sb.pesoTotalKg >= 32000 && sb.pesoTotalKg <= 35000;
 
                 return (
-                  <div key={sb.id} className="bg-slate-900 p-3.5 rounded-xl border border-slate-750 space-y-3 shadow-md">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                  <div key={sb.id} className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3 shadow-md">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
                       <div className="flex items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black font-mono text-xs">
                           {sb.subBatchCorrelativo}
                         </span>
-                        <span className="text-xs font-bold text-white">
+                        <span className="text-xs font-bold text-slate-900">
                           Sub-Batch #{sbIdx + 1} de {subBatches.length}
                         </span>
-                        <span className="text-[11px] text-slate-400 font-mono">
+                        <span className="text-[11px] text-slate-600 font-mono">
                           ({sb.turno} - {sb.equipo})
                         </span>
                       </div>
 
                       <div className="flex items-center gap-3">
                         <div className="flex items-center gap-2 text-xs">
-                          <span className="text-slate-400">Carga:</span>
-                          <strong className="font-mono text-white">{subTn} TN</strong>
+                          <span className="text-slate-600">Carga:</span>
+                          <strong className="font-mono text-slate-900">{subTn} TN</strong>
                           <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded font-mono ${
-                            esOptimo ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-amber-950 text-amber-300 border border-amber-800"
+                            esOptimo ? "bg-emerald-50 text-emerald-700 border border-emerald-300" : "bg-amber-50 text-amber-700 border border-amber-300"
                           }`}>
                             {capUtilizada}% APIT
                           </span>
@@ -611,7 +611,7 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
                           <button
                             type="button"
                             onClick={() => handleEliminarSubBatch(sbIdx)}
-                            className="p-1 text-slate-400 hover:text-red-400 transition-colors"
+                            className="p-1 text-slate-600 hover:text-red-800 transition-colors"
                             title="Eliminar este sub-batch"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -626,45 +626,45 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
                         const l = lotes.find(item => item.LOTE_ID === asig.loteId);
 
                         return (
-                          <div key={asig.loteId} className="bg-slate-950 p-2.5 rounded-lg border border-slate-800 space-y-1.5">
+                          <div key={asig.loteId} className="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-1.5">
                             <div className="flex items-center justify-between">
-                              <span className="font-mono font-bold text-xs text-white">
+                              <span className="font-mono font-bold text-xs text-slate-900">
                                 {asig.loteId}
                               </span>
-                              <span className="text-[10px] text-slate-400 font-mono">
+                              <span className="text-[10px] text-slate-600 font-mono">
                                 Parte {asig.parte}/{asig.totalPartes}
                               </span>
                             </div>
 
                             <div className="flex items-center gap-2">
                               <div className="flex-1">
-                                <label className="text-[10px] text-slate-400 block mb-0.5">Kg a Cargar:</label>
+                                <label className="text-[10px] text-slate-600 block mb-0.5">Kg a Cargar:</label>
                                 <input
                                   type="number"
                                   min="0"
                                   step="500"
                                   value={asig.pesoKg}
                                   onChange={(e) => handleActualizarAsignacionKg(sbIdx, asig.loteId, parseFloat(e.target.value) || 0)}
-                                  className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-amber-300 font-mono font-bold"
+                                  className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-amber-700 font-mono font-bold"
                                 />
                               </div>
                               <div className="w-16">
-                                <label className="text-[10px] text-slate-400 block mb-0.5">Sacos:</label>
-                                <div className="text-xs font-mono font-bold text-white py-1 px-1.5 bg-slate-900 rounded border border-slate-800 text-center">
+                                <label className="text-[10px] text-slate-600 block mb-0.5">Sacos:</label>
+                                <div className="text-xs font-mono font-bold text-slate-900 py-1 px-1.5 bg-white rounded border border-slate-200 text-center">
                                   {asig.sacos}
                                 </div>
                               </div>
                             </div>
 
                             {asig.sobranteLoteTrasSubBatchKg !== undefined && (
-                              <div className="text-[10px] text-slate-400 pt-1 flex items-center justify-between border-t border-slate-850">
-                                <span className="text-slate-400">
+                              <div className="text-[10px] text-slate-600 pt-1 flex items-center justify-between border-t border-slate-200">
+                                <span className="text-slate-600">
                                   {asig.sobranteLoteTrasSubBatchKg > 0 
                                     ? "Sobrante disponible:"
                                     : "Sobrante restante:"}
                                 </span>
                                 <span className={`font-mono font-bold ${
-                                  asig.sobranteLoteTrasSubBatchKg > 0 ? "text-amber-400" : "text-emerald-400"
+                                  asig.sobranteLoteTrasSubBatchKg > 0 ? "text-amber-700" : "text-emerald-700"
                                 }`}>
                                   {(asig.sobranteLoteTrasSubBatchKg / 1000).toFixed(1)} TN
                                   {asig.sobranteLoteTrasSubBatchKg === 0 && " (100% unido)"}
@@ -681,30 +681,30 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
             </div>
 
             {/* Resumen de Liquidación de Lotes */}
-            <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2">
-              <div className="text-xs font-bold text-white flex items-center gap-2">
-                <Scale className="w-4 h-4 text-emerald-400" />
+            <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+              <div className="text-xs font-bold text-slate-900 flex items-center gap-2">
+                <Scale className="w-4 h-4 text-emerald-700" />
                 Resumen de Consumo y Saldos de los Códigos Unidos
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {resumenConsumoLotes.map(r => (
-                  <div key={r.loteId} className="bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-xs font-mono space-y-1">
+                  <div key={r.loteId} className="bg-white p-2.5 rounded-lg border border-slate-200 text-xs font-mono space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white">{r.loteId}</span>
+                      <span className="font-bold text-slate-900">{r.loteId}</span>
                       {r.estaCompleto ? (
-                        <span className="text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800 px-1.5 py-0.2 rounded font-bold">
+                        <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-300 px-1.5 py-0.2 rounded font-bold">
                           100% PROCESADO
                         </span>
                       ) : (
-                        <span className="text-[10px] bg-amber-950 text-amber-300 border border-amber-800 px-1.5 py-0.2 rounded font-bold">
+                        <span className="text-[10px] bg-amber-50 text-amber-700 border border-amber-300 px-1.5 py-0.2 rounded font-bold">
                           {r.porcentajeAsignado}% ASIGNADO
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] text-slate-400">
+                    <div className="text-[11px] text-slate-600">
                       Ingreso: {(r.pesoDisponible / 1000).toFixed(1)} TN | Asignado: {(r.asignadoKg / 1000).toFixed(1)} TN
                     </div>
-                    <div className="text-[11px] font-bold text-amber-300 pt-0.5 border-t border-slate-800">
+                    <div className="text-[11px] font-bold text-amber-700 pt-0.5 border-t border-slate-200">
                       Saldo restante: {(r.restanteKg / 1000).toFixed(1)} TN ({r.restanteSacos} sacos)
                     </div>
                   </div>
@@ -716,12 +716,12 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between border-t border-slate-800 pt-3 flex-shrink-0">
+        <div className="flex items-center justify-between border-t border-slate-200 pt-3 flex-shrink-0">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
+            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer transition-colors"
           >
             Cancelar
           </button>
@@ -732,8 +732,8 @@ export const ModalUnirCodigos: React.FC<ModalUnirCodigosProps> = ({
             disabled={isSubmitting || subBatches.length === 0 || !evaluacionCompatibilidad.esCompatible}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg transition-all ${
               isSubmitting || !evaluacionCompatibilidad.esCompatible
-                ? "bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700"
-                : "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-amber-950/40 cursor-pointer"
+                ? "bg-slate-100 text-slate-500 cursor-not-allowed border border-slate-300"
+                : "bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-amber-500/20 cursor-pointer"
             }`}
           >
             <GitMerge className="w-4 h-4" />

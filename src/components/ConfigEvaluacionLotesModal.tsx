@@ -443,25 +443,25 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
   const simResult = calcularEvaluacionLote(simAh, simLote, simAvgHum, simDesv, localConfig, simHum);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-6xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-3 overflow-y-auto">
+      <div className="bg-white border border-slate-300 rounded-2xl w-full max-w-6xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
         
         {/* MODAL HEADER */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border-b border-slate-750 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-4 sm:p-5 bg-gradient-to-r from-white via-slate-50 to-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-center text-amber-700 shrink-0">
               <Sliders className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
                   Configuración Maestra: Evaluación y Dictamen de Lotes
                 </h2>
-                <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-300 text-[10px] font-bold">
                   24 Parámetros
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Ajuste centralizado de porcentajes de ponderación (%) y umbrales de aprobación oficial para materia prima.
               </p>
             </div>
@@ -471,7 +471,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
             <button
               id="btn-close-config-evaluacion"
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
+              className="p-2 text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
               title="Cerrar"
             >
               <X className="w-5 h-5" />
@@ -480,12 +480,12 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
         </div>
 
         {/* PRESET SELECTOR & WEIGHT HEALTH BANNER */}
-        <div className="px-4 sm:px-6 py-3 bg-slate-850 border-b border-slate-750 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
           
           {/* Preset Buttons */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-slate-400 font-semibold mr-1 flex items-center gap-1">
-              <Layers className="w-3.5 h-3.5 text-amber-400" />
+            <span className="text-slate-600 font-semibold mr-1 flex items-center gap-1">
+              <Layers className="w-3.5 h-3.5 text-amber-700" />
               Plantillas Rápidas:
             </span>
             {presetsList.map((preset) => {
@@ -497,7 +497,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                   className={`px-2.5 py-1 rounded-lg font-medium transition-all cursor-pointer ${
                     isSelected
                       ? "bg-amber-500 text-slate-950 font-bold shadow-sm"
-                      : "bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700"
+                      : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-300"
                   }`}
                 >
                   {preset.nombre}
@@ -510,22 +510,22 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
           <div className="flex items-center gap-2">
             <div className={`px-3 py-1 rounded-lg border flex items-center gap-1.5 font-bold ${
               isBalanced100 
-                ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-300"
-                : "bg-amber-950/60 border-amber-500/50 text-amber-300"
+                ? "bg-emerald-50 border-emerald-300 text-emerald-700"
+                : "bg-amber-50 border-amber-300 text-amber-700"
             }`}>
               <Percent className="w-3.5 h-3.5" />
               <span>Suma de Pesos: {totalPesoActivo.toFixed(1)}% / 100%</span>
               {isBalanced100 ? (
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 ml-1" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 ml-1" />
               ) : (
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 ml-1" />
+                <AlertTriangle className="w-3.5 h-3.5 text-amber-700 ml-1" />
               )}
             </div>
 
             {!isBalanced100 && (
               <button
                 onClick={handleAutoBalanceWeights}
-                className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 rounded-lg font-semibold flex items-center gap-1 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-amber-100 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded-lg font-semibold flex items-center gap-1 cursor-pointer transition-all"
                 title="Ajusta proporcionalmente los pesos para sumar exactamente 100%"
               >
                 <RefreshCw className="w-3 h-3" />
@@ -535,28 +535,28 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
             <button
               onClick={() => setLocalConfig(JSON.parse(JSON.stringify(CONFIG_EVALUACION_LOTES_DEFAULT)))}
-              className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg flex items-center gap-1 cursor-pointer"
               title="Restaurar parámetros oficiales estándar"
             >
-              <RotateCcw className="w-3 h-3 text-slate-400" />
+              <RotateCcw className="w-3 h-3 text-slate-600" />
               <span>Restablecer</span>
             </button>
           </div>
         </div>
 
         {/* NAVIGATION TABS */}
-        <div className="px-4 sm:px-6 pt-3 bg-slate-900 border-b border-slate-750 flex flex-wrap items-center gap-2">
+        <div className="px-4 sm:px-6 pt-3 bg-white border-b border-slate-200 flex flex-wrap items-center gap-2">
           <button
             onClick={() => setActiveTab("criterios")}
             className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "criterios"
-                ? "bg-slate-800 text-amber-400 border-t border-x border-slate-700"
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-850"
+                ? "bg-slate-100 text-amber-700 border-t border-x border-slate-300"
+                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>1. Parámetros y Porcentajes (%)</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-slate-900 text-[10px] text-slate-400">
+            <span className="px-1.5 py-0.2 rounded-full bg-white text-[10px] text-slate-600">
               {localConfig.criterios.length}
             </span>
           </button>
@@ -565,8 +565,8 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
             onClick={() => setActiveTab("umbrales")}
             className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "umbrales"
-                ? "bg-slate-800 text-amber-400 border-t border-x border-slate-700"
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-850"
+                ? "bg-slate-100 text-amber-700 border-t border-x border-slate-300"
+                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
             }`}
           >
             <Award className="w-3.5 h-3.5" />
@@ -577,13 +577,13 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
             onClick={() => setActiveTab("vetos")}
             className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "vetos"
-                ? "bg-rose-950/60 text-rose-300 border-t border-x border-rose-700/80"
-                : "text-slate-400 hover:text-rose-300 hover:bg-slate-850"
+                ? "bg-rose-50 text-rose-700 border-t border-x border-rose-300"
+                : "text-slate-600 hover:text-rose-800 hover:bg-slate-100"
             }`}
           >
-            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+            <ShieldAlert className="w-3.5 h-3.5 text-rose-600" />
             <span>3. Vetos Críticos / Rechazo</span>
-            <span className="px-1.5 py-0.2 rounded-full bg-rose-900/60 text-[10px] text-rose-300 border border-rose-700">
+            <span className="px-1.5 py-0.2 rounded-full bg-rose-100 text-[10px] text-rose-700 border border-rose-300">
               6
             </span>
           </button>
@@ -593,16 +593,16 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
             onClick={() => setActiveTab("alertas")}
             className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "alertas"
-                ? "bg-slate-800 text-amber-400 border-t border-x border-slate-700 shadow-sm"
-                : "text-slate-400 hover:text-amber-300 hover:bg-slate-850"
+                ? "bg-slate-100 text-amber-700 border-t border-x border-slate-300 shadow-sm"
+                : "text-slate-600 hover:text-amber-800 hover:bg-slate-100"
             }`}
           >
-            <BellRing className="w-3.5 h-3.5 text-amber-400" />
+            <BellRing className="w-3.5 h-3.5 text-amber-700" />
             <span>4. Alertas Visuales Dashboard</span>
             <span className={`px-1.5 py-0.2 rounded-full text-[10px] border ${
               alertasDetectadasEnPlanta.length > 0 
-                ? "bg-rose-950/80 text-rose-300 border-rose-700 animate-pulse font-bold" 
-                : "bg-slate-900 text-slate-400 border-slate-700"
+                ? "bg-rose-50 text-rose-700 border-rose-300 animate-pulse font-bold" 
+                : "bg-white text-slate-600 border-slate-300"
             }`}>
               {alertasConfig.reglas.filter(r => r.activo).length} activas
             </span>
@@ -612,8 +612,8 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
             onClick={() => setActiveTab("simulador")}
             className={`px-4 py-2 text-xs font-bold rounded-t-lg transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === "simulador"
-                ? "bg-slate-800 text-amber-400 border-t border-x border-slate-700"
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-850"
+                ? "bg-slate-100 text-amber-700 border-t border-x border-slate-300"
+                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
             }`}
           >
             <FlaskConical className="w-3.5 h-3.5" />
@@ -622,13 +622,13 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
         </div>
 
         {/* MODAL BODY */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-900/60 space-y-4">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-white space-y-4">
           
           {/* TAB 1: PARÁMETROS Y PORCENTAJES */}
           {activeTab === "criterios" && (
             <div className="space-y-4">
               {/* Category Filter & Search */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-850 p-3 rounded-xl border border-slate-750">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
                 <div className="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
                   {[
                     { id: "TODOS", label: "Todos (24)" },
@@ -643,7 +643,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         selectedCategory === cat.id
                           ? "bg-amber-500 text-slate-950 font-bold"
-                          : "bg-slate-800 hover:bg-slate-750 text-slate-300"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-slate-700"
                       }`}
                     >
                       {cat.label}
@@ -652,13 +652,13 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 </div>
 
                 <div className="relative w-full sm:w-64">
-                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+                  <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-600" />
                   <input
                     type="text"
                     placeholder="Buscar parámetro..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -671,34 +671,34 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       key={c.id}
                       className={`rounded-xl border p-3.5 transition-all flex flex-col justify-between ${
                         c.activo
-                          ? "bg-slate-800/90 border-slate-700 hover:border-slate-600 shadow-sm"
-                          : "bg-slate-900/50 border-slate-800/60 opacity-60"
+                          ? "bg-slate-100 border-slate-300 hover:border-slate-300 shadow-sm"
+                          : "bg-white border-slate-200 opacity-60"
                       }`}
                     >
                       <div>
                         {/* Header of Item Card */}
-                        <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-750">
+                        <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200">
                           <div className="flex items-center gap-2">
                             <input
                               type="checkbox"
                               id={`chk-${c.id}`}
                               checked={c.activo}
                               onChange={(e) => handleUpdateCriterio(c.id, { activo: e.target.checked })}
-                              className="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 bg-slate-900 border-slate-600 cursor-pointer"
+                              className="w-4 h-4 rounded text-amber-500 focus:ring-amber-400 bg-white border-slate-300 cursor-pointer"
                             />
                             <div>
                               <div className="flex items-center gap-2">
                                 <label 
                                   htmlFor={`chk-${c.id}`}
-                                  className="text-xs font-bold text-white cursor-pointer hover:text-amber-400 transition-colors"
+                                  className="text-xs font-bold text-slate-900 cursor-pointer hover:text-amber-800 transition-colors"
                                 >
                                   {c.nombre}
                                 </label>
-                                <span className="text-[10px] font-mono text-slate-400 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-750">
+                                <span className="text-[10px] font-mono text-slate-600 bg-white px-1.5 py-0.5 rounded border border-slate-200">
                                   {c.abreviatura}
                                 </span>
                               </div>
-                              <span className="text-[10px] text-amber-400/90 font-medium">
+                              <span className="text-[10px] text-amber-700 font-medium">
                                 {c.categoria === "HUMEDAD" ? "Humedad y Desviación" :
                                  c.categoria === "FISICO_RENDIMIENTO" ? "Rendimiento Físico" :
                                  c.categoria === "DEFECTOS_CALIDAD" ? "Defecto Físico / Yesos" :
@@ -708,8 +708,8 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                           </div>
 
                           {/* Weight Input Box */}
-                          <div className="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-lg border border-slate-700">
-                            <span className="text-[10px] text-slate-400 font-bold">Peso:</span>
+                          <div className="flex items-center gap-1 bg-white px-2 py-1 rounded-lg border border-slate-300">
+                            <span className="text-[10px] text-slate-600 font-bold">Peso:</span>
                             <input
                               type="number"
                               min="0"
@@ -717,9 +717,9 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               step="0.5"
                               value={c.peso}
                               onChange={(e) => handleUpdateCriterio(c.id, { peso: parseFloat(e.target.value) || 0 })}
-                              className="w-12 bg-slate-800 text-amber-300 font-black text-xs text-right rounded px-1 py-0.5 border border-slate-600 focus:outline-none focus:border-amber-400"
+                              className="w-12 bg-white text-amber-700 font-black text-xs text-right rounded px-1 py-0.5 border border-slate-300 focus:outline-none focus:border-amber-400"
                             />
-                            <span className="text-xs font-bold text-amber-400">%</span>
+                            <span className="text-xs font-bold text-amber-700">%</span>
                           </div>
                         </div>
 
@@ -727,11 +727,11 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                           {/* Operator Selection */}
                           <div>
-                            <label className="text-[10px] text-slate-400 block mb-1">Regla de Cumplimiento:</label>
+                            <label className="text-[10px] text-slate-600 block mb-1">Regla de Cumplimiento:</label>
                             <select
                               value={c.tipoOperador}
                               onChange={(e) => handleUpdateCriterio(c.id, { tipoOperador: e.target.value as any })}
-                              className="w-full bg-slate-900 border border-slate-750 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                              className="w-full bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-amber-500"
                             >
                               <option value="MAYOR_A">Mayor estricto (&gt; Min)</option>
                               <option value="MAYOR_IGUAL">Mayor o igual (≥ Min)</option>
@@ -744,14 +744,14 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
                           {/* Numeric / Organoleptic Limit Values */}
                           <div>
-                            <label className="text-[10px] text-slate-400 block mb-1">Valor(es) de Referencia:</label>
+                            <label className="text-[10px] text-slate-600 block mb-1">Valor(es) de Referencia:</label>
                             
                             {c.tipoOperador === "ORGANOLEPTICO_MAX" ? (
                               <div className="flex items-center gap-1.5">
                                 <select
                                   value={c.codigoOrganolepticoMax || "P"}
                                   onChange={(e) => handleUpdateCriterio(c.id, { codigoOrganolepticoMax: e.target.value as any })}
-                                  className="flex-1 bg-slate-900 border border-slate-750 rounded-lg px-2 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                                  className="flex-1 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-800 focus:outline-none focus:border-amber-500"
                                 >
                                   <option value="N">Estricto Ninguno / No Presenta (N / NP)</option>
                                   <option value="P">Hasta Poco (N/NP o P)</option>
@@ -768,7 +768,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                   placeholder="Mín"
                                   value={c.valorMin ?? ""}
                                   onChange={(e) => handleUpdateCriterio(c.id, { valorMin: parseFloat(e.target.value) })}
-                                  className="w-1/2 bg-slate-900 border border-slate-750 rounded px-1.5 py-1 text-xs text-white text-center"
+                                  className="w-1/2 bg-white border border-slate-200 rounded px-1.5 py-1 text-xs text-slate-900 text-center"
                                 />
                                 <span className="text-slate-500">-</span>
                                 <input
@@ -777,9 +777,9 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                   placeholder="Máx"
                                   value={c.valorMax ?? ""}
                                   onChange={(e) => handleUpdateCriterio(c.id, { valorMax: parseFloat(e.target.value) })}
-                                  className="w-1/2 bg-slate-900 border border-slate-750 rounded px-1.5 py-1 text-xs text-white text-center"
+                                  className="w-1/2 bg-white border border-slate-200 rounded px-1.5 py-1 text-xs text-slate-900 text-center"
                                 />
-                                {c.unidad && <span className="text-[10px] text-slate-400">{c.unidad}</span>}
+                                {c.unidad && <span className="text-[10px] text-slate-600">{c.unidad}</span>}
                               </div>
                             ) : (c.tipoOperador === "MAYOR_A" || c.tipoOperador === "MAYOR_IGUAL") ? (
                               <div className="flex items-center gap-1.5">
@@ -789,9 +789,9 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                   placeholder="Mínimo"
                                   value={c.valorMin ?? ""}
                                   onChange={(e) => handleUpdateCriterio(c.id, { valorMin: parseFloat(e.target.value) })}
-                                  className="w-full bg-slate-900 border border-slate-750 rounded px-2 py-1 text-xs text-white"
+                                  className="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-900"
                                 />
-                                {c.unidad && <span className="text-[10px] text-slate-400">{c.unidad}</span>}
+                                {c.unidad && <span className="text-[10px] text-slate-600">{c.unidad}</span>}
                               </div>
                             ) : (
                               <div className="flex items-center gap-1.5">
@@ -801,18 +801,18 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                   placeholder="Máximo"
                                   value={c.valorMax ?? ""}
                                   onChange={(e) => handleUpdateCriterio(c.id, { valorMax: parseFloat(e.target.value) })}
-                                  className="w-full bg-slate-900 border border-slate-750 rounded px-2 py-1 text-xs text-white"
+                                  className="w-full bg-white border border-slate-200 rounded px-2 py-1 text-xs text-slate-900"
                                 />
-                                {c.unidad && <span className="text-[10px] text-slate-400">{c.unidad}</span>}
+                                {c.unidad && <span className="text-[10px] text-slate-600">{c.unidad}</span>}
                               </div>
                             )}
                           </div>
                         </div>
 
                         {/* Condition String Summary */}
-                        <div className="mt-2.5 flex items-center justify-between text-[11px] bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-750/70">
-                          <span className="text-slate-400">Condición generada:</span>
-                          <span className="font-mono font-bold text-amber-300">
+                        <div className="mt-2.5 flex items-center justify-between text-[11px] bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                          <span className="text-slate-600">Condición generada:</span>
+                          <span className="font-mono font-bold text-amber-700">
                             {c.condicion}
                           </span>
                         </div>
@@ -820,7 +820,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
                       {/* Technical Description */}
                       {c.descripcionTecnica && (
-                        <p className="mt-2 text-[10px] text-slate-400 italic">
+                        <p className="mt-2 text-[10px] text-slate-600 italic">
                           {c.descripcionTecnica}
                         </p>
                       )}
@@ -834,18 +834,18 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
           {/* TAB 2: UMBRALES DE APROBACIÓN */}
           {activeTab === "umbrales" && (
             <div className="space-y-6 max-w-3xl mx-auto py-2">
-              <div className="bg-slate-850 p-5 rounded-2xl border border-slate-750 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-750 pb-3">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
                   <div className="flex items-center gap-2">
-                    <Award className="w-5 h-5 text-amber-400" />
+                    <Award className="w-5 h-5 text-amber-700" />
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-white">Escala de Clasificación y Dictamen Oficial</h3>
-                        <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-black">
+                        <h3 className="text-sm font-bold text-slate-900">Escala de Clasificación y Dictamen Oficial</h3>
+                        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-300 text-[10px] font-black">
                           {localConfig.nombre}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-600">
                         Edite los umbrales de aprobación (%) para <strong>{localConfig.nombre}</strong>. Los cambios se guardarán de forma persistente.
                       </p>
                     </div>
@@ -853,10 +853,10 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                   <button
                     type="button"
                     onClick={handleRestablecerUmbralesPlantilla}
-                    className="px-2.5 py-1 text-[11px] font-bold text-slate-300 bg-slate-800 hover:bg-slate-750 border border-slate-700 rounded-lg flex items-center gap-1.5 self-start sm:self-auto cursor-pointer transition-colors active:scale-95"
+                    className="px-2.5 py-1 text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200/70 border border-slate-300 rounded-lg flex items-center gap-1.5 self-start sm:self-auto cursor-pointer transition-colors active:scale-95"
                     title="Restaurar los umbrales a los valores oficiales de fábrica de esta plantilla"
                   >
-                    <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                    <RotateCcw className="w-3.5 h-3.5 text-amber-700" />
                     <span>Restaurar Fábrica</span>
                   </button>
                 </div>
@@ -864,21 +864,21 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 {/* 4 Status Threshold Sliders / Inputs */}
                 <div className="space-y-4">
                   {/* 1. APROBADO */}
-                  <div className="p-4 rounded-xl bg-slate-900 border border-emerald-500/40 space-y-2.5">
+                  <div className="p-4 rounded-xl bg-white border border-emerald-300 space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="w-3 h-3 rounded-full bg-emerald-500 shadow-sm shadow-emerald-500/50"></span>
                         <div>
-                          <div className="text-xs font-black text-emerald-300">LOTE APROBADO</div>
-                          <div className="text-[11px] text-slate-400">Pasa directamente a programación APIT y vaporizado prioritario (&gt; {localConfig.umbrales.umbralAprobado}%).</div>
+                          <div className="text-xs font-black text-emerald-700">LOTE APROBADO</div>
+                          <div className="text-[11px] text-slate-600">Pasa directamente a programación APIT y vaporizado prioritario (&gt; {localConfig.umbrales.umbralAprobado}%).</div>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-300 font-medium mr-1">Mayor a (&gt;):</span>
+                        <span className="text-xs text-slate-700 font-medium mr-1">Mayor a (&gt;):</span>
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralAprobado", -1, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="-1%"
                         >
                           -1
@@ -886,12 +886,12 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralAprobado", -0.5, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="-0.5%"
                         >
                           -0.5
                         </button>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-emerald-600/50">
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-emerald-300">
                           <input
                             type="number"
                             min="50"
@@ -899,14 +899,14 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                             step="0.5"
                             value={localConfig.umbrales.umbralAprobado}
                             onChange={(e) => handleUpdateUmbral("umbralAprobado", e.target.value)}
-                            className="w-14 bg-transparent text-emerald-300 font-black text-sm text-right focus:outline-none"
+                            className="w-14 bg-transparent text-emerald-700 font-black text-sm text-right focus:outline-none"
                           />
-                          <span className="text-emerald-400 font-bold text-xs">%</span>
+                          <span className="text-emerald-700 font-bold text-xs">%</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralAprobado", 0.5, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="+0.5%"
                         >
                           +0.5
@@ -914,7 +914,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralAprobado", 1, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="+1%"
                         >
                           +1
@@ -928,26 +928,26 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       step="0.5"
                       value={localConfig.umbrales.umbralAprobado}
                       onChange={(e) => handleUpdateUmbral("umbralAprobado", e.target.value)}
-                      className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                      className="w-full h-1.5 bg-white rounded-lg appearance-none cursor-pointer accent-emerald-500"
                     />
                   </div>
 
                   {/* 2. OBSERVADOS */}
-                  <div className="p-4 rounded-xl bg-slate-900 border border-amber-500/40 space-y-2.5">
+                  <div className="p-4 rounded-xl bg-white border border-amber-300 space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="w-3 h-3 rounded-full bg-amber-500 shadow-sm shadow-amber-500/50"></span>
                         <div>
-                          <div className="text-xs font-black text-amber-300">LOTES OBSERVADOS</div>
-                          <div className="text-[11px] text-slate-400">Requiere revisión técnica o ajuste ({localConfig.umbrales.umbralObservacion}% a {localConfig.umbrales.umbralAprobado}%).</div>
+                          <div className="text-xs font-black text-amber-700">LOTES OBSERVADOS</div>
+                          <div className="text-[11px] text-slate-600">Requiere revisión técnica o ajuste ({localConfig.umbrales.umbralObservacion}% a {localConfig.umbrales.umbralAprobado}%).</div>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-300 font-medium mr-1">Desde (≥):</span>
+                        <span className="text-xs text-slate-700 font-medium mr-1">Desde (≥):</span>
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralObservacion", -1, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="-1%"
                         >
                           -1
@@ -955,12 +955,12 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralObservacion", -0.5, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="-0.5%"
                         >
                           -0.5
                         </button>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-amber-600/50">
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-amber-300">
                           <input
                             type="number"
                             min="40"
@@ -968,14 +968,14 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                             step="0.5"
                             value={localConfig.umbrales.umbralObservacion}
                             onChange={(e) => handleUpdateUmbral("umbralObservacion", e.target.value)}
-                            className="w-14 bg-transparent text-amber-300 font-black text-sm text-right focus:outline-none"
+                            className="w-14 bg-transparent text-amber-700 font-black text-sm text-right focus:outline-none"
                           />
-                          <span className="text-amber-400 font-bold text-xs">%</span>
+                          <span className="text-amber-700 font-bold text-xs">%</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralObservacion", 0.5, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="+0.5%"
                         >
                           +0.5
@@ -983,7 +983,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralObservacion", 1, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="+1%"
                         >
                           +1
@@ -997,26 +997,26 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       step="0.5"
                       value={localConfig.umbrales.umbralObservacion}
                       onChange={(e) => handleUpdateUmbral("umbralObservacion", e.target.value)}
-                      className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500"
+                      className="w-full h-1.5 bg-white rounded-lg appearance-none cursor-pointer accent-amber-500"
                     />
                   </div>
 
                   {/* 3. EXPERIMENTAL */}
-                  <div className="p-4 rounded-xl bg-slate-900 border border-orange-500/40 space-y-2.5">
+                  <div className="p-4 rounded-xl bg-white border border-orange-300 space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span className="w-3 h-3 rounded-full bg-orange-500 shadow-sm shadow-orange-500/50"></span>
                         <div>
-                          <div className="text-xs font-black text-orange-300">LOTE EXPERIMENTAL</div>
-                          <div className="text-[11px] text-slate-400">Procesar con batch piloto o sustento técnico aprobado ({localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}% a {localConfig.umbrales.umbralObservacion}%).</div>
+                          <div className="text-xs font-black text-orange-700">LOTE EXPERIMENTAL</div>
+                          <div className="text-[11px] text-slate-600">Procesar con batch piloto o sustento técnico aprobado ({localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}% a {localConfig.umbrales.umbralObservacion}%).</div>
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs text-slate-300 font-medium mr-1">Desde (≥):</span>
+                        <span className="text-xs text-slate-700 font-medium mr-1">Desde (≥):</span>
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralExperimental", -1, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="-1%"
                         >
                           -1
@@ -1024,12 +1024,12 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralExperimental", -0.5, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="-0.5%"
                         >
                           -0.5
                         </button>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-orange-600/50">
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-orange-300">
                           <input
                             type="number"
                             min="30"
@@ -1037,14 +1037,14 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                             step="0.5"
                             value={localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}
                             onChange={(e) => handleUpdateUmbral("umbralExperimental", e.target.value)}
-                            className="w-14 bg-transparent text-orange-300 font-black text-sm text-right focus:outline-none"
+                            className="w-14 bg-transparent text-orange-700 font-black text-sm text-right focus:outline-none"
                           />
-                          <span className="text-orange-400 font-bold text-xs">%</span>
+                          <span className="text-orange-600 font-bold text-xs">%</span>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralExperimental", 0.5, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="+0.5%"
                         >
                           +0.5
@@ -1052,7 +1052,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         <button
                           type="button"
                           onClick={() => handleUpdateUmbral("umbralExperimental", 1, true)}
-                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 cursor-pointer"
+                          className="px-1.5 py-1 text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded border border-slate-300 cursor-pointer"
                           title="+1%"
                         >
                           +1
@@ -1066,21 +1066,21 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       step="0.5"
                       value={localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}
                       onChange={(e) => handleUpdateUmbral("umbralExperimental", e.target.value)}
-                      className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-orange-500"
+                      className="w-full h-1.5 bg-white rounded-lg appearance-none cursor-pointer accent-orange-500"
                     />
                   </div>
 
                   {/* 4. DESAPROBADO */}
-                  <div className="p-4 rounded-xl bg-slate-900 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-white border border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span className="w-3 h-3 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
                       <div>
-                        <div className="text-xs font-black text-rose-300">LOTE DESAPROBADO</div>
-                        <div className="text-[11px] text-slate-400">Puntaje inferior a {localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}%. No apto para proceso regular.</div>
+                        <div className="text-xs font-black text-rose-700">LOTE DESAPROBADO</div>
+                        <div className="text-[11px] text-slate-600">Puntaje inferior a {localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}%. No apto para proceso regular.</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 bg-rose-950/60 border border-rose-800 rounded-lg text-rose-300 font-mono text-xs font-bold">
+                      <span className="px-3 py-1 bg-rose-50 border border-rose-300 rounded-lg text-rose-700 font-mono text-xs font-bold">
                         &lt; {localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}%
                       </span>
                     </div>
@@ -1088,8 +1088,8 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 </div>
 
                 {/* Visual Scale Ribbon */}
-                <div className="mt-4 pt-4 border-t border-slate-750">
-                  <div className="text-xs font-semibold text-slate-300 mb-2">Espectro de Decisión Calibrado:</div>
+                <div className="mt-4 pt-4 border-t border-slate-200">
+                  <div className="text-xs font-semibold text-slate-700 mb-2">Espectro de Decisión Calibrado:</div>
                   <div className="h-6 rounded-lg overflow-hidden flex text-[10px] font-bold text-slate-950 text-center leading-6">
                     <div 
                       style={{ width: `${localConfig.umbrales.umbralExperimental ?? localConfig.umbrales.umbralRiesgo}%` }} 
@@ -1128,26 +1128,26 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
           {/* TAB 3: VETOS CRÍTICOS / RECHAZO AUTOMÁTICO */}
           {activeTab === "vetos" && (
             <div className="space-y-6 max-w-3xl mx-auto py-2">
-              <div className="bg-slate-850 p-5 rounded-2xl border border-rose-900/50 space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-750 pb-3 flex-wrap gap-2">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-rose-300 space-y-4">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                    <div className="p-2 rounded-xl bg-rose-100 text-rose-600 border border-rose-300">
                       <ShieldAlert className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                         Reglas de Veto Crítico (Desaprobación Automática Inmediata)
-                        <span className="px-2 py-0.5 rounded text-[10px] font-black bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-black bg-rose-100 text-rose-700 border border-rose-300">
                           MANDATORIO
                         </span>
                       </h3>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-600">
                         Si un lote transgrede cualquiera de estas 5 condiciones críticas de calidad, será <strong>DESAPROBADO/RECHAZADO automáticamente</strong>, sin importar el puntaje ponderado obtenido.
                       </p>
                     </div>
                   </div>
 
-                  <label className="flex items-center gap-2 cursor-pointer bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-750">
+                  <label className="flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-slate-200">
                     <input
                       type="checkbox"
                       checked={reglasVeto.activarVetosCriticos !== false}
@@ -1160,9 +1160,9 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                           }
                         }));
                       }}
-                      className="w-4 h-4 text-rose-500 rounded bg-slate-800 border-slate-700 focus:ring-rose-400"
+                      className="w-4 h-4 text-rose-500 rounded bg-white border-slate-300 focus:ring-rose-400"
                     />
-                    <span className="text-xs font-bold text-slate-200">Vetos Activados</span>
+                    <span className="text-xs font-bold text-slate-800">Vetos Activados</span>
                   </label>
                 </div>
 
@@ -1170,24 +1170,24 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   
                   {/* Regla 1: Grano Verde (Escalamiento >6% Obs, >8% Riesgo, >10% Rechazo) */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-800/40 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-rose-950 text-rose-400 font-black text-xs flex items-center justify-center border border-rose-800">
+                        <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center border border-rose-300">
                           1
                         </span>
                         <div>
-                          <div className="text-xs font-bold text-white">Escala Crítica de Grano Verde (GV)</div>
-                          <div className="text-[10px] text-slate-400">Escalamiento: Observado &gt; 6%, Riesgo &gt; 8%, Rechazo &gt; 10%</div>
+                          <div className="text-xs font-bold text-slate-900">Escala Crítica de Grano Verde (GV)</div>
+                          <div className="text-[10px] text-slate-600">Escalamiento: Observado &gt; 6%, Riesgo &gt; 8%, Rechazo &gt; 10%</div>
                         </div>
                       </div>
                     </div>
                     
-                    <div className="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
+                    <div className="space-y-1.5 pt-2 border-t border-slate-200 text-xs">
                       {/* Observado > 6% */}
                       <div className="flex items-center justify-between">
-                        <span className="text-amber-300/90 font-medium">1. En Observación si GV &gt;</span>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded border border-amber-600/50">
+                        <span className="text-amber-700 font-medium">1. En Observación si GV &gt;</span>
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded border border-amber-300">
                           <input
                             type="number"
                             step="0.5"
@@ -1204,16 +1204,16 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                 }
                               }));
                             }}
-                            className="w-10 bg-transparent text-amber-300 font-black text-xs text-right focus:outline-none"
+                            className="w-10 bg-transparent text-amber-700 font-black text-xs text-right focus:outline-none"
                           />
-                          <span className="text-amber-400 font-bold text-[10px]">%</span>
+                          <span className="text-amber-700 font-bold text-[10px]">%</span>
                         </div>
                       </div>
 
                       {/* Riesgo > 8% */}
                       <div className="flex items-center justify-between">
-                        <span className="text-orange-300/90 font-medium">2. Con Riesgo si GV &gt;</span>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded border border-orange-600/50">
+                        <span className="text-orange-700 font-medium">2. Con Riesgo si GV &gt;</span>
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded border border-orange-300">
                           <input
                             type="number"
                             step="0.5"
@@ -1230,16 +1230,16 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                 }
                               }));
                             }}
-                            className="w-10 bg-transparent text-orange-300 font-black text-xs text-right focus:outline-none"
+                            className="w-10 bg-transparent text-orange-700 font-black text-xs text-right focus:outline-none"
                           />
-                          <span className="text-orange-400 font-bold text-[10px]">%</span>
+                          <span className="text-orange-600 font-bold text-[10px]">%</span>
                         </div>
                       </div>
 
                       {/* Rechazo > 10% */}
                       <div className="flex items-center justify-between">
-                        <span className="text-rose-300/90 font-bold">3. Desaprobar / Rechazo si GV &gt;</span>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-0.5 rounded border border-rose-600/60">
+                        <span className="text-rose-700 font-bold">3. Desaprobar / Rechazo si GV &gt;</span>
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-0.5 rounded border border-rose-300">
                           <input
                             type="number"
                             step="0.5"
@@ -1256,30 +1256,30 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                 }
                               }));
                             }}
-                            className="w-10 bg-transparent text-rose-300 font-black text-xs text-right focus:outline-none"
+                            className="w-10 bg-transparent text-rose-700 font-black text-xs text-right focus:outline-none"
                           />
-                          <span className="text-rose-400 font-bold text-[10px]">%</span>
+                          <span className="text-rose-600 font-bold text-[10px]">%</span>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Regla 2: Grano Inmaduro > 5% */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-800/40 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-rose-950 text-rose-400 font-black text-xs flex items-center justify-center border border-rose-800">
+                        <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center border border-rose-300">
                           2
                         </span>
                         <div>
-                          <div className="text-xs font-bold text-white">Grano Inmaduro (GI) Crítico</div>
-                          <div className="text-[10px] text-slate-400">Rechazo inmediato si supera el límite</div>
+                          <div className="text-xs font-bold text-slate-900">Grano Inmaduro (GI) Crítico</div>
+                          <div className="text-[10px] text-slate-600">Rechazo inmediato si supera el límite</div>
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                      <span className="text-xs text-slate-300">Desaprobar automáticamente si GI &gt;</span>
-                      <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-rose-700/60">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                      <span className="text-xs text-slate-700">Desaprobar automáticamente si GI &gt;</span>
+                      <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-rose-300">
                         <input
                           type="number"
                           step="0.5"
@@ -1296,29 +1296,29 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               }
                             }));
                           }}
-                          className="w-12 bg-transparent text-rose-300 font-black text-sm text-right focus:outline-none"
+                          className="w-12 bg-transparent text-rose-700 font-black text-sm text-right focus:outline-none"
                         />
-                        <span className="text-rose-400 font-bold text-xs">%</span>
+                        <span className="text-rose-600 font-bold text-xs">%</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Regla 3: Rendimiento Integral < 75% */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-800/40 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-rose-950 text-rose-400 font-black text-xs flex items-center justify-center border border-rose-800">
+                        <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center border border-rose-300">
                           3
                         </span>
                         <div>
-                          <div className="text-xs font-bold text-white">Rendimiento Integral (RI) Mínimo</div>
-                          <div className="text-[10px] text-slate-400">Rechazo si está por debajo del estándar</div>
+                          <div className="text-xs font-bold text-slate-900">Rendimiento Integral (RI) Mínimo</div>
+                          <div className="text-[10px] text-slate-600">Rechazo si está por debajo del estándar</div>
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                      <span className="text-xs text-slate-300">Desaprobar automáticamente si RI &lt;</span>
-                      <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-lg border border-rose-700/60">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                      <span className="text-xs text-slate-700">Desaprobar automáticamente si RI &lt;</span>
+                      <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg border border-rose-300">
                         <input
                           type="number"
                           step="0.5"
@@ -1335,28 +1335,28 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               }
                             }));
                           }}
-                          className="w-12 bg-transparent text-rose-300 font-black text-sm text-right focus:outline-none"
+                          className="w-12 bg-transparent text-rose-700 font-black text-sm text-right focus:outline-none"
                         />
-                        <span className="text-rose-400 font-bold text-xs">%</span>
+                        <span className="text-rose-600 font-bold text-xs">%</span>
                       </div>
                     </div>
                   </div>
 
                   {/* Regla 4: Bastante Olor */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-800/40 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-rose-950 text-rose-400 font-black text-xs flex items-center justify-center border border-rose-800">
+                        <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center border border-rose-300">
                           4
                         </span>
                         <div>
-                          <div className="text-xs font-bold text-white">Bastante Olor (Fermentación)</div>
-                          <div className="text-[10px] text-slate-400">Desaprobación inmediata si Olor = B</div>
+                          <div className="text-xs font-bold text-slate-900">Bastante Olor (Fermentación)</div>
+                          <div className="text-[10px] text-slate-600">Desaprobación inmediata si Olor = B</div>
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-800">
-                      <span className="text-xs text-slate-300">Bloquear lote con Bastante Olor</span>
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                      <span className="text-xs text-slate-700">Bloquear lote con Bastante Olor</span>
                       <input
                         type="checkbox"
                         checked={reglasVeto.bloquearBastanteOlor !== false}
@@ -1369,21 +1369,21 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                             }
                           }));
                         }}
-                        className="w-4 h-4 text-rose-500 rounded bg-slate-800 border-slate-700 focus:ring-rose-400"
+                        className="w-4 h-4 text-rose-500 rounded bg-white border-slate-300 focus:ring-rose-400"
                       />
                     </div>
                   </div>
 
                   {/* Regla 5: Bastante Plaga / Hongo */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-800/40 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-rose-950 text-rose-400 font-black text-xs flex items-center justify-center border border-rose-800">
+                        <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center border border-rose-300">
                           5
                         </span>
                         <div>
-                          <div className="text-xs font-bold text-white">Bastante Plaga, Hongo o Falso Carbón</div>
-                          <div className="text-[10px] text-slate-400">Desaprobación inmediata si Plagas, Hongo o Falso Carbón es nivel B (Bastante)</div>
+                          <div className="text-xs font-bold text-slate-900">Bastante Plaga, Hongo o Falso Carbón</div>
+                          <div className="text-[10px] text-slate-600">Desaprobación inmediata si Plagas, Hongo o Falso Carbón es nivel B (Bastante)</div>
                         </div>
                       </div>
                       <input
@@ -1398,21 +1398,21 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                             }
                           }));
                         }}
-                        className="w-4 h-4 text-rose-500 rounded bg-slate-800 border-slate-700 focus:ring-rose-400"
+                        className="w-4 h-4 text-rose-500 rounded bg-white border-slate-300 focus:ring-rose-400"
                       />
                     </div>
                   </div>
 
                   {/* Regla 6: Humedades <= 10% (> 20% del total de muestras) */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-rose-800/40 space-y-2">
+                  <div className="p-3.5 rounded-xl bg-white border border-rose-300 space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-rose-950 text-rose-400 font-black text-xs flex items-center justify-center border border-rose-800">
+                        <span className="w-6 h-6 rounded-lg bg-rose-50 text-rose-600 font-black text-xs flex items-center justify-center border border-rose-300">
                           6
                         </span>
                         <div>
-                          <div className="text-xs font-bold text-white">Humedades Críticas ≤ 10% (&gt;20% de muestras)</div>
-                          <div className="text-[10px] text-slate-400">Rechazo mandatorio si caladas ≤ 10% superan la tolerancia permitida</div>
+                          <div className="text-xs font-bold text-slate-900">Humedades Críticas ≤ 10% (&gt;20% de muestras)</div>
+                          <div className="text-[10px] text-slate-600">Rechazo mandatorio si caladas ≤ 10% superan la tolerancia permitida</div>
                         </div>
                       </div>
                       <input
@@ -1427,14 +1427,14 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                             }
                           }));
                         }}
-                        className="w-4 h-4 text-rose-500 rounded bg-slate-800 border-slate-700 focus:ring-rose-400"
+                        className="w-4 h-4 text-rose-500 rounded bg-white border-slate-300 focus:ring-rose-400"
                       />
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800 text-xs">
+                    <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200 text-xs">
                       <div>
-                        <span className="text-[10px] text-slate-400 block mb-0.5">Umbral Crítico (≤)</span>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded border border-rose-700/60">
+                        <span className="text-[10px] text-slate-600 block mb-0.5">Umbral Crítico (≤)</span>
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded border border-rose-300">
                           <input
                             type="number"
                             step="0.5"
@@ -1451,15 +1451,15 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                 }
                               }));
                             }}
-                            className="w-12 bg-transparent text-rose-300 font-black text-xs text-right focus:outline-none"
+                            className="w-12 bg-transparent text-rose-700 font-black text-xs text-right focus:outline-none"
                           />
-                          <span className="text-rose-400 font-bold text-xs">%</span>
+                          <span className="text-rose-600 font-bold text-xs">%</span>
                         </div>
                       </div>
 
                       <div>
-                        <span className="text-[10px] text-slate-400 block mb-0.5">Máx. Muestras Toleradas (&gt;)</span>
-                        <div className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded border border-rose-700/60">
+                        <span className="text-[10px] text-slate-600 block mb-0.5">Máx. Muestras Toleradas (&gt;)</span>
+                        <div className="flex items-center gap-1 bg-slate-100 px-2 py-1 rounded border border-rose-300">
                           <input
                             type="number"
                             step="1"
@@ -1476,9 +1476,9 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                 }
                               }));
                             }}
-                            className="w-12 bg-transparent text-rose-300 font-black text-xs text-right focus:outline-none"
+                            className="w-12 bg-transparent text-rose-700 font-black text-xs text-right focus:outline-none"
                           />
-                          <span className="text-rose-400 font-bold text-xs">%</span>
+                          <span className="text-rose-600 font-bold text-xs">%</span>
                         </div>
                       </div>
                     </div>
@@ -1487,8 +1487,8 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 </div>
 
                 {/* Information Box */}
-                <div className="p-3 rounded-xl bg-rose-950/30 border border-rose-800/40 text-xs text-rose-200 flex items-start gap-2">
-                  <Info className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-800 flex items-start gap-2">
+                  <Info className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                   <p>
                     <strong>Garantía de Calidad ANVAP:</strong> Estas 6 reglas actúan como interruptores de seguridad industrial. Cuando un lote excede cualquiera de estos límites (humedades ≤10% &gt;20%, bastante olor, escala de grano verde, etc.), el dictamen se fija en <strong>RECHAZADO</strong> y se emite la alerta con la causa exacta del veto sin perder la puntuación calculada.
                   </p>
@@ -1502,26 +1502,26 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
           {activeTab === "alertas" && (
             <div className="space-y-6 max-w-4xl mx-auto py-2">
               {/* Main Configuration Card */}
-              <div className="bg-slate-850 p-5 rounded-2xl border border-amber-600/40 space-y-5">
+              <div className="bg-slate-50 p-5 rounded-2xl border border-amber-300 space-y-5">
                 
                 {/* Header Banner */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-750 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    <div className="p-2.5 rounded-xl bg-amber-100 text-amber-700 border border-amber-300">
                       <BellRing className="w-6 h-6 animate-pulse" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                         Umbrales Críticos de % y Alertas Visuales en Dashboard
                         <span className={`px-2 py-0.5 rounded text-[10px] font-black border ${
                           alertasConfig.activarAlertasDashboard
-                            ? "bg-emerald-950/80 text-emerald-300 border-emerald-700"
-                            : "bg-slate-800 text-slate-400 border-slate-700"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                            : "bg-slate-100 text-slate-600 border-slate-300"
                         }`}>
                           {alertasConfig.activarAlertasDashboard ? "ALERTAS ACTIVAS" : "ALERTAS PAUSADAS"}
                         </span>
                       </h3>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="text-xs text-slate-600 mt-0.5">
                         Defina los límites porcentuales (%) para disparar avisos visuales automáticos y tarjetas destacadas de control en el Dashboard.
                       </p>
                     </div>
@@ -1530,10 +1530,10 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleResetAlertasReglas}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                       title="Restablecer reglas y umbrales estándar de fábrica"
                     >
-                      <RotateCcw className="w-3.5 h-3.5 text-slate-400" />
+                      <RotateCcw className="w-3.5 h-3.5 text-slate-600" />
                       <span>Valores Estándar</span>
                     </button>
                     <button
@@ -1549,10 +1549,10 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 {/* Master Switches Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {/* Master Switch */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-750 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-bold text-white">Activar Alertas en Dashboard</div>
-                      <div className="text-[11px] text-slate-400">Mostrar panel y badges en pantalla</div>
+                      <div className="text-xs font-bold text-slate-900">Activar Alertas en Dashboard</div>
+                      <div className="text-[11px] text-slate-600">Mostrar panel y badges en pantalla</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1561,15 +1561,15 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         onChange={(e) => handleUpdateAlertasConfig({ activarAlertasDashboard: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                      <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
                     </label>
                   </div>
 
                   {/* Active Lots Filter */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-750 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-bold text-white">Solo Lotes Activos en Planta</div>
-                      <div className="text-[11px] text-slate-400">Ignorar lotes cerrados/terminados</div>
+                      <div className="text-xs font-bold text-slate-900">Solo Lotes Activos en Planta</div>
+                      <div className="text-[11px] text-slate-600">Ignorar lotes cerrados/terminados</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1578,15 +1578,15 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         onChange={(e) => handleUpdateAlertasConfig({ soloLotesActivos: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                      <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
                     </label>
                   </div>
 
                   {/* Strict Mode: Only Critical */}
-                  <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-750 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-bold text-white">Filtrar: Solo Nivel Crítico</div>
-                      <div className="text-[11px] text-slate-400">Ocultar avisos de advertencia</div>
+                      <div className="text-xs font-bold text-slate-900">Filtrar: Solo Nivel Crítico</div>
+                      <div className="text-[11px] text-slate-600">Ocultar avisos de advertencia</div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
                       <input
@@ -1595,36 +1595,36 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         onChange={(e) => handleUpdateAlertasConfig({ mostrarSoloCriticos: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
+                      <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-rose-500"></div>
                     </label>
                   </div>
                 </div>
 
                 {/* Real-Time Impact Summary in Current Plant Data */}
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="p-3.5 rounded-xl bg-white border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <Activity className="w-4 h-4 text-amber-400" />
+                    <Activity className="w-4 h-4 text-amber-700" />
                     <div>
-                      <span className="text-xs font-bold text-white">Impacto en Tiempo Real: </span>
-                      <span className="text-xs text-slate-300">
+                      <span className="text-xs font-bold text-slate-900">Impacto en Tiempo Real: </span>
+                      <span className="text-xs text-slate-700">
                         Con los umbrales configurados, se detectan{" "}
-                        <strong className="text-rose-400">{totalCriticosPlanta} alertas críticas</strong> y{" "}
-                        <strong className="text-amber-300">{totalAdvertenciasPlanta} advertencias</strong> en{" "}
-                        <strong className="text-white">{lotesAfectadosSet.size} lotes</strong> registrados.
+                        <strong className="text-rose-600">{totalCriticosPlanta} alertas críticas</strong> y{" "}
+                        <strong className="text-amber-700">{totalAdvertenciasPlanta} advertencias</strong> en{" "}
+                        <strong className="text-slate-900">{lotesAfectadosSet.size} lotes</strong> registrados.
                       </span>
                     </div>
                   </div>
 
                   {lotesAfectadosSet.size > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                      <span className="text-slate-400">Lotes con aviso:</span>
+                      <span className="text-slate-600">Lotes con aviso:</span>
                       {Array.from(lotesAfectadosSet).slice(0, 5).map((loteId) => (
-                        <span key={loteId} className="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700 font-mono font-bold">
+                        <span key={loteId} className="px-1.5 py-0.5 rounded bg-slate-100 text-amber-700 border border-slate-300 font-mono font-bold">
                           {loteId}
                         </span>
                       ))}
                       {lotesAfectadosSet.size > 5 && (
-                        <span className="text-slate-400">+{lotesAfectadosSet.size - 5} más</span>
+                        <span className="text-slate-600">+{lotesAfectadosSet.size - 5} más</span>
                       )}
                     </div>
                   )}
@@ -1632,15 +1632,15 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
                 {/* Modal / Dialog for New Custom Alert */}
                 {isAddingCustomAlert && (
-                  <div className="p-4 rounded-xl bg-slate-900 border border-amber-500/50 space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                      <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+                  <div className="p-4 rounded-xl bg-white border border-amber-300 space-y-3">
+                    <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                      <span className="text-xs font-bold text-amber-700 flex items-center gap-1.5">
                         <Plus className="w-4 h-4" />
                         Agregar Nueva Regla de Alerta Personalizada
                       </span>
                       <button
                         onClick={() => setIsAddingCustomAlert(false)}
-                        className="text-slate-400 hover:text-white text-xs"
+                        className="text-slate-600 hover:text-slate-900 text-xs"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -1648,7 +1648,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-300 block mb-1">Parámetro Base</label>
+                        <label className="text-[11px] font-semibold text-slate-700 block mb-1">Parámetro Base</label>
                         <select
                           value={newAlertParam}
                           onChange={(e) => {
@@ -1658,7 +1658,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               setNewAlertName(`Alerta de ${val}`);
                             }
                           }}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                         >
                           <option value="SCORE_TOTAL">Puntaje Global de Evaluación (%)</option>
                           <option value="HUMEDAD">Humedad de Recepción (%)</option>
@@ -1676,22 +1676,22 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-300 block mb-1">Nombre Visual</label>
+                        <label className="text-[11px] font-semibold text-slate-700 block mb-1">Nombre Visual</label>
                         <input
                           type="text"
                           value={newAlertName}
                           onChange={(e) => setNewAlertName(e.target.value)}
                           placeholder="Ej: Límite Especial de Grano Verde"
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                         />
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-300 block mb-1">Condición de Disparo</label>
+                        <label className="text-[11px] font-semibold text-slate-700 block mb-1">Condición de Disparo</label>
                         <select
                           value={newAlertOp}
                           onChange={(e) => setNewAlertOp(e.target.value as OperadorAlerta)}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
                         >
                           <option value="MAYOR_A">Mayor que (&gt;) el umbral</option>
                           <option value="MENOR_A">Menor que (&lt;) el umbral</option>
@@ -1702,46 +1702,46 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       <div>
-                        <label className="text-[11px] font-semibold text-rose-400 block mb-1">Umbral Crítico (%)</label>
+                        <label className="text-[11px] font-semibold text-rose-600 block mb-1">Umbral Crítico (%)</label>
                         <input
                           type="number"
                           step="0.1"
                           value={newAlertCrit}
                           onChange={(e) => setNewAlertCrit(parseFloat(e.target.value) || 0)}
-                          className="w-full bg-slate-800 border border-rose-500/50 rounded-lg p-2 text-xs font-mono font-bold text-rose-300"
+                          className="w-full bg-white border border-rose-300 rounded-lg p-2 text-xs font-mono font-bold text-rose-700"
                         />
                       </div>
 
                       {newAlertOp === "FUERA_RANGO" && (
                         <div>
-                          <label className="text-[11px] font-semibold text-rose-400 block mb-1">Máx. Crítico (%)</label>
+                          <label className="text-[11px] font-semibold text-rose-600 block mb-1">Máx. Crítico (%)</label>
                           <input
                             type="number"
                             step="0.1"
                             value={newAlertMaxCrit}
                             onChange={(e) => setNewAlertMaxCrit(parseFloat(e.target.value) || 0)}
-                            className="w-full bg-slate-800 border border-rose-500/50 rounded-lg p-2 text-xs font-mono font-bold text-rose-300"
+                            className="w-full bg-white border border-rose-300 rounded-lg p-2 text-xs font-mono font-bold text-rose-700"
                           />
                         </div>
                       )}
 
                       <div>
-                        <label className="text-[11px] font-semibold text-amber-300 block mb-1">Umbral Advertencia (%)</label>
+                        <label className="text-[11px] font-semibold text-amber-700 block mb-1">Umbral Advertencia (%)</label>
                         <input
                           type="number"
                           step="0.1"
                           value={newAlertAdv}
                           onChange={(e) => setNewAlertAdv(parseFloat(e.target.value) || 0)}
-                          className="w-full bg-slate-800 border border-amber-500/50 rounded-lg p-2 text-xs font-mono font-bold text-amber-300"
+                          className="w-full bg-white border border-amber-300 rounded-lg p-2 text-xs font-mono font-bold text-amber-700"
                         />
                       </div>
 
                       <div>
-                        <label className="text-[11px] font-semibold text-slate-300 block mb-1">Severidad por Defecto</label>
+                        <label className="text-[11px] font-semibold text-slate-700 block mb-1">Severidad por Defecto</label>
                         <select
                           value={newAlertSev}
                           onChange={(e) => setNewAlertSev(e.target.value as SeveridadAlerta)}
-                          className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-xs text-white"
+                          className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs text-slate-900"
                         >
                           <option value="CRITICO">CRÍTICO (Rojo)</option>
                           <option value="ADVERTENCIA">ADVERTENCIA (Ámbar)</option>
@@ -1749,10 +1749,10 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       </div>
                     </div>
 
-                    <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+                    <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
                       <button
                         onClick={() => setIsAddingCustomAlert(false)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                        className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
                       >
                         Cancelar
                       </button>
@@ -1770,13 +1770,13 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 {/* Filter and Search Bar */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                   <div className="relative w-full sm:w-72">
-                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                    <Search className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-2.5" />
                     <input
                       type="text"
                       value={alertSearchTerm}
                       onChange={(e) => setAlertSearchTerm(e.target.value)}
                       placeholder="Buscar por parámetro o nombre..."
-                      className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-750 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                      className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
                     />
                   </div>
 
@@ -1788,7 +1788,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                         className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                           filterSeverity === sev
                             ? "bg-amber-500 text-slate-950 font-bold"
-                            : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                            : "bg-white text-slate-600 hover:text-slate-900 border border-slate-200"
                         }`}
                       >
                         {sev === "TODAS" ? "Todos los Umbrales" : sev === "CRITICO" ? "Críticos" : "Advertencias"}
@@ -1818,10 +1818,10 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                           key={regla.id}
                           className={`p-4 rounded-xl border transition-all ${
                             !regla.activo
-                              ? "bg-slate-900/40 border-slate-800 opacity-60"
+                              ? "bg-white border-slate-200 opacity-60"
                               : isBreached
-                              ? "bg-slate-900 border-amber-500/50 shadow-md shadow-amber-950/20"
-                              : "bg-slate-900 border-slate-750 hover:border-slate-700"
+                              ? "bg-white border-amber-300 shadow-md shadow-amber-500/20"
+                              : "bg-white border-slate-200 hover:border-slate-300"
                           }`}
                         >
                           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -1832,45 +1832,45 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                 type="checkbox"
                                 checked={regla.activo}
                                 onChange={(e) => handleUpdateReglaAlerta(regla.id, { activo: e.target.checked })}
-                                className="mt-1 w-4 h-4 text-amber-500 rounded bg-slate-800 border-slate-700 focus:ring-amber-400 cursor-pointer"
+                                className="mt-1 w-4 h-4 text-amber-500 rounded bg-white border-slate-300 focus:ring-amber-400 cursor-pointer"
                               />
 
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-bold text-white text-xs">{regla.nombre}</span>
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700">
+                                  <span className="font-bold text-slate-900 text-xs">{regla.nombre}</span>
+                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-700 border border-slate-300">
                                     {regla.parametro}
                                   </span>
                                   <span className={`px-2 py-0.5 rounded text-[9px] font-black tracking-wider uppercase border ${
                                     regla.severidadPorDefecto === "CRITICO"
-                                      ? "bg-rose-950/80 text-rose-300 border-rose-800"
-                                      : "bg-amber-950/80 text-amber-300 border-amber-800"
+                                      ? "bg-rose-50 text-rose-700 border-rose-300"
+                                      : "bg-amber-50 text-amber-700 border-amber-300"
                                   }`}>
                                     {regla.severidadPorDefecto}
                                   </span>
 
                                   {isBreached && (
-                                    <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
+                                    <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-100 text-amber-700 border border-amber-300 animate-pulse">
                                       Disparada en {breachedLots.length} {breachedLots.length === 1 ? "lote" : "lotes"}
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-slate-400 leading-relaxed">
+                                <p className="text-[11px] text-slate-600 leading-relaxed">
                                   {regla.descripcion}
                                 </p>
                               </div>
                             </div>
 
                             {/* Right: Threshold Config Inputs */}
-                            <div className="flex flex-wrap items-center gap-3 bg-slate-850 p-2.5 rounded-xl border border-slate-750">
+                            <div className="flex flex-wrap items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                               
                               {/* Operador */}
                               <div>
-                                <span className="text-[10px] text-slate-400 block mb-0.5">Operador</span>
+                                <span className="text-[10px] text-slate-600 block mb-0.5">Operador</span>
                                 <select
                                   value={regla.operador}
                                   onChange={(e) => handleUpdateReglaAlerta(regla.id, { operador: e.target.value as OperadorAlerta })}
-                                  className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white font-mono focus:outline-none"
+                                  className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900 font-mono focus:outline-none"
                                 >
                                   <option value="MAYOR_A">&gt; Mayor a</option>
                                   <option value="MENOR_A">&lt; Menor a</option>
@@ -1880,13 +1880,13 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
 
                               {/* Umbral Crítico */}
                               <div>
-                                <span className="text-[10px] text-rose-400 font-bold block mb-0.5">
+                                <span className="text-[10px] text-rose-600 font-bold block mb-0.5">
                                   {regla.operador === "FUERA_RANGO" ? "Min Crítico" : "Umbral Crítico"}
                                 </span>
-                                <div className="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded border border-rose-600/50">
+                                <div className="flex items-center gap-1 bg-white px-2 py-1 rounded border border-rose-300">
                                   <button
                                     onClick={() => handleUpdateReglaAlerta(regla.id, { umbralCritico: Number((regla.umbralCritico - 0.5).toFixed(2)) })}
-                                    className="text-slate-400 hover:text-white font-bold px-1"
+                                    className="text-slate-600 hover:text-slate-900 font-bold px-1"
                                   >
                                     -
                                   </button>
@@ -1895,12 +1895,12 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                     step="0.1"
                                     value={regla.umbralCritico}
                                     onChange={(e) => handleUpdateReglaAlerta(regla.id, { umbralCritico: parseFloat(e.target.value) || 0 })}
-                                    className="w-14 bg-transparent text-rose-300 font-mono font-black text-xs text-center focus:outline-none"
+                                    className="w-14 bg-transparent text-rose-700 font-mono font-black text-xs text-center focus:outline-none"
                                   />
-                                  <span className="text-[10px] text-rose-400 font-bold">%</span>
+                                  <span className="text-[10px] text-rose-600 font-bold">%</span>
                                   <button
                                     onClick={() => handleUpdateReglaAlerta(regla.id, { umbralCritico: Number((regla.umbralCritico + 0.5).toFixed(2)) })}
-                                    className="text-slate-400 hover:text-white font-bold px-1"
+                                    className="text-slate-600 hover:text-slate-900 font-bold px-1"
                                   >
                                     +
                                   </button>
@@ -1910,29 +1910,29 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               {/* Max Crítico if FUERA_RANGO */}
                               {regla.operador === "FUERA_RANGO" && (
                                 <div>
-                                  <span className="text-[10px] text-rose-400 font-bold block mb-0.5">Max Crítico</span>
-                                  <div className="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded border border-rose-600/50">
+                                  <span className="text-[10px] text-rose-600 font-bold block mb-0.5">Max Crítico</span>
+                                  <div className="flex items-center gap-1 bg-white px-2 py-1 rounded border border-rose-300">
                                     <input
                                       type="number"
                                       step="0.1"
                                       value={regla.umbralMax ?? 16.0}
                                       onChange={(e) => handleUpdateReglaAlerta(regla.id, { umbralMax: parseFloat(e.target.value) || 16.0 })}
-                                      className="w-14 bg-transparent text-rose-300 font-mono font-black text-xs text-center focus:outline-none"
+                                      className="w-14 bg-transparent text-rose-700 font-mono font-black text-xs text-center focus:outline-none"
                                     />
-                                    <span className="text-[10px] text-rose-400 font-bold">%</span>
+                                    <span className="text-[10px] text-rose-600 font-bold">%</span>
                                   </div>
                                 </div>
                               )}
 
                               {/* Umbral Advertencia */}
                               <div>
-                                <span className="text-[10px] text-amber-300 font-bold block mb-0.5">
+                                <span className="text-[10px] text-amber-700 font-bold block mb-0.5">
                                   {regla.operador === "FUERA_RANGO" ? "Min Adv." : "Umbral Advertencia"}
                                 </span>
-                                <div className="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded border border-amber-600/50">
+                                <div className="flex items-center gap-1 bg-white px-2 py-1 rounded border border-amber-300">
                                   <button
                                     onClick={() => handleUpdateReglaAlerta(regla.id, { umbralAdvertencia: Number(((regla.umbralAdvertencia ?? regla.umbralCritico) - 0.5).toFixed(2)) })}
-                                    className="text-slate-400 hover:text-white font-bold px-1"
+                                    className="text-slate-600 hover:text-slate-900 font-bold px-1"
                                   >
                                     -
                                   </button>
@@ -1941,12 +1941,12 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                                     step="0.1"
                                     value={regla.umbralAdvertencia ?? regla.umbralCritico}
                                     onChange={(e) => handleUpdateReglaAlerta(regla.id, { umbralAdvertencia: parseFloat(e.target.value) || 0 })}
-                                    className="w-14 bg-transparent text-amber-300 font-mono font-black text-xs text-center focus:outline-none"
+                                    className="w-14 bg-transparent text-amber-700 font-mono font-black text-xs text-center focus:outline-none"
                                   />
-                                  <span className="text-[10px] text-amber-400 font-bold">%</span>
+                                  <span className="text-[10px] text-amber-700 font-bold">%</span>
                                   <button
                                     onClick={() => handleUpdateReglaAlerta(regla.id, { umbralAdvertencia: Number(((regla.umbralAdvertencia ?? regla.umbralCritico) + 0.5).toFixed(2)) })}
-                                    className="text-slate-400 hover:text-white font-bold px-1"
+                                    className="text-slate-600 hover:text-slate-900 font-bold px-1"
                                   >
                                     +
                                   </button>
@@ -1956,27 +1956,27 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               {/* Max Advertencia if FUERA_RANGO */}
                               {regla.operador === "FUERA_RANGO" && (
                                 <div>
-                                  <span className="text-[10px] text-amber-300 font-bold block mb-0.5">Max Adv.</span>
-                                  <div className="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded border border-amber-600/50">
+                                  <span className="text-[10px] text-amber-700 font-bold block mb-0.5">Max Adv.</span>
+                                  <div className="flex items-center gap-1 bg-white px-2 py-1 rounded border border-amber-300">
                                     <input
                                       type="number"
                                       step="0.1"
                                       value={regla.umbralMaxAdvertencia ?? (regla.umbralMax ? regla.umbralMax - 1.0 : 15.0)}
                                       onChange={(e) => handleUpdateReglaAlerta(regla.id, { umbralMaxAdvertencia: parseFloat(e.target.value) || 15.0 })}
-                                      className="w-14 bg-transparent text-amber-300 font-mono font-black text-xs text-center focus:outline-none"
+                                      className="w-14 bg-transparent text-amber-700 font-mono font-black text-xs text-center focus:outline-none"
                                     />
-                                    <span className="text-[10px] text-amber-400 font-bold">%</span>
+                                    <span className="text-[10px] text-amber-700 font-bold">%</span>
                                   </div>
                                 </div>
                               )}
 
                               {/* Severidad */}
                               <div>
-                                <span className="text-[10px] text-slate-400 block mb-0.5">Nivel Visual</span>
+                                <span className="text-[10px] text-slate-600 block mb-0.5">Nivel Visual</span>
                                 <select
                                   value={regla.severidadPorDefecto}
                                   onChange={(e) => handleUpdateReglaAlerta(regla.id, { severidadPorDefecto: e.target.value as SeveridadAlerta })}
-                                  className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white focus:outline-none"
+                                  className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900 focus:outline-none"
                                 >
                                   <option value="CRITICO">Crítico (Rojo)</option>
                                   <option value="ADVERTENCIA">Advertencia (Ámbar)</option>
@@ -1987,7 +1987,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                               {regla.id.startsWith("custom-") && (
                                 <button
                                   onClick={() => handleDeleteAlertRule(regla.id)}
-                                  className="p-1.5 text-slate-400 hover:text-rose-400 transition-colors"
+                                  className="p-1.5 text-slate-600 hover:text-rose-800 transition-colors"
                                   title="Eliminar regla personalizada"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -2002,13 +2002,13 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                 </div>
 
                 {/* Bottom Informational Note */}
-                <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-700/30 text-xs text-amber-200/90 flex items-start gap-2.5">
-                  <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-2.5">
+                  <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="font-semibold text-amber-300">
+                    <p className="font-semibold text-amber-700">
                       Sincronización en Vivo con el Dashboard de Planta:
                     </p>
-                    <p className="text-[11px] leading-relaxed text-slate-300">
+                    <p className="text-[11px] leading-relaxed text-slate-700">
                       Al guardar estos umbrales, el Dashboard principal del sistema evaluará de forma inmediata las caladas de humedad tomadas en tolva y los análisis húmedos recepcionados. Si un lote supera un umbral crítico de % de grano verde, baja humedad o rendimiento insuficiente, se desplegarán las tarjetas de alerta visuales correspondientes con acceso directo a la inspección y reporte del lote.
                     </p>
                   </div>
@@ -2021,21 +2021,21 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
           {/* TAB 5: SIMULADOR EN TIEMPO REAL */}
           {activeTab === "simulador" && (
             <div className="space-y-4">
-              <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <FlaskConical className="w-5 h-5 text-amber-400" />
+                  <FlaskConical className="w-5 h-5 text-amber-700" />
                   <div>
-                    <div className="text-xs font-bold text-white">Simular Evaluación con Lote Real</div>
-                    <div className="text-[11px] text-slate-400">Verifique cómo responde esta configuración con los datos de planta actuales.</div>
+                    <div className="text-xs font-bold text-slate-900">Simular Evaluación con Lote Real</div>
+                    <div className="text-[11px] text-slate-600">Verifique cómo responde esta configuración con los datos de planta actuales.</div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 w-full sm:w-auto">
-                  <span className="text-xs text-slate-300">Seleccionar Lote:</span>
+                  <span className="text-xs text-slate-700">Seleccionar Lote:</span>
                   <select
                     value={simulatorLoteId}
                     onChange={(e) => setSimulatorLoteId(e.target.value)}
-                    className="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:border-amber-500"
+                    className="bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono focus:outline-none focus:border-amber-500"
                   >
                     {lotes.map((l) => (
                       <option key={l.LOTE_ID} value={l.LOTE_ID}>
@@ -2047,44 +2047,44 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
               </div>
 
               {/* Simulation Result Box */}
-              <div className="bg-slate-800 p-4 rounded-2xl border border-slate-700 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700 pb-3">
+              <div className="bg-slate-100 p-4 rounded-2xl border border-slate-300 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-300 pb-3">
                   <div>
-                    <span className="text-xs text-slate-400">Resultado Proyectado para Lote:</span>
-                    <h4 className="text-base font-black text-white font-mono">{simLote?.LOTE_ID || "---"} ({simLote?.VARIEDAD})</h4>
+                    <span className="text-xs text-slate-600">Resultado Proyectado para Lote:</span>
+                    <h4 className="text-base font-black text-slate-900 font-mono">{simLote?.LOTE_ID || "---"} ({simLote?.VARIEDAD})</h4>
                   </div>
 
                   <div className="flex items-center gap-3">
                     <div className="text-right">
-                      <div className="text-[10px] text-slate-400 font-bold">PUNTAJE OBTENIDO</div>
-                      <div className="text-xl font-black text-amber-400">
-                        {simResult.puntajeTotal} <span className="text-xs text-slate-400 font-normal">/ {simResult.maxPuntaje} pts</span>
+                      <div className="text-[10px] text-slate-600 font-bold">PUNTAJE OBTENIDO</div>
+                      <div className="text-xl font-black text-amber-700">
+                        {simResult.puntajeTotal} <span className="text-xs text-slate-600 font-normal">/ {simResult.maxPuntaje} pts</span>
                       </div>
                     </div>
 
                     <div className={`px-4 py-2 rounded-xl border text-sm font-black flex items-center gap-1.5 ${simResult.colorEstado}`}>
-                      {simResult.tieneVetoCritico && <ShieldAlert className="w-4 h-4 text-rose-400 animate-pulse" />}
+                      {simResult.tieneVetoCritico && <ShieldAlert className="w-4 h-4 text-rose-600 animate-pulse" />}
                       {simResult.porcentajeAprobacion}% {simResult.estadoAprobacion}
-                      {simResult.tieneVetoCritico && <span className="text-[10px] bg-rose-900/80 text-rose-200 px-1 rounded ml-1">VETO</span>}
+                      {simResult.tieneVetoCritico && <span className="text-[10px] bg-rose-100 text-rose-800 px-1 rounded ml-1">VETO</span>}
                     </div>
                   </div>
                 </div>
 
                 {/* Veto Warning Banner if applicable */}
                 {simResult.tieneVetoCritico && (
-                  <div className="p-3.5 rounded-xl bg-rose-950/70 border border-rose-600 text-rose-200 space-y-2">
-                    <div className="flex items-center gap-2 font-bold text-xs text-rose-300">
-                      <ShieldAlert className="w-4 h-4 text-rose-400" />
+                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-600 text-rose-800 space-y-2">
+                    <div className="flex items-center gap-2 font-bold text-xs text-rose-700">
+                      <ShieldAlert className="w-4 h-4 text-rose-600" />
                       <span>DESAPROBACIÓN AUTOMÁTICA POR VETO CRÍTICO MANDATORIO:</span>
                     </div>
                     <ul className="space-y-1 text-xs">
                       {simResult.motivosVeto.map((v, i) => (
-                        <li key={i} className="flex items-start gap-2 bg-rose-900/40 p-2 rounded-lg border border-rose-800/50">
-                          <span className="text-rose-400 font-black">•</span>
+                        <li key={i} className="flex items-start gap-2 bg-rose-50 p-2 rounded-lg border border-rose-300">
+                          <span className="text-rose-600 font-black">•</span>
                           <div>
-                            <span className="font-bold text-rose-200">{v.parametro}: </span>
+                            <span className="font-bold text-rose-800">{v.parametro}: </span>
                             <span>{v.descripcion} </span>
-                            <span className="text-[11px] text-rose-300 font-mono">({v.valorDetectado} vs {v.limitePermitido})</span>
+                            <span className="text-[11px] text-rose-700 font-mono">({v.valorDetectado} vs {v.limitePermitido})</span>
                           </div>
                         </li>
                       ))}
@@ -2099,14 +2099,14 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
                       key={item.id || idx}
                       className={`p-2 rounded-lg border text-center text-xs ${
                         item.cumple 
-                          ? "bg-emerald-950/40 border-emerald-800/60 text-emerald-200" 
-                          : "bg-rose-950/40 border-rose-800/60 text-rose-200"
+                          ? "bg-emerald-50 border-emerald-300 text-emerald-800" 
+                          : "bg-rose-50 border-rose-300 text-rose-800"
                       }`}
                     >
-                      <div className="text-[10px] font-bold text-slate-400 truncate">{item.abreviatura}</div>
+                      <div className="text-[10px] font-bold text-slate-600 truncate">{item.abreviatura}</div>
                       <div className="font-bold my-0.5">{item.valorActual}</div>
-                      <div className="text-[9px] text-slate-400 leading-tight">{item.condicion}</div>
-                      <div className="mt-1 pt-1 border-t border-slate-700/50 flex items-center justify-between text-[10px]">
+                      <div className="text-[9px] text-slate-600 leading-tight">{item.condicion}</div>
+                      <div className="mt-1 pt-1 border-t border-slate-300 flex items-center justify-between text-[10px]">
                         <span>{item.cumple ? "✓ Cumple" : "✗ Falla"}</span>
                         <span className="font-black">+{item.puntos}p</span>
                       </div>
@@ -2120,10 +2120,10 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
         </div>
 
         {/* MODAL FOOTER */}
-        <div className="p-4 sm:p-5 bg-slate-850 border-t border-slate-750 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-slate-400">
+        <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-slate-600">
             {savedSuccess ? (
-              <span className="text-emerald-400 font-bold flex items-center gap-1">
+              <span className="text-emerald-700 font-bold flex items-center gap-1">
                 <CheckCircle2 className="w-4 h-4" />
                 ¡Configuración maestra guardada con éxito!
               </span>
@@ -2136,7 +2136,7 @@ export const ConfigEvaluacionLotesModal: React.FC<ConfigEvaluacionLotesModalProp
             <button
               onClick={onClose}
               disabled={isSaving}
-              className="w-full sm:w-auto px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors cursor-pointer"
             >
               Cancelar
             </button>

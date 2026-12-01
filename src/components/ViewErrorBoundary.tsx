@@ -34,16 +34,16 @@ export class ViewErrorBoundary extends React.Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="p-6 bg-slate-900 rounded-2xl border border-rose-800 text-slate-100 max-w-2xl mx-auto my-8 shadow-2xl">
-          <div className="flex items-center gap-3 text-rose-400 mb-3">
+        <div className="p-6 bg-white rounded-2xl border border-rose-300 text-slate-900 max-w-2xl mx-auto my-8 shadow-2xl">
+          <div className="flex items-center gap-3 text-rose-600 mb-3">
             <AlertTriangle className="w-8 h-8 flex-shrink-0" />
             <div>
               <h3 className="text-base font-bold">Ocurrió un error al cargar {this.props.viewName || "la vista"}</h3>
-              <p className="text-xs text-slate-400">Los datos de la vista fueron restablecidos para evitar bloquear la interfaz.</p>
+              <p className="text-xs text-slate-600">Los datos de la vista fueron restablecidos para evitar bloquear la interfaz.</p>
             </div>
           </div>
           {this.state.error && (
-            <div className="bg-slate-950 p-3 rounded-lg font-mono text-xs text-rose-300 mb-4 overflow-x-auto border border-rose-950">
+            <div className="bg-slate-50 p-3 rounded-lg font-mono text-xs text-rose-700 mb-4 overflow-x-auto border border-rose-300">
               {this.state.error.message}
             </div>
           )}

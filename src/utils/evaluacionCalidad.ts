@@ -74,11 +74,11 @@ export interface OpcionOrganoleptica {
 }
 
 export const OPCIONES_ORGANOLEPTICAS: OpcionOrganoleptica[] = [
-  { value: "N", label: "N - Ninguno / No Presenta (NP)", nombreCompleto: "Ninguno / No Presenta (NP)", badgeColor: "bg-emerald-950/80 text-emerald-300 border-emerald-700", colorTexto: "text-emerald-400" },
-  { value: "P", label: "P - Poco", nombreCompleto: "Poco", badgeColor: "bg-teal-950/80 text-teal-300 border-teal-700", colorTexto: "text-teal-400" },
-  { value: "R", label: "R - Regular", nombreCompleto: "Regular", badgeColor: "bg-amber-950/80 text-amber-300 border-amber-700", colorTexto: "text-amber-400" },
-  { value: "V", label: "V - Variado", nombreCompleto: "Variado", badgeColor: "bg-orange-950/80 text-orange-300 border-orange-700", colorTexto: "text-orange-400" },
-  { value: "B", label: "B - Bastante", nombreCompleto: "Bastante", badgeColor: "bg-rose-950/80 text-rose-300 border-rose-700", colorTexto: "text-rose-400" },
+  { value: "N", label: "N - Ninguno / No Presenta (NP)", nombreCompleto: "Ninguno / No Presenta (NP)", badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-300", colorTexto: "text-emerald-700" },
+  { value: "P", label: "P - Poco", nombreCompleto: "Poco", badgeColor: "bg-teal-50 text-teal-800 border-teal-300", colorTexto: "text-teal-700" },
+  { value: "R", label: "R - Regular", nombreCompleto: "Regular", badgeColor: "bg-amber-50 text-amber-800 border-amber-300", colorTexto: "text-amber-700" },
+  { value: "V", label: "V - Variado", nombreCompleto: "Variado", badgeColor: "bg-orange-50 text-orange-800 border-orange-300", colorTexto: "text-orange-700" },
+  { value: "B", label: "B - Bastante", nombreCompleto: "Bastante", badgeColor: "bg-rose-50 text-rose-800 border-rose-300", colorTexto: "text-rose-700" },
 ];
 
 export function parseOrganoleptico(val: unknown): { raw: string; code: CodigoOrganoleptico | "OTRO"; label: string; num?: number } {
@@ -1313,7 +1313,7 @@ export function calcularEvaluacionLote(
   // Clasificación dinámica según umbrales configurados
   // APROBADO > 96 | OBSERVADOS 91 A MAS | EXPERIMENTAL 86 A MAS | MENOR A 86 DESAPROBADO
   let estadoAprobacion: ResultadoEvaluacionLote["estadoAprobacion"] = "DESAPROBADO";
-  let colorEstado = "text-rose-400 bg-rose-950/40 border-rose-800";
+  let colorEstado = "text-rose-800 bg-rose-50 border-rose-300";
 
   const uAprobado = umbrales.umbralAprobado ?? 96.0;
   const uObservados = umbrales.umbralObservacion ?? 91.0;
@@ -1322,19 +1322,19 @@ export function calcularEvaluacionLote(
   if (porcentajeAprobacion > uAprobado) {
     // Mayor a 96% -> APROBADO
     estadoAprobacion = "APROBADO";
-    colorEstado = "text-emerald-400 bg-emerald-950/50 border-emerald-500";
+    colorEstado = "text-emerald-800 bg-emerald-50 border-emerald-400";
   } else if (porcentajeAprobacion >= uObservados) {
     // 91% a más (hasta 96%) -> OBSERVADOS
     estadoAprobacion = "OBSERVADO";
-    colorEstado = "text-amber-400 bg-amber-950/50 border-amber-500";
+    colorEstado = "text-amber-800 bg-amber-50 border-amber-400";
   } else if (porcentajeAprobacion >= uExperimental) {
     // 86% a más (hasta < 91%) -> EXPERIMENTAL
     estadoAprobacion = "EXPERIMENTAL";
-    colorEstado = "text-orange-400 bg-orange-950/50 border-orange-500";
+    colorEstado = "text-orange-800 bg-orange-50 border-orange-400";
   } else {
     // Menor a 86% -> DESAPROBADO
     estadoAprobacion = "DESAPROBADO";
-    colorEstado = "text-rose-400 bg-rose-950/50 border-rose-500";
+    colorEstado = "text-rose-800 bg-rose-50 border-rose-400";
   }
 
   // -------------------------------------------------------------
@@ -1372,7 +1372,7 @@ export function calcularEvaluacionLote(
         // GV > 8% -> Máximo estado permitido: EXPERIMENTAL
         if (estadoAprobacion === "APROBADO" || estadoAprobacion === "OBSERVADO") {
           estadoAprobacion = "EXPERIMENTAL";
-          colorEstado = "text-orange-400 bg-orange-950/50 border-orange-500";
+          colorEstado = "text-orange-800 bg-orange-50 border-orange-400";
           ajusteGranoVerde = {
             estadoForzado: "EXPERIMENTAL",
             valorGV: gv,
@@ -1383,7 +1383,7 @@ export function calcularEvaluacionLote(
         // GV > 6% -> Máximo estado permitido: OBSERVADO
         if (estadoAprobacion === "APROBADO") {
           estadoAprobacion = "OBSERVADO";
-          colorEstado = "text-amber-400 bg-amber-950/50 border-amber-500";
+          colorEstado = "text-amber-800 bg-amber-50 border-amber-400";
           ajusteGranoVerde = {
             estadoForzado: "OBSERVADO",
             valorGV: gv,
@@ -1494,7 +1494,7 @@ export function calcularEvaluacionLote(
   // Si hay al menos un veto crítico, el lote queda AUTOMÁTICAMENTE DESAPROBADO
   if (tieneVetoCritico) {
     estadoAprobacion = "DESAPROBADO";
-    colorEstado = "text-rose-400 bg-rose-950/70 border-rose-600 ring-1 ring-rose-500/50";
+    colorEstado = "text-rose-800 bg-rose-50 border-rose-400 ring-1 ring-rose-300";
   }
 
   // Si fue autorizado excepcionalmente a EXPERIMENTAL por Jefatura de Área o Programador
@@ -1506,7 +1506,7 @@ export function calcularEvaluacionLote(
 
   if (tieneAutorizacionExp) {
     estadoAprobacion = "EXPERIMENTAL";
-    colorEstado = "text-orange-300 bg-orange-950/80 border-orange-500 ring-1 ring-orange-500/50";
+    colorEstado = "text-orange-800 bg-orange-50 border-orange-400 ring-1 ring-orange-300";
   }
 
   return {
@@ -1554,10 +1554,10 @@ export function verificarAptitudProgramacionLote(
       esProgramable: false,
       estadoMacro: "SIN_ANALISIS",
       label: "SIN DATOS",
-      badgeClass: "bg-slate-800 text-slate-400 border-slate-750",
-      badgeBorder: "border-slate-750",
-      badgeBg: "bg-slate-800",
-      badgeText: "text-slate-400",
+      badgeClass: "bg-slate-100 text-slate-600 border-slate-300",
+      badgeBorder: "border-slate-300",
+      badgeBg: "bg-slate-100",
+      badgeText: "text-slate-600",
       porcentajeAprobacion: 0,
       motivoBloqueo: "No se proporcionaron datos del lote.",
       motivosVeto: [],
@@ -1586,10 +1586,10 @@ export function verificarAptitudProgramacionLote(
       esProgramable: true,
       estadoMacro: "EXPERIMENTAL",
       label: "EXPERIMENTAL (AUTORIZADO)",
-      badgeClass: "bg-orange-950/90 text-orange-300 border-orange-500/80 ring-1 ring-orange-500/40 shadow-sm",
-      badgeBorder: "border-orange-500",
-      badgeBg: "bg-orange-950/90",
-      badgeText: "text-orange-300",
+      badgeClass: "bg-orange-50 text-orange-800 border-orange-400 ring-1 ring-orange-200 shadow-sm",
+      badgeBorder: "border-orange-400",
+      badgeBg: "bg-orange-50",
+      badgeText: "text-orange-800",
       porcentajeAprobacion: evalRes.porcentajeAprobacion,
       motivoBloqueo: undefined,
       motivosVeto: evalRes.motivosVeto.map(m => m.descripcion),
@@ -1603,10 +1603,10 @@ export function verificarAptitudProgramacionLote(
       esProgramable: false,
       estadoMacro: "NO_APTO",
       label: "RECHAZADO",
-      badgeClass: "bg-rose-950/90 text-rose-300 border-rose-600 ring-1 ring-rose-500/30",
-      badgeBorder: "border-rose-600",
-      badgeBg: "bg-rose-950/90",
-      badgeText: "text-rose-300",
+      badgeClass: "bg-rose-50 text-rose-800 border-rose-400 ring-1 ring-rose-200",
+      badgeBorder: "border-rose-400",
+      badgeBg: "bg-rose-50",
+      badgeText: "text-rose-800",
       porcentajeAprobacion: 0,
       motivoBloqueo: `Lote en estado RECHAZADO administrativamente. Prohibido su ingreso a programación.`,
       motivosVeto: [`Rechazo administrativo`],
@@ -1623,10 +1623,10 @@ export function verificarAptitudProgramacionLote(
       esProgramable: true,
       estadoMacro: "APROBADO",
       label: "APROBADO (APTO)",
-      badgeClass: "bg-emerald-950/80 text-emerald-300 border-emerald-500/80 ring-1 ring-emerald-500/30",
-      badgeBorder: "border-emerald-500",
-      badgeBg: "bg-emerald-950/80",
-      badgeText: "text-emerald-300",
+      badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-400 ring-1 ring-emerald-200",
+      badgeBorder: "border-emerald-400",
+      badgeBg: "bg-emerald-50",
+      badgeText: "text-emerald-800",
       porcentajeAprobacion: evalRes.porcentajeAprobacion,
       motivosVeto: [],
       detalles: `Lote en condiciones óptimas (${evalRes.porcentajeAprobacion}%). Apto directo para priorización y programación.`
@@ -1639,10 +1639,10 @@ export function verificarAptitudProgramacionLote(
       esProgramable: true,
       estadoMacro: "OBSERVADO",
       label: "OBSERVADO (APTO C/ MONITOREO)",
-      badgeClass: "bg-amber-950/80 text-amber-300 border-amber-500/80 ring-1 ring-amber-500/30",
-      badgeBorder: "border-amber-500",
-      badgeBg: "bg-amber-950/80",
-      badgeText: "text-amber-300",
+      badgeClass: "bg-amber-50 text-amber-800 border-amber-400 ring-1 ring-amber-200",
+      badgeBorder: "border-amber-400",
+      badgeBg: "bg-amber-50",
+      badgeText: "text-amber-800",
       porcentajeAprobacion: evalRes.porcentajeAprobacion,
       motivosVeto: [],
       detalles: `Lote con observación controlada (${evalRes.porcentajeAprobacion}%). Apto para priorización y programación con vigilancia.`
@@ -1656,10 +1656,10 @@ export function verificarAptitudProgramacionLote(
       esProgramable: true,
       estadoMacro: "EXPERIMENTAL",
       label: "EXPERIMENTAL (APTO BATCH PILOTO)",
-      badgeClass: "bg-orange-950/80 text-orange-300 border-orange-500/80 ring-1 ring-orange-500/30",
-      badgeBorder: "border-orange-500",
-      badgeBg: "bg-orange-950/80",
-      badgeText: "text-orange-300",
+      badgeClass: "bg-orange-50 text-orange-800 border-orange-400 ring-1 ring-orange-200",
+      badgeBorder: "border-orange-400",
+      badgeBg: "bg-orange-50",
+      badgeText: "text-orange-800",
       porcentajeAprobacion: evalRes.porcentajeAprobacion,
       motivosVeto: motivos,
       detalles: `Lote experimental (${evalRes.porcentajeAprobacion}%). Disponible para programación de batch experimental.`
@@ -1672,10 +1672,10 @@ export function verificarAptitudProgramacionLote(
     esProgramable: false,
     estadoMacro: "NO_APTO",
     label: "DESAPROBADO",
-    badgeClass: "bg-rose-950/90 text-rose-300 border-rose-600 ring-1 ring-rose-500/30",
-    badgeBorder: "border-rose-600",
-    badgeBg: "bg-rose-950/90",
-    badgeText: "text-rose-300",
+    badgeClass: "bg-rose-50 text-rose-800 border-rose-400 ring-1 ring-rose-200",
+    badgeBorder: "border-rose-400",
+    badgeBg: "bg-rose-50",
+    badgeText: "text-rose-800",
     porcentajeAprobacion: evalRes.porcentajeAprobacion,
     motivosVeto: motivos,
     motivoBloqueo: motivos.length > 0 

@@ -319,7 +319,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
           {/* Filtros rápidos en cabecera */}
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
-              <Filter className="w-3.5 h-3.5 text-slate-400" />
+              <Filter className="w-3.5 h-3.5 text-slate-600" />
               <span className="font-semibold text-slate-600">Variedad:</span>
               <select
                 value={variedadFiltro}
@@ -334,7 +334,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
-              <Sliders className="w-3.5 h-3.5 text-slate-400" />
+              <Sliders className="w-3.5 h-3.5 text-slate-600" />
               <span className="font-semibold text-slate-600">Proceso:</span>
               <select
                 value={procesoFiltro}
@@ -365,7 +365,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
         {/* KPI 1: Batches Analizados */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
             Batches Analizados
           </span>
           <div className="flex items-baseline gap-1.5">
@@ -381,7 +381,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
 
         {/* KPI 2: Incremento Quebrado Medio */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
             Inc. Quebrado (ΔQ)
           </span>
           <div className="flex items-baseline gap-1.5">
@@ -398,7 +398,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
 
         {/* KPI 3: Conformidad / Control */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
             Tasa Conformidad
           </span>
           <div className="flex items-baseline gap-1.5">
@@ -413,7 +413,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
 
         {/* KPI 4: Presión Óptima Identificada */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
             Presión Vapor Prom.
           </span>
           <div className="flex items-baseline gap-1">
@@ -429,7 +429,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
 
         {/* KPI 5: Tiempo de Reposo Promedio */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
             Reposo Promedio
           </span>
           <div className="flex items-baseline gap-1">
@@ -445,7 +445,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
 
         {/* KPI 6: Desplazamiento en Olla */}
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-1">
-          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block">
             Desplazamiento (Olla)
           </span>
           <div className="flex items-baseline gap-1.5">
@@ -479,19 +479,19 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left border-collapse min-w-[950px]">
             <thead>
-              <tr className="bg-slate-800 text-white uppercase text-[10px] font-bold tracking-wider">
+              <tr className="bg-slate-100 text-slate-900 uppercase text-[10px] font-bold tracking-wider border-b border-slate-200">
                 <th className="py-2.5 px-3 rounded-tl-lg">Variedad</th>
                 <th className="py-2.5 px-2 text-center">Batches</th>
-                <th className="py-2.5 px-2.5 text-center bg-sky-900">HI Prom. (%)</th>
-                <th className="py-2.5 px-2.5 text-center bg-sky-900">% Q Ingreso</th>
-                <th className="py-2.5 px-2.5 text-center bg-amber-700">Pres-1 (bar)</th>
-                <th className="py-2.5 px-2 text-center bg-amber-700">RPM-1</th>
-                <th className="py-2.5 px-2 text-center bg-amber-700">Rep-1 (m)</th>
-                <th className="py-2.5 px-2.5 text-center bg-indigo-800">Pres-2 (bar)</th>
-                <th className="py-2.5 px-2 text-center bg-indigo-800">Rep-2 (m)</th>
-                <th className="py-2.5 px-3 text-center bg-red-800 font-black">Inc. Q (ΔQ %)</th>
-                <th className="py-2.5 px-2.5 text-center bg-yellow-600 text-slate-950 font-bold">Q Olla (%)</th>
-                <th className="py-2.5 px-2.5 text-center bg-yellow-600 text-slate-950 font-bold">Desplaz. (s)</th>
+                <th className="py-2.5 px-2.5 text-center bg-sky-100 text-sky-900">HI Prom. (%)</th>
+                <th className="py-2.5 px-2.5 text-center bg-sky-100 text-sky-900">% Q Ingreso</th>
+                <th className="py-2.5 px-2.5 text-center bg-amber-100 text-amber-900">Pres-1 (bar)</th>
+                <th className="py-2.5 px-2 text-center bg-amber-100 text-amber-900">RPM-1</th>
+                <th className="py-2.5 px-2 text-center bg-amber-100 text-amber-900">Rep-1 (m)</th>
+                <th className="py-2.5 px-2.5 text-center bg-indigo-100 text-indigo-900">Pres-2 (bar)</th>
+                <th className="py-2.5 px-2 text-center bg-indigo-100 text-indigo-900">Rep-2 (m)</th>
+                <th className="py-2.5 px-3 text-center bg-rose-100 text-rose-900 font-black">Inc. Q (ΔQ %)</th>
+                <th className="py-2.5 px-2.5 text-center bg-yellow-100 text-amber-900 font-bold">Q Olla (%)</th>
+                <th className="py-2.5 px-2.5 text-center bg-yellow-100 text-amber-900 font-bold">Desplaz. (s)</th>
                 <th className="py-2.5 px-3 text-center rounded-tr-lg">Diagnóstico Industrial</th>
               </tr>
             </thead>
@@ -580,7 +580,7 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
               <div className="flex items-center justify-between">
                 <span className={`text-xs font-black uppercase px-2.5 py-1 rounded-lg ${
                   rp.tipo === "PRESECADO" ? "bg-amber-500 text-slate-950 font-bold" :
-                  rp.tipo === "HUMEDO" ? "bg-sky-600 text-white" : "bg-slate-700 text-white"
+                  rp.tipo === "HUMEDO" ? "bg-sky-600 text-white" : "bg-slate-200 text-slate-900"
                 }`}>
                   {rp.tipo}
                 </span>
@@ -706,12 +706,12 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
                       if (active && payload && payload.length) {
                         const d = payload[0].payload;
                         return (
-                          <div className="bg-slate-900 text-white p-3 rounded-xl shadow-xl text-xs space-y-1 border border-slate-700 font-sans">
-                            <div className="font-bold text-amber-400 text-sm border-b border-slate-700 pb-1">
+                          <div className="bg-white text-slate-900 p-3 rounded-xl shadow-xl text-xs space-y-1 border border-slate-300 font-sans">
+                            <div className="font-bold text-amber-700 text-sm border-b border-slate-300 pb-1">
                               {d.batch} ({d.variedad})
                             </div>
                             <div>Proceso: <span className="font-bold">{d.tipoProceso}</span></div>
-                            <div className="text-red-400 font-bold">Inc. Quebrado (ΔQ): +{d.incQ}%</div>
+                            <div className="text-red-600 font-bold">Inc. Quebrado (ΔQ): +{d.incQ}%</div>
                             <div>% Quebrado Ingreso: {d.qIngreso}%</div>
                             <div>Presión P1: {d.pres1} bar | P2: {d.pres2} bar</div>
                             <div>Reposo Total: {d.reposoTot} min</div>
@@ -899,38 +899,38 @@ export const AnalisisDataSabanaView: React.FC<AnalisisDataSabanaViewProps> = ({
       </div>
 
       {/* 7. DIRECTIVAS DE PLANTA DERIVADAS DE LA DATA (HALLAZGOS OPERATIVOS) */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800 space-y-4">
+      <div className="bg-white text-slate-900 rounded-2xl p-6 shadow-md border border-slate-200 space-y-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-amber-400" />
-          <h3 className="text-lg font-bold text-white">
+          <Sparkles className="w-5 h-5 text-amber-700" />
+          <h3 className="text-lg font-bold text-slate-900">
             Reglas de Oro & Recomendaciones Operativas para APIT (Autoclave)
           </h3>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="bg-slate-800/90 border border-slate-700 rounded-xl p-4 space-y-1.5">
-            <span className="font-bold text-amber-400 uppercase tracking-wider block text-[11px]">
+          <div className="bg-slate-100 border border-slate-300 rounded-xl p-4 space-y-1.5">
+            <span className="font-bold text-amber-700 uppercase tracking-wider block text-[11px]">
               1. Control de Presión según Humedad
             </span>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-700 leading-relaxed">
               En grano con humedad de presecado (13% a 15% HI), aplicar estrictamente <strong>0.05 a 0.08 bar</strong> en 1er pase. Superar 0.15 bar en grano seco fractura el endospermo y dispara el quebrado por encima del 15%.
             </p>
           </div>
 
-          <div className="bg-slate-800/90 border border-slate-700 rounded-xl p-4 space-y-1.5">
-            <span className="font-bold text-purple-400 uppercase tracking-wider block text-[11px]">
+          <div className="bg-slate-100 border border-slate-300 rounded-xl p-4 space-y-1.5">
+            <span className="font-bold text-purple-600 uppercase tracking-wider block text-[11px]">
               2. Velocidad de Exclusa (RPM)
             </span>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-700 leading-relaxed">
               Operar la exclusa de entrada y salida a <strong>4 a 6 RPM</strong>. Los datos demuestran que a 8 RPM la fricción y el corte por paletas añaden hasta +3.5% de grano partido durante la transferencia.
             </p>
           </div>
 
-          <div className="bg-slate-800/90 border border-slate-700 rounded-xl p-4 space-y-1.5">
-            <span className="font-bold text-emerald-400 uppercase tracking-wider block text-[11px]">
+          <div className="bg-slate-100 border border-slate-300 rounded-xl p-4 space-y-1.5">
+            <span className="font-bold text-emerald-700 uppercase tracking-wider block text-[11px]">
               3. Tiempos de Reposo Térmico
             </span>
-            <p className="text-slate-300 leading-relaxed">
+            <p className="text-slate-700 leading-relaxed">
               Garantizar un mínimo de <strong>70 a 100 minutos de reposo</strong> en los tanques TK antes de ingresar a la torre de secado. Esto permite disipar tensiones internas y reduce el grano abierto en cocción a menos del 1%.
             </p>
           </div>

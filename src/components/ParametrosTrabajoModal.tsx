@@ -127,25 +127,25 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
       <div 
         id="modal-parametros-trabajo"
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
+        className="bg-white border border-slate-300 rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-slate-700 flex items-center justify-between">
+        <div className="px-6 py-4 bg-gradient-to-r from-white via-slate-50 to-slate-50 border-b border-slate-300 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-400">
+            <div className="p-2.5 bg-amber-50 border border-amber-300 rounded-xl text-amber-700">
               <Settings className="w-6 h-6" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 Parámetros de Trabajo de Planta
-                <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30">
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-semibold border border-amber-300">
                   Configurable
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Reglas de capacidad de secadora, tolerancias de mezcla y objetivos por día sin alterar el código
               </p>
             </div>
@@ -153,20 +153,20 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
           
           <button
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            className="p-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Tabs Bar */}
-        <div className="flex border-b border-slate-800 px-6 bg-slate-950/40">
+        <div className="flex border-b border-slate-200 px-6 bg-slate-50">
           <button
             onClick={() => setActiveTab("parametros")}
             className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
               activeTab === "parametros"
-                ? "border-amber-500 text-amber-400"
-                : "border-transparent text-slate-400 hover:text-slate-200"
+                ? "border-amber-500 text-amber-700"
+                : "border-transparent text-slate-600 hover:text-slate-800"
             }`}
           >
             <Gauge className="w-4 h-4" />
@@ -176,8 +176,8 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
             onClick={() => setActiveTab("historial")}
             className={`py-3 px-4 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
               activeTab === "historial"
-                ? "border-amber-500 text-amber-400"
-                : "border-transparent text-slate-400 hover:text-slate-200"
+                ? "border-amber-500 text-amber-700"
+                : "border-transparent text-slate-600 hover:text-slate-800"
             }`}
           >
             <History className="w-4 h-4" />
@@ -188,8 +188,8 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
         {/* Content Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {saveSuccessMessage && (
-            <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-300 text-xs font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-700 text-xs font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
               {saveSuccessMessage}
             </div>
           )}
@@ -198,15 +198,15 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
             <form onSubmit={handleGuardar} className="space-y-6">
               
               {/* IA Assistant Banner */}
-              <div className="p-4 rounded-xl bg-gradient-to-r from-purple-950/40 to-slate-900 border border-purple-800/40 space-y-3">
+              <div className="p-4 rounded-xl bg-gradient-to-r from-purple-50 to-slate-50 border border-purple-300 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-purple-400 animate-pulse" />
+                    <Sparkles className="w-5 h-5 text-purple-600 animate-pulse" />
                     <div>
-                      <h4 className="text-xs font-bold text-purple-200 uppercase tracking-wider">
+                      <h4 className="text-xs font-bold text-purple-800 uppercase tracking-wider">
                         Asistente de Optimización de Procesos (IA)
                       </h4>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-slate-600">
                         La IA analiza la carga de lotes y sugiere parámetros técnicos. La decisión oficial es siempre del usuario.
                       </p>
                     </div>
@@ -224,9 +224,9 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                 </div>
 
                 {formData.sugeridoPorIA && (
-                  <div className="mt-2 p-3 bg-purple-900/30 border border-purple-700/50 rounded-lg text-xs space-y-2">
+                  <div className="mt-2 p-3 bg-purple-50 border border-purple-300 rounded-lg text-xs space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-purple-300">
+                      <span className="font-semibold text-purple-700">
                         Propuesta IA ({formData.sugeridoPorIA.fechaSugerencia || "Reciente"}):
                       </span>
                       <div className="flex gap-2">
@@ -240,14 +240,14 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                         <button
                           type="button"
                           onClick={handleRechazarPropuestaIA}
-                          className="px-2.5 py-1 bg-slate-700 hover:bg-slate-600 text-slate-300 text-[11px] font-semibold rounded"
+                          className="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-semibold rounded"
                         >
                           Rechazar
                         </button>
                       </div>
                     </div>
                     {formData.sugeridoPorIA.justificacionIA && (
-                      <p className="text-slate-300 text-[11px] italic">
+                      <p className="text-slate-700 text-[11px] italic">
                         "{formData.sugeridoPorIA.justificacionIA}"
                       </p>
                     )}
@@ -259,17 +259,17 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 
                 {/* 1. Lotes Objetivo y Máximo por Día */}
-                <div className="p-4 bg-slate-800/60 border border-slate-700 rounded-xl space-y-4">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-700">
-                    <Calendar className="w-4 h-4 text-amber-400" />
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="p-4 bg-slate-100 border border-slate-300 rounded-xl space-y-4">
+                  <div className="flex items-center gap-2 pb-2 border-b border-slate-300">
+                    <Calendar className="w-4 h-4 text-amber-700" />
+                    <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       1. Objetivos de Programación Diaria
                     </h3>
                   </div>
 
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
                         Lotes Objetivo por Día
                       </label>
                       <div className="flex items-center gap-2">
@@ -280,15 +280,15 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={6}
                           value={formData.lotesObjetivoPorDia}
                           onChange={(e) => setFormData({ ...formData, lotesObjetivoPorDia: parseInt(e.target.value) || 2 })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-semibold">lotes/día</span>
+                        <span className="text-xs text-slate-600 font-semibold">lotes/día</span>
                       </div>
                       <p className="text-[10px] text-slate-500 mt-1">Por defecto: 2 lotes/día (1 por turno)</p>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
                         Máximo Recomendado por Día
                       </label>
                       <div className="flex items-center gap-2">
@@ -299,9 +299,9 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={8}
                           value={formData.maxLotesPorDia}
                           onChange={(e) => setFormData({ ...formData, maxLotesPorDia: parseInt(e.target.value) || 3 })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-semibold">lotes/día</span>
+                        <span className="text-xs text-slate-600 font-semibold">lotes/día</span>
                       </div>
                       <p className="text-[10px] text-slate-500 mt-1">Por defecto: 3 lotes/día (límite operativo)</p>
                     </div>
@@ -309,17 +309,17 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                 </div>
 
                 {/* 2. Capacidad de Secadora */}
-                <div className="p-4 bg-slate-800/60 border border-slate-700 rounded-xl space-y-4">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-700">
-                    <Scale className="w-4 h-4 text-amber-400" />
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="p-4 bg-slate-100 border border-slate-300 rounded-xl space-y-4">
+                  <div className="flex items-center gap-2 pb-2 border-b border-slate-300">
+                    <Scale className="w-4 h-4 text-amber-700" />
+                    <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       2. Capacidades de Secadora y Proceso
                     </h3>
                   </div>
 
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
                         Capacidad Mínima de Proceso (kg)
                       </label>
                       <div className="flex items-center gap-2">
@@ -331,16 +331,16 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={30000}
                           value={formData.capacidadMinimaProcesoKg}
                           onChange={(e) => setFormData({ ...formData, capacidadMinimaProcesoKg: parseInt(e.target.value) || 22000 })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-semibold">
+                        <span className="text-xs text-slate-600 font-semibold">
                           {(formData.capacidadMinimaProcesoKg / 1000).toFixed(1)} TN
                         </span>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
                         Capacidad Máxima Normal (kg)
                       </label>
                       <div className="flex items-center gap-2">
@@ -352,16 +352,16 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={40000}
                           value={formData.capacidadMaximaSecadoraKg}
                           onChange={(e) => setFormData({ ...formData, capacidadMaximaSecadoraKg: parseInt(e.target.value) || 35000 })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-semibold">
+                        <span className="text-xs text-slate-600 font-semibold">
                           {(formData.capacidadMaximaSecadoraKg / 1000).toFixed(1)} TN
                         </span>
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-amber-300 mb-1 flex items-center gap-1">
+                      <label className="block text-xs font-medium text-amber-700 mb-1 flex items-center gap-1">
                         <AlertTriangle className="w-3.5 h-3.5" />
                         Capacidad Excepcional Máxima (kg)
                       </label>
@@ -374,13 +374,13 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={45000}
                           value={formData.capacidadExcepcionalMaximaKg}
                           onChange={(e) => setFormData({ ...formData, capacidadExcepcionalMaximaKg: parseInt(e.target.value) || 37000 })}
-                          className="w-full bg-slate-900 border border-amber-700/50 rounded-lg px-3 py-2 text-sm text-amber-200 font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm text-amber-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-amber-400 font-semibold">
+                        <span className="text-xs text-amber-700 font-semibold">
                           {(formData.capacidadExcepcionalMaximaKg / 1000).toFixed(1)} TN
                         </span>
                       </div>
-                      <p className="text-[10px] text-amber-400/80 mt-1">
+                      <p className="text-[10px] text-amber-700 mt-1">
                         El excedente entre {(formData.capacidadMaximaSecadoraKg/1000).toFixed(0)} y {(formData.capacidadExcepcionalMaximaKg/1000).toFixed(0)} TN debe bajarse y secarse en pampa.
                       </p>
                     </div>
@@ -388,17 +388,17 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                 </div>
 
                 {/* 3. Tolerancias de Compatibilidad */}
-                <div className="p-4 bg-slate-800/60 border border-slate-700 rounded-xl space-y-4">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-700">
-                    <Layers className="w-4 h-4 text-amber-400" />
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="p-4 bg-slate-100 border border-slate-300 rounded-xl space-y-4">
+                  <div className="flex items-center gap-2 pb-2 border-b border-slate-300">
+                    <Layers className="w-4 h-4 text-amber-700" />
+                    <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       3. Tolerancias para Unir Lotes
                     </h3>
                   </div>
 
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
                         Tolerancia Máx. Diferencia de Defectos (pp)
                       </label>
                       <div className="flex items-center gap-2">
@@ -410,15 +410,15 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={5.0}
                           value={formData.toleranciaDefectosPp}
                           onChange={(e) => setFormData({ ...formData, toleranciaDefectosPp: parseFloat(e.target.value) || 2.0 })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-semibold">puntos %</span>
+                        <span className="text-xs text-slate-600 font-semibold">puntos %</span>
                       </div>
                       <p className="text-[10px] text-slate-500 mt-1">Por defecto: 2.0 puntos porcentuales</p>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-slate-300 mb-1">
+                      <label className="block text-xs font-medium text-slate-700 mb-1">
                         Tolerancia Máx. Diferencia de Quebrado (pp)
                       </label>
                       <div className="flex items-center gap-2">
@@ -430,9 +430,9 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           max={5.0}
                           value={formData.toleranciaQuebradoPp}
                           onChange={(e) => setFormData({ ...formData, toleranciaQuebradoPp: parseFloat(e.target.value) || 2.0 })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-amber-500 focus:outline-none"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm text-slate-900 font-mono focus:border-amber-500 focus:outline-none"
                         />
-                        <span className="text-xs text-slate-400 font-semibold">puntos %</span>
+                        <span className="text-xs text-slate-600 font-semibold">puntos %</span>
                       </div>
                       <p className="text-[10px] text-slate-500 mt-1">Por defecto: 2.0 puntos porcentuales</p>
                     </div>
@@ -440,16 +440,16 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                 </div>
 
                 {/* 4. Turnos de Operación */}
-                <div className="p-4 bg-slate-800/60 border border-slate-700 rounded-xl space-y-4">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-700">
-                    <Clock className="w-4 h-4 text-amber-400" />
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                <div className="p-4 bg-slate-100 border border-slate-300 rounded-xl space-y-4">
+                  <div className="flex items-center gap-2 pb-2 border-b border-slate-300">
+                    <Clock className="w-4 h-4 text-amber-700" />
+                    <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       4. Turnos de Trabajo Habilitados
                     </h3>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-xs text-slate-300 block mb-2 font-medium">
+                    <label className="text-xs text-slate-700 block mb-2 font-medium">
                       Turnos activos en planta:
                     </label>
                     {["Turno Día", "Turno Noche"].map((turno) => {
@@ -459,8 +459,8 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           key={turno} 
                           className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
                             isSelected 
-                              ? "bg-amber-500/10 border-amber-500/40 text-amber-200" 
-                              : "bg-slate-900/50 border-slate-700/50 text-slate-400"
+                              ? "bg-amber-50 border-amber-300 text-amber-900" 
+                              : "bg-white border-slate-300 text-slate-600"
                           }`}
                         >
                           <input
@@ -476,7 +476,7 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                                 }
                               }
                             }}
-                            className="rounded text-amber-500 focus:ring-amber-500 bg-slate-900 border-slate-700"
+                            className="rounded text-amber-500 focus:ring-amber-500 bg-white border-slate-300"
                           />
                           <span className="text-xs font-bold">{turno}</span>
                         </label>
@@ -488,8 +488,8 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
               </div>
 
               {/* Justificación del cambio para auditoría */}
-              <div className="p-4 bg-slate-950/60 border border-slate-800 rounded-xl space-y-2">
-                <label className="block text-xs font-bold text-slate-300">
+              <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                <label className="block text-xs font-bold text-slate-700">
                   Motivo o Justificación del Cambio (Auditoría):
                 </label>
                 <input
@@ -497,20 +497,20 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                   placeholder="Ej: Calibración de secadora 01, aumento temporal de demanda..."
                   value={motivoCambio}
                   onChange={(e) => setMotivoCambio(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:border-amber-500 focus:outline-none"
                 />
-                <div className="flex items-center justify-between text-[11px] text-slate-400">
-                  <span>Modificado por: <strong className="text-slate-200">{currentUser?.nombre || "Jefe de Planta"}</strong></span>
+                <div className="flex items-center justify-between text-[11px] text-slate-600">
+                  <span>Modificado por: <strong className="text-slate-800">{currentUser?.nombre || "Jefe de Planta"}</strong></span>
                   <span>Última modificación: {formData.ultimaModificacion || "Inicial"}</span>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={handleRestablecerValoresFabrica}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition-colors flex items-center gap-2"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 transition-colors flex items-center gap-2"
                 >
                   <RotateCcw className="w-4 h-4" />
                   Restablecer Estándar de Planta
@@ -520,7 +520,7 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors"
+                    className="px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors"
                   >
                     Cancelar
                   </button>
@@ -540,22 +540,22 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
           ) : (
             /* Tab: Historial de Auditoría */
             <div className="space-y-4">
-              <div className="p-3 bg-slate-800/60 border border-slate-700 rounded-xl flex items-center gap-3 text-xs text-slate-300">
-                <History className="w-5 h-5 text-amber-400 shrink-0" />
+              <div className="p-3 bg-slate-100 border border-slate-300 rounded-xl flex items-center gap-3 text-xs text-slate-700">
+                <History className="w-5 h-5 text-amber-700 shrink-0" />
                 <span>
                   Registro cronológico inmutable de cambios en los parámetros de trabajo y capacidades de planta.
                 </span>
               </div>
 
               {historial.length === 0 ? (
-                <div className="text-center py-10 text-slate-400 text-xs">
+                <div className="text-center py-10 text-slate-600 text-xs">
                   No hay registros de cambios en los parámetros aún.
                 </div>
               ) : (
-                <div className="border border-slate-700 rounded-xl overflow-hidden">
+                <div className="border border-slate-300 rounded-xl overflow-hidden">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs text-slate-300">
-                      <thead className="bg-slate-800/80 text-slate-400 font-bold border-b border-slate-700 text-[11px] uppercase tracking-wider">
+                    <table className="w-full text-left text-xs text-slate-700">
+                      <thead className="bg-slate-100 text-slate-600 font-bold border-b border-slate-300 text-[11px] uppercase tracking-wider">
                         <tr>
                           <th className="px-4 py-3">Fecha y Hora</th>
                           <th className="px-4 py-3">Usuario</th>
@@ -566,28 +566,28 @@ export const ParametrosTrabajoModal: React.FC<ParametrosTrabajoModalProps> = ({
                           <th className="px-4 py-3">Motivo</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800">
+                      <tbody className="divide-y divide-slate-200">
                         {historial.map((entry) => (
-                          <tr key={entry.id} className="hover:bg-slate-800/40">
-                            <td className="px-4 py-2.5 font-mono text-[11px] text-slate-400 whitespace-nowrap">
+                          <tr key={entry.id} className="hover:bg-slate-100">
+                            <td className="px-4 py-2.5 font-mono text-[11px] text-slate-600 whitespace-nowrap">
                               {entry.fecha}
                             </td>
-                            <td className="px-4 py-2.5 font-semibold text-white">
+                            <td className="px-4 py-2.5 font-semibold text-slate-900">
                               {entry.usuario}
                             </td>
-                            <td className="px-4 py-2.5 text-amber-300 font-medium">
+                            <td className="px-4 py-2.5 text-amber-700 font-medium">
                               {entry.parametro}
                             </td>
-                            <td className="px-4 py-2.5 font-mono text-slate-400">
+                            <td className="px-4 py-2.5 font-mono text-slate-600">
                               {typeof entry.valorAnterior === "object" ? JSON.stringify(entry.valorAnterior) : String(entry.valorAnterior)}
                             </td>
-                            <td className="px-4 py-2.5 font-mono font-bold text-emerald-400">
+                            <td className="px-4 py-2.5 font-mono font-bold text-emerald-700">
                               {typeof entry.nuevoValor === "object" ? JSON.stringify(entry.nuevoValor) : String(entry.nuevoValor)}
                             </td>
-                            <td className="px-4 py-2.5 font-mono text-purple-400 text-[11px]">
+                            <td className="px-4 py-2.5 font-mono text-purple-600 text-[11px]">
                               {entry.sugerenciaIA !== undefined ? String(entry.sugerenciaIA) : "-"}
                             </td>
-                            <td className="px-4 py-2.5 text-slate-400 italic">
+                            <td className="px-4 py-2.5 text-slate-600 italic">
                               {entry.motivo || "-"}
                             </td>
                           </tr>

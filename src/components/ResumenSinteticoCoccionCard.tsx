@@ -55,7 +55,7 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
     return (
       <div className={`space-y-3 font-sans ${className}`}>
         {showTitle && (
-          <div className="flex items-center justify-between border-b-2 border-slate-800 pb-1">
+          <div className="flex items-center justify-between border-b-2 border-slate-200 pb-1">
             <h4 className="text-xs font-black uppercase text-slate-900 tracking-wider">
               Resumen Sintético de Variables de Cocción
             </h4>
@@ -67,7 +67,7 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
 
         {/* 1. DOSIFICACIÓN */}
         <div className="border border-slate-300 rounded-lg overflow-hidden">
-          <div className="bg-slate-800 text-white px-2.5 py-1 text-[10px] font-black uppercase">
+          <div className="bg-slate-100 text-slate-900 px-2.5 py-1 text-[10px] font-black uppercase">
             Dosificación Estándar
           </div>
           <div className="p-2 grid grid-cols-3 gap-2 text-center text-xs bg-slate-50">
@@ -88,7 +88,7 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
 
         {/* 2. EVALUACIÓN DE GRANO COCIDO */}
         <div className="border border-slate-300 rounded-lg overflow-hidden">
-          <div className="bg-slate-800 text-white px-2.5 py-1 text-[10px] font-black uppercase">
+          <div className="bg-slate-100 text-slate-900 px-2.5 py-1 text-[10px] font-black uppercase">
             Evaluación de Grano Cocido
           </div>
           <div className="p-2 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs bg-slate-50">
@@ -120,7 +120,7 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
         </div>
 
         {/* 3. ENVASE PROYECTADO (SE EVALÚA EN COCCIÓN) */}
-        <div className="border-2 border-slate-800 bg-amber-50/60 rounded-lg p-2.5 flex items-center justify-between">
+        <div className="border-2 border-slate-200 bg-amber-50/60 rounded-lg p-2.5 flex items-center justify-between">
           <div>
             <span className="text-[9px] font-black uppercase text-amber-900 tracking-wider block">
               Envase Proyectado (Evaluado en Cocción):
@@ -141,25 +141,25 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
     <div 
       className={`rounded-2xl border transition-all ${
         isDark 
-          ? "bg-slate-900/90 border-slate-800 text-slate-100 shadow-xl" 
+          ? "bg-white/95 border-slate-200 text-slate-900 shadow-xl" 
           : "bg-white border-slate-200 text-slate-900 shadow-md"
       } p-4 sm:p-5 ${className}`}
     >
       {/* HEADER */}
       {showTitle && (
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800/60 dark:border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-200">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            <div className="p-2 rounded-xl bg-amber-100 text-amber-700 border border-amber-300">
               <Flame className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-black uppercase tracking-wider text-white flex items-center gap-2">
+              <h3 className="text-sm font-black uppercase tracking-wider text-slate-900 flex items-center gap-2">
                 <span>Resumen Sintético de Variables de Cocción</span>
-                <span className="text-[10px] font-normal lowercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-[10px] font-normal lowercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300">
                   olla & sensorial
                 </span>
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Parámetros oficiales del sistema para determinación de calidad culinaria y envasado final
               </p>
             </div>
@@ -170,12 +170,12 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
               <button
                 type="button"
                 onClick={onEdit}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 transition-colors"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 transition-colors"
               >
                 Editar Parámetros
               </button>
             )}
-            <span className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+            <span className="text-[11px] font-black px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
               Score: {coccion?.puntajeCoccion ?? 95} pts
             </span>
@@ -186,52 +186,52 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
       {/* 1. DOSIFICACIÓN */}
       <div className="space-y-2 mb-4">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+          <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
             <Gauge className="w-3.5 h-3.5" />
             1. Dosificación
           </span>
-          <div className="h-px flex-1 bg-slate-800" />
+          <div className="h-px flex-1 bg-slate-100" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {/* Tazas Arroz */}
           <div className={`p-3 rounded-xl border flex items-center justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
             <div>
-              <span className="text-[10px] font-bold uppercase text-slate-400 block">Tazas Arroz</span>
-              <span className="text-lg font-black text-white">{tazasArroz}</span>
-              <span className="text-[10px] text-slate-400 block">Porción de prueba</span>
+              <span className="text-[10px] font-bold uppercase text-slate-600 block">Tazas Arroz</span>
+              <span className="text-lg font-black text-slate-900">{tazasArroz}</span>
+              <span className="text-[10px] text-slate-600 block">Porción de prueba</span>
             </div>
-            <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <div className="p-2 rounded-lg bg-amber-50 text-amber-700 border border-amber-300">
               <Scale className="w-4 h-4" />
             </div>
           </div>
 
           {/* Tazas Agua */}
           <div className={`p-3 rounded-xl border flex items-center justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
             <div>
-              <span className="text-[10px] font-bold uppercase text-slate-400 block">Tazas Agua</span>
-              <span className="text-lg font-black text-cyan-400">{tazasAgua}</span>
-              <span className="text-[10px] text-slate-400 block">Hidratación estándar</span>
+              <span className="text-[10px] font-bold uppercase text-slate-600 block">Tazas Agua</span>
+              <span className="text-lg font-black text-cyan-700">{tazasAgua}</span>
+              <span className="text-[10px] text-slate-600 block">Hidratación estándar</span>
             </div>
-            <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <div className="p-2 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-300">
               <Droplets className="w-4 h-4" />
             </div>
           </div>
 
           {/* Tiempo de Cocción */}
           <div className={`p-3 rounded-xl border flex items-center justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
             <div>
-              <span className="text-[10px] font-bold uppercase text-slate-400 block">Tiempo de Cocción</span>
-              <span className="text-lg font-black text-amber-400">{tiempoCoccionMin} min</span>
-              <span className="text-[10px] text-slate-400 block">Cocción homogénea</span>
+              <span className="text-[10px] font-bold uppercase text-slate-600 block">Tiempo de Cocción</span>
+              <span className="text-lg font-black text-amber-700">{tiempoCoccionMin} min</span>
+              <span className="text-[10px] text-slate-600 block">Cocción homogénea</span>
             </div>
-            <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <div className="p-2 rounded-lg bg-amber-50 text-amber-700 border border-amber-300">
               <Clock className="w-4 h-4" />
             </div>
           </div>
@@ -241,103 +241,103 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
       {/* 2. EVALUACIÓN DE GRANO COCIDO */}
       <div className="space-y-2 mb-4">
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-black uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+          <span className="text-[11px] font-black uppercase tracking-wider text-cyan-700 flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5" />
             2. Evaluación de Grano Cocido
           </span>
-          <div className="h-px flex-1 bg-slate-800" />
+          <div className="h-px flex-1 bg-slate-100" />
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           {/* Sabor */}
           <div className={`p-3 rounded-xl border flex flex-col justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
-            <span className="text-[10px] font-bold uppercase text-slate-400">Sabor</span>
+            <span className="text-[10px] font-bold uppercase text-slate-600">Sabor</span>
             <div className="my-1">
-              <span className="text-xs font-black text-white block leading-tight truncate" title={sabor}>
+              <span className="text-xs font-black text-slate-900 block leading-tight truncate" title={sabor}>
                 {sabor}
               </span>
             </div>
-            <span className="text-[9px] text-emerald-400 font-bold">Sin regusto</span>
+            <span className="text-[9px] text-emerald-700 font-bold">Sin regusto</span>
           </div>
 
           {/* Desplazamiento (seg) */}
           <div className={`p-3 rounded-xl border flex flex-col justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
-            <span className="text-[10px] font-bold uppercase text-slate-400">Desplazamiento</span>
+            <span className="text-[10px] font-bold uppercase text-slate-600">Desplazamiento</span>
             <div className="my-1">
-              <span className="text-sm font-black text-cyan-400 block">
+              <span className="text-sm font-black text-cyan-700 block">
                 {desplazamientoSeg}
               </span>
             </div>
-            <span className="text-[9px] text-slate-400">Fluidez / soltura</span>
+            <span className="text-[9px] text-slate-600">Fluidez / soltura</span>
           </div>
 
           {/* % Grano Quebrado */}
           <div className={`p-3 rounded-xl border flex flex-col justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
-            <span className="text-[10px] font-bold uppercase text-slate-400">% G. Quebrado</span>
+            <span className="text-[10px] font-bold uppercase text-slate-600">% G. Quebrado</span>
             <div className="my-1">
               <span className={`text-sm font-black block ${
-                Number(granoQuebradoPct) <= 15 ? "text-emerald-400" : "text-amber-400"
+                Number(granoQuebradoPct) <= 15 ? "text-emerald-700" : "text-amber-700"
               }`}>
                 {granoQuebradoPct}%
               </span>
             </div>
-            <span className="text-[9px] text-slate-400">En olla</span>
+            <span className="text-[9px] text-slate-600">En olla</span>
           </div>
 
           {/* % Grano Hinchado */}
           <div className={`p-3 rounded-xl border flex flex-col justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
-            <span className="text-[10px] font-bold uppercase text-slate-400">% G. Hinchado</span>
+            <span className="text-[10px] font-bold uppercase text-slate-600">% G. Hinchado</span>
             <div className="my-1">
-              <span className="text-sm font-black text-purple-400 block">
+              <span className="text-sm font-black text-purple-600 block">
                 {granoHinchadoPct}%
               </span>
             </div>
-            <span className="text-[9px] text-slate-400">Absorción uniforme</span>
+            <span className="text-[9px] text-slate-600">Absorción uniforme</span>
           </div>
 
           {/* % Grano Abierto */}
           <div className={`p-3 rounded-xl border flex flex-col justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
-            <span className="text-[10px] font-bold uppercase text-slate-400">% G. Abierto</span>
+            <span className="text-[10px] font-bold uppercase text-slate-600">% G. Abierto</span>
             <div className="my-1">
               <span className={`text-sm font-black block ${
-                Number(granoAbiertoPct) <= 2.0 ? "text-emerald-400" : "text-rose-400"
+                Number(granoAbiertoPct) <= 2.0 ? "text-emerald-700" : "text-rose-600"
               }`}>
                 {granoAbiertoPct}%
               </span>
             </div>
-            <span className="text-[9px] text-slate-400">Apertura transversal</span>
+            <span className="text-[9px] text-slate-600">Apertura transversal</span>
           </div>
 
           {/* Textura al Frío */}
           <div className={`p-3 rounded-xl border flex flex-col justify-between ${
-            isDark ? "bg-slate-850/80 border-slate-750" : "bg-slate-50 border-slate-200"
+            isDark ? "bg-slate-50 border-slate-200" : "bg-slate-50 border-slate-200"
           }`}>
-            <span className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
-              <ThermometerSnowflake className="w-3 h-3 text-cyan-300" />
+            <span className="text-[10px] font-bold uppercase text-slate-600 flex items-center gap-1">
+              <ThermometerSnowflake className="w-3 h-3 text-cyan-700" />
               Textura al Frío
             </span>
             <div className="my-1">
-              <span className="text-xs font-black text-emerald-400 block truncate" title={texturaFrio}>
+              <span className="text-xs font-black text-emerald-700 block truncate" title={texturaFrio}>
                 {texturaFrio}
               </span>
             </div>
-            <span className="text-[9px] text-slate-400">Sin endurecimiento</span>
+            <span className="text-[9px] text-slate-600">Sin endurecimiento</span>
           </div>
         </div>
       </div>
 
       {/* 3. ENVASE PROYECTADO .... ESO SE EVALUA EN COCCIÓN */}
-      <div className="mt-4 p-4 rounded-xl border-2 border-amber-500/40 bg-gradient-to-r from-amber-500/15 via-slate-900/90 to-amber-500/10 shadow-lg">
+      <div className="mt-4 p-4 rounded-xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-slate-50 to-amber-50 shadow-lg">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-amber-500 text-slate-950 font-black shadow-md flex items-center justify-center">
@@ -345,25 +345,25 @@ export const ResumenSinteticoCoccionCard: React.FC<ResumenSinteticoCoccionCardPr
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-widest text-amber-400">
+                <span className="text-[10px] font-black uppercase tracking-widest text-amber-700">
                   ENVASE PROYECTADO
                 </span>
-                <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300">
                   ★ DETERMINADO EN COCCIÓN
                 </span>
               </div>
-              <h4 className="text-base sm:text-lg font-black text-white tracking-wide mt-0.5">
+              <h4 className="text-base sm:text-lg font-black text-slate-900 tracking-wide mt-0.5">
                 {envaseProyectado}
               </h4>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <p className="text-xs text-slate-700 mt-0.5">
                 Calificación y destino de empaque validado según desempeño en olla, textura al frío ({texturaFrio}) y quebrado ({granoQuebradoPct}%).
               </p>
             </div>
           </div>
 
-          <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800">
-            <span className="text-[10px] text-slate-400 uppercase font-bold">Dictamen Comercial:</span>
-            <span className="text-xs font-black text-emerald-400 flex items-center gap-1 mt-0.5">
+          <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200">
+            <span className="text-[10px] text-slate-600 uppercase font-bold">Dictamen Comercial:</span>
+            <span className="text-xs font-black text-emerald-700 flex items-center gap-1 mt-0.5">
               <CheckCircle2 className="w-3.5 h-3.5" />
               APROBADO PARA ENVASADO
             </span>

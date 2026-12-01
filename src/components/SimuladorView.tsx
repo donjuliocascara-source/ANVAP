@@ -136,16 +136,16 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Top Header */}
-      <div className="bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-850 p-5 rounded-2xl border border-purple-500/40 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-purple-50 via-slate-50 to-slate-50 p-5 rounded-2xl border border-purple-300 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-purple-400 font-bold text-xs uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-purple-600 font-bold text-xs uppercase tracking-wider mb-1">
             <Sparkles className="w-4 h-4" />
             Entorno de Simulación Predictiva
           </div>
-          <h2 className="text-xl font-black text-white tracking-tight">
+          <h2 className="text-xl font-black text-slate-900 tracking-tight">
             Simulador de Vaporizado & Predicción de Calidad IA
           </h2>
-          <p className="text-xs text-slate-300 max-w-2xl mt-1">
+          <p className="text-xs text-slate-700 max-w-2xl mt-1">
             Pruebe escenarios hipotéticos modificando presión, temperatura, tiempos y humedades para predecir el índice de éxito y riesgo de quebrado antes de encender las calderas.
           </p>
         </div>
@@ -154,7 +154,7 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           <button
             id="btn-reset-simulator"
             onClick={handleResetToBaseline}
-            className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-lg flex items-center gap-1.5 border border-slate-700"
+            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg flex items-center gap-1.5 border border-slate-300"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Restablecer
@@ -173,17 +173,17 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
       </div>
 
       {/* Mandatory Safety Notice */}
-      <div className="bg-purple-950/30 border border-purple-500/40 rounded-xl p-3.5 flex items-center gap-3 text-xs text-purple-200">
-        <Info className="w-5 h-5 text-purple-400 shrink-0" />
+      <div className="bg-purple-50 border border-purple-300 rounded-xl p-3.5 flex items-center gap-3 text-xs text-purple-800">
+        <Info className="w-5 h-5 text-purple-600 shrink-0" />
         <div>
-          <strong className="text-white">AVISO DE AMBIENTE VIRTUAL:</strong> Esta herramienta corre exclusivamente en modo simulación estocástica e inferencia física. Ningún valor ingresado aquí afecta los lotes reales ni la base de datos de producción.
+          <strong className="text-slate-900">AVISO DE AMBIENTE VIRTUAL:</strong> Esta herramienta corre exclusivamente en modo simulación estocástica e inferencia física. Ningún valor ingresado aquí afecta los lotes reales ni la base de datos de producción.
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Controls / Sliders (5 cols) */}
-        <div className="lg:col-span-5 bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm space-y-5">
-          <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2 border-b border-slate-700 pb-2.5">
+        <div className="lg:col-span-5 bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm space-y-5">
+          <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-2 border-b border-slate-300 pb-2.5">
             <Gauge className="w-4 h-4" />
             Variables del Escenario de Simulación
           </h3>
@@ -191,10 +191,10 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           {/* Variedad de Arroz */}
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="block text-xs font-semibold text-slate-300">
+              <label className="block text-xs font-semibold text-slate-700">
                 Variedad de Arroz
               </label>
-              <span className="text-[10px] text-purple-300 font-mono">
+              <span className="text-[10px] text-purple-700 font-mono">
                 {variedadesDisponibles.length} variedades en BD
               </span>
             </div>
@@ -203,7 +203,7 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
               aria-label="Seleccionar variedad de arroz para simular"
               value={variedad}
               onChange={(e) => setVariedad(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500 font-bold"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-purple-500 font-bold"
             >
               {variedadesDisponibles.map((v) => (
                 <option key={v} value={v}>
@@ -216,10 +216,10 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           {/* Humedad de Ingreso Slider */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-300 flex items-center gap-1">
-                <Droplet className="w-3.5 h-3.5 text-cyan-400" /> Humedad Inicial:
+              <span className="font-semibold text-slate-700 flex items-center gap-1">
+                <Droplet className="w-3.5 h-3.5 text-cyan-700" /> Humedad Inicial:
               </span>
-              <span className="font-bold text-cyan-400 font-mono text-sm">{humedadIngreso}%</span>
+              <span className="font-bold text-cyan-700 font-mono text-sm">{humedadIngreso}%</span>
             </div>
             <input
               id="sim-slider-humedad"
@@ -242,10 +242,10 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           {/* Presión de Vapor Slider (0 a 2 bar) */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-300 flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-orange-400" /> Presión de Vapor (bar):
+              <span className="font-semibold text-slate-700 flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5 text-orange-600" /> Presión de Vapor (bar):
               </span>
-              <span className="font-bold text-orange-400 font-mono text-sm">{presionBar.toFixed(2)} bar</span>
+              <span className="font-bold text-orange-600 font-mono text-sm">{presionBar.toFixed(2)} bar</span>
             </div>
             <input
               id="sim-slider-presion"
@@ -268,10 +268,10 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           {/* Tiempo de Vaporizado Slider */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-300 flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-amber-400" /> Tiempo de Vaporizado:
+              <span className="font-semibold text-slate-700 flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-amber-700" /> Tiempo de Vaporizado:
               </span>
-              <span className="font-bold text-amber-400 font-mono text-sm">{tiempoVaporizado} min</span>
+              <span className="font-bold text-amber-700 font-mono text-sm">{tiempoVaporizado} min</span>
             </div>
             <input
               id="sim-slider-tiempo-vap"
@@ -294,10 +294,10 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           {/* Tiempo de Reposo Slider */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-300 flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5 text-purple-400" /> Tiempo de Reposo:
+              <span className="font-semibold text-slate-700 flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-purple-600" /> Tiempo de Reposo:
               </span>
-              <span className="font-bold text-purple-400 font-mono text-sm">{tiempoReposo} min</span>
+              <span className="font-bold text-purple-600 font-mono text-sm">{tiempoReposo} min</span>
             </div>
             <input
               id="sim-slider-tiempo-rep"
@@ -320,10 +320,10 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
           {/* Velocidad de Giro Autoclave (EXCLUSA) Slider (4 a 12 RPM) */}
           <div>
             <div className="flex justify-between items-center text-xs mb-1">
-              <span className="font-semibold text-slate-300 flex items-center gap-1">
-                <Sliders className="w-3.5 h-3.5 text-purple-400" /> Velocidad de Giro Autoclave (EXCLUSA):
+              <span className="font-semibold text-slate-700 flex items-center gap-1">
+                <Sliders className="w-3.5 h-3.5 text-purple-600" /> Velocidad de Giro Autoclave (EXCLUSA):
               </span>
-              <span className="font-bold text-purple-300 font-mono text-sm">{rpm} RPM</span>
+              <span className="font-bold text-purple-700 font-mono text-sm">{rpm} RPM</span>
             </div>
             <input
               id="sim-slider-rpm"
@@ -347,31 +347,31 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
         {/* Results & Simulation Predictions (7 cols) */}
         <div className="lg:col-span-7 space-y-4">
           {simResult && (
-            <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm space-y-5">
+            <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm space-y-5">
               {/* Predicted Success Banner */}
               <div className={`p-4 rounded-xl border flex items-center justify-between gap-4 ${
                 simResult.predicciones.clasificacion_proyectada === "EXITOSO"
-                  ? "bg-emerald-950/40 border-emerald-500/50"
+                  ? "bg-emerald-50 border-emerald-300"
                   : simResult.predicciones.clasificacion_proyectada === "CONFORME"
-                  ? "bg-amber-950/40 border-amber-500/50"
-                  : "bg-rose-950/40 border-rose-500/50"
+                  ? "bg-amber-50 border-amber-300"
+                  : "bg-rose-50 border-rose-300"
               }`}>
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
                     Proyección del Simulador
                   </div>
                   <div className={`text-xl font-black mt-0.5 ${
-                    simResult.predicciones.clasificacion_proyectada === "EXITOSO" ? "text-emerald-400" :
-                    simResult.predicciones.clasificacion_proyectada === "CONFORME" ? "text-amber-400" :
-                    "text-rose-400"
+                    simResult.predicciones.clasificacion_proyectada === "EXITOSO" ? "text-emerald-700" :
+                    simResult.predicciones.clasificacion_proyectada === "CONFORME" ? "text-amber-700" :
+                    "text-rose-600"
                   }`}>
                     Lote Proyectado: {simResult.predicciones.clasificacion_proyectada}
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <div className="text-[10px] text-slate-400 font-bold uppercase">Índice Éxito Proyectado</div>
-                  <div className="text-2xl font-black text-white">
+                  <div className="text-[10px] text-slate-600 font-bold uppercase">Índice Éxito Proyectado</div>
+                  <div className="text-2xl font-black text-slate-900">
                     {simResult.predicciones.indice_exito_estimado}%
                   </div>
                 </div>
@@ -380,36 +380,36 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
               {/* Physical Predictions Matrix */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
                 {/* Δ Quebrado */}
-                <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-750">
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Δ Quebrado Estimado</div>
-                  <div className="text-lg font-black text-emerald-400 mt-1">
+                <div className="bg-white/95 rounded-xl p-3 border border-slate-200">
+                  <div className="text-[10px] text-slate-600 uppercase font-bold">Δ Quebrado Estimado</div>
+                  <div className="text-lg font-black text-emerald-700 mt-1">
                     +{simResult.predicciones.quebrado_incremento_estimado_pct}%
                   </div>
                   <div className="text-[10px] text-slate-500 mt-0.5">Control excelente</div>
                 </div>
 
                 {/* Blancura */}
-                <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-750">
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Blancura Estimada</div>
-                  <div className="text-lg font-black text-white mt-1">
+                <div className="bg-white/95 rounded-xl p-3 border border-slate-200">
+                  <div className="text-[10px] text-slate-600 uppercase font-bold">Blancura Estimada</div>
+                  <div className="text-lg font-black text-slate-900 mt-1">
                     {simResult.predicciones.blancura_estimada}
                   </div>
                   <div className="text-[10px] text-slate-500 mt-0.5">Kett comercial</div>
                 </div>
 
                 {/* Gelatinización */}
-                <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-750">
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Gelatinización</div>
-                  <div className="text-lg font-black text-purple-400 mt-1">
+                <div className="bg-white/95 rounded-xl p-3 border border-slate-200">
+                  <div className="text-[10px] text-slate-600 uppercase font-bold">Gelatinización</div>
+                  <div className="text-lg font-black text-purple-600 mt-1">
                     {simResult.predicciones.gelatinizacion_estimada_pct}%
                   </div>
                   <div className="text-[10px] text-slate-500 mt-0.5">Almidón transformado</div>
                 </div>
 
                 {/* Humedad Salida */}
-                <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-750">
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Humedad de Salida</div>
-                  <div className="text-lg font-black text-cyan-400 mt-1">
+                <div className="bg-white/95 rounded-xl p-3 border border-slate-200">
+                  <div className="text-[10px] text-slate-600 uppercase font-bold">Humedad de Salida</div>
+                  <div className="text-lg font-black text-cyan-700 mt-1">
                     {simResult.predicciones.humedad_salida_estimada_pct}%
                   </div>
                   <div className="text-[10px] text-slate-500 mt-0.5">Hacia secador</div>
@@ -418,11 +418,11 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
 
               {/* AI Physical Impact Explanations */}
               <div className="space-y-2.5 text-xs">
-                <div className="text-[11px] font-bold text-slate-300 uppercase tracking-wider">
+                <div className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                   Análisis Termodinámico de las Variables:
                 </div>
 
-                <div className="bg-slate-900 p-3 rounded-lg border border-slate-750 text-slate-300 space-y-2">
+                <div className="bg-white p-3 rounded-lg border border-slate-200 text-slate-700 space-y-2">
                   <p><strong>Impacto de Presión ({presionBar} bar):</strong> {simResult.analisis_variables.impacto_presion}</p>
                   <p><strong>Impacto de Vaporizado ({tiempoVaporizado} min):</strong> {simResult.analisis_variables.impacto_tiempo_vapor}</p>
                   <p><strong>Impacto de Reposo ({tiempoReposo} min):</strong> {simResult.analisis_variables.impacto_tiempo_reposo}</p>
@@ -431,11 +431,11 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
 
               {/* Simulated Alerts */}
               {simResult.alertas_simuladas?.length > 0 && (
-                <div className="p-3 bg-amber-950/40 border border-amber-800 rounded-lg text-xs space-y-1">
-                  <div className="font-bold text-amber-300 flex items-center gap-1.5">
+                <div className="p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs space-y-1">
+                  <div className="font-bold text-amber-700 flex items-center gap-1.5">
                     <AlertTriangle className="w-4 h-4" /> Alertas del Escenario:
                   </div>
-                  <ul className="list-disc pl-4 text-amber-200/90 space-y-0.5">
+                  <ul className="list-disc pl-4 text-amber-900 space-y-0.5">
                     {simResult.alertas_simuladas.map((a, i) => (
                       <li key={i}>{a}</li>
                     ))}
@@ -444,8 +444,8 @@ export const SimuladorView: React.FC<SimuladorViewProps> = ({
               )}
 
               {/* Adjust Recommendation */}
-              <div className="bg-purple-950/20 border border-purple-500/30 rounded-lg p-3 text-xs text-purple-200">
-                <strong className="text-white">Recomendación para Planta:</strong> {simResult.recomendacion_ajuste}
+              <div className="bg-purple-50 border border-purple-300 rounded-lg p-3 text-xs text-purple-800">
+                <strong className="text-slate-900">Recomendación para Planta:</strong> {simResult.recomendacion_ajuste}
               </div>
             </div>
           )}

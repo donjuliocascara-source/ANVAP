@@ -1804,25 +1804,25 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-slate-900 border-2 border-slate-700 rounded-2xl max-w-7xl w-full shadow-2xl flex flex-col max-h-[94vh] overflow-hidden">
+    <div className="fixed inset-0 z-[120] flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+      <div className="bg-white border-2 border-slate-300 rounded-2xl max-w-7xl w-full shadow-2xl flex flex-col max-h-[94vh] overflow-hidden">
         {/* Top Modal Header */}
-        <div className="px-5 py-4 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-slate-950 shadow-md">
               <FileSpreadsheet className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-base sm:text-lg font-black text-white uppercase tracking-wide">
+                <h2 className="text-base sm:text-lg font-black text-slate-900 uppercase tracking-wide">
                   Informe Mensual Completo de Producción
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1 font-mono">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-700 border border-amber-300 flex items-center gap-1 font-mono">
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-700" />
                   ACCESO EXCLUSIVO: JEFE DE VAPORIZADO
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Consolidado integral de lotes, batches, pesos, variedades, humedades de ingreso promedio y salida, rendimientos y estado operativo.
               </p>
             </div>
@@ -1830,7 +1830,7 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -1839,44 +1839,44 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
         {/* Restricción de Acceso si no es Jefe de Vaporizado */}
         {!isJefeVaporizado ? (
           <div className="p-8 sm:p-12 flex flex-col items-center justify-center text-center max-w-xl mx-auto space-y-5 my-auto">
-            <div className="w-16 h-16 rounded-2xl bg-amber-500/15 border-2 border-amber-500/40 flex items-center justify-center text-amber-400 shadow-xl">
+            <div className="w-16 h-16 rounded-2xl bg-amber-50 border-2 border-amber-300 flex items-center justify-center text-amber-700 shadow-xl">
               <Lock className="w-8 h-8" />
             </div>
 
             <div className="space-y-2">
-              <span className="px-3 py-1 rounded-full bg-rose-950 text-rose-300 border border-rose-700/60 text-[11px] font-black uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-300 text-[11px] font-black uppercase tracking-wider">
                 Módulo Protegido por Rol de Jefatura
               </span>
-              <h3 className="text-xl font-black text-white">
+              <h3 className="text-xl font-black text-slate-900">
                 Acceso Exclusivo para el Jefe de Vaporizado
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Tu sesión actual está activa como <strong className="text-amber-300">{currentUser.nombre}</strong> ({currentUser.rol}).
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Tu sesión actual está activa como <strong className="text-amber-700">{currentUser.nombre}</strong> ({currentUser.rol}).
                 Por disposición de planta, únicamente el <strong>Jefe de Vaporizado</strong> está autorizado para visualizar y exportar el Informe Mensual Completo de Producción.
               </p>
             </div>
 
             {jefeVaporizadoCreado ? (
-              <form onSubmit={handleUnlockWithPin} className="w-full bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4 text-left">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2.5">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
-                    <KeyRound className="w-4 h-4 text-amber-400" />
+              <form onSubmit={handleUnlockWithPin} className="w-full bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4 text-left">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-700">
+                    <KeyRound className="w-4 h-4 text-amber-700" />
                     <span>Autorización con PIN — Jefe de Vaporizado</span>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-400">
+                  <span className="text-[11px] font-mono text-slate-600">
                     {jefeVaporizadoCreado.nombre}
                   </span>
                 </div>
 
                 {pinError && (
-                  <div className="p-2.5 rounded-lg bg-rose-950/90 border border-rose-700 text-rose-200 text-xs flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+                  <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-300 text-rose-800 text-xs flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                     <span>{pinError}</span>
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">
+                  <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1.5">
                     Ingrese el PIN del usuario Jefe de Vaporizado
                   </label>
                   <div className="flex items-center gap-2">
@@ -1885,7 +1885,7 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                       value={pinInput}
                       onChange={e => setPinInput(e.target.value)}
                       placeholder="••••"
-                      className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-white font-mono text-sm focus:outline-none focus:border-amber-500"
+                      className="flex-1 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-slate-900 font-mono text-sm focus:outline-none focus:border-amber-500"
                       autoFocus
                     />
                     <button
@@ -1899,12 +1899,12 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                 </div>
               </form>
             ) : (
-              <div className="w-full bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-2 text-left">
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-300">
-                  <KeyRound className="w-4 h-4 text-amber-400" />
+              <div className="w-full bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2 text-left">
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-700">
+                  <KeyRound className="w-4 h-4 text-amber-700" />
                   <span>Sin usuario Jefe de Vaporizado registrado aún</span>
                 </div>
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-600 leading-relaxed">
                   El propio <strong>Jefe de Vaporizado</strong> debe crear su usuario con el rol <strong>Jefe de Vaporizado</strong> desde el menú de <strong>Usuarios & Roles</strong> e iniciar sesión con su PIN personal para acceder y exportar este informe.
                 </p>
               </div>
@@ -1913,19 +1913,19 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
         ) : (
           <>
             {/* Barra de Filtros y Botones de Exportación */}
-            <div className="px-5 py-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="px-5 py-3 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* Selector de Mes */}
-                <div className="flex items-center gap-1.5 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                  <Calendar className="w-4 h-4 text-amber-400" />
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Mes:</span>
+                <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                  <Calendar className="w-4 h-4 text-amber-700" />
+                  <span className="text-[11px] font-bold text-slate-600 uppercase">Mes:</span>
                   <select
                     value={selectedMes}
                     onChange={e => setSelectedMes(e.target.value)}
-                    className="bg-slate-950 text-white text-xs font-bold focus:outline-none cursor-pointer"
+                    className="bg-white text-slate-900 text-xs font-bold focus:outline-none cursor-pointer"
                   >
                     {MESES_NOMBRES.map(m => (
-                      <option key={m.value} value={m.value} className="bg-slate-900 text-white">
+                      <option key={m.value} value={m.value} className="bg-white text-slate-900">
                         {m.label}
                       </option>
                     ))}
@@ -1933,30 +1933,30 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                 </div>
 
                 {/* Selector de Año */}
-                <div className="flex items-center gap-1.5 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Año:</span>
+                <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                  <span className="text-[11px] font-bold text-slate-600 uppercase">Año:</span>
                   <select
                     value={selectedAnio}
                     onChange={e => setSelectedAnio(e.target.value)}
-                    className="bg-slate-950 text-amber-400 font-mono text-xs font-bold focus:outline-none cursor-pointer"
+                    className="bg-white text-amber-700 font-mono text-xs font-bold focus:outline-none cursor-pointer"
                   >
-                    <option value="2026" className="bg-slate-900">2026</option>
-                    <option value="2025" className="bg-slate-900">2025</option>
+                    <option value="2026" className="bg-white">2026</option>
+                    <option value="2025" className="bg-white">2025</option>
                   </select>
                 </div>
 
                 {/* Filtro por Variedad */}
-                <div className="flex items-center gap-1.5 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                  <Wheat className="w-4 h-4 text-emerald-400" />
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Variedad:</span>
+                <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                  <Wheat className="w-4 h-4 text-emerald-700" />
+                  <span className="text-[11px] font-bold text-slate-600 uppercase">Variedad:</span>
                   <select
                     value={filtroVariedad}
                     onChange={e => setFiltroVariedad(e.target.value)}
-                    className="bg-slate-950 text-white text-xs font-bold focus:outline-none cursor-pointer"
+                    className="bg-white text-slate-900 text-xs font-bold focus:outline-none cursor-pointer"
                   >
-                    <option value="TODAS" className="bg-slate-900">Todas ({variedadesDisponibles.length})</option>
+                    <option value="TODAS" className="bg-white">Todas ({variedadesDisponibles.length})</option>
                     {variedadesDisponibles.map(v => (
-                      <option key={v} value={v} className="bg-slate-900">
+                      <option key={v} value={v} className="bg-white">
                         {v}
                       </option>
                     ))}
@@ -1964,18 +1964,18 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                 </div>
 
                 {/* Filtro por Estado de Batch */}
-                <div className="flex items-center gap-1.5 bg-slate-950 px-3 py-1.5 rounded-xl border border-slate-800">
-                  <Filter className="w-3.5 h-3.5 text-cyan-400" />
-                  <span className="text-[11px] font-bold text-slate-400 uppercase">Batches:</span>
+                <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                  <Filter className="w-3.5 h-3.5 text-cyan-700" />
+                  <span className="text-[11px] font-bold text-slate-600 uppercase">Batches:</span>
                   <select
                     value={filtroEstadoBatch}
                     onChange={e => setFiltroEstadoBatch(e.target.value)}
-                    className="bg-slate-950 text-white text-xs font-bold focus:outline-none cursor-pointer"
+                    className="bg-white text-slate-900 text-xs font-bold focus:outline-none cursor-pointer"
                   >
-                    <option value="TODOS" className="bg-slate-900">Todos los Estados</option>
-                    <option value="CERRADO" className="bg-slate-900">Cerrados / Procesados</option>
-                    <option value="EN PROCESO" className="bg-slate-900">En Proceso</option>
-                    <option value="PROGRAMADO" className="bg-slate-900">Programados</option>
+                    <option value="TODOS" className="bg-white">Todos los Estados</option>
+                    <option value="CERRADO" className="bg-white">Cerrados / Procesados</option>
+                    <option value="EN PROCESO" className="bg-white">En Proceso</option>
+                    <option value="PROGRAMADO" className="bg-white">Programados</option>
                   </select>
                 </div>
               </div>
@@ -2001,14 +2001,14 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
             </div>
 
             {exportToast && (
-              <div className="mx-5 mt-3 p-3 rounded-xl bg-emerald-950 border border-emerald-500/60 text-emerald-200 text-xs font-bold flex items-center justify-between">
+              <div className="mx-5 mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center justify-between">
                 <span>{exportToast}</span>
-                <button onClick={() => setExportToast(null)} className="text-emerald-400 hover:text-white">✕</button>
+                <button onClick={() => setExportToast(null)} className="text-emerald-700 hover:text-slate-900">✕</button>
               </div>
             )}
 
             {/* Sub-pestañas de vista previa */}
-            <div className="px-5 pt-3 bg-slate-900 border-b border-slate-800 flex items-center gap-2 overflow-x-auto shrink-0">
+            <div className="px-5 pt-3 bg-white border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
               {[
                 { id: "resumen", label: "1. Informe General, Gráficos & Explicación", icon: Scale },
                 { id: "graficos", label: "2. Gráficos de Humedad & Parámetros", icon: BarChart3 },
@@ -2025,8 +2025,8 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                     onClick={() => setActiveTabPreview(tab.id as any)}
                     className={`px-3.5 py-2 rounded-t-xl text-xs font-bold flex items-center gap-2 border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? "bg-slate-800 text-amber-400 border-amber-400"
-                        : "text-slate-400 hover:text-white border-transparent hover:bg-slate-850"
+                        ? "bg-slate-100 text-amber-700 border-amber-400"
+                        : "text-slate-600 hover:text-slate-900 border-transparent hover:bg-slate-100"
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -2037,161 +2037,161 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
             </div>
 
             {/* Cuerpo del Informe */}
-            <div className="p-5 overflow-y-auto flex-1 space-y-6 bg-slate-950/60">
+            <div className="p-5 overflow-y-auto flex-1 space-y-6 bg-slate-50">
               {/* Fila 1: KPIs Principales de Lotes, Pesos y Humedades Promedio del Mes */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-                <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center justify-between">
+                <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center justify-between">
                     <span>Total Lotes MP</span>
-                    <Package className="w-3.5 h-3.5 text-amber-400" />
+                    <Package className="w-3.5 h-3.5 text-amber-700" />
                   </div>
-                  <div className="text-xl font-black text-white font-mono mt-1">{kpis.totalLotes}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    Proc: <strong className="text-emerald-400">{kpis.lotesProcesados}</strong> · Pend: <strong className="text-amber-300">{kpis.lotesPendientes}</strong>
+                  <div className="text-xl font-black text-slate-900 font-mono mt-1">{kpis.totalLotes}</div>
+                  <div className="text-[11px] text-slate-600 mt-0.5">
+                    Proc: <strong className="text-emerald-700">{kpis.lotesProcesados}</strong> · Pend: <strong className="text-amber-700">{kpis.lotesPendientes}</strong>
                   </div>
                 </div>
 
-                <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center justify-between">
+                <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center justify-between">
                     <span>Peso Lotes Ingreso</span>
-                    <Scale className="w-3.5 h-3.5 text-cyan-400" />
+                    <Scale className="w-3.5 h-3.5 text-cyan-700" />
                   </div>
-                  <div className="text-xl font-black text-cyan-300 font-mono mt-1">{kpis.pesoTotalLotesTn} TN</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-xl font-black text-cyan-700 font-mono mt-1">{kpis.pesoTotalLotesTn} TN</div>
+                  <div className="text-[11px] text-slate-600 mt-0.5">
                     {kpis.pesoTotalLotesKg.toLocaleString()} kg ({kpis.sacosTotalLotes.toLocaleString()} s.)
                   </div>
                 </div>
 
-                <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center justify-between">
+                <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center justify-between">
                     <span>Peso Procesado ({kpis.pctAvanceProcesado}%)</span>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                   </div>
-                  <div className="text-xl font-black text-emerald-400 font-mono mt-1">{kpis.pesoTotalProcesadoLotesTn} TN</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    Saldo: <strong className="text-amber-300">{kpis.saldoPendienteTotalTn} TN</strong>
+                  <div className="text-xl font-black text-emerald-700 font-mono mt-1">{kpis.pesoTotalProcesadoLotesTn} TN</div>
+                  <div className="text-[11px] text-slate-600 mt-0.5">
+                    Saldo: <strong className="text-amber-700">{kpis.saldoPendienteTotalTn} TN</strong>
                   </div>
                 </div>
 
-                <div className="bg-slate-900 p-3.5 rounded-xl border border-slate-800">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center justify-between">
+                <div className="bg-white p-3.5 rounded-xl border border-slate-200">
+                  <div className="text-[10px] font-bold text-slate-600 uppercase flex items-center justify-between">
                     <span>Total Batches</span>
-                    <Layers className="w-3.5 h-3.5 text-amber-400" />
+                    <Layers className="w-3.5 h-3.5 text-amber-700" />
                   </div>
-                  <div className="text-xl font-black text-amber-400 font-mono mt-1">{kpis.totalBatches}</div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    Cerrados: <strong className="text-emerald-400">{kpis.batchesCerrados}</strong> · Proc: <strong className="text-orange-400">{kpis.batchesEnProceso}</strong>
+                  <div className="text-xl font-black text-amber-700 font-mono mt-1">{kpis.totalBatches}</div>
+                  <div className="text-[11px] text-slate-600 mt-0.5">
+                    Cerrados: <strong className="text-emerald-700">{kpis.batchesCerrados}</strong> · Proc: <strong className="text-orange-600">{kpis.batchesEnProceso}</strong>
                   </div>
                 </div>
 
-                <div className="bg-slate-900 p-3.5 rounded-xl border border-sky-500/40">
-                  <div className="text-[10px] font-bold text-sky-300 uppercase flex items-center justify-between">
+                <div className="bg-white p-3.5 rounded-xl border border-sky-300">
+                  <div className="text-[10px] font-bold text-sky-700 uppercase flex items-center justify-between">
                     <span>% Hum. Ingreso Prom</span>
-                    <Droplets className="w-3.5 h-3.5 text-sky-400" />
+                    <Droplets className="w-3.5 h-3.5 text-sky-700" />
                   </div>
-                  <div className="text-xl font-black text-sky-300 font-mono mt-1">{kpis.humIngresoPromBatches}%</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">
+                  <div className="text-xl font-black text-sky-700 font-mono mt-1">{kpis.humIngresoPromBatches}%</div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">
                     Lotes: {kpis.humIngresoPromLotes}% (±{kpis.desvHumedadPromLotes}%)
                   </div>
                 </div>
 
-                <div className="bg-slate-900 p-3.5 rounded-xl border border-emerald-500/40">
-                  <div className="text-[10px] font-bold text-emerald-300 uppercase flex items-center justify-between">
+                <div className="bg-white p-3.5 rounded-xl border border-emerald-300">
+                  <div className="text-[10px] font-bold text-emerald-700 uppercase flex items-center justify-between">
                     <span>% Hum. Salida Prom</span>
-                    <Flame className="w-3.5 h-3.5 text-emerald-400" />
+                    <Flame className="w-3.5 h-3.5 text-emerald-700" />
                   </div>
-                  <div className="text-xl font-black text-emerald-300 font-mono mt-1">
+                  <div className="text-xl font-black text-emerald-700 font-mono mt-1">
                     {kpis.humSalidaPromBatches > 0 ? `${kpis.humSalidaPromBatches}%` : "En proc."}
                   </div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">
-                    Reducción: <strong className="text-amber-300">-{kpis.reduccionHumedadProm}%</strong> (Meta 12.5%)
+                  <div className="text-[10px] text-slate-600 mt-0.5">
+                    Reducción: <strong className="text-amber-700">-{kpis.reduccionHumedadProm}%</strong> (Meta 12.5%)
                   </div>
                 </div>
               </div>
 
               {/* Fila 2: Panel de Parámetros Térmicos e Hidrotermales Promedios del Mes */}
-              <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+              <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <Gauge className="w-4 h-4 text-amber-400" />
-                    <h3 className="text-xs font-black text-white uppercase tracking-wider">
+                    <Gauge className="w-4 h-4 text-amber-700" />
+                    <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">
                       Parámetros Operativos, Térmicos y de Calidad Promedios del Mes ({periodoTexto})
                     </h3>
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">
-                    1 Pase (Húmedo): <strong className="text-cyan-300">{kpis.batchesUnPase} ({kpis.pctUnPase}%)</strong> · 2 Pases (Seco-Anti-Trizado): <strong className="text-amber-300">{kpis.batchesDosPases} ({kpis.pctDosPases}%)</strong>
+                  <span className="text-[11px] text-slate-600 font-mono">
+                    1 Pase (Húmedo): <strong className="text-cyan-700">{kpis.batchesUnPase} ({kpis.pctUnPase}%)</strong> · 2 Pases (Seco-Anti-Trizado): <strong className="text-amber-700">{kpis.batchesDosPases} ({kpis.pctDosPases}%)</strong>
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
-                  <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-between">
                       <span>Presión Vapor Prom.</span>
-                      <Gauge className="w-3.5 h-3.5 text-blue-400" />
+                      <Gauge className="w-3.5 h-3.5 text-blue-600" />
                     </div>
-                    <div className="text-base font-black text-blue-300 font-mono mt-1">{kpis.presionPromBar} bar</div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
+                    <div className="text-base font-black text-blue-700 font-mono mt-1">{kpis.presionPromBar} bar</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">
                       Rango: {kpis.presionMinBar} – {kpis.presionMaxBar} bar
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-between">
                       <span>Tiempo Vaporizado</span>
-                      <Clock className="w-3.5 h-3.5 text-amber-400" />
+                      <Clock className="w-3.5 h-3.5 text-amber-700" />
                     </div>
-                    <div className="text-base font-black text-amber-300 font-mono mt-1">{kpis.tiempoVaporPromMin} min</div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
-                      Reposo prom: <strong className="text-slate-200">{kpis.tiempoReposoPromMin} min</strong>
+                    <div className="text-base font-black text-amber-700 font-mono mt-1">{kpis.tiempoVaporPromMin} min</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">
+                      Reposo prom: <strong className="text-slate-800">{kpis.tiempoReposoPromMin} min</strong>
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-between">
                       <span>Secado Promedio</span>
-                      <Thermometer className="w-3.5 h-3.5 text-orange-400" />
+                      <Thermometer className="w-3.5 h-3.5 text-orange-600" />
                     </div>
-                    <div className="text-base font-black text-orange-300 font-mono mt-1">{kpis.tempSecadoPromC} °C</div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
-                      Duración prom: <strong className="text-slate-200">{kpis.tiempoSecadoPromMin} min</strong>
+                    <div className="text-base font-black text-orange-700 font-mono mt-1">{kpis.tempSecadoPromC} °C</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">
+                      Duración prom: <strong className="text-slate-800">{kpis.tiempoSecadoPromMin} min</strong>
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-between">
                       <span>Quebrado (Q.I → Q.B)</span>
-                      <Activity className="w-3.5 h-3.5 text-cyan-400" />
+                      <Activity className="w-3.5 h-3.5 text-cyan-700" />
                     </div>
-                    <div className="text-base font-black text-white font-mono mt-1">
-                      {kpis.qiIngresoProm}% → <span className="text-emerald-300">{kpis.qbSalidaProm}%</span>
+                    <div className="text-base font-black text-slate-900 font-mono mt-1">
+                      {kpis.qiIngresoProm}% → <span className="text-emerald-700">{kpis.qbSalidaProm}%</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
-                      Δ Variación: <strong className={kpis.deltaQuebradoProm <= 2 ? "text-emerald-400" : "text-amber-300"}>{kpis.deltaQuebradoProm >= 0 ? "+" : ""}{kpis.deltaQuebradoProm}%</strong>
+                    <div className="text-[10px] text-slate-600 mt-0.5">
+                      Δ Variación: <strong className={kpis.deltaQuebradoProm <= 2 ? "text-emerald-700" : "text-amber-700"}>{kpis.deltaQuebradoProm >= 0 ? "+" : ""}{kpis.deltaQuebradoProm}%</strong>
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-between">
                       <span>Tiza y Trizado Prom.</span>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                     </div>
-                    <div className="text-xs font-black text-emerald-300 font-mono mt-1">
+                    <div className="text-xs font-black text-emerald-700 font-mono mt-1">
                       Tiza: {kpis.tizaIngresoProm}% → {kpis.tizaSalidaProm}%
                     </div>
-                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                    <div className="text-[10px] text-slate-600 font-mono mt-0.5">
                       Triz: {kpis.trizadoIngresoProm}% → {kpis.trizadoSalidaProm}%
                     </div>
                   </div>
 
-                  <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800">
-                    <div className="text-[10px] text-slate-400 uppercase font-bold flex items-center justify-between">
+                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div className="text-[10px] text-slate-600 uppercase font-bold flex items-center justify-between">
                       <span>Blancura & Éxito IEP</span>
-                      <Award className="w-3.5 h-3.5 text-amber-400" />
+                      <Award className="w-3.5 h-3.5 text-amber-700" />
                     </div>
-                    <div className="text-base font-black text-amber-300 font-mono mt-1">
+                    <div className="text-base font-black text-amber-700 font-mono mt-1">
                       IEP: {kpis.iepProm} pts
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
+                    <div className="text-[10px] text-slate-600 mt-0.5">
                       Blancura: {kpis.blancuraIngresoProm} → {kpis.blancuraSalidaProm}
                     </div>
                   </div>
@@ -2203,15 +2203,15 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     {/* Gráfico 1: Humedad Promedio de Ingreso vs Humedad de Salida por Batch */}
-                    <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                         <div>
-                          <h4 className="text-xs font-black text-sky-300 uppercase flex items-center gap-2">
-                            <Droplets className="w-4 h-4 text-sky-400" />
+                          <h4 className="text-xs font-black text-sky-700 uppercase flex items-center gap-2">
+                            <Droplets className="w-4 h-4 text-sky-700" />
                             Gráfico 1: % Humedad de Ingreso vs. % Humedad de Salida por Batch
                           </h4>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
-                            Promedio Ingreso: <strong className="text-sky-300">{kpis.humIngresoPromBatches}%</strong> · Promedio Salida: <strong className="text-emerald-300">{kpis.humSalidaPromBatches}%</strong> · Reducción: <strong className="text-amber-300">-{kpis.reduccionHumedadProm}%</strong>
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            Promedio Ingreso: <strong className="text-sky-700">{kpis.humIngresoPromBatches}%</strong> · Promedio Salida: <strong className="text-emerald-700">{kpis.humSalidaPromBatches}%</strong> · Reducción: <strong className="text-amber-700">-{kpis.reduccionHumedadProm}%</strong>
                           </p>
                         </div>
                       </div>
@@ -2219,20 +2219,20 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                       <div className="h-64 w-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <ComposedChart data={chartHumedadesPorBatch} margin={{ top: 10, right: 15, left: -10, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                            <XAxis dataKey="batch" stroke="#94a3b8" fontSize={11} />
-                            <YAxis stroke="#94a3b8" fontSize={11} domain={[0, 22]} unit="%" />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="batch" stroke="#475569" fontSize={11} />
+                            <YAxis stroke="#475569" fontSize={11} domain={[0, 22]} unit="%" />
                             <Tooltip
                               contentStyle={{
-                                backgroundColor: "#0f172a",
-                                borderColor: "#334155",
+                                backgroundColor: "#ffffff",
+                                borderColor: "#cbd5e1",
                                 borderRadius: "0.75rem",
                                 fontSize: "12px",
-                                color: "#f8fafc"
+                                color: "#0f172a"
                               }}
                             />
                             <Legend wrapperStyle={{ fontSize: "11px" }} />
-                            <ReferenceLine y={12.5} stroke="#f59e0b" strokeDasharray="4 4" label={{ value: "Meta 12.5%", fill: "#fbbf24", fontSize: 10 }} />
+                            <ReferenceLine y={12.5} stroke="#d97706" strokeDasharray="4 4" label={{ value: "Meta 12.5%", fill: "#b45309", fontSize: 10 }} />
                             <Bar dataKey="humIngreso" name="Humedad Ingreso (%)" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
                             <Bar dataKey="humSalida" name="Humedad Salida (%)" fill="#10b981" radius={[4, 4, 0, 0]} />
                             <Line type="monotone" dataKey="reduccion" name="Δ Reducción (%)" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3 }} />
@@ -2240,21 +2240,21 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                         </ResponsiveContainer>
                       </div>
 
-                      <div className="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
-                        <strong className="text-sky-300">Explicación del Gráfico:</strong> Muestra la humedad inicial de cada batch al entrar al autoclave (barras celestes, promedio <strong>{kpis.humIngresoPromBatches}%</strong>) frente a la humedad final estabilizada tras el secado (barras verdes, promedio <strong>{kpis.humSalidaPromBatches}%</strong>). La línea punteada ámbar señala la meta comercial de secado (<strong>12.5%</strong>).
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] text-slate-700 leading-relaxed">
+                        <strong className="text-sky-700">Explicación del Gráfico:</strong> Muestra la humedad inicial de cada batch al entrar al autoclave (barras celestes, promedio <strong>{kpis.humIngresoPromBatches}%</strong>) frente a la humedad final estabilizada tras el secado (barras verdes, promedio <strong>{kpis.humSalidaPromBatches}%</strong>). La línea punteada ámbar señala la meta comercial de secado (<strong>12.5%</strong>).
                       </div>
                     </div>
 
                     {/* Gráfico 2: Volumen Ingresado vs Procesado (TN) y Humedad por Variedad */}
-                    <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                         <div>
-                          <h4 className="text-xs font-black text-amber-300 uppercase flex items-center gap-2">
-                            <BarChart3 className="w-4 h-4 text-amber-400" />
+                          <h4 className="text-xs font-black text-amber-700 uppercase flex items-center gap-2">
+                            <BarChart3 className="w-4 h-4 text-amber-700" />
                             Gráfico 2: Toneladas Ingresadas vs. Procesadas y Humedad por Variedad
                           </h4>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
-                            Total Ingreso: <strong className="text-amber-300">{kpis.pesoTotalLotesTn} TN</strong> · Total Procesado: <strong className="text-emerald-300">{kpis.pesoTotalProcesadoLotesTn} TN</strong> ({kpis.pctAvanceProcesado}%)
+                          <p className="text-[11px] text-slate-600 mt-0.5">
+                            Total Ingreso: <strong className="text-amber-700">{kpis.pesoTotalLotesTn} TN</strong> · Total Procesado: <strong className="text-emerald-700">{kpis.pesoTotalProcesadoLotesTn} TN</strong> ({kpis.pctAvanceProcesado}%)
                           </p>
                         </div>
                       </div>
@@ -2262,17 +2262,17 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                       <div className="h-64 w-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <ComposedChart data={resumenPorVariedad} margin={{ top: 10, right: 15, left: -10, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                            <XAxis dataKey="variedad" stroke="#94a3b8" fontSize={11} />
-                            <YAxis yAxisId="left" stroke="#94a3b8" fontSize={11} unit=" TN" />
-                            <YAxis yAxisId="right" orientation="right" stroke="#38bdf8" fontSize={11} domain={[0, 22]} unit="%" />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                            <XAxis dataKey="variedad" stroke="#475569" fontSize={11} />
+                            <YAxis yAxisId="left" stroke="#475569" fontSize={11} unit=" TN" />
+                            <YAxis yAxisId="right" orientation="right" stroke="#0284c7" fontSize={11} domain={[0, 22]} unit="%" />
                             <Tooltip
                               contentStyle={{
-                                backgroundColor: "#0f172a",
-                                borderColor: "#334155",
+                                backgroundColor: "#ffffff",
+                                borderColor: "#cbd5e1",
                                 borderRadius: "0.75rem",
                                 fontSize: "12px",
-                                color: "#f8fafc"
+                                color: "#0f172a"
                               }}
                             />
                             <Legend wrapperStyle={{ fontSize: "11px" }} />
@@ -2283,21 +2283,21 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                         </ResponsiveContainer>
                       </div>
 
-                      <div className="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
-                        <strong className="text-amber-300">Explicación del Gráfico:</strong> Compara el tonelaje recepcionado por cada variedad de arroz (barras ámbar) con el tonelaje efectivamente procesado en planta (barras esmeralda), superponiendo la curva del porcentaje promedio de humedad de recepción de cada variedad.
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-[11px] text-slate-700 leading-relaxed">
+                        <strong className="text-amber-700">Explicación del Gráfico:</strong> Compara el tonelaje recepcionado por cada variedad de arroz (barras ámbar) con el tonelaje efectivamente procesado en planta (barras esmeralda), superponiendo la curva del porcentaje promedio de humedad de recepción de cada variedad.
                       </div>
                     </div>
                   </div>
 
                   {/* Gráfico 3: Evolución de Parámetros de Calidad Promedio (Ingreso vs Salida) */}
-                  <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                  <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
                       <div>
-                        <h4 className="text-xs font-black text-emerald-300 uppercase flex items-center gap-2">
-                          <Activity className="w-4 h-4 text-emerald-400" />
+                        <h4 className="text-xs font-black text-emerald-700 uppercase flex items-center gap-2">
+                          <Activity className="w-4 h-4 text-emerald-700" />
                           Gráfico 3: Comparativa Promedio de Calidad y Humedad (Ingreso vs. Salida Post-Proceso)
                         </h4>
-                        <p className="text-[11px] text-slate-400 mt-0.5">
+                        <p className="text-[11px] text-slate-600 mt-0.5">
                           Evaluación del impacto hidrotermal en Humedad, Quebrado (Q.I → Q.B), Tiza Total y Grano Trizado
                         </p>
                       </div>
@@ -2306,16 +2306,16 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                     <div className="h-56 w-full">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={chartCalidadComparativa} margin={{ top: 10, right: 20, left: -10, bottom: 5 }}>
-                          <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                          <XAxis dataKey="indicador" stroke="#94a3b8" fontSize={11} />
-                          <YAxis stroke="#94a3b8" fontSize={11} unit="%" />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis dataKey="indicador" stroke="#475569" fontSize={11} />
+                          <YAxis stroke="#475569" fontSize={11} unit="%" />
                           <Tooltip
                             contentStyle={{
-                              backgroundColor: "#0f172a",
-                              borderColor: "#334155",
+                              backgroundColor: "#ffffff",
+                              borderColor: "#cbd5e1",
                               borderRadius: "0.75rem",
                               fontSize: "12px",
-                              color: "#f8fafc"
+                              color: "#0f172a"
                             }}
                           />
                           <Legend wrapperStyle={{ fontSize: "11px" }} />
@@ -2330,29 +2330,29 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
 
               {/* SECCIÓN DE EXPLICACIÓN TÉCNICA INTEGRAL ("EXPLICANDO TODO") — Visible en "resumen" y "explicacion" */}
               {(activeTabPreview === "resumen" || activeTabPreview === "explicacion") && (
-                <div className="bg-slate-900 rounded-2xl border border-amber-500/30 overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                    <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-amber-400" />
+                <div className="bg-white rounded-2xl border border-amber-300 overflow-hidden">
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 className="text-xs font-black text-amber-700 uppercase tracking-wider flex items-center gap-2">
+                      <BookOpen className="w-4 h-4 text-amber-700" />
                       Interpretación y Explicación Técnica Detallada del Informe Mensual
                     </h3>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-[11px] text-slate-600 font-mono">
                       Incluido en exportación PDF y Excel
                     </span>
                   </div>
 
                   <div className="p-4 grid grid-cols-1 gap-3">
                     {capitulosExplicacion.map(cap => (
-                      <div key={cap.numero} className="bg-slate-950/90 rounded-xl border border-slate-800 p-3.5 space-y-1.5">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800/80 pb-1.5">
-                          <span className="text-xs font-black text-white">
+                      <div key={cap.numero} className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-200 pb-1.5">
+                          <span className="text-xs font-black text-slate-900">
                             {cap.numero}. {cap.titulo}
                           </span>
-                          <span className="text-[11px] font-mono font-bold text-amber-300">
+                          <span className="text-[11px] font-mono font-bold text-amber-700">
                             {cap.resumen}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">
+                        <p className="text-xs text-slate-700 leading-relaxed">
                           {cap.explicacion}
                         </p>
                       </div>
@@ -2365,17 +2365,17 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
               {activeTabPreview === "resumen" && (
                 <div className="space-y-6">
                   {/* Tabla Resumen por Variedad */}
-                  <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-                    <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                      <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                  <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                      <h3 className="text-xs font-black text-amber-700 uppercase tracking-wider flex items-center gap-2">
                         <Wheat className="w-4 h-4" />
                         Balance Mensual por Variedad (Pesos, Humedades de Ingreso/Salida y Rendimientos)
                       </h3>
-                      <span className="text-[11px] text-slate-400 font-mono">{resumenPorVariedad.length} variedades</span>
+                      <span className="text-[11px] text-slate-600 font-mono">{resumenPorVariedad.length} variedades</span>
                     </div>
                     <div className="overflow-x-auto">
-                      <table className="w-full text-xs text-left text-slate-200 border-collapse">
-                        <thead className="bg-slate-950/90 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                      <table className="w-full text-xs text-left text-slate-800 border-collapse">
+                        <thead className="bg-slate-50 text-[10px] uppercase text-slate-600 border-b border-slate-200">
                           <tr>
                             <th className="py-2.5 px-3">Variedad</th>
                             <th className="py-2.5 px-3 text-center">Lotes</th>
@@ -2385,30 +2385,30 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                             <th className="py-2.5 px-3 text-right">Peso Procesado</th>
                             <th className="py-2.5 px-3 text-right">Saldo Pendiente</th>
                             <th className="py-2.5 px-3 text-center">% Part.</th>
-                            <th className="py-2.5 px-3 text-center bg-sky-950/20 text-sky-300">Hum. Ingreso Prom</th>
-                            <th className="py-2.5 px-3 text-center bg-emerald-950/20 text-emerald-300">Hum. Salida Prom</th>
+                            <th className="py-2.5 px-3 text-center bg-sky-50 text-sky-700">Hum. Ingreso Prom</th>
+                            <th className="py-2.5 px-3 text-center bg-emerald-50 text-emerald-700">Hum. Salida Prom</th>
                             <th className="py-2.5 px-3 text-center">Q.I Ingreso → Q.B Salida</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800 font-mono text-[11px]">
+                        <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
                           {resumenPorVariedad.map(v => (
-                            <tr key={v.variedad} className="hover:bg-slate-850/60">
-                              <td className="py-2.5 px-3 font-sans font-black text-amber-300">{v.variedad}</td>
+                            <tr key={v.variedad} className="hover:bg-slate-100">
+                              <td className="py-2.5 px-3 font-sans font-black text-amber-700">{v.variedad}</td>
                               <td className="py-2.5 px-3 text-center font-bold">{v.cantidadLotes}</td>
-                              <td className="py-2.5 px-3 text-center text-cyan-300 font-bold">{v.cantidadBatches}</td>
+                              <td className="py-2.5 px-3 text-center text-cyan-700 font-bold">{v.cantidadBatches}</td>
                               <td className="py-2.5 px-3 text-right">{v.sacosIngreso.toLocaleString()}</td>
-                              <td className="py-2.5 px-3 text-right font-bold text-white">
-                                {v.pesoIngresoKg.toLocaleString()} kg <span className="text-slate-400">({v.pesoIngresoTn} TN)</span>
+                              <td className="py-2.5 px-3 text-right font-bold text-slate-900">
+                                {v.pesoIngresoKg.toLocaleString()} kg <span className="text-slate-600">({v.pesoIngresoTn} TN)</span>
                               </td>
-                              <td className="py-2.5 px-3 text-right text-emerald-400 font-bold">
+                              <td className="py-2.5 px-3 text-right text-emerald-700 font-bold">
                                 {v.pesoProcesadoKg.toLocaleString()} kg
                               </td>
-                              <td className="py-2.5 px-3 text-right text-amber-300">
+                              <td className="py-2.5 px-3 text-right text-amber-700">
                                 {v.saldoPendienteKg.toLocaleString()} kg
                               </td>
                               <td className="py-2.5 px-3 text-center">{v.participacionPct}%</td>
-                              <td className="py-2.5 px-3 text-center bg-sky-950/10 text-sky-300 font-bold">{v.humIngresoProm}%</td>
-                              <td className="py-2.5 px-3 text-center bg-emerald-950/10 text-emerald-300 font-bold">
+                              <td className="py-2.5 px-3 text-center bg-sky-50 text-sky-700 font-bold">{v.humIngresoProm}%</td>
+                              <td className="py-2.5 px-3 text-center bg-emerald-50 text-emerald-700 font-bold">
                                 {v.humSalidaProm > 0 ? `${v.humSalidaProm}%` : "-"}
                               </td>
                               <td className="py-2.5 px-3 text-center">
@@ -2423,34 +2423,34 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
 
                   {/* Vista rápida de Batches y Lotes */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                        <h4 className="text-xs font-black text-white uppercase flex items-center gap-2">
-                          <Layers className="w-4 h-4 text-amber-400" />
+                    <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <h4 className="text-xs font-black text-slate-900 uppercase flex items-center gap-2">
+                          <Layers className="w-4 h-4 text-amber-700" />
                           Resumen de Batches ({batchesFiltrados.length})
                         </h4>
                         <button
                           onClick={() => setActiveTabPreview("batches")}
-                          className="text-[11px] text-amber-400 hover:underline font-bold cursor-pointer"
+                          className="text-[11px] text-amber-700 hover:underline font-bold cursor-pointer"
                         >
                           Ver tabla completa →
                         </button>
                       </div>
-                      <div className="max-h-64 overflow-y-auto divide-y divide-slate-800 text-xs">
+                      <div className="max-h-64 overflow-y-auto divide-y divide-slate-200 text-xs">
                         {batchesFiltrados.map(b => (
                           <div key={b.batchId} className="py-2 flex items-center justify-between gap-2">
                             <div>
-                              <span className="font-mono font-black text-amber-400">{b.correlativo}</span>
-                              <span className="text-slate-300 font-semibold ml-2">{b.variedad}</span>
-                              <span className="text-[11px] text-slate-400 ml-2">({b.cliente})</span>
-                              <div className="text-[10px] text-slate-400 font-mono">
+                              <span className="font-mono font-black text-amber-700">{b.correlativo}</span>
+                              <span className="text-slate-700 font-semibold ml-2">{b.variedad}</span>
+                              <span className="text-[11px] text-slate-600 ml-2">({b.cliente})</span>
+                              <div className="text-[10px] text-slate-600 font-mono">
                                 Lotes: {b.lotesCodigos} · {b.modalidad} · {b.presionBar} bar / {b.tiempoVaporMin}m
                               </div>
                             </div>
                             <div className="text-right font-mono text-[11px]">
-                              <div className="font-bold text-white">{b.pesoIngresoKg.toLocaleString()} kg</div>
-                              <div className="text-sky-300">
-                                H: {b.humIngreso}% → <span className="text-emerald-400">{b.humSalida > 0 ? `${b.humSalida}%` : "-"}</span>
+                              <div className="font-bold text-slate-900">{b.pesoIngresoKg.toLocaleString()} kg</div>
+                              <div className="text-sky-700">
+                                H: {b.humIngreso}% → <span className="text-emerald-700">{b.humSalida > 0 ? `${b.humSalida}%` : "-"}</span>
                               </div>
                             </div>
                           </div>
@@ -2458,31 +2458,31 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                       </div>
                     </div>
 
-                    <div className="bg-slate-900 rounded-2xl border border-slate-800 p-4 space-y-3">
-                      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                        <h4 className="text-xs font-black text-white uppercase flex items-center gap-2">
-                          <Building2 className="w-4 h-4 text-cyan-400" />
+                    <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <h4 className="text-xs font-black text-slate-900 uppercase flex items-center gap-2">
+                          <Building2 className="w-4 h-4 text-cyan-700" />
                           Producción por Cliente ({resumenPorCliente.length})
                         </h4>
                         <button
                           onClick={() => setActiveTabPreview("lotes")}
-                          className="text-[11px] text-cyan-400 hover:underline font-bold cursor-pointer"
+                          className="text-[11px] text-cyan-700 hover:underline font-bold cursor-pointer"
                         >
                           Ver todos los lotes →
                         </button>
                       </div>
-                      <div className="max-h-64 overflow-y-auto divide-y divide-slate-800 text-xs">
+                      <div className="max-h-64 overflow-y-auto divide-y divide-slate-200 text-xs">
                         {resumenPorCliente.map(c => (
                           <div key={c.cliente} className="py-2 flex items-center justify-between gap-2">
                             <div>
-                              <div className="font-bold text-white">{c.cliente}</div>
-                              <div className="text-[10px] text-slate-400">
+                              <div className="font-bold text-slate-900">{c.cliente}</div>
+                              <div className="text-[10px] text-slate-600">
                                 {c.lotes} lote(s) · {c.sacos.toLocaleString()} sacos · {c.variedades}
                               </div>
                             </div>
                             <div className="text-right font-mono text-[11px]">
-                              <div className="font-bold text-cyan-300">{c.pesoIngresoTn} TN</div>
-                              <div className="text-[10px] text-emerald-400">Proc: {c.pesoProcesadoTn} TN</div>
+                              <div className="font-bold text-cyan-700">{c.pesoIngresoTn} TN</div>
+                              <div className="text-[10px] text-emerald-700">Proc: {c.pesoProcesadoTn} TN</div>
                             </div>
                           </div>
                         ))}
@@ -2495,15 +2495,15 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
               {/* VISTA 2: POR VARIEDAD Y CLIENTE */}
               {activeTabPreview === "variedades" && (
                 <div className="space-y-6">
-                  <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-                    <div className="px-4 py-3 bg-slate-950 border-b border-slate-800">
-                      <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider">
+                  <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <div className="px-4 py-3 bg-slate-50 border-b border-slate-200">
+                      <h3 className="text-xs font-black text-amber-700 uppercase tracking-wider">
                         Consolidado por Variedad de Arroz
                       </h3>
                     </div>
                     <div className="overflow-x-auto">
-                      <table className="w-full text-xs text-left text-slate-200 border-collapse">
-                        <thead className="bg-slate-950 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                      <table className="w-full text-xs text-left text-slate-800 border-collapse">
+                        <thead className="bg-slate-50 text-[10px] uppercase text-slate-600 border-b border-slate-200">
                           <tr>
                             <th className="py-2.5 px-3">Variedad</th>
                             <th className="py-2.5 px-3 text-center">N° Lotes</th>
@@ -2517,20 +2517,20 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                             <th className="py-2.5 px-3 text-center">Q.I Ingreso / Q.B Salida</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800 font-mono text-[11px]">
+                        <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
                           {resumenPorVariedad.map(v => (
-                            <tr key={v.variedad} className="hover:bg-slate-850/60">
-                              <td className="py-2.5 px-3 font-sans font-black text-amber-300">{v.variedad}</td>
+                            <tr key={v.variedad} className="hover:bg-slate-100">
+                              <td className="py-2.5 px-3 font-sans font-black text-amber-700">{v.variedad}</td>
                               <td className="py-2.5 px-3 text-center">{v.cantidadLotes}</td>
-                              <td className="py-2.5 px-3 text-center text-cyan-300">{v.cantidadBatches}</td>
+                              <td className="py-2.5 px-3 text-center text-cyan-700">{v.cantidadBatches}</td>
                               <td className="py-2.5 px-3 text-right">{v.sacosIngreso.toLocaleString()}</td>
-                              <td className="py-2.5 px-3 text-right font-bold text-white">
+                              <td className="py-2.5 px-3 text-right font-bold text-slate-900">
                                 {v.pesoIngresoKg.toLocaleString()} kg ({v.pesoIngresoTn} TN)
                               </td>
-                              <td className="py-2.5 px-3 text-right text-emerald-400">{v.pesoProcesadoKg.toLocaleString()} kg</td>
-                              <td className="py-2.5 px-3 text-right text-amber-300">{v.saldoPendienteKg.toLocaleString()} kg</td>
-                              <td className="py-2.5 px-3 text-center text-sky-300 font-bold">{v.humIngresoProm}%</td>
-                              <td className="py-2.5 px-3 text-center text-emerald-300 font-bold">
+                              <td className="py-2.5 px-3 text-right text-emerald-700">{v.pesoProcesadoKg.toLocaleString()} kg</td>
+                              <td className="py-2.5 px-3 text-right text-amber-700">{v.saldoPendienteKg.toLocaleString()} kg</td>
+                              <td className="py-2.5 px-3 text-center text-sky-700 font-bold">{v.humIngresoProm}%</td>
+                              <td className="py-2.5 px-3 text-center text-emerald-700 font-bold">
                                 {v.humSalidaProm > 0 ? `${v.humSalidaProm}%` : "-"}
                               </td>
                               <td className="py-2.5 px-3 text-center">
@@ -2543,15 +2543,15 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                     </div>
                   </div>
 
-                  <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-                    <div className="px-4 py-3 bg-slate-950 border-b border-slate-800">
-                      <h3 className="text-xs font-black text-cyan-400 uppercase tracking-wider">
+                  <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                    <div className="px-4 py-3 bg-slate-50 border-b border-slate-200">
+                      <h3 className="text-xs font-black text-cyan-700 uppercase tracking-wider">
                         Consolidado por Cliente / Productor
                       </h3>
                     </div>
                     <div className="overflow-x-auto">
-                      <table className="w-full text-xs text-left text-slate-200 border-collapse">
-                        <thead className="bg-slate-950 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                      <table className="w-full text-xs text-left text-slate-800 border-collapse">
+                        <thead className="bg-slate-50 text-[10px] uppercase text-slate-600 border-b border-slate-200">
                           <tr>
                             <th className="py-2.5 px-3">Cliente / Agricultor</th>
                             <th className="py-2.5 px-3 text-center">N° Lotes</th>
@@ -2561,19 +2561,19 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                             <th className="py-2.5 px-3">Variedades Recepcionadas</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-800 font-mono text-[11px]">
+                        <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
                           {resumenPorCliente.map(c => (
-                            <tr key={c.cliente} className="hover:bg-slate-850/60">
-                              <td className="py-2.5 px-3 font-sans font-bold text-white">{c.cliente}</td>
+                            <tr key={c.cliente} className="hover:bg-slate-100">
+                              <td className="py-2.5 px-3 font-sans font-bold text-slate-900">{c.cliente}</td>
                               <td className="py-2.5 px-3 text-center">{c.lotes}</td>
                               <td className="py-2.5 px-3 text-right">{c.sacos.toLocaleString()}</td>
-                              <td className="py-2.5 px-3 text-right font-bold text-cyan-300">
+                              <td className="py-2.5 px-3 text-right font-bold text-cyan-700">
                                 {c.pesoIngresoKg.toLocaleString()} kg ({c.pesoIngresoTn} TN)
                               </td>
-                              <td className="py-2.5 px-3 text-right text-emerald-400">
+                              <td className="py-2.5 px-3 text-right text-emerald-700">
                                 {c.pesoProcesadoKg.toLocaleString()} kg ({c.pesoProcesadoTn} TN)
                               </td>
-                              <td className="py-2.5 px-3 font-sans text-amber-300">{c.variedades}</td>
+                              <td className="py-2.5 px-3 font-sans text-amber-700">{c.variedades}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -2585,18 +2585,18 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
 
               {/* VISTA 3: TABLA DETALLADA DE BATCHES */}
               {activeTabPreview === "batches" && (
-                <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                    <h3 className="text-xs font-black text-amber-400 uppercase tracking-wider">
+                <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 className="text-xs font-black text-amber-700 uppercase tracking-wider">
                       Registro Completo de Batches de Vaporizado y Secado ({batchesFiltrados.length})
                     </h3>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-[11px] text-slate-600 font-mono">
                       Total Ingreso: {kpis.pesoTotalBatchesIngresoTn} TN | Salida: {kpis.pesoTotalBatchesSalidaTn} TN
                     </span>
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-[11px] text-left text-slate-200 border-collapse">
-                      <thead className="bg-slate-950 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                    <table className="w-full text-[11px] text-left text-slate-800 border-collapse">
+                      <thead className="bg-slate-50 text-[10px] uppercase text-slate-600 border-b border-slate-200">
                         <tr>
                           <th className="py-2.5 px-2.5">Batch</th>
                           <th className="py-2.5 px-2.5">Fecha / Turno</th>
@@ -2607,8 +2607,8 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                           <th className="py-2.5 px-2.5 text-right">Sacos</th>
                           <th className="py-2.5 px-2.5 text-right">Peso Ingreso</th>
                           <th className="py-2.5 px-2.5 text-right">Salida / Sacas</th>
-                          <th className="py-2.5 px-2.5 text-center bg-sky-950/20 text-sky-300">Hum. Ing.</th>
-                          <th className="py-2.5 px-2.5 text-center bg-emerald-950/20 text-emerald-300">Hum. Sal.</th>
+                          <th className="py-2.5 px-2.5 text-center bg-sky-50 text-sky-700">Hum. Ing.</th>
+                          <th className="py-2.5 px-2.5 text-center bg-emerald-50 text-emerald-700">Hum. Sal.</th>
                           <th className="py-2.5 px-2.5 text-center">Q.I → Q.B</th>
                           <th className="py-2.5 px-2.5 text-center">Tiza I→S</th>
                           <th className="py-2.5 px-2.5 text-center">Triz I→S</th>
@@ -2616,34 +2616,34 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                           <th className="py-2.5 px-2.5 text-center">Estado</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800 font-mono">
+                      <tbody className="divide-y divide-slate-200 font-mono">
                         {batchesFiltrados.map(b => (
-                          <tr key={b.batchId} className="hover:bg-slate-850/60">
-                            <td className="py-2 px-2.5 font-black text-amber-400 whitespace-nowrap">{b.correlativo}</td>
-                            <td className="py-2 px-2.5 font-sans text-slate-300 whitespace-nowrap">
-                              {b.fecha} <span className="text-[10px] text-slate-400">({b.turno})</span>
+                          <tr key={b.batchId} className="hover:bg-slate-100">
+                            <td className="py-2 px-2.5 font-black text-amber-700 whitespace-nowrap">{b.correlativo}</td>
+                            <td className="py-2 px-2.5 font-sans text-slate-700 whitespace-nowrap">
+                              {b.fecha} <span className="text-[10px] text-slate-600">({b.turno})</span>
                             </td>
                             <td className="py-2 px-2.5 font-sans whitespace-nowrap">
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                 b.modalidad.includes("2")
-                                  ? "bg-amber-950/80 text-amber-300 border-amber-600/50"
-                                  : "bg-cyan-950/80 text-cyan-300 border-cyan-600/50"
+                                  ? "bg-amber-50 text-amber-700 border-amber-300"
+                                  : "bg-cyan-50 text-cyan-700 border-cyan-300"
                               }`}>
                                 {b.modalidad}
                               </span>
                             </td>
-                            <td className="py-2 px-2.5 font-sans text-slate-200 max-w-[140px] truncate" title={b.cliente}>{b.cliente}</td>
-                            <td className="py-2 px-2.5 font-sans font-bold text-amber-300">{b.variedad}</td>
-                            <td className="py-2 px-2.5 text-cyan-300 max-w-[140px] truncate" title={b.lotesCodigos}>{b.lotesCodigos}</td>
+                            <td className="py-2 px-2.5 font-sans text-slate-800 max-w-[140px] truncate" title={b.cliente}>{b.cliente}</td>
+                            <td className="py-2 px-2.5 font-sans font-bold text-amber-700">{b.variedad}</td>
+                            <td className="py-2 px-2.5 text-cyan-700 max-w-[140px] truncate" title={b.lotesCodigos}>{b.lotesCodigos}</td>
                             <td className="py-2 px-2.5 text-right">{b.sacosIngreso.toLocaleString()}</td>
-                            <td className="py-2 px-2.5 text-right font-bold text-white whitespace-nowrap">
+                            <td className="py-2 px-2.5 text-right font-bold text-slate-900 whitespace-nowrap">
                               {b.pesoIngresoKg.toLocaleString()} kg
                             </td>
-                            <td className="py-2 px-2.5 text-right text-emerald-300 whitespace-nowrap">
+                            <td className="py-2 px-2.5 text-right text-emerald-700 whitespace-nowrap">
                               {b.totalSacasSalida > 0 ? `${b.totalSacasSalida} sacas (${b.pesoSalidaKg.toLocaleString()} kg)` : `${b.pesoSalidaKg.toLocaleString()} kg`}
                             </td>
-                            <td className="py-2 px-2.5 text-center bg-sky-950/10 text-sky-300 font-bold">{b.humIngreso}%</td>
-                            <td className="py-2 px-2.5 text-center bg-emerald-950/10 text-emerald-300 font-bold">
+                            <td className="py-2 px-2.5 text-center bg-sky-50 text-sky-700 font-bold">{b.humIngreso}%</td>
+                            <td className="py-2 px-2.5 text-center bg-emerald-50 text-emerald-700 font-bold">
                               {b.humSalida > 0 ? `${b.humSalida}%` : "-"}
                             </td>
                             <td className="py-2 px-2.5 text-center whitespace-nowrap">
@@ -2661,10 +2661,10 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                             <td className="py-2 px-2.5 text-center font-sans">
                               <span className={`px-2 py-0.5 rounded text-[10px] font-black ${
                                 b.estado === "CERRADO"
-                                  ? "bg-emerald-950 text-emerald-300 border border-emerald-700/60"
+                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
                                   : b.estado === "EN PROCESO"
-                                  ? "bg-amber-950 text-amber-300 border border-amber-700/60"
-                                  : "bg-slate-800 text-slate-300 border border-slate-700"
+                                  ? "bg-amber-50 text-amber-700 border border-amber-300"
+                                  : "bg-slate-100 text-slate-700 border border-slate-300"
                               }`}>
                                 {b.estado}
                               </span>
@@ -2679,18 +2679,18 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
 
               {/* VISTA 4: TABLA DETALLADA DE LOTES */}
               {activeTabPreview === "lotes" && (
-                <div className="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden">
-                  <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
-                    <h3 className="text-xs font-black text-cyan-400 uppercase tracking-wider">
+                <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                  <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 className="text-xs font-black text-cyan-700 uppercase tracking-wider">
                       Registro Maestro de Lotes de Materia Prima ({lotesFiltrados.length})
                     </h3>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-[11px] text-slate-600 font-mono">
                       Ingreso: {kpis.pesoTotalLotesTn} TN | Procesado: {kpis.pesoTotalProcesadoLotesTn} TN | Saldo: {kpis.saldoPendienteTotalTn} TN
                     </span>
                   </div>
                   <div className="overflow-x-auto">
-                    <table className="w-full text-[11px] text-left text-slate-200 border-collapse">
-                      <thead className="bg-slate-950 text-[10px] uppercase text-slate-400 border-b border-slate-800">
+                    <table className="w-full text-[11px] text-left text-slate-800 border-collapse">
+                      <thead className="bg-slate-50 text-[10px] uppercase text-slate-600 border-b border-slate-200">
                         <tr>
                           <th className="py-2.5 px-2.5">Lote ID</th>
                           <th className="py-2.5 px-2.5">Fecha Ingreso</th>
@@ -2701,36 +2701,36 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                           <th className="py-2.5 px-2.5 text-right">Peso Ingreso</th>
                           <th className="py-2.5 px-2.5 text-right">Peso Procesado</th>
                           <th className="py-2.5 px-2.5 text-right">Saldo Pend.</th>
-                          <th className="py-2.5 px-2.5 text-center bg-sky-950/20 text-sky-300">Hum. Ingreso (±Desv)</th>
-                          <th className="py-2.5 px-2.5 text-center bg-emerald-950/20 text-emerald-300">Hum. Salida</th>
+                          <th className="py-2.5 px-2.5 text-center bg-sky-50 text-sky-700">Hum. Ingreso (±Desv)</th>
+                          <th className="py-2.5 px-2.5 text-center bg-emerald-50 text-emerald-700">Hum. Salida</th>
                           <th className="py-2.5 px-2.5 text-center">Q.I% / Q.B%</th>
                           <th className="py-2.5 px-2.5 text-center">TT% / TZ%</th>
                           <th className="py-2.5 px-2.5">Batch(es)</th>
                           <th className="py-2.5 px-2.5 text-center">Estado</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800 font-mono">
+                      <tbody className="divide-y divide-slate-200 font-mono">
                         {lotesFiltrados.map(l => (
-                          <tr key={l.loteId} className="hover:bg-slate-850/60">
-                            <td className="py-2 px-2.5 font-black text-white">{l.loteId}</td>
-                            <td className="py-2 px-2.5 text-slate-400 whitespace-nowrap">{l.fechaIngreso}</td>
-                            <td className="py-2 px-2.5 font-sans text-slate-200 max-w-[150px] truncate" title={l.cliente}>{l.cliente}</td>
-                            <td className="py-2 px-2.5 font-sans font-bold text-amber-300">{l.variedad}</td>
-                            <td className="py-2 px-2.5 font-sans text-slate-400">{l.ubicacion}</td>
+                          <tr key={l.loteId} className="hover:bg-slate-100">
+                            <td className="py-2 px-2.5 font-black text-slate-900">{l.loteId}</td>
+                            <td className="py-2 px-2.5 text-slate-600 whitespace-nowrap">{l.fechaIngreso}</td>
+                            <td className="py-2 px-2.5 font-sans text-slate-800 max-w-[150px] truncate" title={l.cliente}>{l.cliente}</td>
+                            <td className="py-2 px-2.5 font-sans font-bold text-amber-700">{l.variedad}</td>
+                            <td className="py-2 px-2.5 font-sans text-slate-600">{l.ubicacion}</td>
                             <td className="py-2 px-2.5 text-right">{l.sacosIngreso.toLocaleString()}</td>
-                            <td className="py-2 px-2.5 text-right font-bold text-white whitespace-nowrap">
+                            <td className="py-2 px-2.5 text-right font-bold text-slate-900 whitespace-nowrap">
                               {l.pesoIngresoKg.toLocaleString()} kg
                             </td>
-                            <td className="py-2 px-2.5 text-right text-emerald-400 font-bold whitespace-nowrap">
+                            <td className="py-2 px-2.5 text-right text-emerald-700 font-bold whitespace-nowrap">
                               {l.pesoProcesadoKg.toLocaleString()} kg
                             </td>
-                            <td className="py-2 px-2.5 text-right text-amber-300 whitespace-nowrap">
+                            <td className="py-2 px-2.5 text-right text-amber-700 whitespace-nowrap">
                               {l.saldoPendienteKg.toLocaleString()} kg
                             </td>
-                            <td className="py-2 px-2.5 text-center bg-sky-950/10 text-sky-300 font-bold whitespace-nowrap">
-                              {l.humIngreso}% <span className="text-[10px] text-slate-400 font-normal">(±{l.desvHumedad})</span>
+                            <td className="py-2 px-2.5 text-center bg-sky-50 text-sky-700 font-bold whitespace-nowrap">
+                              {l.humIngreso}% <span className="text-[10px] text-slate-600 font-normal">(±{l.desvHumedad})</span>
                             </td>
-                            <td className="py-2 px-2.5 text-center bg-emerald-950/10 text-emerald-300 font-bold">
+                            <td className="py-2 px-2.5 text-center bg-emerald-50 text-emerald-700 font-bold">
                               {l.humSalida > 0 ? `${l.humSalida}%` : "-"}
                             </td>
                             <td className="py-2 px-2.5 text-center whitespace-nowrap">
@@ -2739,16 +2739,16 @@ export const InformeMensualProduccionModal: React.FC<InformeMensualProduccionMod
                             <td className="py-2 px-2.5 text-center whitespace-nowrap">
                               {l.tt}% / {l.tz}%
                             </td>
-                            <td className="py-2 px-2.5 text-amber-300 font-bold">{l.batchesAsignados}</td>
+                            <td className="py-2 px-2.5 text-amber-700 font-bold">{l.batchesAsignados}</td>
                             <td className="py-2 px-2.5 text-center font-sans">
                               <span className={`px-2 py-0.5 rounded text-[10px] font-black ${
                                 l.categoriaOperativa === "PROCESADO"
-                                  ? "bg-emerald-950 text-emerald-300 border border-emerald-700/60"
+                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
                                   : l.categoriaOperativa === "OBSERVADO"
-                                  ? "bg-rose-950 text-rose-300 border border-rose-700/60"
+                                  ? "bg-rose-50 text-rose-700 border border-rose-300"
                                   : l.categoriaOperativa === "EN PROCESO" || l.categoriaOperativa === "PROGRAMADO"
-                                  ? "bg-amber-950 text-amber-300 border border-amber-700/60"
-                                  : "bg-slate-800 text-slate-300 border border-slate-700"
+                                  ? "bg-amber-50 text-amber-700 border border-amber-300"
+                                  : "bg-slate-100 text-slate-700 border border-slate-300"
                               }`}>
                                 {l.categoriaOperativa}
                               </span>

@@ -57,13 +57,13 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
   const tiempoCoccion = coccion.tiempoCoccionMin ?? 30;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
       <div className="relative w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-300 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Barra de Herramientas Superior */}
-        <div className="bg-slate-900 text-white px-5 py-3 flex items-center justify-between print:hidden">
+        <div className="bg-white text-slate-900 px-5 py-3 flex items-center justify-between print:hidden">
           <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-amber-400" />
+            <Flame className="w-5 h-5 text-amber-700" />
             <span className="font-black text-sm tracking-wide">
               Ficha Oficial de Control de Laboratorio por Batch (Salida & Cocción)
             </span>
@@ -79,7 +79,7 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-all cursor-pointer"
+              className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -90,7 +90,7 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
         <div ref={sheetRef} className="p-6 sm:p-8 space-y-5 bg-white text-slate-900 font-sans text-xs print:p-0">
           
           {/* ENCABEZADO: FECHA | TURNO | ANALISTA */}
-          <div className="border-b-2 border-slate-900 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="border-b-2 border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 className="text-xl font-black text-slate-950 uppercase tracking-tight">
                 FORMATO DE REGISTRO DE VAPORIZADO Y COCCIÓN
@@ -118,7 +118,7 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
 
           {/* 1. DESCRIPCIÓN DE LA MUESTRA */}
           <div className="border border-slate-300 rounded-xl overflow-hidden">
-            <div className="bg-slate-800 text-white px-3 py-1.5 text-[11px] font-black uppercase">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 text-[11px] font-black uppercase">
               1. DESCRIPCIÓN DE LA MUESTRA
             </div>
             <div className="p-3.5 bg-slate-50 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -170,9 +170,9 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
 
           {/* 2. ANÁLISIS FÍSICO COMPARATIVO EN 3 COLUMNAS */}
           <div className="border border-slate-300 rounded-xl overflow-hidden">
-            <div className="bg-slate-800 text-white px-3 py-1.5 text-[11px] font-black uppercase flex items-center justify-between">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 text-[11px] font-black uppercase flex items-center justify-between">
               <span>2. ANÁLISIS FÍSICO</span>
-              <span className="text-[10px] font-normal text-slate-300">MATERIA PRIMA vs DESCARGA vs PILADO</span>
+              <span className="text-[10px] font-normal text-slate-700">MATERIA PRIMA vs DESCARGA vs PILADO</span>
             </div>
             
             <div className="overflow-x-auto">
@@ -289,7 +289,7 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
 
           {/* 3. COCCIÓN (DOSIFICACIÓN) */}
           <div className="border border-slate-300 rounded-xl overflow-hidden">
-            <div className="bg-slate-800 text-white px-3 py-1.5 text-[11px] font-black uppercase">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 text-[11px] font-black uppercase">
               3. COCCIÓN (DOSIFICACIÓN ESTÁNDAR)
             </div>
             <div className="p-3 bg-slate-50 grid grid-cols-3 gap-3 text-center text-xs">
@@ -310,9 +310,9 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
 
           {/* 4. ANÁLISIS ORGANOLÉPTICO COMPARATIVO EN 3 COLUMNAS */}
           <div className="border border-slate-300 rounded-xl overflow-hidden">
-            <div className="bg-slate-800 text-white px-3 py-1.5 text-[11px] font-black uppercase flex items-center justify-between">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 text-[11px] font-black uppercase flex items-center justify-between">
               <span>4. ANÁLISIS ORGANOLÉPTICO (PRUEBA EN OLLA)</span>
-              <span className="text-[10px] font-normal text-slate-300">MATERIA PRIMA vs DESCARGA vs PILADO</span>
+              <span className="text-[10px] font-normal text-slate-700">MATERIA PRIMA vs DESCARGA vs PILADO</span>
             </div>
             
             <div className="overflow-x-auto">
@@ -368,10 +368,10 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
           </div>
 
           {/* 5. ENVASE PROYECTADO (EVALUADO EN COCCIÓN) */}
-          <div className="border-2 border-slate-800 rounded-xl overflow-hidden bg-amber-50/50">
-            <div className="bg-slate-800 text-white px-3 py-1.5 text-[11px] font-black uppercase flex items-center justify-between">
+          <div className="border-2 border-slate-200 rounded-xl overflow-hidden bg-amber-50/50">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 text-[11px] font-black uppercase flex items-center justify-between">
               <span>5. ENVASE PROYECTADO (EVALUADO EN COCCIÓN)</span>
-              <span className="text-[10px] font-normal text-amber-300">★ DETERMINADO POR EL COMPORTAMIENTO EN OLLA</span>
+              <span className="text-[10px] font-normal text-amber-700">★ DETERMINADO POR EL COMPORTAMIENTO EN OLLA</span>
             </div>
             <div className="p-3 grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-xs">
               <div className="bg-white p-2.5 rounded-lg border border-slate-300 sm:col-span-2 shadow-xs">
@@ -404,11 +404,11 @@ export const FichaControlBatchModal: React.FC<FichaControlBatchModalProps> = ({
 
           {/* FIRMAS DE CONFORMIDAD */}
           <div className="pt-6 grid grid-cols-2 gap-8 text-center text-xs">
-            <div className="border-t border-slate-800 pt-2">
+            <div className="border-t border-slate-200 pt-2">
               <span className="font-black text-slate-900 block">{analista}</span>
               <span className="text-[10px] text-slate-500 uppercase font-bold block">Analista / Panelista</span>
             </div>
-            <div className="border-t border-slate-800 pt-2">
+            <div className="border-t border-slate-200 pt-2">
               <span className="font-black text-slate-900 block">Jefatura de Calidad & Procesos</span>
               <span className="text-[10px] text-slate-500 uppercase font-bold block">V°B° Aprobación</span>
             </div>

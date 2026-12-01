@@ -290,15 +290,15 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
     <div className="space-y-6 pb-12">
       {/* Toast Notification */}
       {notifMessage && (
-        <div className="p-3.5 bg-emerald-500/20 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-lg animate-in fade-in">
+        <div className="p-3.5 bg-emerald-100 border border-emerald-300 rounded-xl text-emerald-700 text-xs font-semibold flex items-center justify-between shadow-lg animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>{notifMessage}</span>
           </div>
           <button 
             type="button"
             onClick={() => setNotifMessage(null)}
-            className="text-emerald-400 hover:text-white p-1"
+            className="text-emerald-700 hover:text-slate-900 p-1"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -306,22 +306,22 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       )}
 
       {/* Main Header */}
-      <div className="bg-slate-850 p-4 sm:p-5 rounded-2xl border border-slate-750 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+      <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-md bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-mono font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-purple-100 border border-purple-300 text-purple-700 text-xs font-mono font-bold">
               EVALUACIÓN DE BATCH
             </span>
-            <span className="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-bold flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-400" />
+            <span className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-300 text-amber-700 text-[11px] font-bold flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-amber-700" />
               Variedades, Análisis y Propuestas
             </span>
           </div>
-          <h2 className="text-xl font-black text-white mt-1.5 flex items-center gap-2">
-            <Award className="w-6 h-6 text-amber-400" />
+          <h2 className="text-xl font-black text-slate-900 mt-1.5 flex items-center gap-2">
+            <Award className="w-6 h-6 text-amber-700" />
             Evaluación de Batch — Variedades, Análisis y Propuestas
           </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-3xl">
+          <p className="text-xs text-slate-600 mt-1 max-w-3xl">
             Evaluación analítica y benchmarking de batches. Analiza el <strong>desempeño por variedades de arroz</strong>, comparativa de calidad física y en olla, y <strong>propuestas maestras de optimización térmica</strong> para nuevos lotes.
           </p>
         </div>
@@ -331,22 +331,22 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
           <button
             type="button"
             onClick={() => onNavigate ? onNavigate("resultados-coccion") : null}
-            className="px-3.5 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 font-bold rounded-xl text-xs flex items-center gap-2 border border-amber-500/30 cursor-pointer shadow transition-all active:scale-95"
+            className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded-xl text-xs flex items-center gap-2 border border-amber-300 cursor-pointer shadow transition-all active:scale-95"
             title="Ir a la pantalla de Resultados de Cocción: solo batches con datos pendientes de cargar"
           >
-            <Flame className="w-4 h-4 text-amber-400" />
+            <Flame className="w-4 h-4 text-amber-700" />
             <span>Batches Pendientes de Cocción</span>
           </button>
 
           {/* View mode buttons */}
-          <div className="flex items-center bg-slate-900 p-1 rounded-xl border border-slate-750 text-xs font-semibold flex-wrap gap-1">
+          <div className="flex items-center bg-white p-1 rounded-xl border border-slate-200 text-xs font-semibold flex-wrap gap-1">
             <button
               type="button"
               onClick={() => setViewMode("sabana")}
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === "sabana"
                   ? "bg-amber-500 text-slate-950 font-black shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <Zap className="w-3.5 h-3.5 fill-current" />
@@ -358,7 +358,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === "variedades"
                   ? "bg-amber-500 text-slate-950 font-black shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <Layers className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === "frente_a_frente"
                   ? "bg-amber-500 text-slate-950 font-bold shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <BarChart2 className="w-3.5 h-3.5" />
@@ -382,7 +382,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === "ranking"
                   ? "bg-amber-500 text-slate-950 font-bold shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <Award className="w-3.5 h-3.5" />
@@ -394,7 +394,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer ${
                 viewMode === "recetas"
                   ? "bg-amber-500 text-slate-950 font-bold shadow"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -406,10 +406,10 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
           <button
             type="button"
             onClick={() => setIsCoccionModalOpen(true)}
-            className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold rounded-xl text-xs flex items-center gap-2 border border-amber-500/40 cursor-pointer shadow transition-all active:scale-95"
+            className="px-3.5 py-2 bg-white hover:bg-slate-100 text-amber-700 font-bold rounded-xl text-xs flex items-center gap-2 border border-amber-300 cursor-pointer shadow transition-all active:scale-95"
             title="Enlazar resultados de cocción del aplicativo externo (Filtro automático de solo Vaporizado)"
           >
-            <Link2 className="w-4 h-4 text-amber-400" />
+            <Link2 className="w-4 h-4 text-amber-700" />
             <span>Enlazar Cocción ({resultadosCoccion.length})</span>
           </button>
 
@@ -429,9 +429,9 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
 
       {/* BANNER DESTACADO: PROCESO CAMPEÓN / GOLDEN BATCH */}
       {goldenBatch && (
-        <div className="relative overflow-hidden bg-gradient-to-r from-slate-900 via-amber-950/20 to-slate-900 rounded-2xl border border-amber-500/30 p-5 shadow-2xl">
+        <div className="relative overflow-hidden bg-gradient-to-r from-white via-amber-50 to-slate-50 rounded-2xl border border-amber-300 p-5 shadow-2xl">
           <div className="absolute -right-10 -bottom-10 opacity-5 pointer-events-none">
-            <Award className="w-64 h-64 text-amber-400" />
+            <Award className="w-64 h-64 text-amber-700" />
           </div>
 
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
@@ -441,38 +441,38 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                   <Award className="w-3.5 h-3.5 fill-current text-slate-950" />
                   PROCESO CAMPEÓN • GOLDEN BATCH
                 </span>
-                <span className="font-mono font-bold text-amber-400 text-sm px-2 py-0.5 bg-slate-950 rounded border border-amber-500/30">
+                <span className="font-mono font-bold text-amber-700 text-sm px-2 py-0.5 bg-slate-50 rounded border border-amber-300">
                   BATCH {goldenBatch.correlativo}
                 </span>
-                <span className="text-xs text-slate-300 font-semibold">
+                <span className="text-xs text-slate-700 font-semibold">
                   {goldenBatch.variedad} ({goldenBatch.cliente})
                 </span>
               </div>
 
-              <div className="text-xs text-slate-300 font-medium max-w-3xl leading-relaxed">
+              <div className="text-xs text-slate-700 font-medium max-w-3xl leading-relaxed">
                 Este batch alcanzó el <strong>Índice de Eficiencia de Proceso (IEP) más alto ({goldenBatch.iepScore}/100 pts)</strong>. Logró minimizar el incremento de trizado a solo <strong>+{goldenBatch.deltaTrizado}%</strong> y el quebrado a <strong>+{goldenBatch.deltaQuebrado}%</strong>, obteniendo una calificación en olla de <strong>{goldenBatch.coccionScore} pts (100% Grano Suelto y Al Dente)</strong>.
               </div>
 
               {/* Recipe highlights */}
               <div className="flex items-center gap-3 text-xs font-mono pt-1 flex-wrap">
-                <span className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-cyan-300">
+                <span className="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-cyan-700">
                   ⚡ Vapor: <strong>{goldenBatch.presionVaporBar} bar</strong> ({goldenBatch.tempVaporC}°C)
                 </span>
-                <span className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-amber-300">
+                <span className="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-amber-700">
                   ⏱️ Tiempos: <strong>{goldenBatch.tiempoVaporMin} min inyección</strong> / {goldenBatch.tiempoReposoMin} min reposo
                 </span>
-                <span className="px-2 py-1 rounded bg-slate-950 border border-slate-800 text-emerald-300">
+                <span className="px-2 py-1 rounded bg-slate-50 border border-slate-200 text-emerald-700">
                   🌾 Secado: <strong>{goldenBatch.secadoMetodo}</strong> ({goldenBatch.tempSecadoC}°C)
                 </span>
               </div>
             </div>
 
-            <div className="flex sm:flex-col items-end justify-between sm:justify-center gap-3 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-800 pt-3 lg:pt-0 lg:pl-5">
+            <div className="flex sm:flex-col items-end justify-between sm:justify-center gap-3 shrink-0 border-t lg:border-t-0 lg:border-l border-slate-200 pt-3 lg:pt-0 lg:pl-5">
               <div className="text-right">
-                <div className="text-2xl font-black text-amber-400 font-mono">
-                  {goldenBatch.iepScore} <span className="text-xs text-slate-400 font-sans font-normal">IEP Score</span>
+                <div className="text-2xl font-black text-amber-700 font-mono">
+                  {goldenBatch.iepScore} <span className="text-xs text-slate-600 font-sans font-normal">IEP Score</span>
                 </div>
-                <div className="text-[11px] text-emerald-400 font-bold flex items-center gap-1 justify-end">
+                <div className="text-[11px] text-emerald-700 font-bold flex items-center gap-1 justify-end">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>Calidad de Olla 98%</span>
                 </div>
@@ -492,10 +492,10 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       )}
 
       {/* FILTER & SELECTOR TOOLBAR */}
-      <div className="bg-slate-850 p-3.5 rounded-xl border border-slate-750 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+      <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="flex items-center gap-1 text-slate-400 font-bold">
-            <Filter className="w-3.5 h-3.5 text-amber-400" />
+          <div className="flex items-center gap-1 text-slate-600 font-bold">
+            <Filter className="w-3.5 h-3.5 text-amber-700" />
             <span>Filtrar por:</span>
           </div>
 
@@ -503,7 +503,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
           <select
             value={selectedVariedad}
             onChange={(e) => setSelectedVariedad(e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500 font-semibold"
+            className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 font-semibold"
           >
             <option value="TODAS">Todas las Variedades</option>
             {variedadesDisponibles.map(v => (
@@ -515,7 +515,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
           <select
             value={selectedAutoclave}
             onChange={(e) => setSelectedAutoclave(e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500"
           >
             <option value="TODOS">Todo el Secado</option>
             <option value="APIT">Secado en APIT</option>
@@ -530,14 +530,14 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               placeholder="Buscar batch, cliente..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500 w-44"
+              className="bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder:text-slate-500 focus:outline-none focus:border-amber-500 w-44"
             />
           </div>
         </div>
 
         {/* Batch Selection for Comparison Chips */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[11px] text-slate-400 font-medium">Comparar:</span>
+          <span className="text-[11px] text-slate-600 font-medium">Comparar:</span>
           {evaluacionesFiltradas.slice(0, 6).map(e => {
             const isSelected = selectedBatchIds.includes(e.batchId);
             return (
@@ -547,8 +547,8 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                 onClick={() => handleToggleSelectBatch(e.batchId)}
                 className={`px-2 py-1 rounded-lg text-[11px] font-mono font-bold border transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-sm"
-                    : "bg-slate-900 text-slate-400 border-slate-750 hover:text-white"
+                    ? "bg-amber-100 text-amber-700 border-amber-300 shadow-sm"
+                    : "bg-white text-slate-600 border-slate-200 hover:text-slate-900"
                 }`}
               >
                 {isSelected && "✓ "}BATCH {e.correlativo}
@@ -611,21 +611,21 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       {viewMode === "variedades" && (
         <div className="space-y-6">
           {/* Header of Varieties View */}
-          <div className="bg-slate-850 p-4 sm:p-5 rounded-2xl border border-slate-750 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 text-[10px] font-bold uppercase tracking-wider">
                   MÓDULO DE VARIEDADES
                 </span>
-                <span className="text-xs text-slate-400 font-semibold">
+                <span className="text-xs text-slate-600 font-semibold">
                   {estadisticasPorVariedad.length} Variedades con Registro Histórico
                 </span>
               </div>
-              <h3 className="text-lg font-black text-white flex items-center gap-2">
-                <Layers className="w-5 h-5 text-amber-400" />
+              <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
+                <Layers className="w-5 h-5 text-amber-700" />
                 Evaluación Técnica de Resultados por Variedades de Arroz
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5 max-w-3xl">
+              <p className="text-xs text-slate-600 mt-0.5 max-w-3xl">
                 Comportamiento específico de cada variedad frente al <strong>choque térmico del vaporizado</strong>, estabilidad de grano, soltura en olla y formulación de parámetros óptimos recomendados.
               </p>
             </div>
@@ -634,9 +634,9 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               <button
                 type="button"
                 onClick={() => setViewMode("frente_a_frente")}
-                className="px-3.5 py-2 bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 flex items-center gap-1.5 transition cursor-pointer"
+                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs font-bold rounded-xl border border-slate-300 flex items-center gap-1.5 transition cursor-pointer"
               >
-                <BarChart2 className="w-3.5 h-3.5 text-amber-400" />
+                <BarChart2 className="w-3.5 h-3.5 text-amber-700" />
                 <span>Ver Comparador Frente a Frente</span>
               </button>
             </div>
@@ -648,29 +648,29 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               return (
                 <div
                   key={est.variedad}
-                  className="bg-slate-850 rounded-2xl border border-slate-750 hover:border-amber-500/50 transition-all p-5 space-y-4 shadow-xl flex flex-col justify-between"
+                  className="bg-slate-50 rounded-2xl border border-slate-200 hover:border-amber-300 transition-all p-5 space-y-4 shadow-xl flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     {/* Header: Variety Title & Badges */}
-                    <div className="flex items-start justify-between gap-2 border-b border-slate-750 pb-3">
+                    <div className="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h4 className="text-base font-black text-white tracking-wide">
+                          <h4 className="text-base font-black text-slate-900 tracking-wide">
                             {est.variedad}
                           </h4>
-                          <span className="text-xs px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 font-semibold border border-slate-700">
+                          <span className="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold border border-slate-300">
                             {est.totalBatches} {est.totalBatches === 1 ? "Batch evaluado" : "Batches evaluados"}
                           </span>
                         </div>
-                        <span className="text-[11px] text-slate-400 block mt-0.5">
-                          Envase proyectado líder: <strong className="text-cyan-300 font-medium">{est.envaseMasFrecuente}</strong>
+                        <span className="text-[11px] text-slate-600 block mt-0.5">
+                          Envase proyectado líder: <strong className="text-cyan-700 font-medium">{est.envaseMasFrecuente}</strong>
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
                         <div className="text-right">
-                          <span className="text-[10px] text-slate-400 uppercase font-bold block">IEP Promedio</span>
-                          <span className="text-lg font-black text-amber-400 font-mono">
+                          <span className="text-[10px] text-slate-600 uppercase font-bold block">IEP Promedio</span>
+                          <span className="text-lg font-black text-amber-700 font-mono">
                             {est.promedioIep} pts
                           </span>
                         </div>
@@ -679,94 +679,94 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
 
                     {/* 4 Pillars of Variety Performance */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                      <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 text-center">
-                        <span className="text-[10px] text-slate-400 font-bold block flex items-center justify-center gap-1">
-                          <Clock className="w-3 h-3 text-amber-400" />
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-center">
+                        <span className="text-[10px] text-slate-600 font-bold block flex items-center justify-center gap-1">
+                          <Clock className="w-3 h-3 text-amber-700" />
                           Cocción
                         </span>
-                        <span className="text-sm font-black text-white font-mono mt-0.5 block">
+                        <span className="text-sm font-black text-slate-900 font-mono mt-0.5 block">
                           {est.promedioTiempoCoccion} min
                         </span>
-                        <span className="text-[9px] text-emerald-400 font-semibold">
+                        <span className="text-[9px] text-emerald-700 font-semibold">
                           Score: {est.promedioCoccionScore} pts
                         </span>
                       </div>
 
-                      <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 text-center">
-                        <span className="text-[10px] text-slate-400 font-bold block flex items-center justify-center gap-1">
-                          <TrendingUp className="w-3 h-3 text-rose-400" />
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-center">
+                        <span className="text-[10px] text-slate-600 font-bold block flex items-center justify-center gap-1">
+                          <TrendingUp className="w-3 h-3 text-rose-600" />
                           Δ Trizado
                         </span>
                         <span className={`text-sm font-black font-mono mt-0.5 block ${
-                          est.promedioDeltaTrizado > 14 ? "text-rose-400" : "text-emerald-400"
+                          est.promedioDeltaTrizado > 14 ? "text-rose-600" : "text-emerald-700"
                         }`}>
                           +{est.promedioDeltaTrizado}%
                         </span>
-                        <span className="text-[9px] text-slate-400">
+                        <span className="text-[9px] text-slate-600">
                           Choque térmico
                         </span>
                       </div>
 
-                      <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 text-center">
-                        <span className="text-[10px] text-slate-400 font-bold block flex items-center justify-center gap-1">
-                          <Scale className="w-3 h-3 text-cyan-400" />
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-center">
+                        <span className="text-[10px] text-slate-600 font-bold block flex items-center justify-center gap-1">
+                          <Scale className="w-3 h-3 text-cyan-700" />
                           Δ Quebrado
                         </span>
-                        <span className="text-sm font-black text-cyan-300 font-mono mt-0.5 block">
+                        <span className="text-sm font-black text-cyan-700 font-mono mt-0.5 block">
                           +{est.promedioDeltaQuebrado}%
                         </span>
-                        <span className="text-[9px] text-slate-400">
+                        <span className="text-[9px] text-slate-600">
                           Salida autoclave
                         </span>
                       </div>
 
-                      <div className="p-2.5 bg-slate-900 rounded-xl border border-slate-800 text-center">
-                        <span className="text-[10px] text-slate-400 font-bold block flex items-center justify-center gap-1">
-                          <Flame className="w-3 h-3 text-purple-400" />
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 text-center">
+                        <span className="text-[10px] text-slate-600 font-bold block flex items-center justify-center gap-1">
+                          <Flame className="w-3 h-3 text-purple-600" />
                           Grano Olla
                         </span>
-                        <span className="text-sm font-black text-purple-300 font-mono mt-0.5 block">
+                        <span className="text-sm font-black text-purple-700 font-mono mt-0.5 block">
                           {est.promedioQuebradoOlla}%
                         </span>
-                        <span className="text-[9px] text-slate-400">
+                        <span className="text-[9px] text-slate-600">
                           Quebrado en olla
                         </span>
                       </div>
                     </div>
 
                     {/* Comportamiento Técnico & Diagnóstico */}
-                    <div className="p-3 bg-slate-900/90 rounded-xl border border-slate-800 space-y-1 text-xs">
-                      <div className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1.5">
-                        <Info className="w-3.5 h-3.5 text-blue-400" />
+                    <div className="p-3 bg-white/95 rounded-xl border border-slate-200 space-y-1 text-xs">
+                      <div className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1.5">
+                        <Info className="w-3.5 h-3.5 text-blue-600" />
                         <span>Diagnóstico de Comportamiento Térmico:</span>
                       </div>
-                      <p className="text-slate-300 leading-relaxed">
+                      <p className="text-slate-700 leading-relaxed">
                         {est.comportamientoTecnico}
                       </p>
                     </div>
 
                     {/* Propuesta de Optimización Recomendada */}
-                    <div className="p-3 bg-amber-500/10 rounded-xl border border-amber-500/30 space-y-1 text-xs">
-                      <div className="text-[10px] uppercase font-bold text-amber-400 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <div className="p-3 bg-amber-50 rounded-xl border border-amber-300 space-y-1 text-xs">
+                      <div className="text-[10px] uppercase font-bold text-amber-700 flex items-center gap-1.5">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                         <span>Propuesta de Optimización para {est.variedad}:</span>
                       </div>
-                      <p className="text-amber-200/90 font-medium leading-relaxed">
+                      <p className="text-amber-900 font-medium leading-relaxed">
                         {est.propuestaOptimizacion}
                       </p>
                     </div>
 
                     {/* Golden Batch de esta variedad */}
                     {est.goldenBatch && (
-                      <div className="p-2.5 bg-slate-950 rounded-xl border border-slate-800 text-xs flex items-center justify-between gap-3">
+                      <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs flex items-center justify-between gap-3">
                         <div>
-                          <span className="text-[10px] text-slate-400 uppercase font-bold block">
+                          <span className="text-[10px] text-slate-600 uppercase font-bold block">
                             Proceso Campeón (Golden Batch):
                           </span>
-                          <strong className="text-white font-mono font-bold">
+                          <strong className="text-slate-900 font-mono font-bold">
                             BATCH {est.goldenBatch.correlativo}
                           </strong>
-                          <span className="text-slate-400 text-[11px] ml-2">
+                          <span className="text-slate-600 text-[11px] ml-2">
                             ({est.goldenBatch.presionVaporBar} bar • {est.goldenBatch.tiempoVaporMin} min iny. • {est.goldenBatch.tempSecadoC}°C sec.)
                           </span>
                         </div>
@@ -788,15 +788,15 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
           </div>
 
           {/* Tabla Comparativa de Variedades */}
-          <div className="bg-slate-850 rounded-2xl border border-slate-750 overflow-hidden shadow-xl">
-            <div className="p-4 bg-slate-900/90 border-b border-slate-750 flex items-center justify-between">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-xl">
+            <div className="p-4 bg-white/95 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-amber-400" />
-                <h4 className="font-bold text-white text-sm">
+                <Layers className="w-4 h-4 text-amber-700" />
+                <h4 className="font-bold text-slate-900 text-sm">
                   Matriz Comparativa de Variedades de Arroz
                 </h4>
               </div>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-600">
                 Ordenado por Índice de Eficiencia de Proceso (IEP)
               </span>
             </div>
@@ -804,7 +804,7 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                  <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
                     <th className="p-3 font-bold uppercase tracking-wider">Variedad</th>
                     <th className="p-3 font-bold uppercase tracking-wider text-center">Batches</th>
                     <th className="p-3 font-bold uppercase tracking-wider text-center">IEP Score</th>
@@ -817,31 +817,31 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                     <th className="p-3 font-bold uppercase tracking-wider text-right">Acción</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {estadisticasPorVariedad.map((est, idx) => (
-                    <tr key={est.variedad} className="hover:bg-slate-800/40 transition">
-                      <td className="p-3 font-bold text-white flex items-center gap-2">
-                        <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-300 font-mono text-[10px] flex items-center justify-center font-bold">
+                    <tr key={est.variedad} className="hover:bg-slate-100 transition">
+                      <td className="p-3 font-bold text-slate-900 flex items-center gap-2">
+                        <span className="w-5 h-5 rounded-full bg-slate-100 text-slate-700 font-mono text-[10px] flex items-center justify-center font-bold">
                           {idx + 1}
                         </span>
                         <span>{est.variedad}</span>
                       </td>
-                      <td className="p-3 text-center text-slate-300 font-mono">{est.totalBatches}</td>
+                      <td className="p-3 text-center text-slate-700 font-mono">{est.totalBatches}</td>
                       <td className="p-3 text-center">
-                        <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black font-mono">
+                        <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-black font-mono">
                           {est.promedioIep}
                         </span>
                       </td>
-                      <td className="p-3 text-center font-mono text-emerald-300 font-bold">{est.promedioCoccionScore} pts</td>
-                      <td className="p-3 text-center font-mono text-white">{est.promedioTiempoCoccion} min</td>
+                      <td className="p-3 text-center font-mono text-emerald-700 font-bold">{est.promedioCoccionScore} pts</td>
+                      <td className="p-3 text-center font-mono text-slate-900">{est.promedioTiempoCoccion} min</td>
                       <td className={`p-3 text-center font-mono font-bold ${
-                        est.promedioDeltaTrizado > 14 ? "text-rose-400" : "text-emerald-400"
+                        est.promedioDeltaTrizado > 14 ? "text-rose-600" : "text-emerald-700"
                       }`}>
                         +{est.promedioDeltaTrizado}%
                       </td>
-                      <td className="p-3 text-center font-mono text-cyan-300">+{est.promedioDeltaQuebrado}%</td>
-                      <td className="p-3 text-center font-mono text-purple-300">{est.promedioQuebradoOlla}%</td>
-                      <td className="p-3 text-slate-300 truncate max-w-[180px]" title={est.envaseMasFrecuente}>
+                      <td className="p-3 text-center font-mono text-cyan-700">+{est.promedioDeltaQuebrado}%</td>
+                      <td className="p-3 text-center font-mono text-purple-700">{est.promedioQuebradoOlla}%</td>
+                      <td className="p-3 text-slate-700 truncate max-w-[180px]" title={est.envaseMasFrecuente}>
                         {est.envaseMasFrecuente}
                       </td>
                       <td className="p-3 text-right">
@@ -869,34 +869,34 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       {/* ========================================================================= */}
       {viewMode === "frente_a_frente" && (
         <div className="space-y-4">
-          <div className="bg-slate-850 rounded-2xl border border-slate-750 overflow-hidden shadow-xl">
-            <div className="p-4 bg-slate-900/90 border-b border-slate-750 flex items-center justify-between">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-xl">
+            <div className="p-4 bg-white/95 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Scale className="w-5 h-5 text-amber-400" />
-                <h3 className="font-bold text-white text-sm">
+                <Scale className="w-5 h-5 text-amber-700" />
+                <h3 className="font-bold text-slate-900 text-sm">
                   Matriz Comparativa de Procesos Térmicos, Defectos y Desempeño en Olla
                 </h3>
-                <span className="text-xs text-slate-400 font-mono">
+                <span className="text-xs text-slate-600 font-mono">
                   ({batchesParaComparar.length} batches seleccionados)
                 </span>
               </div>
-              <div className="text-xs text-slate-400">
-                Lote con borde dorado = <strong className="text-amber-400">Golden Batch (#1)</strong>
+              <div className="text-xs text-slate-600">
+                Lote con borde dorado = <strong className="text-amber-700">Golden Batch (#1)</strong>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
-                    <th className="p-3.5 w-64 min-w-[200px] font-bold text-slate-300 uppercase tracking-wider text-[11px] sticky left-0 bg-slate-950 z-10 border-r border-slate-800">
+                  <tr className="bg-slate-50 text-slate-600 border-b border-slate-200">
+                    <th className="p-3.5 w-64 min-w-[200px] font-bold text-slate-700 uppercase tracking-wider text-[11px] sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Parámetro / Métrica
                     </th>
                     {batchesParaComparar.map(b => (
                       <th 
                         key={b.batchId} 
-                        className={`p-3.5 min-w-[220px] text-center border-r border-slate-800 ${
-                          b.esGoldenBatch ? "bg-amber-950/30 border-t-2 border-t-amber-400" : ""
+                        className={`p-3.5 min-w-[220px] text-center border-r border-slate-200 ${
+                          b.esGoldenBatch ? "bg-amber-50 border-t-2 border-t-amber-400" : ""
                         }`}
                       >
                         <div className="flex flex-col items-center gap-1">
@@ -906,17 +906,17 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                               CAMPEÓN
                             </span>
                           )}
-                          <span className="font-mono font-black text-sm text-amber-400">
+                          <span className="font-mono font-black text-sm text-amber-700">
                             BATCH {b.correlativo}
                           </span>
-                          <span className="text-[11px] text-slate-300 font-bold truncate max-w-[190px]">
+                          <span className="text-[11px] text-slate-700 font-bold truncate max-w-[190px]">
                             {b.variedad}
                           </span>
                           <span className="text-[10px] text-slate-500">
                             {b.fecha} • {b.turno}
                           </span>
                           <div className="mt-1 flex items-center gap-1">
-                            <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">
+                            <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300">
                               IEP {b.iepScore} pts
                             </span>
                           </div>
@@ -926,153 +926,153 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-800 font-mono text-xs">
+                <tbody className="divide-y divide-slate-200 font-mono text-xs">
                   
                   {/* SECCIÓN 1: MATERIA PRIMA & INGRESO */}
-                  <tr className="bg-slate-900/60 font-sans font-bold text-slate-300">
-                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-cyan-400 bg-cyan-950/20 flex items-center gap-1.5">
+                  <tr className="bg-white font-sans font-bold text-slate-700">
+                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-cyan-700 bg-cyan-50 flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5" /> 1. Materia Prima & Calidad de Ingreso
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Cliente Principal
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-slate-200 text-center border-r border-slate-800 truncate max-w-[200px]" title={b.cliente}>
+                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-slate-800 text-center border-r border-slate-200 truncate max-w-[200px]" title={b.cliente}>
                         {b.cliente}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Humedad de Ingreso (%)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center font-bold text-cyan-300 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center font-bold text-cyan-700 border-r border-slate-200">
                         {b.humIngreso}%
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Trizado / Cuarteado Ingreso (%)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-300 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-700 border-r border-slate-200">
                         {b.trizadoIngreso}%
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Quebrado Ingreso (QI %)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-300 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-700 border-r border-slate-200">
                         {b.qiIngreso}%
                       </td>
                     ))}
                   </tr>
 
                   {/* SECCIÓN 2: PARÁMETROS DE PROCESO TÉRMICO */}
-                  <tr className="bg-slate-900/60 font-sans font-bold text-slate-300">
-                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-amber-400 bg-amber-950/20 flex items-center gap-1.5">
+                  <tr className="bg-white font-sans font-bold text-slate-700">
+                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-amber-700 bg-amber-50 flex items-center gap-1.5">
                       <Gauge className="w-3.5 h-3.5" /> 2. Parámetros de Vaporizado & Secado Aplicados
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Presión de Vapor (bar)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center font-bold text-amber-300 border-r border-slate-800">
-                        <span className={`px-2 py-0.5 rounded ${b.esGoldenBatch ? "bg-amber-500/20 text-amber-300 font-black border border-amber-500/40" : ""}`}>
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center font-bold text-amber-700 border-r border-slate-200">
+                        <span className={`px-2 py-0.5 rounded ${b.esGoldenBatch ? "bg-amber-100 text-amber-700 font-black border border-amber-300" : ""}`}>
                           {b.presionVaporBar} bar
                         </span>
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Temperatura de Vapor (°C)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-200 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-800 border-r border-slate-200">
                         {b.tempVaporC} °C
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Tiempo de Inyección / Vapor (min)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-200 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-800 border-r border-slate-200">
                         {b.tiempoVaporMin} min
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Tiempo de Reposo Térmico (min)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center font-bold text-emerald-400 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center font-bold text-emerald-700 border-r border-slate-200">
                         {b.tiempoReposoMin} min
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Modalidad de Pases & RPM
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-400 border-r border-slate-800 text-[11px]">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-600 border-r border-slate-200 text-[11px]">
                         {b.modalidadPases === "2_PASES" ? "2 Pases" : "1 Pase"} • {b.rpm} RPM
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Sistema de Secado Final
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-slate-300 border-r border-slate-800 text-[11px]">
+                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-slate-700 border-r border-slate-200 text-[11px]">
                         {b.secadoMetodo} ({b.tempSecadoC}°C)
                       </td>
                     ))}
                   </tr>
 
                   {/* SECCIÓN 3: IMPACTO FÍSICO Y CALIDAD (INCREMENTOS DE TRIZADO Y QUEBRADO) */}
-                  <tr className="bg-slate-900/60 font-sans font-bold text-slate-300">
-                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-rose-400 bg-rose-950/20 flex items-center gap-1.5">
+                  <tr className="bg-white font-sans font-bold text-slate-700">
+                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-rose-600 bg-rose-50 flex items-center gap-1.5">
                       <TrendingUp className="w-3.5 h-3.5" /> 3. Evaluación de Incrementos (Trizado, Quebrado y Defectos)
                     </td>
                   </tr>
                   
                   {/* DELTA TRIZADO / CUARTEADO (CRUCIAL) */}
-                  <tr className="bg-slate-950/30">
-                    <td className="px-3.5 py-3 font-sans font-black text-white sticky left-0 bg-slate-900 z-10 border-r border-slate-800 flex flex-col">
+                  <tr className="bg-slate-50">
+                    <td className="px-3.5 py-3 font-sans font-black text-slate-900 sticky left-0 bg-white z-10 border-r border-slate-200 flex flex-col">
                       <span>Δ Incremento de Trizado / Cuarteado</span>
-                      <span className="text-[10px] text-slate-400 font-normal">Objetivo: Δ ≤ 0.8%</span>
+                      <span className="text-[10px] text-slate-600 font-normal">Objetivo: Δ ≤ 0.8%</span>
                     </td>
                     {batchesParaComparar.map(b => {
                       const isGood = b.deltaTrizado <= 0.6;
                       const isMed = b.deltaTrizado > 0.6 && b.deltaTrizado <= 1.2;
                       return (
-                        <td key={b.batchId} className="px-3.5 py-3 text-center border-r border-slate-800">
+                        <td key={b.batchId} className="px-3.5 py-3 text-center border-r border-slate-200">
                           <div className="inline-flex flex-col items-center">
                             <span className={`px-2.5 py-1 rounded-md text-xs font-black border ${
                               isGood
-                                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                                ? "bg-emerald-100 text-emerald-700 border-emerald-300"
                                 : isMed
-                                ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                                : "bg-rose-500/20 text-rose-300 border-rose-500/40"
+                                ? "bg-amber-100 text-amber-700 border-amber-300"
+                                : "bg-rose-100 text-rose-700 border-rose-300"
                             }`}>
                               +{b.deltaTrizado}%
                             </span>
-                            <span className="text-[10px] text-slate-400 mt-1">
+                            <span className="text-[10px] text-slate-600 mt-1">
                               ({b.trizadoIngreso}% → {b.trizadoSalida}%)
                             </span>
                           </div>
@@ -1082,24 +1082,24 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                   </tr>
 
                   {/* DELTA QUEBRADO */}
-                  <tr className="bg-slate-950/30">
-                    <td className="px-3.5 py-3 font-sans font-black text-white sticky left-0 bg-slate-900 z-10 border-r border-slate-800 flex flex-col">
+                  <tr className="bg-slate-50">
+                    <td className="px-3.5 py-3 font-sans font-black text-slate-900 sticky left-0 bg-white z-10 border-r border-slate-200 flex flex-col">
                       <span>Δ Incremento de Quebrado</span>
-                      <span className="text-[10px] text-slate-400 font-normal">Objetivo: Δ ≤ 2.5%</span>
+                      <span className="text-[10px] text-slate-600 font-normal">Objetivo: Δ ≤ 2.5%</span>
                     </td>
                     {batchesParaComparar.map(b => {
                       const isGood = b.deltaQuebrado <= 2.0;
                       return (
-                        <td key={b.batchId} className="px-3.5 py-3 text-center border-r border-slate-800">
+                        <td key={b.batchId} className="px-3.5 py-3 text-center border-r border-slate-200">
                           <div className="inline-flex flex-col items-center">
                             <span className={`px-2.5 py-1 rounded-md text-xs font-black border ${
                               isGood
-                                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                                : "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                                ? "bg-emerald-100 text-emerald-700 border-emerald-300"
+                                : "bg-amber-100 text-amber-700 border-amber-300"
                             }`}>
                               +{b.deltaQuebrado}%
                             </span>
-                            <span className="text-[10px] text-slate-400 mt-1">
+                            <span className="text-[10px] text-slate-600 mt-1">
                               ({b.qiIngreso}% → {b.quebradoSalida}%)
                             </span>
                           </div>
@@ -1110,37 +1110,37 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
 
                   {/* Blancura & Gelatinización */}
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Blancura Kett & % Gelatinización
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-200 border-r border-slate-800">
-                        <strong className="text-white">{b.blancuraKett}° Kett</strong> • <span className="text-cyan-300">{b.gelatinizacionPct}% Gelat.</span>
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-800 border-r border-slate-200">
+                        <strong className="text-slate-900">{b.blancuraKett}° Kett</strong> • <span className="text-cyan-700">{b.gelatinizacionPct}% Gelat.</span>
                       </td>
                     ))}
                   </tr>
 
                   {/* SECCIÓN 4: RESULTADOS DE COCCIÓN (OLLA & SENSORIAL) */}
-                  <tr className="bg-slate-900/60 font-sans font-bold text-slate-300">
-                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-emerald-400 bg-emerald-950/20 flex items-center gap-1.5">
+                  <tr className="bg-white font-sans font-bold text-slate-700">
+                    <td colSpan={batchesParaComparar.length + 1} className="px-3.5 py-2 text-[11px] uppercase tracking-wider text-emerald-700 bg-emerald-50 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" /> 4. Resultados Sensoriales & Desempeño en Olla (Cocción)
                     </td>
                   </tr>
 
                   {/* SCORE DE COCCIÓN */}
-                  <tr className="bg-amber-950/10">
-                    <td className="px-3.5 py-3 font-sans font-black text-amber-300 sticky left-0 bg-slate-900 z-10 border-r border-slate-800 flex flex-col">
+                  <tr className="bg-amber-50">
+                    <td className="px-3.5 py-3 font-sans font-black text-amber-700 sticky left-0 bg-white z-10 border-r border-slate-200 flex flex-col">
                       <span>Puntaje de Cocción (Olla)</span>
-                      <span className="text-[10px] text-slate-400 font-normal">Escala 0 - 100 pts</span>
+                      <span className="text-[10px] text-slate-600 font-normal">Escala 0 - 100 pts</span>
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-3 text-center border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-3 text-center border-r border-slate-200">
                         <div className="inline-flex flex-col items-center">
                           <span className="px-3 py-1 bg-amber-500 text-slate-950 font-black rounded-lg text-sm shadow flex items-center gap-1">
                             <Award className="w-4 h-4 fill-current text-slate-950" />
                             <span>{b.coccionScore} pts</span>
                           </span>
-                          <span className="text-[10px] text-emerald-400 font-bold mt-1 font-sans">
+                          <span className="text-[10px] text-emerald-700 font-bold mt-1 font-sans">
                             {b.solturaGrano}
                           </span>
                         </div>
@@ -1149,70 +1149,70 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                   </tr>
 
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Tiempo de Cocción
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-slate-200 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-slate-800 border-r border-slate-200">
                         {b.tiempoCoccionMin}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Ratio Absorción de Agua
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-cyan-300 border-r border-slate-800">
+                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-cyan-700 border-r border-slate-200">
                         {b.ratioAbsorcionAgua}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Expansión Volumétrica & Textura
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-slate-300 border-r border-slate-800 text-[11px]">
+                      <td key={b.batchId} className="px-3.5 py-2.5 font-sans text-center text-slate-700 border-r border-slate-200 text-[11px]">
                         <div>{b.expansionVolumetrica}</div>
-                        <div className="text-slate-400 italic text-[10px] mt-0.5">{b.texturaFirmeza}</div>
+                        <div className="text-slate-600 italic text-[10px] mt-0.5">{b.texturaFirmeza}</div>
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       Desplazamiento & Fluidez (seg)
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-amber-300 font-bold border-r border-slate-800 text-xs font-mono">
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-amber-700 font-bold border-r border-slate-200 text-xs font-mono">
                         {b.desplazamientoSeg || "15 seg"}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-300 sticky left-0 bg-slate-850 z-10 border-r border-slate-800">
+                    <td className="px-3.5 py-2.5 font-sans font-semibold text-slate-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200">
                       % G. Hinchado / % G. Abierto
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-300 border-r border-slate-800 text-[11px] font-mono">
-                        <span className="text-emerald-400 font-bold">{b.granoHinchadoPct ?? 8.6}% Hinch.</span> • <span className="text-amber-400">{b.granoAbiertoPct ?? 1.3}% Abierto</span>
+                      <td key={b.batchId} className="px-3.5 py-2.5 text-center text-slate-700 border-r border-slate-200 text-[11px] font-mono">
+                        <span className="text-emerald-700 font-bold">{b.granoHinchadoPct ?? 8.6}% Hinch.</span> • <span className="text-amber-700">{b.granoAbiertoPct ?? 1.3}% Abierto</span>
                       </td>
                     ))}
                   </tr>
 
                   {/* SECCIÓN 5: ÍNDICE DE EFICIENCIA GLOBAL Y REPLICABILIDAD */}
-                  <tr className="bg-slate-950 font-sans font-bold">
-                    <td className="px-3.5 py-4 font-sans font-black text-amber-400 sticky left-0 bg-slate-950 z-10 border-r border-slate-800 flex flex-col">
+                  <tr className="bg-slate-50 font-sans font-bold">
+                    <td className="px-3.5 py-4 font-sans font-black text-amber-700 sticky left-0 bg-slate-50 z-10 border-r border-slate-200 flex flex-col">
                       <span className="text-sm">CALIFICACIÓN GLOBAL (IEP)</span>
-                      <span className="text-[10px] text-slate-400 font-normal">Índice Eficiencia Proceso</span>
+                      <span className="text-[10px] text-slate-600 font-normal">Índice Eficiencia Proceso</span>
                     </td>
                     {batchesParaComparar.map(b => (
-                      <td key={b.batchId} className="px-3.5 py-4 text-center border-r border-slate-800 bg-slate-950">
+                      <td key={b.batchId} className="px-3.5 py-4 text-center border-r border-slate-200 bg-slate-50">
                         <div className="flex flex-col items-center gap-2">
-                          <span className="text-xl font-black text-amber-400 font-mono">
+                          <span className="text-xl font-black text-amber-700 font-mono">
                             {b.iepScore} / 100
                           </span>
-                          <span className="text-[10px] text-slate-400 font-sans">
+                          <span className="text-[10px] text-slate-600 font-sans">
                             Ranking #{b.ranking}
                           </span>
                           <div className="flex items-center gap-1.5 mt-1">
@@ -1220,10 +1220,10 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                               <button
                                 type="button"
                                 onClick={() => onNavigate("analisis-vaporizado", b.batchId)}
-                                className="px-2 py-1 bg-purple-950/70 hover:bg-purple-900 text-purple-300 border border-purple-800 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-300 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                                 title="Ver / Editar Calidad y Cocción de este Batch"
                               >
-                                <Sparkles className="w-3 h-3 text-purple-400" />
+                                <Sparkles className="w-3 h-3 text-purple-600" />
                                 <span>Calidad</span>
                               </button>
                             )}
@@ -1253,22 +1253,22 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       {/* VIEW 2: RANKING GENERAL DE PROCESOS (TABLA DE TODOS LOS BATCHES)          */}
       {/* ========================================================================= */}
       {viewMode === "ranking" && (
-        <div className="bg-slate-850 rounded-2xl border border-slate-750 overflow-hidden shadow-xl">
-          <div className="p-4 bg-slate-900 border-b border-slate-750 flex items-center justify-between">
+        <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-xl">
+          <div className="p-4 bg-white border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Award className="w-5 h-5 text-amber-400" />
-              <h3 className="font-bold text-white text-sm">
+              <Award className="w-5 h-5 text-amber-700" />
+              <h3 className="font-bold text-slate-900 text-sm">
                 Ranking de Eficiencia de Procesos de Vaporizado (Todos los Batches)
               </h3>
             </div>
-            <span className="text-xs text-slate-400 font-mono">
+            <span className="text-xs text-slate-600 font-mono">
               Total evaluados: {evaluacionesFiltradas.length}
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950 text-slate-400 border-b border-slate-800 text-[11px] uppercase font-bold">
+              <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 text-[11px] uppercase font-bold">
                 <tr>
                   <th className="p-3 text-center w-14">Rank</th>
                   <th className="p-3">Batch / Secado</th>
@@ -1282,12 +1282,12 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                   <th className="p-3 text-right">Acción Replicar</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 font-mono">
+              <tbody className="divide-y divide-slate-200 font-mono">
                 {evaluacionesFiltradas.map((e) => (
                   <tr 
                     key={e.batchId}
-                    className={`hover:bg-slate-800/40 transition-colors ${
-                      e.esGoldenBatch ? "bg-amber-950/20" : ""
+                    className={`hover:bg-slate-100 transition-colors ${
+                      e.esGoldenBatch ? "bg-amber-50" : ""
                     }`}
                   >
                     <td className="p-3 text-center font-bold">
@@ -1296,41 +1296,41 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                           1
                         </span>
                       ) : (
-                        <span className="text-slate-400 text-xs">#{e.ranking}</span>
+                        <span className="text-slate-600 text-xs">#{e.ranking}</span>
                       )}
                     </td>
 
                     <td className="p-3">
-                      <div className="font-mono font-bold text-amber-400 text-xs">
+                      <div className="font-mono font-bold text-amber-700 text-xs">
                         BATCH {e.correlativo}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-sans">
+                      <div className="text-[10px] text-slate-600 font-sans">
                         Secado en {e.equipo.includes("GINSAC") ? "GINSAC" : "APIT"} • {e.fecha}
                       </div>
                     </td>
 
                     <td className="p-3 font-sans">
-                      <div className="font-semibold text-slate-200 text-xs">
+                      <div className="font-semibold text-slate-800 text-xs">
                         {e.variedad}
                       </div>
-                      <div className="text-[10px] text-slate-400 truncate max-w-[150px]">
+                      <div className="text-[10px] text-slate-600 truncate max-w-[150px]">
                         {e.cliente}
                       </div>
                     </td>
 
                     <td className="p-3 text-center">
-                      <span className="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-amber-300 font-bold text-xs">
+                      <span className="px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-amber-700 font-bold text-xs">
                         {e.presionVaporBar} bar
                       </span>
                     </td>
 
-                    <td className="p-3 text-center text-slate-300 text-xs">
+                    <td className="p-3 text-center text-slate-700 text-xs">
                       {e.tiempoVaporMin} min / {e.tiempoReposoMin} min
                     </td>
 
                     <td className="p-3 text-center">
                       <span className={`px-2 py-0.5 rounded text-xs font-bold ${
-                        e.deltaTrizado <= 0.6 ? "text-emerald-400 bg-emerald-950/60" : "text-amber-300 bg-amber-950/60"
+                        e.deltaTrizado <= 0.6 ? "text-emerald-700 bg-emerald-50" : "text-amber-700 bg-amber-50"
                       }`}>
                         +{e.deltaTrizado}%
                       </span>
@@ -1338,21 +1338,21 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
 
                     <td className="p-3 text-center">
                       <span className={`px-2 py-0.5 rounded text-xs font-bold ${
-                        e.deltaQuebrado <= 2.0 ? "text-emerald-400 bg-emerald-950/60" : "text-amber-300 bg-amber-950/60"
+                        e.deltaQuebrado <= 2.0 ? "text-emerald-700 bg-emerald-50" : "text-amber-700 bg-amber-50"
                       }`}>
                         +{e.deltaQuebrado}%
                       </span>
                     </td>
 
                     <td className="p-3 text-center">
-                      <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold flex items-center justify-center gap-1">
+                      <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300 text-xs font-bold flex items-center justify-center gap-1">
                         <Award className="w-3 h-3" />
                         <span>{e.coccionScore} pts</span>
                       </span>
                     </td>
 
                     <td className="p-3 text-right">
-                      <span className="text-base font-black text-amber-400">
+                      <span className="text-base font-black text-amber-700">
                         {e.iepScore}
                       </span>
                     </td>
@@ -1363,17 +1363,17 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                           <button
                             type="button"
                             onClick={() => onNavigate("analisis-vaporizado", e.batchId)}
-                            className="p-1.5 bg-purple-950/60 hover:bg-purple-900 text-purple-300 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1 border border-purple-800/60 cursor-pointer"
+                            className="p-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1 border border-purple-300 cursor-pointer"
                             title="Ver / Registrar Calidad y Cocción de este Batch"
                           >
-                            <Sparkles className="w-3 h-3 text-purple-400" />
+                            <Sparkles className="w-3 h-3 text-purple-600" />
                             <span>Calidad</span>
                           </button>
                         )}
                         <button
                           type="button"
                           onClick={() => handleAbrirReplicar(e)}
-                          className="px-2.5 py-1.5 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-amber-700 rounded-lg text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
                           title="Replicar esta receta en otros lotes"
                         >
                           <Copy className="w-3 h-3" />
@@ -1395,11 +1395,11 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       {viewMode === "recetas" && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-bold text-white text-sm flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-amber-400" />
+            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-amber-700" />
               Recetario Maestro de Vaporizado (Parámetros Validados para Replicar)
             </h3>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-slate-600">
               Estas recetas se aplican automáticamente al programar lotes de la misma variedad
             </span>
           </div>
@@ -1408,47 +1408,47 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
             {recetasMaestras.map(rec => (
               <div 
                 key={rec.id}
-                className="bg-slate-850 rounded-2xl border border-slate-750 p-4 space-y-3 shadow-xl hover:border-amber-500/50 transition-all flex flex-col justify-between"
+                className="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xl hover:border-amber-300 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 text-[10px] font-mono font-bold border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-mono font-bold border border-amber-300">
                       {rec.variedad}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-mono font-bold">
+                    <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-mono font-bold">
                       IEP {rec.iepScore} pts
                     </span>
                   </div>
 
-                  <h4 className="font-bold text-white text-xs leading-snug">
+                  <h4 className="font-bold text-slate-900 text-xs leading-snug">
                     {rec.nombreReceta}
                   </h4>
 
-                  <p className="text-[11px] text-slate-400 leading-relaxed italic">
+                  <p className="text-[11px] text-slate-600 leading-relaxed italic">
                     "{rec.recomendacionesUso}"
                   </p>
 
-                  <div className="p-3 bg-slate-900 rounded-xl border border-slate-750 text-xs font-mono space-y-1 text-slate-300">
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs font-mono space-y-1 text-slate-700">
                     <div className="flex justify-between">
                       <span className="text-slate-500">Presión / Temp:</span>
-                      <strong className="text-amber-300">{rec.parametros.presionVaporBar} bar / {rec.parametros.tempVaporC}°C</strong>
+                      <strong className="text-amber-700">{rec.parametros.presionVaporBar} bar / {rec.parametros.tempVaporC}°C</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Vapor / Reposo:</span>
-                      <strong className="text-white">{rec.parametros.tiempoVaporMin} min / {rec.parametros.tiempoReposoMin} min</strong>
+                      <strong className="text-slate-900">{rec.parametros.tiempoVaporMin} min / {rec.parametros.tiempoReposoMin} min</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Δ Trizado Prom.:</span>
-                      <strong className="text-emerald-400">+{rec.deltaTrizado}% (Mínimo)</strong>
+                      <strong className="text-emerald-700">+{rec.deltaTrizado}% (Mínimo)</strong>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-slate-500">Cocción Olla:</span>
-                      <strong className="text-amber-400">★ {rec.coccionScore} pts</strong>
+                      <strong className="text-amber-700">★ {rec.coccionScore} pts</strong>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-slate-750 flex items-center justify-between">
+                <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
                   <span className="text-[10px] text-slate-500">
                     Origen: Batch {rec.correlativoOrigen}
                   </span>
@@ -1474,20 +1474,20 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
       {/* MODAL DE REPLICACIÓN DE PROCESO EN LOTES PENDIENTES                       */}
       {/* ========================================================================= */}
       {isReplicarModalOpen && recetaParaReplicar && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl overflow-y-auto max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full p-6 space-y-5 shadow-2xl overflow-y-auto max-h-[90vh]">
             
             {/* Modal Header */}
-            <div className="flex items-start justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-start justify-between border-b border-slate-200 pb-3">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                <div className="p-2.5 rounded-xl bg-amber-100 text-amber-700 border border-amber-300">
                   <Zap className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white">
+                  <h3 className="text-base font-black text-slate-900">
                     Replicar Proceso Térmico y Resultados de Cocción
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Aplica la receta dorada en lotes pendientes de procesamiento
                   </p>
                 </div>
@@ -1495,41 +1495,41 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
               <button 
                 type="button"
                 onClick={() => setIsReplicarModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Receta Seleccionada Resumen */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-2">
+            <div className="p-4 rounded-xl bg-slate-50 border border-amber-300 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">
                   Receta Maestra Seleccionada
                 </span>
-                <span className="text-xs font-mono font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded">
+                <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
                   IEP {recetaParaReplicar.iepScore} pts • Cocción {recetaParaReplicar.coccionScore} pts
                 </span>
               </div>
-              <div className="text-sm font-bold text-white">
+              <div className="text-sm font-bold text-slate-900">
                 {recetaParaReplicar.nombreReceta}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs font-mono text-slate-300">
-                <div className="p-2 bg-slate-900 rounded border border-slate-800">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-xs font-mono text-slate-700">
+                <div className="p-2 bg-white rounded border border-slate-200">
                   <span className="text-[10px] text-slate-500 block">PRESIÓN VAPOR:</span>
-                  <strong className="text-amber-300">{recetaParaReplicar.parametros.presionVaporBar} bar</strong>
+                  <strong className="text-amber-700">{recetaParaReplicar.parametros.presionVaporBar} bar</strong>
                 </div>
-                <div className="p-2 bg-slate-900 rounded border border-slate-800">
+                <div className="p-2 bg-white rounded border border-slate-200">
                   <span className="text-[10px] text-slate-500 block">TIEMPO VAPOR:</span>
-                  <strong className="text-white">{recetaParaReplicar.parametros.tiempoVaporMin} min</strong>
+                  <strong className="text-slate-900">{recetaParaReplicar.parametros.tiempoVaporMin} min</strong>
                 </div>
-                <div className="p-2 bg-slate-900 rounded border border-slate-800">
+                <div className="p-2 bg-white rounded border border-slate-200">
                   <span className="text-[10px] text-slate-500 block">REPOSO TÉRMICO:</span>
-                  <strong className="text-emerald-400">{recetaParaReplicar.parametros.tiempoReposoMin} min</strong>
+                  <strong className="text-emerald-700">{recetaParaReplicar.parametros.tiempoReposoMin} min</strong>
                 </div>
-                <div className="p-2 bg-slate-900 rounded border border-slate-800">
+                <div className="p-2 bg-white rounded border border-slate-200">
                   <span className="text-[10px] text-slate-500 block">SECADO TORRE:</span>
-                  <strong className="text-cyan-300">{recetaParaReplicar.parametros.tempSecadoC}°C</strong>
+                  <strong className="text-cyan-700">{recetaParaReplicar.parametros.tempSecadoC}°C</strong>
                 </div>
               </div>
             </div>
@@ -1537,16 +1537,16 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
             {/* Selector de Lotes Aptos a Procesar */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-amber-400" />
+                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-amber-700" />
                   Seleccionar Lote(s) donde se replicará esta receta:
                 </label>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-600">
                   {lotesSeleccionadosReplicar.length} seleccionado(s)
                 </span>
               </div>
 
-              <div className="max-h-48 overflow-y-auto space-y-1.5 bg-slate-950 p-2 rounded-xl border border-slate-800">
+              <div className="max-h-48 overflow-y-auto space-y-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200">
                 {lotes
                   .filter(l => l.ESTADO_LOTE === "APTO" || l.ESTADO_LOTE === "ANALIZADO" || l.ESTADO_LOTE === "PROGRAMADO")
                   .map(l => {
@@ -1565,8 +1565,8 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                         }}
                         className={`p-2.5 rounded-lg border flex items-center justify-between text-xs cursor-pointer transition-all ${
                           isSelected
-                            ? "bg-amber-500/20 border-amber-500/50 text-white"
-                            : "bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700"
+                            ? "bg-amber-100 border-amber-300 text-slate-900"
+                            : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
                         }`}
                       >
                         <div className="flex items-center gap-2">
@@ -1574,21 +1574,21 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
                             type="checkbox" 
                             checked={isSelected} 
                             onChange={() => {}} 
-                            className="rounded border-slate-750 text-amber-500 focus:ring-amber-500"
+                            className="rounded border-slate-200 text-amber-500 focus:ring-amber-500"
                           />
-                          <span className="font-mono font-bold text-cyan-300">{l.LOTE_ID}</span>
-                          <span className="font-semibold text-white">{l.VARIEDAD}</span>
-                          <span className="text-slate-400">({l.CLIENTE || "Sin cliente"})</span>
+                          <span className="font-mono font-bold text-cyan-700">{l.LOTE_ID}</span>
+                          <span className="font-semibold text-slate-900">{l.VARIEDAD}</span>
+                          <span className="text-slate-600">({l.CLIENTE || "Sin cliente"})</span>
                         </div>
 
                         <div className="flex items-center gap-2 font-mono text-[11px]">
                           {isMismaVar && (
-                            <span className="px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 text-[10px] font-bold">
+                            <span className="px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
                               Misma Variedad
                             </span>
                           )}
-                          <span className="text-slate-400">{l.HUM || l.HUMEDAD}% H</span>
-                          <span className="text-emerald-400 font-bold">{((l.PESO_KG || 0) / 1000).toFixed(1)} TN</span>
+                          <span className="text-slate-600">{l.HUM || l.HUMEDAD}% H</span>
+                          <span className="text-emerald-700 font-bold">{((l.PESO_KG || 0) / 1000).toFixed(1)} TN</span>
                         </div>
                       </div>
                     );
@@ -1597,11 +1597,11 @@ export const ComparadorEvaluacionProcesos: React.FC<ComparadorEvaluacionProcesos
             </div>
 
             {/* Modal Actions */}
-            <div className="pt-3 border-t border-slate-800 flex items-center justify-end gap-3">
+            <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setIsReplicarModalOpen(false)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold cursor-pointer"
               >
                 Cancelar
               </button>

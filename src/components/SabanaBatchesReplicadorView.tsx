@@ -326,22 +326,22 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
       {vistaActiva === "asistente" && (
         <div className="space-y-6">
           {/* Panel de Configuración de Nueva Variedad y Parámetros de Ingreso */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-6 shadow-md border border-slate-700">
+          <div className="bg-gradient-to-br from-white via-slate-50 to-indigo-50 text-slate-900 rounded-2xl p-6 shadow-md border border-slate-300">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-amber-500/20 rounded-xl text-amber-400 border border-amber-500/30">
+                <div className="p-2 bg-amber-100 rounded-xl text-amber-700 border border-amber-300">
                   <Sliders className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white">
+                  <h2 className="text-lg font-bold text-slate-900">
                     Configuración de Nuevo Lote para Replicación
                   </h2>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs text-slate-700">
                     Indica la variedad y los parámetros de ingreso para consultar el lote más exitoso
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-mono bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full border border-blue-400/30">
+              <span className="text-xs font-mono bg-blue-100 text-blue-700 px-3 py-1 rounded-full border border-blue-300">
                 Equipo APIT (35 TN)
               </span>
             </div>
@@ -349,16 +349,16 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
               {/* Selector de Variedad */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300 flex items-center justify-between">
+                <label className="text-xs font-semibold text-slate-700 flex items-center justify-between">
                   <span>Variedad a Procesar</span>
-                  <span className="text-[10px] text-amber-400 font-normal">Existente o Nueva</span>
+                  <span className="text-[10px] text-amber-700 font-normal">Existente o Nueva</span>
                 </label>
                 <div className="space-y-2">
                   <select
                     id="select-variedad-replicador"
                     value={variedadInput}
                     onChange={(e) => setVariedadInput(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-sm text-white focus:ring-2 focus:ring-amber-400 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-amber-400 focus:outline-none"
                   >
                     {variedadesDisponibles.map(v => (
                       <option key={v} value={v}>{v}</option>
@@ -371,7 +371,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
                       type="text"
                       placeholder="Nombre de nueva variedad..."
                       onChange={(e) => setVariedadInput(e.target.value.toUpperCase())}
-                      className="w-full bg-slate-800 border border-amber-500/60 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none"
+                      className="w-full bg-white border border-amber-300 rounded-xl px-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none"
                     />
                   )}
                 </div>
@@ -380,8 +380,8 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
               {/* Humedad de Ingreso */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center text-xs">
-                  <label className="font-semibold text-slate-300">Humedad de Ingreso (HI %)</label>
-                  <span className="font-mono font-bold text-amber-300 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800">
+                  <label className="font-semibold text-slate-700">Humedad de Ingreso (HI %)</label>
+                  <span className="font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-300">
                     {humedadInput.toFixed(1)}%
                   </span>
                 </div>
@@ -394,7 +394,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
                   onChange={(e) => setHumedadInput(parseFloat(e.target.value))}
                   className="w-full accent-amber-400 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400">
+                <div className="flex justify-between text-[10px] text-slate-600">
                   <span>Seco (&lt;12%)</span>
                   <span>Presecado (12-16%)</span>
                   <span>Húmedo (&gt;17%)</span>
@@ -404,8 +404,8 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
               {/* Quebrado de Ingreso */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center text-xs">
-                  <label className="font-semibold text-slate-300">% Quebrado Ingreso (% Q)</label>
-                  <span className="font-mono text-slate-300">{quebradoInput.toFixed(1)}%</span>
+                  <label className="font-semibold text-slate-700">% Quebrado Ingreso (% Q)</label>
+                  <span className="font-mono text-slate-700">{quebradoInput.toFixed(1)}%</span>
                 </div>
                 <input
                   type="number"
@@ -414,14 +414,14 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
                   max="40"
                   value={quebradoInput}
                   onChange={(e) => setQuebradoInput(parseFloat(e.target.value) || 0)}
-                  className="w-full bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-sm text-white focus:ring-2 focus:ring-amber-400 focus:outline-none font-mono"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm text-slate-900 focus:ring-2 focus:ring-amber-400 focus:outline-none font-mono"
                 />
-                <p className="text-[10px] text-slate-400">Determina la fragilidad previa del grano</p>
+                <p className="text-[10px] text-slate-600">Determina la fragilidad previa del grano</p>
               </div>
 
               {/* Modo de Proceso */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-300">Régimen Estimado</label>
+                <label className="text-xs font-semibold text-slate-700">Régimen Estimado</label>
                 <div className="grid grid-cols-2 gap-1.5">
                   {(["AUTO", "PRESECADO", "HUMEDO", "SECO"] as const).map(p => (
                     <button
@@ -431,7 +431,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
                       className={`text-[11px] py-1.5 px-2 rounded-lg font-bold transition-all border ${
                         tipoProcesoManual === p
                           ? "bg-amber-500 text-slate-950 border-amber-400"
-                          : "bg-slate-800/80 text-slate-300 border-slate-700 hover:bg-slate-700"
+                          : "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200"
                       }`}
                     >
                       {p === "AUTO" ? "Auto (Sábana)" : p}
@@ -452,7 +452,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
               </div>
 
               <div className="space-y-1">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                   Referencia Histórica en Planta
                 </span>
                 <div className="flex items-baseline gap-2">
@@ -702,7 +702,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
           {/* Barra de Filtros */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-600" />
               <input
                 type="text"
                 placeholder="Buscar por Batch o Variedad..."
@@ -757,10 +757,10 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
               {/* Cabecera de Categorías Coloreadas */}
               <thead>
                 <tr className="text-center font-black tracking-wider text-[11px] uppercase">
-                  <th colSpan={3} className="bg-slate-800 text-white py-2.5 px-3 border-r border-slate-700">
+                  <th colSpan={3} className="bg-slate-100 text-slate-900 py-2.5 px-3 border-r border-slate-300">
                     Identificación Batch
                   </th>
-                  <th colSpan={11} className="bg-sky-800 text-white py-2.5 px-3 border-r border-sky-700">
+                  <th colSpan={11} className="bg-sky-700 text-white py-2.5 px-3 border-r border-sky-500">
                     Parámetros de Ingreso (Materia Prima)
                   </th>
                   <th colSpan={7} className="bg-amber-600 text-white py-2.5 px-3 border-r border-amber-500">
@@ -772,7 +772,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
                   <th colSpan={5} className="bg-yellow-400 text-slate-900 py-2.5 px-3 border-r border-yellow-500 font-black">
                     Resultado de Cocción (Olla)
                   </th>
-                  <th className="bg-slate-700 text-white py-2.5 px-3">
+                  <th className="bg-slate-200 text-slate-900 py-2.5 px-3">
                     Acción
                   </th>
                 </tr>
@@ -962,7 +962,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
               >
                 <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                       {totalBatches} {totalBatches === 1 ? "Batch evaluado" : "Batches evaluados"}
                     </span>
                     <h3 className="text-xl font-black text-slate-900">{variedad}</h3>
@@ -1030,9 +1030,9 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
                     if (golden.qPct) setQuebradoInput(golden.qPct);
                     setVistaActiva("asistente");
                   }}
-                  className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full bg-white hover:bg-slate-100 text-slate-900 font-bold py-2 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition-colors"
                 >
-                  <Zap className="w-3.5 h-3.5 text-amber-400" />
+                  <Zap className="w-3.5 h-3.5 text-amber-700" />
                   Cargar Parámetros en Replicador
                 </button>
               </div>
@@ -1057,7 +1057,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
 
       {/* MODAL REGISTRAR NUEVO BATCH EN LA SÁBANA */}
       {isNuevoModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -1066,7 +1066,7 @@ export const SabanaBatchesReplicadorView: React.FC<SabanaBatchesReplicadorViewPr
               </h3>
               <button 
                 onClick={() => setIsNuevoModalOpen(false)}
-                className="text-slate-400 hover:text-slate-700 text-sm font-bold"
+                className="text-slate-600 hover:text-slate-700 text-sm font-bold"
               >
                 ✕
               </button>

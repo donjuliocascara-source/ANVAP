@@ -1382,66 +1382,66 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Top Banner & Batch Navigation Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-900 border border-slate-750 p-5 rounded-2xl shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white border border-slate-200 p-5 rounded-2xl shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-700">
               <Gauge className="w-6 h-6" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                   Hoja Oficial de Control de Vaporizado & Secado
                 </h1>
                 {isBatchCerrado && (
-                  <span className="px-3 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-black flex items-center gap-1">
+                  <span className="px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     10/10 · CERRADO (BATCH COMPLETO)
                   </span>
                 )}
                 {isBatchEvaluado && (
-                  <span className="px-3 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 text-xs font-black flex items-center gap-1">
+                  <span className="px-3 py-0.5 rounded-full bg-teal-100 text-teal-700 border border-teal-300 text-xs font-black flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     9/10 · EVALUADO (CALIDAD Y COCCIÓN)
                   </span>
                 )}
                 {isBatchAnalisisFinal && (
-                  <span className="px-3 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-black flex items-center gap-1">
+                  <span className="px-3 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-300 text-xs font-black flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     8/10 · ANÁLISIS FINAL (DESCARGA)
                   </span>
                 )}
                 {isBatchVaporizado && (
-                  <span className="px-3 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/40 text-xs font-black flex items-center gap-1">
+                  <span className="px-3 py-0.5 rounded-full bg-blue-100 text-blue-700 border border-blue-300 text-xs font-black flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     7/10 · VAPORIZADO (BATCH LIQUIDADO)
                   </span>
                 )}
                 {isBatchEnSecado && (
-                  <span className="px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-black flex items-center gap-1 animate-pulse">
+                  <span className="px-3 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-300 text-xs font-black flex items-center gap-1 animate-pulse">
                     <Zap className="w-3.5 h-3.5" />
                     6/10 · EN SECADO (PERFILES 0 AL 12)
                   </span>
                 )}
                 {isBatchEnReposo && (
-                  <span className="px-3 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 text-xs font-black flex items-center gap-1 animate-pulse">
+                  <span className="px-3 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-300 text-xs font-black flex items-center gap-1 animate-pulse">
                     <Zap className="w-3.5 h-3.5" />
                     5/10 · EN REPOSO (1° REPOSO DE GRANO)
                   </span>
                 )}
                 {isBatchEnProceso && (
-                  <span className="px-3 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40 text-xs font-black flex items-center gap-1 animate-pulse">
+                  <span className="px-3 py-0.5 rounded-full bg-orange-100 text-orange-700 border border-orange-300 text-xs font-black flex items-center gap-1 animate-pulse">
                     <Zap className="w-3.5 h-3.5" />
                     4/10 · EN PROCESO (DATOS DE VAPORIZADO)
                   </span>
                 )}
                 {isBatchProgramado && (
-                  <span className="px-3 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold">
+                  <span className="px-3 py-0.5 rounded-full bg-cyan-100 text-cyan-700 border border-cyan-300 text-xs font-bold">
                     3/10 · PROGRAMADO (PENDIENTE INICIO)
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Formato industrial oficial de planta: Parámetros Paddy, Silos 1 al 6, Control de Secado 0-14, Autoclave y Liquidación Técnica.
               </p>
             </div>
@@ -1454,11 +1454,11 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
           <div
             className={`flex items-center gap-2 px-3 py-2 rounded-xl shadow-inner border transition-all ${
               isSelectedFromActive
-                ? "bg-slate-800 border-amber-500/60 ring-1 ring-amber-500/20"
-                : "bg-slate-800/80 border-slate-700"
+                ? "bg-slate-100 border-amber-300 ring-1 ring-amber-500/20"
+                : "bg-slate-100 border-slate-300"
             }`}
           >
-            <label htmlFor="select-batch-control" className="text-xs text-slate-300 font-bold whitespace-nowrap flex items-center gap-1.5">
+            <label htmlFor="select-batch-control" className="text-xs text-slate-700 font-bold whitespace-nowrap flex items-center gap-1.5">
               <span className={`w-2 h-2 rounded-full ${batchesProgramadosActivos.length > 0 ? "bg-amber-400 animate-pulse" : "bg-emerald-400"}`} />
               Batch Activo / Selector:
             </label>
@@ -1474,7 +1474,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                   }
                 }
               }}
-              className="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1 text-xs text-amber-300 font-black cursor-pointer min-w-[220px]"
+              className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-amber-700 font-black cursor-pointer min-w-[220px]"
             >
               {batchesProgramadosActivos.length > 0 && (
                 <optgroup label="📋 Batches Activos (En Proceso / Pendientes)">
@@ -1504,12 +1504,12 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
           <div
             className={`flex items-center gap-2 px-3 py-2 rounded-xl shadow-inner border transition-all ${
               isSelectedFromHistorial
-                ? "bg-emerald-950/40 border-emerald-500/60 ring-1 ring-emerald-500/30"
-                : "bg-slate-800/80 border-slate-700"
+                ? "bg-emerald-50 border-emerald-300 ring-1 ring-emerald-500/30"
+                : "bg-slate-100 border-slate-300"
             }`}
           >
-            <label htmlFor="select-batch-historial" className="text-xs text-emerald-300 font-bold whitespace-nowrap flex items-center gap-1.5">
-              <History className="w-3.5 h-3.5 text-emerald-400" />
+            <label htmlFor="select-batch-historial" className="text-xs text-emerald-700 font-bold whitespace-nowrap flex items-center gap-1.5">
+              <History className="w-3.5 h-3.5 text-emerald-700" />
               Historial de Batch:
             </label>
             <select
@@ -1524,7 +1524,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                   }
                 }
               }}
-              className="bg-slate-900 border border-slate-600 rounded-lg px-2.5 py-1 text-xs text-emerald-300 font-black cursor-pointer min-w-[200px]"
+              className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-emerald-700 font-black cursor-pointer min-w-[200px]"
             >
               {batchesCerradosHistorial.length === 0 ? (
                 <option value="">Sin batches cerrados (0)</option>
@@ -1560,7 +1560,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             <button
               id="btn-abrir-cierre-batch"
               onClick={handleAbrirCierreModal}
-              className="px-3.5 py-2 rounded-xl text-white font-black text-xs shadow-lg flex items-center gap-1.5 transition-all cursor-pointer bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-95 shadow-emerald-950/40 ring-1 ring-emerald-400/40"
+              className="px-3.5 py-2 rounded-xl text-white font-black text-xs shadow-lg flex items-center gap-1.5 transition-all cursor-pointer bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 active:scale-95 shadow-emerald-500/20 ring-1 ring-emerald-400/40"
               title={isBatchEvaluado ? "Cerrar el Batch Completamente (Estado: CERRADO)" : "Cerrar y Liquidar Batch en Planta (Estado: VAPORIZADO)"}
             >
               <CheckCircle2 className="w-4 h-4 text-white" />
@@ -1582,7 +1582,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
           {onNavigate && (
             <button
               onClick={() => onNavigate("programacion")}
-              className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-semibold flex items-center gap-1 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Volver a Programación</span>
@@ -1596,26 +1596,26 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
         <div
           className={`p-3 rounded-xl flex items-center justify-between text-xs transition-all border ${
             bannerNotice.type === "success"
-              ? "bg-emerald-950/80 border-emerald-500/80 text-emerald-300"
+              ? "bg-emerald-50 border-emerald-300 text-emerald-700"
               : bannerNotice.type === "error"
-              ? "bg-rose-950/80 border-rose-500/80 text-rose-300"
-              : "bg-cyan-950/80 border-cyan-500/80 text-cyan-300"
+              ? "bg-rose-50 border-rose-300 text-rose-700"
+              : "bg-cyan-50 border-cyan-300 text-cyan-700"
           }`}
         >
           <div className="flex items-center gap-2">
             {bannerNotice.type === "success" ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             ) : bannerNotice.type === "error" ? (
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
             ) : (
-              <Info className="w-4 h-4 text-cyan-400 shrink-0" />
+              <Info className="w-4 h-4 text-cyan-700 shrink-0" />
             )}
             <span className="font-semibold">{bannerNotice.msg}</span>
           </div>
           <button
             type="button"
             onClick={() => setBannerNotice(null)}
-            className="px-2 py-0.5 rounded text-[11px] bg-slate-900/60 hover:bg-slate-800 text-slate-300 cursor-pointer"
+            className="px-2 py-0.5 rounded text-[11px] bg-white hover:bg-slate-100 text-slate-700 cursor-pointer"
           >
             Cerrar
           </button>
@@ -1624,8 +1624,8 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
 
 
       {/* View Mode Selector: Hoja Oficial (Excel exacto) / Monitoreo Gráfico / Historial de Batch */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-750 p-2 rounded-2xl shadow-lg">
-        <div className="flex items-center gap-1.5 p-1 bg-slate-950/80 rounded-xl border border-slate-800 flex-wrap">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 p-2 rounded-2xl shadow-lg">
+        <div className="flex items-center gap-1.5 p-1 bg-slate-50 rounded-xl border border-slate-200 flex-wrap">
           <button
             type="button"
             id="tab-modo-hoja-oficial"
@@ -1633,10 +1633,10 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             className={`px-3.5 py-2 rounded-lg text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
               vistaModo === "hoja_oficial"
                 ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-400/40"
-                : "text-slate-400 hover:text-white hover:bg-slate-850"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-300" />
+            <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
             <span>📋 Ficha Oficial de Planta</span>
           </button>
 
@@ -1647,10 +1647,10 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               vistaModo === "graficas_tendencias"
                 ? "bg-cyan-600 text-white font-black shadow-md ring-2 ring-cyan-400/40"
-                : "text-slate-400 hover:text-white hover:bg-slate-850"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
-            <LineChart className="w-4 h-4 text-cyan-300" />
+            <LineChart className="w-4 h-4 text-cyan-700" />
             <span>📈 Curva de Secado</span>
           </button>
 
@@ -1661,10 +1661,10 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               vistaModo === "sacas_descarga"
                 ? "bg-purple-600 text-white font-black shadow-md ring-2 ring-purple-400/40"
-                : "text-slate-400 hover:text-white hover:bg-slate-850"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
-            <Scale className="w-4 h-4 text-purple-300" />
+            <Scale className="w-4 h-4 text-purple-700" />
             <span>⚖️ Registro de Sacas de Descarga (Big Bags) & Peso Proyectado</span>
           </button>
 
@@ -1675,10 +1675,10 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               vistaModo === "historial_batches"
                 ? "bg-amber-600 text-white font-black shadow-md ring-2 ring-amber-400/40"
-                : "text-slate-400 hover:text-white hover:bg-slate-850"
+                : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
             }`}
           >
-            <History className="w-4 h-4 text-amber-300" />
+            <History className="w-4 h-4 text-amber-700" />
             <span>🗂️ Historial de Batch ({batchesCerradosHistorial.length})</span>
           </button>
         </div>
@@ -1686,33 +1686,33 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
         <div className="flex items-center gap-3 pr-2 text-xs">
           {/* Live Auto-Save Real-time Status Badge */}
           {autoSaveStatus === "saving" ? (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/40 text-amber-300 font-bold animate-pulse text-[11px]">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-700 font-bold animate-pulse text-[11px]">
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-700" />
               <span>Sincronizando con BD...</span>
             </div>
           ) : autoSaveStatus === "error" ? (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/50 text-rose-300 font-bold text-[11px]">
-              <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-700 font-bold text-[11px]">
+              <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
               <span>Error sincronización BD</span>
               <button
                 type="button"
                 onClick={() => handleSubmitControl()}
-                className="ml-1 underline hover:text-white cursor-pointer"
+                className="ml-1 underline hover:text-slate-900 cursor-pointer"
               >
                 Reintentar
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold text-[11px]">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-[11px]">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
               <span>
                 Auto-guardado en BD {lastSavedTime ? `(${lastSavedTime})` : "Activo"}
               </span>
             </div>
           )}
 
-          <div className="hidden sm:flex items-center gap-1.5 text-slate-400 font-mono text-[11px] border-l border-slate-700 pl-3">
+          <div className="hidden sm:flex items-center gap-1.5 text-slate-600 font-mono text-[11px] border-l border-slate-300 pl-3">
             <span>Secado 0-14 Online</span>
           </div>
         </div>
@@ -1720,12 +1720,12 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
 
       {/* Aviso contextual si se está visualizando un Batch Cerrado desde el Historial */}
       {isSelectedFromHistorial && selectedBatch && vistaModo !== "historial_batches" && (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-emerald-950/40 border border-emerald-500/40 px-4 py-3 rounded-xl text-xs">
-          <div className="flex items-center gap-2 text-emerald-300">
-            <History className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-emerald-50 border border-emerald-300 px-4 py-3 rounded-xl text-xs">
+          <div className="flex items-center gap-2 text-emerald-700">
+            <History className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>
               Visualizando registro histórico del Batch cerrado{" "}
-              <strong className="text-white font-black">{selectedBatch.CORRELATIVO || selectedBatch.BATCH_ID}</strong> ({batchClientName} — {batchVariedad}).
+              <strong className="text-slate-900 font-black">{selectedBatch.CORRELATIVO || selectedBatch.BATCH_ID}</strong> ({batchClientName} — {batchVariedad}).
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -1733,7 +1733,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedBatchId(batchesProgramadosActivos[0].BATCH_ID)}
-                className="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold cursor-pointer"
+                className="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-100 border border-amber-300 text-amber-700 font-bold cursor-pointer"
               >
                 Volver a Batch Activo ({batchesProgramadosActivos[0].CORRELATIVO || batchesProgramadosActivos[0].BATCH_ID})
               </button>
@@ -1741,7 +1741,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             <button
               type="button"
               onClick={() => setVistaModo("historial_batches")}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-semibold cursor-pointer"
             >
               Ver lista completa de Historial
             </button>
@@ -1751,15 +1751,15 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
 
       {/* VISTA: LISTA DE HISTORIAL DE BATCHES CERRADOS */}
       {(vistaModo === "historial_batches" || (!selectedBatch && batchesProgramadosActivos.length === 0 && vistaModo !== "sacas_descarga")) && (
-        <div className="bg-slate-900 border border-slate-750 rounded-2xl p-5 shadow-xl space-y-4">
+        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xl space-y-4">
           {!selectedBatch && batchesProgramadosActivos.length === 0 && vistaModo !== "historial_batches" && (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-950/80 border border-amber-500/30">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-50 border border-amber-300">
               <div className="space-y-1">
-                <h3 className="text-sm font-black text-amber-300 flex items-center gap-2">
-                  <Info className="w-4 h-4 text-amber-400" />
+                <h3 className="text-sm font-black text-amber-700 flex items-center gap-2">
+                  <Info className="w-4 h-4 text-amber-700" />
                   <span>No hay Batches Activos programados en cola</span>
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600">
                   En la opción <strong>Batch Activo</strong> solo aparecen los batches que han sido programados y están pendientes o en proceso. Puedes programar un nuevo batch o consultar abajo el <strong>Historial de Batch</strong> con los batches ya cerrados.
                 </p>
               </div>
@@ -1776,16 +1776,16 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             </div>
           )}
 
-          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+              <div className="p-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-700">
                 <History className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-black text-white">
+                <h2 className="text-base font-black text-slate-900">
                   Historial de Batch (Batches Cerrados)
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600">
                   Registro histórico de todos los batches que ya han sido cerrados completamente ({batchesCerradosHistorial.length} registrados).
                 </p>
               </div>
@@ -1793,14 +1793,14 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
           </div>
 
           {batchesCerradosHistorial.length === 0 ? (
-            <div className="p-8 text-center text-slate-400 bg-slate-950/50 rounded-xl border border-slate-800 text-xs">
+            <div className="p-8 text-center text-slate-600 bg-slate-50 rounded-xl border border-slate-200 text-xs">
               Aún no hay batches cerrados en el historial.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-950 text-slate-400 border-b border-slate-800 uppercase text-[11px]">
+                  <tr className="bg-slate-50 text-slate-600 border-b border-slate-200 uppercase text-[11px]">
                     <th className="py-2.5 px-3 font-black">Batch</th>
                     <th className="py-2.5 px-3 font-black">Fecha</th>
                     <th className="py-2.5 px-3 font-black">Cliente</th>
@@ -1811,7 +1811,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                     <th className="py-2.5 px-3 font-black text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/80">
+                <tbody className="divide-y divide-slate-200">
                   {batchesCerradosHistorial.map((b) => {
                     const bIdUpper = (b.BATCH_ID || "").toUpperCase();
                     const bCorrUpper = (b.CORRELATIVO || b.BATCH_ID || "").toUpperCase();
@@ -1827,27 +1827,27 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                     const pesoKg = b.PESO_TOTAL_KG || (b as any).TOTAL_PESO_KG || 0;
 
                     return (
-                      <tr key={b.BATCH_ID} className="hover:bg-slate-800/50 transition-colors">
-                        <td className="py-3 px-3 font-black text-amber-400 font-mono">
+                      <tr key={b.BATCH_ID} className="hover:bg-slate-100 transition-colors">
+                        <td className="py-3 px-3 font-black text-amber-700 font-mono">
                           {b.CORRELATIVO || b.BATCH_ID}
                         </td>
-                        <td className="py-3 px-3 text-slate-300 font-mono">
+                        <td className="py-3 px-3 text-slate-700 font-mono">
                           {(b as any).FECHA_FIN || b.FECHA_PROGRAMADA || "—"}
                         </td>
-                        <td className="py-3 px-3 font-bold text-white">
+                        <td className="py-3 px-3 font-bold text-slate-900">
                           {b.CLIENTE || "—"}
                         </td>
-                        <td className="py-3 px-3 text-cyan-300 font-semibold">
+                        <td className="py-3 px-3 text-cyan-700 font-semibold">
                           {b.VARIEDAD || "—"}
                         </td>
-                        <td className="py-3 px-3 font-mono text-emerald-300">
+                        <td className="py-3 px-3 font-mono text-emerald-700">
                           {lotesCodigos}
                         </td>
-                        <td className="py-3 px-3 text-right font-bold text-slate-200">
+                        <td className="py-3 px-3 text-right font-bold text-slate-800">
                           {pesoKg > 0 ? `${pesoKg.toLocaleString()} kg` : "—"}
                         </td>
                         <td className="py-3 px-3 text-center">
-                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black">
+                          <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 text-[10px] font-black">
                             CERRADO
                           </span>
                         </td>
@@ -1925,7 +1925,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
         const activeOrFallbackBatch = selectedBatch || batchesProgramadosActivos[0] || batchesCerradosHistorial[0] || batches[0];
         if (!activeOrFallbackBatch) {
           return (
-            <div className="bg-slate-900 border border-slate-750 rounded-2xl p-8 text-center text-slate-400 text-xs">
+            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-600 text-xs">
               No hay batches registrados aún para cargar Sacas de Descarga (Big Bags).
             </div>
           );
@@ -1933,27 +1933,27 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
         return (
           <div className="space-y-4">
             {/* Selector de Batch para Sacas de Descarga (incluye Programados y Cerrados) */}
-            <div className="bg-slate-900 border border-purple-500/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+            <div className="bg-white border border-purple-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300">
+                <div className="p-2.5 rounded-xl bg-purple-100 border border-purple-300 text-purple-700">
                   <Scale className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wide">
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wide">
                     Pestaña: Registro de Sacas de Descarga (Big Bags) por Balanza & Comparación con Peso Proyectado
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600">
                     Selecciona el batch (activo o cerrado) para registrar los pesos individuales por balanza y validar el rango permitido de ±2% del peso ingresado.
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-purple-300 whitespace-nowrap">Batch:</span>
+                <span className="text-xs font-bold text-purple-700 whitespace-nowrap">Batch:</span>
                 <select
                   value={activeOrFallbackBatch.BATCH_ID}
                   onChange={(e) => setSelectedBatchId(e.target.value)}
-                  className="bg-slate-950 border border-purple-500/50 rounded-xl px-3 py-2 text-xs font-black text-white focus:outline-none focus:border-purple-400 cursor-pointer"
+                  className="bg-white border border-purple-300 rounded-xl px-3 py-2 text-xs font-black text-slate-900 focus:outline-none focus:border-purple-400 cursor-pointer"
                 >
                   {batchesProgramadosActivos.length > 0 && (
                     <optgroup label="Batches Activos / Programados">
@@ -2010,30 +2010,30 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
 
       {/* MODAL: CIERRE Y LIQUIDACIÓN DEFINITIVA DEL BATCH EN PLANTA */}
       {showCierreModal && selectedBatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-          <div className="bg-slate-900 border-2 border-emerald-500/50 rounded-3xl p-6 sm:p-7 max-w-2xl w-full shadow-2xl space-y-5 text-white max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-md animate-fadeIn">
+          <div className="bg-white border-2 border-emerald-300 rounded-3xl p-6 sm:p-7 max-w-2xl w-full shadow-2xl space-y-5 text-slate-900 max-h-[90vh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-slate-700 pb-4">
+            <div className="flex items-center justify-between border-b border-slate-300 pb-4">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-2xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                <div className="p-3 rounded-2xl bg-emerald-100 text-emerald-700 border border-emerald-300">
                   <Award className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white">
+                  <h3 className="text-lg font-black text-slate-900">
                     Cierre & Liquidación de Batch en Planta
                   </h3>
-                  <p className="text-xs text-slate-400">
-                    Hoja: <span className="text-slate-300 font-semibold">REGISTRO DE CONTROL DE PROCESO DE VAPORIZADO</span>
+                  <p className="text-xs text-slate-600">
+                    Hoja: <span className="text-slate-700 font-semibold">REGISTRO DE CONTROL DE PROCESO DE VAPORIZADO</span>
                   </p>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Batch: <span className="text-amber-400 font-bold">{selectedBatch.CORRELATIVO || selectedBatch.BATCH_ID}</span> — {batchClientName} ({batchVariedad})
+                  <p className="text-xs text-slate-600 mt-0.5">
+                    Batch: <span className="text-amber-700 font-bold">{selectedBatch.CORRELATIVO || selectedBatch.BATCH_ID}</span> — {batchClientName} ({batchVariedad})
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCierreModal(false)}
-                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 cursor-pointer"
+                className="p-1 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 cursor-pointer"
               >
                 ✕
               </button>
@@ -2043,43 +2043,43 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
               {/* Sección 1: Conformidades Requeridas para Cierre y Liquidación */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <h4 className="text-xs font-black text-emerald-700 uppercase tracking-wider flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                     <span>Conformidades Obligatorias de Planta</span>
                   </h4>
-                  <span className="text-[11px] text-slate-400">
-                    Operador: <strong className="text-white">{currentUser?.nombre || "Operador de Turno"}</strong>
+                  <span className="text-[11px] text-slate-600">
+                    Operador: <strong className="text-slate-900">{currentUser?.nombre || "Operador de Turno"}</strong>
                   </span>
                 </div>
 
                 {/* 1. Conformidad de Cierre */}
                 <label className={`flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
                   conformidadCierre
-                    ? "bg-emerald-950/40 border-emerald-500/60 shadow-sm"
-                    : "bg-slate-950/60 border-slate-800 hover:border-slate-700"
+                    ? "bg-emerald-50 border-emerald-300 shadow-sm"
+                    : "bg-slate-50 border-slate-200 hover:border-slate-300"
                 }`}>
                   <input
                     type="checkbox"
                     checked={conformidadCierre}
                     onChange={(e) => setConformidadCierre(e.target.checked)}
-                    className="mt-0.5 w-5 h-5 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 cursor-pointer accent-emerald-500"
+                    className="mt-0.5 w-5 h-5 rounded border-slate-300 text-emerald-500 focus:ring-emerald-500 cursor-pointer accent-emerald-500"
                   />
                   <div className="space-y-0.5 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-bold text-slate-900">
                         Conformidad de Cierre de Proceso
                       </span>
                       {conformidadCierre ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700 border border-emerald-300">
                           Aceptada
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-300">
                           Requerida
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       Doy conformidad al término de las etapas de vaporizado, secado y estabilización térmica del batch en planta conforme a parámetros operativos.
                     </p>
                   </div>
@@ -2088,31 +2088,31 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                 {/* 2. Conformidad de Descarga */}
                 <label className={`flex items-start gap-3 p-3.5 rounded-2xl border transition-all cursor-pointer select-none ${
                   conformidadDescarga
-                    ? "bg-emerald-950/40 border-emerald-500/60 shadow-sm"
-                    : "bg-slate-950/60 border-slate-800 hover:border-slate-700"
+                    ? "bg-emerald-50 border-emerald-300 shadow-sm"
+                    : "bg-slate-50 border-slate-200 hover:border-slate-300"
                 }`}>
                   <input
                     type="checkbox"
                     checked={conformidadDescarga}
                     onChange={(e) => setConformidadDescarga(e.target.checked)}
-                    className="mt-0.5 w-5 h-5 rounded border-slate-700 text-emerald-500 focus:ring-emerald-500 cursor-pointer accent-emerald-500"
+                    className="mt-0.5 w-5 h-5 rounded border-slate-300 text-emerald-500 focus:ring-emerald-500 cursor-pointer accent-emerald-500"
                   />
                   <div className="space-y-0.5 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">
+                      <span className="text-xs font-bold text-slate-900">
                         Conformidad de Descarga
                       </span>
                       {conformidadDescarga ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700 border border-emerald-300">
                           Aceptada
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-300">
                           Requerida
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 leading-relaxed">
                       Doy conformidad a la descarga completa del producto procesado desde la secadora o silo hacia tolvas/sacas de despacho conforme a balance de masa.
                     </p>
                   </div>
@@ -2121,7 +2121,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
 
               {/* Sección 2: Observaciones durante el proceso */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-300">
+                <label className="block text-xs font-bold text-slate-700">
                   Observaciones durante el proceso
                 </label>
                 <textarea
@@ -2129,30 +2129,30 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                   value={observacionesProceso}
                   onChange={(e) => setObservacionesProceso(e.target.value)}
                   placeholder="Registre incidencias operativas, variaciones térmicas, notas de secado o detalles relevantes del turno durante el proceso..."
-                  className="w-full bg-slate-950 border border-slate-750 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 resize-none outline-none transition-colors"
+                  className="w-full bg-white border border-slate-200 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 resize-none outline-none transition-colors"
                 />
               </div>
 
               {/* Sección 3: AVISO CLAVE - ANÁLISIS DE DESCARGA PENDIENTE (SOLO ANALISTAS) */}
-              <div className="p-4 bg-gradient-to-r from-amber-950/40 via-purple-950/30 to-slate-900 border-2 border-amber-500/40 rounded-2xl space-y-2">
+              <div className="p-4 bg-gradient-to-r from-amber-50 via-purple-50 to-slate-50 border-2 border-amber-300 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                    <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700 border border-amber-300">
                       <Clock className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-black text-amber-300 uppercase tracking-wide">
+                    <span className="text-xs font-black text-amber-700 uppercase tracking-wide">
                       Análisis de Descarga: PENDIENTE
                     </span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 flex items-center gap-1">
-                    <Microscope className="w-3 h-3 text-purple-400" />
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-300 flex items-center gap-1">
+                    <Microscope className="w-3 h-3 text-purple-600" />
                     Exclusivo Analistas de Laboratorio
                   </span>
                 </div>
-                <p className="text-[11.5px] text-slate-300 leading-relaxed">
+                <p className="text-[11.5px] text-slate-700 leading-relaxed">
                   El registro físico-químico de calidad post-secado (Humedad, Rendimiento Blanco/Integral, Quebrado, Trizado y Defectos) <strong>no se realiza en esta hoja de planta</strong>. Corresponde exclusivamente al equipo de <strong>Analistas de Laboratorio</strong> en el módulo <em>Análisis de Descarga</em>.
                 </p>
-                <div className="flex items-center gap-1.5 text-[11px] text-amber-400/90 font-medium">
+                <div className="flex items-center gap-1.5 text-[11px] text-amber-700 font-medium">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>Al liquidar, el batch pasará a estado <strong>"VAPORIZADO"</strong> y aparecerá automáticamente en la lista de pendientes del laboratorio.</span>
                 </div>
@@ -2160,11 +2160,11 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => setShowCierreModal(false)}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 cursor-pointer"
               >
                 Cancelar
               </button>
@@ -2177,7 +2177,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
                   className={`px-6 py-2.5 font-black text-xs rounded-xl shadow-lg flex items-center gap-2 transition-all cursor-pointer ${
                     conformidadCierre && conformidadDescarga && !isClosingBatch
                       ? "bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-600/30 ring-1 ring-emerald-400"
-                      : "bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed"
+                      : "bg-slate-100 text-slate-500 border border-slate-300 cursor-not-allowed"
                   }`}
                   title={
                     !conformidadCierre || !conformidadDescarga
@@ -2192,7 +2192,7 @@ export const ControlVaporizadoView: React.FC<ControlVaporizadoViewProps> = ({
             </div>
 
             {(!conformidadCierre || !conformidadDescarga) && (
-              <p className="text-[10.5px] text-amber-400/90 text-right font-medium">
+              <p className="text-[10.5px] text-amber-700 text-right font-medium">
                 * Debe marcar la <strong>Conformidad de Cierre</strong> y la <strong>Conformidad de Descarga</strong> para habilitar la liquidación.
               </p>
             )}

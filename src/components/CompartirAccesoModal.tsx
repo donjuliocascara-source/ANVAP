@@ -57,8 +57,8 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
       userId: "",
       pin: currentUser.pin || "2026",
       permisosTexto: "Pantalla de bloqueo. Requiere autenticación con PIN para acceder.",
-      icon: <Lock className="w-4 h-4 text-purple-400" />,
-      colorBadge: "bg-purple-950/60 text-purple-300 border-purple-700/50"
+      icon: <Lock className="w-4 h-4 text-purple-600" />,
+      colorBadge: "bg-purple-50 text-purple-700 border-purple-300"
     },
     ...users.map((u) => {
       const isProg = u.rol === "PROGRAMADOR";
@@ -70,33 +70,33 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
         userId: u.id,
         pin: u.pin || (isProg ? "2026" : "1234"),
         permisosTexto: u.nivelAcceso || "Control Total del Sistema y Configuración",
-        icon: isProg ? <Code2 className="w-4 h-4 text-purple-400" /> : <ShieldCheck className="w-4 h-4 text-indigo-400" />,
+        icon: isProg ? <Code2 className="w-4 h-4 text-purple-600" /> : <ShieldCheck className="w-4 h-4 text-indigo-600" />,
         colorBadge: isProg 
-          ? "bg-purple-950/60 text-purple-300 border-purple-700/50"
-          : "bg-indigo-950/60 text-indigo-300 border-indigo-700/50"
+          ? "bg-purple-50 text-purple-700 border-purple-300"
+          : "bg-indigo-50 text-indigo-700 border-indigo-300"
       };
     })
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="bg-white border border-slate-300 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-800 bg-slate-950/60">
+        <div className="flex items-center justify-between p-4 sm:p-5 border-b border-slate-200 bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-300">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Compartir Acceso con Roles Restringidos</h3>
-              <p className="text-xs text-slate-400">
+              <h3 className="text-base font-bold text-slate-900">Compartir Acceso con Roles Restringidos</h3>
+              <p className="text-xs text-slate-600">
                 Evite dar acceso a todo: copie el enlace exacto para cada miembro de planta
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+            className="text-slate-600 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -105,12 +105,12 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
         {/* Modal Content */}
         <div className="p-5 max-h-[75vh] overflow-y-auto space-y-3.5">
           {/* Explanatory Banner */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 flex items-start gap-3">
-            <ShieldCheck className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong className="text-white block mb-0.5">Control de Seguridad Activo:</strong>
+              <strong className="text-slate-900 block mb-0.5">Control de Seguridad Activo:</strong>
               Cualquier persona que abra el enlace compartido llegará a la{" "}
-              <span className="text-amber-300 font-semibold">Pantalla de Inicio de Sesión</span>.
+              <span className="text-amber-700 font-semibold">Pantalla de Inicio de Sesión</span>.
               Nadie puede ver pantallas administrativas ni modificar recetas sin ingresar el PIN de su usuario.
             </div>
           </div>
@@ -127,14 +127,14 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="bg-slate-950/70 border border-slate-800/90 rounded-xl p-3.5 hover:border-slate-700 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                  className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 hover:border-slate-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <div className="p-1 rounded-md bg-slate-800 text-white">
+                      <div className="p-1 rounded-md bg-slate-100 text-slate-900">
                         {item.icon}
                       </div>
-                      <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
                         {item.titulo}
                       </h4>
                       <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${item.colorBadge}`}>
@@ -142,7 +142,7 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-[11px] text-slate-600 mt-1">
                       {item.subtitulo} • <span className="text-slate-500">{item.permisosTexto}</span>
                     </p>
 
@@ -151,7 +151,7 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
                         type="text"
                         readOnly
                         value={url}
-                        className="w-full bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-300 focus:outline-none select-all"
+                        className="w-full bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-[11px] font-mono text-slate-700 focus:outline-none select-all"
                       />
                     </div>
                   </div>
@@ -163,7 +163,7 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
                       className={`px-3 py-2 rounded-xl text-xs font-bold font-mono flex items-center gap-1.5 transition-all cursor-pointer ${
                         isCopied
                           ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/30"
-                          : "bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 hover:border-amber-500"
+                          : "bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 hover:border-amber-500"
                       }`}
                     >
                       {isCopied ? (
@@ -185,8 +185,8 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
           </div>
 
           {/* Master Admin Warning */}
-          <div className="bg-purple-950/20 border border-purple-800/40 rounded-xl p-3 text-[11px] text-purple-200/90 flex items-center gap-2">
-            <Code2 className="w-4 h-4 text-purple-400 shrink-0" />
+          <div className="bg-purple-50 border border-purple-300 rounded-xl p-3 text-[11px] text-purple-800 flex items-center gap-2">
+            <Code2 className="w-4 h-4 text-purple-600 shrink-0" />
             <span>
               <strong>Nota de Seguridad:</strong> El perfil <em>Ing. Fredy Granados (Programador)</em> está protegido con el PIN secreto <code>2026</code>. Nunca comparta ese PIN a terceros.
             </span>
@@ -194,11 +194,11 @@ export const CompartirAccesoModal: React.FC<CompartirAccesoModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-slate-800 bg-slate-950/60 flex justify-end">
+        <div className="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition-colors"
+            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-colors"
           >
             Cerrar
           </button>

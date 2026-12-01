@@ -24,17 +24,17 @@ export const OrganolepticoInput: React.FC<OrganolepticoInputProps> = ({
   const selectedCode = parsed.code !== "OTRO" ? parsed.code : (String(value || "N").toUpperCase() as CodigoOrganoleptico);
 
   return (
-    <div id={id} className="bg-slate-900/90 p-2.5 rounded-xl border border-slate-750 flex flex-col justify-between space-y-2">
+    <div id={id} className="bg-white/95 p-2.5 rounded-xl border border-slate-200 flex flex-col justify-between space-y-2">
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[11px] font-bold text-white truncate" title={label}>{label}</span>
-          <span className="text-[9px] font-mono font-black text-amber-400 bg-amber-950/70 border border-amber-800 px-1 py-0.5 rounded">
+          <span className="text-[11px] font-bold text-slate-900 truncate" title={label}>{label}</span>
+          <span className="text-[9px] font-mono font-black text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.5 rounded">
             {abreviatura}
           </span>
         </div>
         {condicionApto && (
-          <div className="text-[9px] text-slate-400 font-mono truncate" title={`Apto: ${condicionApto}`}>
-            Apto: <span className="text-emerald-400 font-semibold">{condicionApto}</span>
+          <div className="text-[9px] text-slate-600 font-mono truncate" title={`Apto: ${condicionApto}`}>
+            Apto: <span className="text-emerald-700 font-semibold">{condicionApto}</span>
           </div>
         )}
       </div>
@@ -59,7 +59,7 @@ export const OrganolepticoInput: React.FC<OrganolepticoInputProps> = ({
                     : opt.value === "V"
                     ? "bg-orange-600 text-white border-orange-400 shadow-sm font-black ring-1 ring-orange-400"
                     : "bg-rose-600 text-white border-rose-400 shadow-sm font-black ring-1 ring-rose-400"
-                  : "bg-slate-950/80 text-slate-400 border-slate-800 hover:border-slate-700 hover:text-slate-200"
+                  : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-800"
               }`}
               title={`${opt.value} - ${opt.nombreCompleto}`}
             >
@@ -73,13 +73,13 @@ export const OrganolepticoInput: React.FC<OrganolepticoInputProps> = ({
       </div>
 
       {/* Footer Info */}
-      <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-800/80">
-        <span className="text-slate-400">Selección:</span>
+      <div className="flex items-center justify-between text-[10px] pt-1 border-t border-slate-200">
+        <span className="text-slate-600">Selección:</span>
         <span className={`font-black font-mono text-[10px] ${
-          selectedCode === "N" ? "text-emerald-400" :
-          selectedCode === "P" ? "text-teal-400" :
-          selectedCode === "R" ? "text-amber-400" :
-          selectedCode === "V" ? "text-orange-400" : "text-rose-400"
+          selectedCode === "N" ? "text-emerald-700" :
+          selectedCode === "P" ? "text-teal-700" :
+          selectedCode === "R" ? "text-amber-700" :
+          selectedCode === "V" ? "text-orange-600" : "text-rose-600"
         }`}>
           {selectedCode === "N" && "N (Ninguno / No Presenta - NP)"}
           {selectedCode === "P" && "P (Poco)"}

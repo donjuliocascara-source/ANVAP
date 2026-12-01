@@ -919,21 +919,21 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
   return (
     <div className="space-y-6 pb-16">
       {/* Top Banner de Módulo */}
-      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl backdrop-blur-md">
+      <div className="bg-white/95 border border-slate-200 rounded-2xl p-5 shadow-xl backdrop-blur-md">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 shadow-inner">
+              <div className="p-2.5 rounded-xl bg-purple-50 border border-purple-300 text-purple-600 shadow-inner">
                 <Microscope className="w-6 h-6" />
               </div>
               <div>
-                <h1 className="text-xl font-black text-white tracking-tight flex items-center gap-2">
+                <h1 className="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                   <span>Análisis de Calidad, Cocción & Benchmarking por Batch</span>
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-300">
                     Control de Muestras & Cocción
                   </span>
                 </h1>
-                <p className="text-xs text-slate-400 font-medium">
+                <p className="text-xs text-slate-600 font-medium">
                   Cada Batch vaporizado debe contar con su análisis físico de salida y sus resultados de cocción. Use los filtros para ver solo los que faltan completar.
                 </p>
               </div>
@@ -946,11 +946,11 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               onClick={() => setMostrarBandejaPendientes(!mostrarBandejaPendientes)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border transition-all cursor-pointer ${
                 mostrarBandejaPendientes
-                  ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                  : "bg-slate-850 hover:bg-slate-800 text-slate-300 border-slate-700"
+                  ? "bg-amber-100 text-amber-700 border-amber-300"
+                  : "bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300"
               }`}
             >
-              <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <AlertTriangle className="w-4 h-4 text-amber-700" />
               <span>Bandeja de Pendientes ({filterCounts.pendientes})</span>
             </button>
 
@@ -959,21 +959,21 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               onClick={canUseOCR ? onOpenOCR : () => setValidationError(obtenerMensajeRestriccion("usar_ocr_documentos"))}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 border transition-all cursor-pointer ${
                 canUseOCR
-                  ? "bg-slate-850 hover:bg-slate-800 text-emerald-300 border-emerald-500/30 shadow-sm"
-                  : "bg-slate-800/40 text-slate-500 border-slate-800 cursor-not-allowed opacity-60"
+                  ? "bg-slate-50 hover:bg-slate-100 text-emerald-700 border-emerald-300 shadow-sm"
+                  : "bg-slate-100 text-slate-500 border-slate-200 cursor-not-allowed opacity-60"
               }`}
               title={canUseOCR ? "Digitalizar libreta/hoja con IA OCR" : "Función restringida para este rol"}
             >
-              <Camera className="w-4 h-4 text-emerald-400" />
+              <Camera className="w-4 h-4 text-emerald-700" />
               <span>Escanear Hoja con OCR</span>
               {!canUseOCR && <Lock className="w-3 h-3 text-slate-500" />}
             </button>
 
             <button
               onClick={() => setIsCoccionModalOpen(true)}
-              className="px-3.5 py-2 bg-gradient-to-r from-amber-600/30 to-orange-600/30 hover:from-amber-600/40 hover:to-orange-600/40 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-sm cursor-pointer"
+              className="px-3.5 py-2 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-600/40 hover:to-orange-600/40 text-amber-700 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-sm cursor-pointer"
             >
-              <Flame className="w-4 h-4 text-amber-400" />
+              <Flame className="w-4 h-4 text-amber-700" />
               <span>Sincronizar Cocción Externa</span>
             </button>
 
@@ -991,12 +991,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
         {/* Notificación de validación */}
         {validationError && (
-          <div className="mt-4 p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300 flex items-center justify-between gap-2">
+          <div className="mt-4 p-3 bg-rose-50 border border-rose-300 rounded-xl text-xs text-rose-700 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{validationError}</span>
             </div>
-            <button onClick={() => setValidationError(null)} className="text-slate-400 hover:text-white text-xs font-bold">
+            <button onClick={() => setValidationError(null)} className="text-slate-600 hover:text-slate-900 text-xs font-bold">
               ✕
             </button>
           </div>
@@ -1004,12 +1004,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
         {/* Notificación de éxito al borrar muestra */}
         {sampleSuccessToast && (
-          <div className="mt-4 p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center justify-between gap-2">
+          <div className="mt-4 p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-700 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
               <span>{sampleSuccessToast}</span>
             </div>
-            <button onClick={() => setSampleSuccessToast(null)} className="text-slate-400 hover:text-white text-xs font-bold">
+            <button onClick={() => setSampleSuccessToast(null)} className="text-slate-600 hover:text-slate-900 text-xs font-bold">
               ✕
             </button>
           </div>
@@ -1018,33 +1018,33 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
       {/* BANDEJA INTERACTIVA DE BATCHES PENDIENTES DE DATOS */}
       {mostrarBandejaPendientes && (
-        <div className="bg-slate-900/90 border border-amber-500/30 rounded-2xl p-4 shadow-lg space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div className="bg-white/95 border border-amber-300 rounded-2xl p-4 shadow-lg space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
             <div className="flex items-center gap-2">
-              <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <div className="p-1.5 rounded-lg bg-amber-100 text-amber-700 border border-amber-300">
                 <Clock className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-black text-white flex items-center gap-2">
+                <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                   <span>Bandeja de Batches en Espera de Carga de Datos</span>
-                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-300">
                     {filterCounts.pendientes} pendientes
                   </span>
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   Haga clic en cualquier batch pendiente para cargarlo directamente en el formulario correspondiente.
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-[11px] text-slate-400">Filtro rápido:</span>
+              <span className="text-[11px] text-slate-600">Filtro rápido:</span>
               <button
                 onClick={() => setCalidadFilterMode("PENDIENTES")}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                   calidadFilterMode === "PENDIENTES"
                     ? "bg-amber-500 text-slate-950 font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
                 Todos Pendientes ({filterCounts.pendientes})
@@ -1054,7 +1054,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                   calidadFilterMode === "SIN_ANALISIS"
                     ? "bg-purple-600 text-white font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
                 Sin Análisis ({filterCounts.sinAnalisis})
@@ -1064,7 +1064,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                   calidadFilterMode === "SIN_COCCION"
                     ? "bg-orange-600 text-white font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                 }`}
               >
                 Sin Cocción ({filterCounts.sinCoccion})
@@ -1073,15 +1073,15 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
           </div>
 
           {filterCounts.pendientes === 0 ? (
-            <div className="p-6 text-center bg-slate-950/40 rounded-xl border border-emerald-500/30 space-y-2">
-              <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
-              <h4 className="text-sm font-black text-emerald-300">¡Todos los Batches Tienen sus Datos Completos!</h4>
-              <p className="text-xs text-slate-400 max-w-md mx-auto">
+            <div className="p-6 text-center bg-slate-50 rounded-xl border border-emerald-300 space-y-2">
+              <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
+              <h4 className="text-sm font-black text-emerald-700">¡Todos los Batches Tienen sus Datos Completos!</h4>
+              <p className="text-xs text-slate-600 max-w-md mx-auto">
                 No hay batches pendientes de análisis físico ni cocción. Puede cambiar el filtro a "Todos los Batches" para consultar o registrar muestras adicionales.
               </p>
               <button
                 onClick={() => setCalidadFilterMode("TODOS")}
-                className="mt-2 px-4 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-lg border border-slate-700 cursor-pointer"
+                className="mt-2 px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-lg border border-slate-300 cursor-pointer"
               >
                 Ver Todos los Batches ({filterCounts.total})
               </button>
@@ -1105,24 +1105,24 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                       }}
                       className={`p-3 rounded-xl border transition-all cursor-pointer text-xs space-y-2 ${
                         isSelected
-                          ? "bg-purple-950/40 border-purple-500 ring-2 ring-purple-500/30 shadow-md"
-                          : "bg-slate-950/50 hover:bg-slate-800/80 border-slate-800"
+                          ? "bg-purple-50 border-purple-500 ring-2 ring-purple-500/30 shadow-md"
+                          : "bg-slate-50 hover:bg-slate-100 border-slate-200"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-black text-white">
+                        <span className="font-black text-slate-900">
                           {item.correlativo || item.batchId}
                         </span>
-                        <span className="text-[10px] text-amber-300 font-bold bg-amber-950/80 px-2 py-0.5 rounded border border-amber-800/60">
+                        <span className="text-[10px] text-amber-700 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-300">
                           {item.equipo}
                         </span>
                       </div>
 
-                      <div className="text-[11px] text-slate-300 truncate">
+                      <div className="text-[11px] text-slate-700 truncate">
                         {item.variedad} {item.cliente ? `• ${item.cliente}` : ""}
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80">
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200">
                         {item.isPendingAnalisis ? (
                           <button
                             type="button"
@@ -1131,13 +1131,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                               setSelectedBatchId(item.batchId);
                               setActiveSubTab("calidad_salida");
                             }}
-                            className="px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-0.5 rounded bg-rose-100 hover:bg-rose-100 text-rose-700 border border-rose-300 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                           >
                             <Plus className="w-2.5 h-2.5" />
                             <span>Falta Análisis (0)</span>
                           </button>
                         ) : (
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
                             ✓ {item.samplesCount} Muestra(s)
                           </span>
                         )}
@@ -1150,13 +1150,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                               setSelectedBatchId(item.batchId);
                               setActiveSubTab("coccion_batch");
                             }}
-                            className="px-2 py-0.5 rounded bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-0.5 rounded bg-orange-100 hover:bg-orange-100 text-orange-700 border border-orange-300 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                           >
                             <Plus className="w-2.5 h-2.5" />
                             <span>Falta Cocción</span>
                           </button>
                         ) : (
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
                             ✓ Cocción ({item.coccionScore ?? 95} pts)
                           </span>
                         )}
@@ -1170,12 +1170,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
       )}
 
       {/* SELECTOR Y FILTRADO AVANZADO DEL BATCH ENLAZADO */}
-      <div className="bg-slate-850 rounded-2xl border border-slate-750 p-5 shadow-lg space-y-4">
+      <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 shadow-lg space-y-4">
         {/* Barra de Filtros de Estado */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white p-3 rounded-xl border border-slate-200">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-400 flex items-center gap-1">
-              <Sliders className="w-3.5 h-3.5 text-purple-400" />
+            <span className="text-xs font-bold text-slate-600 flex items-center gap-1">
+              <Sliders className="w-3.5 h-3.5 text-purple-600" />
               Filtrar Lista de Batches:
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1185,7 +1185,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   calidadFilterMode === "PENDIENTES"
                     ? "bg-amber-500 text-slate-950 shadow-md font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
                 }`}
               >
                 <AlertTriangle className="w-3.5 h-3.5" />
@@ -1197,7 +1197,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   calidadFilterMode === "SIN_ANALISIS"
                     ? "bg-purple-600 text-white shadow-md font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
                 }`}
               >
                 <Microscope className="w-3.5 h-3.5" />
@@ -1209,7 +1209,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   calidadFilterMode === "SIN_COCCION"
                     ? "bg-orange-600 text-white shadow-md font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
                 }`}
               >
                 <Flame className="w-3.5 h-3.5" />
@@ -1221,7 +1221,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   calidadFilterMode === "COMPLETOS"
                     ? "bg-emerald-600 text-white shadow-md font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
                 }`}
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1232,8 +1232,8 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 onClick={() => setCalidadFilterMode("TODOS")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                   calidadFilterMode === "TODOS"
-                    ? "bg-slate-700 text-white font-black"
-                    : "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                    ? "bg-slate-200 text-slate-900 font-black"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300"
                 }`}
               >
                 <span>Todos ({filterCounts.total})</span>
@@ -1242,47 +1242,47 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
           </div>
 
           <div className="relative min-w-[200px]">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Buscar batch, variedad, autoclave..."
               value={batchSearchQuery}
               onChange={(e) => setBatchSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500"
+              className="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-purple-500"
             />
           </div>
         </div>
 
         {/* Fila del Selector Principal del Batch */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-750 pb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div className="flex items-center gap-2">
-            <Layers className="w-5 h-5 text-amber-400 shrink-0" />
+            <Layers className="w-5 h-5 text-amber-700 shrink-0" />
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-black uppercase tracking-wider text-slate-400">Batch Seleccionado:</span>
+                <span className="text-xs font-black uppercase tracking-wider text-slate-600">Batch Seleccionado:</span>
                 {currentBatch?.ESTADO_BATCH === "CERRADO" ? (
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     10/10 · CERRADO (Batch Cerrado Completamente)
                   </span>
                 ) : currentBatchStatus?.isComplete ? (
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/40 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-teal-400" />
+                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 border border-teal-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-teal-700" />
                     9/10 · EVALUADO (Incremento de Defectos y Cocción Registrados)
                   </span>
                 ) : currentBatchStatus?.hasAnalisis ? (
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 flex items-center gap-1">
-                    <Microscope className="w-3 h-3 text-purple-400" />
+                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-300 flex items-center gap-1">
+                    <Microscope className="w-3 h-3 text-purple-600" />
                     8/10 · ANALISIS_FINAL (Análisis de Descarga Registrado • Falta Cocción)
                   </span>
                 ) : (
-                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                    <AlertTriangle className="w-3 h-3 text-amber-400" />
+                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-300 flex items-center gap-1">
+                    <AlertTriangle className="w-3 h-3 text-amber-700" />
                     7/10 · VAPORIZADO (Pendiente Análisis de Descarga)
                   </span>
                 )}
               </div>
-              <h2 className="text-base font-black text-white">
+              <h2 className="text-base font-black text-slate-900">
                 {currentBatch?.CORRELATIVO ? `${currentBatch.CORRELATIVO} - ` : ""}{currentBatch?.BATCH_ID || "Sin selección"}
               </h2>
             </div>
@@ -1316,7 +1316,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   setSelectedBatchId(e.target.value);
                   setValidationError(null);
                 }}
-                className="w-full bg-slate-900 border-2 border-purple-500/50 hover:border-purple-400 rounded-xl px-3.5 py-2.5 text-xs text-white font-black shadow-inner focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all cursor-pointer"
+                className="w-full bg-white border-2 border-purple-300 hover:border-purple-400 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 font-black shadow-inner focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all cursor-pointer"
               >
                 {filteredBatches.map((b, idx) => {
                   const status = batchQualityStatusList.find(s => s.batchId === b.BATCH_ID);
@@ -1343,10 +1343,10 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
             {onNavigate && currentBatch && (
               <button
                 onClick={() => onNavigate("batch-vaporizado", currentBatch.BATCH_ID)}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+                className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-slate-300 cursor-pointer"
                 title="Ver Ficha Operativa del Batch"
               >
-                <ExternalLink className="w-3.5 h-3.5 text-cyan-400" />
+                <ExternalLink className="w-3.5 h-3.5 text-cyan-700" />
                 <span className="hidden sm:inline">Ficha Batch</span>
               </button>
             )}
@@ -1357,53 +1357,53 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
         {currentBatch && (
           <div className="space-y-3">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-1">
-              <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Autoclave</span>
-                <span className="text-xs font-black text-amber-300 flex items-center gap-1 mt-0.5">
+              <div className="bg-white p-3 rounded-xl border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Autoclave</span>
+                <span className="text-xs font-black text-amber-700 flex items-center gap-1 mt-0.5">
                   <Flame className="w-3.5 h-3.5" />
                   {currentBatch.EQUIPO || "Sin autoclave"}
                 </span>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Variedad</span>
-                <span className="text-xs font-black text-white mt-0.5 block truncate" title={currentBatch.VARIEDAD}>
+              <div className="bg-white p-3 rounded-xl border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Variedad</span>
+                <span className="text-xs font-black text-slate-900 mt-0.5 block truncate" title={currentBatch.VARIEDAD}>
                   {currentBatch.VARIEDAD || "General"}
                 </span>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Cliente / Molino</span>
-                <span className="text-xs font-black text-cyan-300 mt-0.5 block truncate" title={currentBatch.CLIENTE}>
+              <div className="bg-white p-3 rounded-xl border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Cliente / Molino</span>
+                <span className="text-xs font-black text-cyan-700 mt-0.5 block truncate" title={currentBatch.CLIENTE}>
                   {currentBatch.CLIENTE || "Cliente no especificado"}
                 </span>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Carga Total</span>
-                <span className="text-xs font-black text-emerald-400 mt-0.5 block">
+              <div className="bg-white p-3 rounded-xl border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Carga Total</span>
+                <span className="text-xs font-black text-emerald-700 mt-0.5 block">
                   {currentBatch.TOTAL_SACOS ? `${currentBatch.TOTAL_SACOS} sacos` : ""}{" "}
                   {currentBatch.TOTAL_PESO_KG ? `(${(currentBatch.TOTAL_PESO_KG / 1000).toFixed(1)} Tn)` : ""}
                 </span>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Análisis Salida</span>
+              <div className="bg-white p-3 rounded-xl border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Análisis Salida</span>
                 <span className={`text-[11px] font-black px-2 py-0.5 rounded-md inline-block mt-0.5 ${
                   currentBatchStatus?.hasAnalisis
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                    : "bg-rose-500/20 text-rose-300 border border-rose-500/30"
+                    ? "bg-emerald-100 text-emerald-700 border border-emerald-300"
+                    : "bg-rose-100 text-rose-700 border border-rose-300"
                 }`}>
                   {currentBatchStatus?.hasAnalisis ? `✓ ${currentBatchAnalisis.length} Muestras` : "⚠️ Faltan Datos"}
                 </span>
               </div>
 
-              <div className="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Prueba Cocción</span>
+              <div className="bg-white p-3 rounded-xl border border-slate-200">
+                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">Prueba Cocción</span>
                 <span className={`text-[11px] font-black px-2 py-0.5 rounded-md inline-block mt-0.5 ${
                   currentBatchStatus?.hasCoccion
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                    : "bg-orange-500/20 text-orange-300 border border-orange-500/30"
+                    ? "bg-emerald-100 text-emerald-700 border border-emerald-300"
+                    : "bg-orange-100 text-orange-700 border border-orange-300"
                 }`}>
                   {currentBatchStatus?.hasCoccion ? `★ ${currentBatchStatus.coccionScore ?? 95} pts` : "⚠️ Faltan Datos"}
                 </span>
@@ -1412,8 +1412,8 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
             {/* Aviso Informativo del Estado del Batch Seleccionado */}
             {currentBatchStatus?.isPendingAny && (
-              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2 text-amber-300 font-bold">
+              <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2 text-amber-700 font-bold">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>
                     Este batch tiene pendiente:{" "}
@@ -1446,13 +1446,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
         )}
 
         {/* PESTAÑAS PRINCIPALES DEL BATCH */}
-        <div className="flex items-center gap-2 border-t border-slate-750 pt-3 overflow-x-auto">
+        <div className="flex items-center gap-2 border-t border-slate-200 pt-3 overflow-x-auto">
           <button
             onClick={() => setActiveSubTab("calidad_salida")}
             className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-2 transition-all cursor-pointer ${
               activeSubTab === "calidad_salida"
                 ? "bg-purple-600 text-white shadow-lg shadow-purple-600/20"
-                : "bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700"
+                : "bg-slate-100 hover:bg-slate-100 text-slate-700 border border-slate-300"
             }`}
           >
             <Microscope className="w-4 h-4" />
@@ -1464,7 +1464,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-2 transition-all cursor-pointer ${
               activeSubTab === "coccion_batch"
                 ? "bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20"
-                : "bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700"
+                : "bg-slate-100 hover:bg-slate-100 text-slate-700 border border-slate-300"
             }`}
           >
             <Flame className="w-4 h-4" />
@@ -1476,7 +1476,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-black flex items-center gap-2 transition-all cursor-pointer ${
               activeSubTab === "benchmarking_batch"
                 ? "bg-teal-600 text-white shadow-lg shadow-teal-600/20"
-                : "bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700"
+                : "bg-slate-100 hover:bg-slate-100 text-slate-700 border border-slate-300"
             }`}
           >
             <Award className="w-4 h-4" />
@@ -1489,14 +1489,14 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
       {activeSubTab === "calidad_salida" && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Formulario de Registro de Muestra */}
-          <div className="lg:col-span-2 bg-slate-850 rounded-2xl border border-slate-750 p-5 shadow-md space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-750 pb-3">
+          <div className="lg:col-span-2 bg-slate-50 rounded-2xl border border-slate-200 p-5 shadow-md space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <h3 className="text-sm font-black text-white flex items-center gap-2">
+                <h3 className="text-sm font-black text-slate-900 flex items-center gap-2">
                   {formModeCalidad === "BOLETA_DON_JULIO" ? (
-                    <Building2 className="w-4 h-4 text-amber-400" />
+                    <Building2 className="w-4 h-4 text-amber-700" />
                   ) : (
-                    <Zap className="w-4 h-4 text-cyan-400" />
+                    <Zap className="w-4 h-4 text-cyan-700" />
                   )}
                   <span>
                     {formModeCalidad === "BOLETA_DON_JULIO"
@@ -1504,7 +1504,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                       : "Formato de Laboratorio: MODO RÁPIDO"}
                   </span>
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   {formModeCalidad === "BOLETA_DON_JULIO"
                     ? "Boleta Oficial de Análisis Físicos (Húmedo - Seco - Vaporizado)"
                     : "Captura ágil y directa de parámetros críticos de calidad de descarga"}
@@ -1512,14 +1512,14 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               </div>
 
               {/* Selector de Modo de Formulario */}
-              <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+              <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
                 <button
                   type="button"
                   onClick={() => handleCambiarModoFormulario("BOLETA_DON_JULIO")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     formModeCalidad === "BOLETA_DON_JULIO"
                       ? "bg-purple-600 text-white shadow-md shadow-purple-600/30 ring-1 ring-purple-400"
-                      : "text-slate-400 hover:text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                   title="Cambiar a formato oficial Boleta Molino Don Julio (18 tomas y 16 parámetros)"
                 >
@@ -1532,7 +1532,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 ${
                     formModeCalidad === "ESTANDAR"
                       ? "bg-purple-600 text-white shadow-md shadow-purple-600/30 ring-1 ring-purple-400"
-                      : "text-slate-400 hover:text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                   title="Cambiar a modo rápido ágil de laboratorio"
                 >
@@ -1547,59 +1547,59 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               {formModeCalidad === "ESTANDAR" && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   {/* Datos Básicos del Batch en Cinta Compacta */}
-                  <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="bg-white/95 p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="px-2.5 py-1 bg-purple-500/20 text-purple-300 font-mono font-black rounded-lg border border-purple-500/40 text-xs">
+                      <span className="px-2.5 py-1 bg-purple-100 text-purple-700 font-mono font-black rounded-lg border border-purple-300 text-xs">
                         {formData.CODIGO_MUESTRA || currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}
                       </span>
-                      <span className="text-white font-black">
+                      <span className="text-slate-900 font-black">
                         {formData.CLIENTE || currentBatch?.CLIENTE || "MOLINO DON JULIO"}
                       </span>
-                      <span className="text-emerald-400 font-black">
+                      <span className="text-emerald-700 font-black">
                         • {formData.VARIEDAD || currentBatch?.VARIEDAD || "TINAJONES"}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold">Muestra Nº:</span>
+                        <span className="text-[10px] text-slate-600 uppercase font-bold">Muestra Nº:</span>
                         <input
                           type="number"
                           min="1"
                           value={muestraNro}
                           onChange={(e) => setMuestraNro(parseInt(e.target.value) || 1)}
-                          className="w-16 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-purple-300 font-black text-center"
+                          className="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-xs text-purple-700 font-black text-center"
                         />
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold">Fecha:</span>
+                        <span className="text-[10px] text-slate-600 uppercase font-bold">Fecha:</span>
                         <input
                           type="date"
                           value={formData.FECHA_ANALISIS || new Date().toISOString().split("T")[0]}
                           onChange={(e) => setFormData(p => ({ ...p, FECHA_ANALISIS: e.target.value }))}
-                          className="bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white font-bold"
+                          className="bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900 font-bold"
                         />
                       </div>
                     </div>
                   </div>
 
                   {/* 1. SECCIÓN DE HUMEDAD DIRECTA RÁPIDA */}
-                  <div className="bg-slate-900/90 p-4 rounded-xl border border-cyan-500/40 space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                  <div className="bg-white/95 p-4 rounded-xl border border-cyan-300 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
                       <div className="flex items-center gap-2">
-                        <Droplets className="w-4 h-4 text-cyan-400" />
-                        <span className="text-xs font-black text-cyan-300 uppercase tracking-wide">
+                        <Droplets className="w-4 h-4 text-cyan-700" />
+                        <span className="text-xs font-black text-cyan-700 uppercase tracking-wide">
                           Humedad Final de Salida / Vaporizado (Rango Óptimo: 11.5% - 13.0%)
                         </span>
                       </div>
-                      <span className="text-[11px] text-slate-400 font-medium">
-                        Humedad Materia Prima: <strong className="text-white">{matchingAnalisisIngreso?.HUMEDADES ?? matchingLote?.HUMEDAD ?? 13.5}%</strong>
+                      <span className="text-[11px] text-slate-600 font-medium">
+                        Humedad Materia Prima: <strong className="text-slate-900">{matchingAnalisisIngreso?.HUMEDADES ?? matchingLote?.HUMEDAD ?? 13.5}%</strong>
                       </span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="bg-slate-950 p-3 rounded-xl border border-cyan-500/30">
-                        <label className="block text-[10px] font-black uppercase text-cyan-400 mb-1">
+                      <div className="bg-slate-50 p-3 rounded-xl border border-cyan-300">
+                        <label className="block text-[10px] font-black uppercase text-cyan-700 mb-1">
                           Humedad Promedio Final (%)
                         </label>
                         <input
@@ -1618,12 +1618,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                               return updated;
                             });
                           }}
-                          className="w-full bg-slate-900 border border-cyan-500/50 rounded-lg px-3 py-2 text-xl font-black text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 text-center"
+                          className="w-full bg-white border border-cyan-300 rounded-lg px-3 py-2 text-xl font-black text-cyan-700 focus:outline-none focus:ring-2 focus:ring-cyan-400 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-3 rounded-xl border border-slate-800">
-                        <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">
+                      <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <label className="block text-[10px] font-bold uppercase text-slate-600 mb-1">
                           Desviación Estándar (%)
                         </label>
                         <input
@@ -1632,13 +1632,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           placeholder="0.25"
                           value={safeNumVal(formData.DESV_HUMEDAD)}
                           onChange={(e) => setFormData(p => ({ ...p, DESV_HUMEDAD: parseOptionalNumber(e.target.value) }))}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-base font-black text-amber-300 text-center"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-base font-black text-amber-700 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 flex flex-col justify-center">
-                        <span className="text-[10px] text-slate-400 uppercase font-bold block mb-1">Delta Secado vs Ingreso</span>
-                        <div className="text-base font-black text-emerald-400">
+                      <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col justify-center">
+                        <span className="text-[10px] text-slate-600 uppercase font-bold block mb-1">Delta Secado vs Ingreso</span>
+                        <div className="text-base font-black text-emerald-700">
                           {deltaCalc.deltaHum}% {deltaCalc.deltaHum <= 0 ? "de secado" : "de incremento"}
                         </div>
                         <span className="text-[10px] text-slate-500">
@@ -1649,11 +1649,11 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   </div>
 
                   {/* 2. PARÁMETROS CRÍTICOS DE RENDIMIENTO Y CALIDAD */}
-                  <div className="bg-slate-900/90 p-4 rounded-xl border border-purple-500/30 space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                  <div className="bg-white/95 p-4 rounded-xl border border-purple-300 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
                       <div className="flex items-center gap-2">
-                        <Scale className="w-4 h-4 text-purple-400" />
-                        <span className="text-xs font-black text-purple-300 uppercase tracking-wide">
+                        <Scale className="w-4 h-4 text-purple-600" />
+                        <span className="text-xs font-black text-purple-700 uppercase tracking-wide">
                           Rendimientos Físicos Críticos de Salida
                         </span>
                       </div>
@@ -1662,7 +1662,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           <button
                             type="button"
                             onClick={handleCopiarDatosIngreso}
-                            className="px-2.5 py-1 bg-purple-900/60 hover:bg-purple-800 text-purple-200 border border-purple-700/50 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-2.5 py-1 bg-purple-100 hover:bg-purple-100 text-purple-800 border border-purple-300 rounded-lg text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                           >
                             <ArrowRightLeft className="w-3 h-3" />
                             <span>Jalar Base Ingreso</span>
@@ -1671,7 +1671,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         <button
                           type="button"
                           onClick={handleAutoCalcularEntero}
-                          className="px-2.5 py-1 bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-700/50 rounded-lg text-[10px] font-bold cursor-pointer"
+                          className="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg text-[10px] font-bold cursor-pointer"
                         >
                           Auto %Entero (RB - QB)
                         </button>
@@ -1679,8 +1679,8 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-emerald-500/40">
-                        <label className="block text-[10px] font-black text-emerald-400 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-emerald-300">
+                        <label className="block text-[10px] font-black text-emerald-700 uppercase mb-1">
                           % Rend. Blanco (RB)
                         </label>
                         <input
@@ -1689,12 +1689,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           placeholder="70.0"
                           value={safeNumVal(formData.RB)}
                           onChange={(e) => setFormData(p => ({ ...p, RB: parseOptionalNumber(e.target.value) }))}
-                          className="w-full bg-slate-900 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-sm font-black text-emerald-400 text-center"
+                          className="w-full bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-sm font-black text-emerald-700 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-amber-500/40">
-                        <label className="block text-[10px] font-black text-amber-400 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-amber-300">
+                        <label className="block text-[10px] font-black text-amber-700 uppercase mb-1">
                           % Q. Blanco (% QB)
                         </label>
                         <input
@@ -1703,12 +1703,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           placeholder="14.0"
                           value={safeNumVal(formData.QB)}
                           onChange={(e) => setFormData(p => ({ ...p, QB: parseOptionalNumber(e.target.value) }))}
-                          className="w-full bg-slate-900 border border-amber-500/50 rounded-lg px-2.5 py-1.5 text-sm font-black text-amber-300 text-center"
+                          className="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-sm font-black text-amber-700 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-emerald-500/40">
-                        <label className="block text-[10px] font-black text-emerald-300 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-emerald-300">
+                        <label className="block text-[10px] font-black text-emerald-700 uppercase mb-1">
                           % Grano Entero
                         </label>
                         <input
@@ -1717,13 +1717,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           placeholder="56.0"
                           value={safeNumVal(formData.ENTERO)}
                           onChange={(e) => setFormData(p => ({ ...p, ENTERO: parseOptionalNumber(e.target.value) }))}
-                          className="w-full bg-slate-900 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-sm font-black text-emerald-300 text-center"
+                          className="w-full bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 text-sm font-black text-emerald-700 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-amber-500/50 bg-amber-950/20">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-amber-300 bg-amber-50">
                         <div className="flex items-center justify-between mb-1">
-                          <label className="block text-[10px] font-black text-amber-300 uppercase">
+                          <label className="block text-[10px] font-black text-amber-700 uppercase">
                             % G. Cocido
                           </label>
                           <span className="text-[8px] bg-amber-500 text-slate-950 font-black px-1 rounded">VAP</span>
@@ -1734,12 +1734,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           placeholder="0.0"
                           value={safeNumVal(formData.G_COCIDO)}
                           onChange={(e) => setFormData(p => ({ ...p, G_COCIDO: parseOptionalNumber(e.target.value) }))}
-                          className="w-full bg-slate-900 border border-amber-500/60 rounded-lg px-2.5 py-1.5 text-sm font-black text-amber-200 text-center"
+                          className="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-sm font-black text-amber-900 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                        <label className="block text-[10px] font-bold text-rose-400 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <label className="block text-[10px] font-bold text-rose-600 uppercase mb-1">
                           % Trizado (% TZ)
                         </label>
                         <input
@@ -1751,12 +1751,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                             const val = parseOptionalNumber(e.target.value);
                             return { ...p, TRIZADO: val, TZ: val };
                           })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-black text-rose-400 text-center"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-black text-rose-600 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                        <label className="block text-[10px] font-bold text-slate-300 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <label className="block text-[10px] font-bold text-slate-700 uppercase mb-1">
                           % Tiza Total (% TT)
                         </label>
                         <input
@@ -1768,12 +1768,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                             const val = parseOptionalNumber(e.target.value);
                             return { ...p, TT: val, TIZA: val };
                           })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-black text-white text-center"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-black text-slate-900 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                        <label className="block text-[10px] font-bold text-cyan-300 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <label className="block text-[10px] font-bold text-cyan-700 uppercase mb-1">
                           Blancura (Kett)
                         </label>
                         <input
@@ -1785,12 +1785,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                             const val = parseOptionalNumber(e.target.value);
                             return { ...p, B_PULIDO: val, BL: val };
                           })}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-black text-cyan-300 text-center"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-black text-cyan-700 text-center"
                         />
                       </div>
 
-                      <div className="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
-                        <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">
+                      <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">
                           % Impurezas (IMP)
                         </label>
                         <input
@@ -1799,7 +1799,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           placeholder="0.1"
                           value={safeNumVal(formData.IMPUREZAS)}
                           onChange={(e) => setFormData(p => ({ ...p, IMPUREZAS: parseOptionalNumber(e.target.value) }))}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white text-center"
+                          className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 text-center"
                         />
                       </div>
                     </div>
@@ -1809,7 +1809,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowParamsAdicionalesRapido(!showParamsAdicionalesRapido)}
-                        className="text-xs font-bold text-purple-400 hover:text-purple-300 flex items-center gap-1.5 cursor-pointer py-1"
+                        className="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1.5 cursor-pointer py-1"
                       >
                         <span>{showParamsAdicionalesRapido ? "▼ Ocultar parámetros secundarios" : "► Ver parámetros físicos secundarios (R. Integral, Remoción, Mancha, etc.)"}</span>
                       </button>
@@ -1817,17 +1817,17 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                       {showParamsAdicionalesRapido && (
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 animate-in fade-in duration-150">
                           <div>
-                            <label className="block text-[9px] font-bold text-slate-400 mb-0.5">% R. Integral (RI)</label>
+                            <label className="block text-[9px] font-bold text-slate-600 mb-0.5">% R. Integral (RI)</label>
                             <input
                               type="number"
                               step="0.1"
                               value={safeNumVal(formData.RI)}
                               onChange={(e) => setFormData(p => ({ ...p, RI: parseOptionalNumber(e.target.value) }))}
-                              className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white"
+                              className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900"
                             />
                           </div>
                           <div>
-                            <label className="block text-[9px] font-bold text-slate-400 mb-0.5">% Remoción (RM)</label>
+                            <label className="block text-[9px] font-bold text-slate-600 mb-0.5">% Remoción (RM)</label>
                             <input
                               type="number"
                               step="0.1"
@@ -1836,11 +1836,11 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                                 const val = parseOptionalNumber(e.target.value);
                                 return { ...p, RM: val, R_POLVILLO: val };
                               })}
-                              className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white"
+                              className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900"
                             />
                           </div>
                           <div>
-                            <label className="block text-[9px] font-bold text-slate-400 mb-0.5">% Mancha (M)</label>
+                            <label className="block text-[9px] font-bold text-slate-600 mb-0.5">% Mancha (M)</label>
                             <input
                               type="number"
                               step="0.1"
@@ -1849,17 +1849,17 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                                 const val = parseOptionalNumber(e.target.value);
                                 return { ...p, MANCHADO: val, M: val };
                               })}
-                              className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white"
+                              className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900"
                             />
                           </div>
                           <div>
-                            <label className="block text-[9px] font-bold text-slate-400 mb-0.5">% Grano Rojo (GR)</label>
+                            <label className="block text-[9px] font-bold text-slate-600 mb-0.5">% Grano Rojo (GR)</label>
                             <input
                               type="number"
                               step="0.1"
                               value={safeNumVal(formData.GR)}
                               onChange={(e) => setFormData(p => ({ ...p, GR: parseOptionalNumber(e.target.value) }))}
-                              className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-white"
+                              className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900"
                             />
                           </div>
                         </div>
@@ -1868,13 +1868,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   </div>
 
                   {/* 3. EVALUACIÓN ORGANOLÉPTICA RÁPIDA */}
-                  <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                  <div className="bg-white/95 p-3.5 rounded-xl border border-slate-200 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-black text-amber-400 uppercase tracking-wide flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-[11px] font-black text-amber-700 uppercase tracking-wide flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                         Defectos Cualitativos (Condición de Muestra)
                       </span>
-                      <span className="text-[10px] text-emerald-400 bg-emerald-950/40 px-2 py-0.5 rounded border border-emerald-500/30 font-bold">
+                      <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 font-bold">
                         Estándar Conforme (Poco / Sin defectos)
                       </span>
                     </div>
@@ -1887,9 +1887,9 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         { key: "fcarbon", label: "F. Carbón", val: (formData as any)["F. CARBON"] || "P" },
                         { key: "hongo", label: "Hongo", val: formData.HONGO || "P" },
                       ].map(d => (
-                        <div key={d.key} className="bg-slate-950 p-1.5 rounded-lg border border-slate-800 text-center">
-                          <span className="text-[9px] text-slate-400 block font-bold">{d.label}</span>
-                          <span className="font-black text-emerald-400">{d.val}</span>
+                        <div key={d.key} className="bg-slate-50 p-1.5 rounded-lg border border-slate-200 text-center">
+                          <span className="text-[9px] text-slate-600 block font-bold">{d.label}</span>
+                          <span className="font-black text-emerald-700">{d.val}</span>
                         </div>
                       ))}
                     </div>
@@ -1901,19 +1901,19 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               {formModeCalidad === "BOLETA_DON_JULIO" && (
                 <div className="space-y-4 animate-in fade-in duration-200">
                   {/* ENCABEZADO DE LA BOLETA */}
-                  <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                  <span className="text-[11px] font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                  <span className="text-[11px] font-black text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
                     <FileText className="w-3.5 h-3.5" />
                     Datos Generales de la Boleta de Control
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Nº Boleta:</span>
+                    <span className="text-[10px] text-slate-600 font-bold uppercase">Nº Boleta:</span>
                     <input
                       type="text"
                       value={formData.NUM_BOLETA || ""}
                       onChange={(e) => setFormData(p => ({ ...p, NUM_BOLETA: e.target.value }))}
-                      className="bg-slate-950 border border-purple-500/50 rounded px-2 py-0.5 text-xs text-rose-400 font-black w-24 text-center"
+                      className="bg-white border border-purple-300 rounded px-2 py-0.5 text-xs text-rose-600 font-black w-24 text-center"
                       placeholder="000000"
                     />
                   </div>
@@ -1921,81 +1921,81 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Cliente</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Cliente</label>
                     <input
                       type="text"
                       value={formData.CLIENTE || currentBatch?.CLIENTE || ""}
                       onChange={(e) => setFormData(p => ({ ...p, CLIENTE: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold"
                       placeholder="Nombre del cliente"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Código / Lote</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Código / Lote</label>
                     <input
                       type="text"
                       value={formData.CODIGO_MUESTRA || currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID || ""}
                       onChange={(e) => setFormData(p => ({ ...p, CODIGO_MUESTRA: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-purple-300 font-black"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-purple-700 font-black"
                       placeholder="Código muestra"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Total Sacos</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Total Sacos</label>
                     <input
                       type="number"
                       value={formData.TOTAL_SACOS || currentBatch?.TOTAL_SACOS || ""}
                       onChange={(e) => setFormData(p => ({ ...p, TOTAL_SACOS: Number(e.target.value) || undefined }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold"
                       placeholder="0"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Fecha</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Fecha</label>
                     <input
                       type="date"
                       value={formData.FECHA_ANALISIS || new Date().toISOString().split("T")[0]}
                       onChange={(e) => setFormData(p => ({ ...p, FECHA_ANALISIS: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Procedencia</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Procedencia</label>
                     <input
                       type="text"
                       value={formData.PROCEDENCIA || ""}
                       onChange={(e) => setFormData(p => ({ ...p, PROCEDENCIA: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900"
                       placeholder="Lugar / Finca"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Variedad</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Variedad</label>
                     <input
                       type="text"
                       value={formData.VARIEDAD || currentBatch?.VARIEDAD || ""}
                       onChange={(e) => setFormData(p => ({ ...p, VARIEDAD: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-emerald-400 font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-emerald-700 font-bold"
                       placeholder="Variedad"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Muestra Nº</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Muestra Nº</label>
                     <input
                       type="number"
                       min="1"
                       value={muestraNro}
                       onChange={(e) => setMuestraNro(parseInt(e.target.value) || 1)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-purple-300 font-black"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-purple-700 font-black"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-1">Lote Origen</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-1">Lote Origen</label>
                     <select
                       value={selectedLoteId}
                       onChange={(e) => setSelectedLoteId(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold"
                     >
                       {currentBatchLotes.map((l, idx) => (
                         <option key={`cbl-opt-${l.LOTE_ID || idx}-${idx}`} value={l.LOTE_ID}>
@@ -2013,16 +2013,16 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               </div>
 
               {/* BANNER OFICIAL DE ALINEACIÓN: MISMA ESTRUCTURA FÍSICA QUE INGRESO */}
-              <div className="bg-gradient-to-r from-purple-950/80 via-slate-900 to-indigo-950/80 p-3 rounded-xl border border-purple-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+              <div className="bg-gradient-to-r from-purple-50 via-slate-50 to-indigo-50 p-3 rounded-xl border border-purple-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <Scale className="w-4 h-4 text-purple-400" />
-                    <span className="text-xs font-black text-white uppercase tracking-wider">
+                    <Scale className="w-4 h-4 text-purple-600" />
+                    <span className="text-xs font-black text-slate-900 uppercase tracking-wider">
                       Módulo de Calidad: 16 Parámetros Físicos + Organolépticos Idénticos a Ingreso
                     </span>
                   </div>
-                  <p className="text-[11px] text-purple-200/90 leading-tight">
-                    Se evalúan exactamente los mismos parámetros que en Ingreso. <strong className="text-cyan-300">A excepción de la Humedad</strong>, que aquí registra la <strong className="text-cyan-300">Humedad Final de Salida / Vaporizado (11.5% - 13.0%)</strong>.
+                  <p className="text-[11px] text-purple-800 leading-tight">
+                    Se evalúan exactamente los mismos parámetros que en Ingreso. <strong className="text-cyan-700">A excepción de la Humedad</strong>, que aquí registra la <strong className="text-cyan-700">Humedad Final de Salida / Vaporizado (11.5% - 13.0%)</strong>.
                   </p>
                 </div>
 
@@ -2040,89 +2040,89 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               </div>
 
               {/* TARJETA COMPARATIVA EN TIEMPO REAL: [INGRESO MP] vs [CALIDAD VAPORIZADO SALIDA] */}
-              <div className="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-2">
+              <div className="bg-white/95 p-3 rounded-xl border border-slate-200 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
-                    <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-[10px] font-black uppercase tracking-wider text-purple-700 flex items-center gap-1.5">
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-700" />
                     Impacto del Proceso: Materia Prima (Ingreso) ➔ Calidad Salida (Vaporizado)
                   </span>
-                  <span className="text-[10px] text-slate-400">
-                    Lote Base: <strong className="text-white">{selectedLoteId || formData.LOTE_ID || "LOTE-001"}</strong>
+                  <span className="text-[10px] text-slate-600">
+                    Lote Base: <strong className="text-slate-900">{selectedLoteId || formData.LOTE_ID || "LOTE-001"}</strong>
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-                  <div className="bg-slate-950 p-2 rounded-lg border border-slate-800">
-                    <span className="text-[9px] text-slate-400 uppercase font-bold block">Humedad Secado</span>
+                  <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                    <span className="text-[9px] text-slate-600 uppercase font-bold block">Humedad Secado</span>
                     <div className="flex items-center justify-between text-[11px] mt-0.5">
-                      <span className="text-slate-400">{deltaCalc.humIng}%</span>
+                      <span className="text-slate-600">{deltaCalc.humIng}%</span>
                       <span className="text-slate-600">➔</span>
-                      <span className="font-black text-cyan-300">{deltaCalc.humSalida}%</span>
+                      <span className="font-black text-cyan-700">{deltaCalc.humSalida}%</span>
                     </div>
-                    <span className="text-[9px] font-bold text-cyan-400 block mt-0.5">
+                    <span className="text-[9px] font-bold text-cyan-700 block mt-0.5">
                       Δ Secado: {deltaCalc.deltaHum}%
                     </span>
                   </div>
 
-                  <div className="bg-slate-950 p-2 rounded-lg border border-slate-800">
-                    <span className="text-[9px] text-slate-400 uppercase font-bold block">% Grano Entero</span>
+                  <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                    <span className="text-[9px] text-slate-600 uppercase font-bold block">% Grano Entero</span>
                     <div className="flex items-center justify-between text-[11px] mt-0.5">
-                      <span className="text-slate-400">{deltaCalc.entIng}%</span>
+                      <span className="text-slate-600">{deltaCalc.entIng}%</span>
                       <span className="text-slate-600">➔</span>
-                      <span className="font-black text-emerald-400">{deltaCalc.entSalida}%</span>
+                      <span className="font-black text-emerald-700">{deltaCalc.entSalida}%</span>
                     </div>
-                    <span className="text-[9px] font-bold text-emerald-400 block mt-0.5">
+                    <span className="text-[9px] font-bold text-emerald-700 block mt-0.5">
                       Ganancia: {deltaCalc.deltaEntero >= 0 ? `+${deltaCalc.deltaEntero}%` : `${deltaCalc.deltaEntero}%`}
                     </span>
                   </div>
 
-                  <div className="bg-slate-950 p-2 rounded-lg border border-slate-800">
-                    <span className="text-[9px] text-slate-400 uppercase font-bold block">% Trizado (Fisuras)</span>
+                  <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                    <span className="text-[9px] text-slate-600 uppercase font-bold block">% Trizado (Fisuras)</span>
                     <div className="flex items-center justify-between text-[11px] mt-0.5">
-                      <span className="text-slate-400">{deltaCalc.tzIng}%</span>
+                      <span className="text-slate-600">{deltaCalc.tzIng}%</span>
                       <span className="text-slate-600">➔</span>
-                      <span className="font-black text-rose-300">{deltaCalc.tzSalida}%</span>
+                      <span className="font-black text-rose-700">{deltaCalc.tzSalida}%</span>
                     </div>
-                    <span className="text-[9px] font-bold text-emerald-400 block mt-0.5">
+                    <span className="text-[9px] font-bold text-emerald-700 block mt-0.5">
                       Fijación: {deltaCalc.deltaTrizado}%
                     </span>
                   </div>
 
-                  <div className="bg-slate-950 p-2 rounded-lg border border-slate-800">
-                    <span className="text-[9px] text-slate-400 uppercase font-bold block">% Tiza Total</span>
+                  <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                    <span className="text-[9px] text-slate-600 uppercase font-bold block">% Tiza Total</span>
                     <div className="flex items-center justify-between text-[11px] mt-0.5">
-                      <span className="text-slate-400">{deltaCalc.ttIng}%</span>
+                      <span className="text-slate-600">{deltaCalc.ttIng}%</span>
                       <span className="text-slate-600">➔</span>
-                      <span className="font-black text-white">{deltaCalc.ttSalida}%</span>
+                      <span className="font-black text-slate-900">{deltaCalc.ttSalida}%</span>
                     </div>
-                    <span className="text-[9px] font-bold text-emerald-400 block mt-0.5">
+                    <span className="text-[9px] font-bold text-emerald-700 block mt-0.5">
                       Fijación: {deltaCalc.deltaTiza}%
                     </span>
                   </div>
 
-                  <div className="bg-slate-950 p-2 rounded-lg border border-amber-500/30">
+                  <div className="bg-slate-50 p-2 rounded-lg border border-amber-300">
                     <div className="flex items-center justify-between">
-                      <span className="text-[9px] text-amber-300 uppercase font-bold block">% G. Cocido</span>
-                      <span className="text-[8px] font-black text-amber-300 bg-amber-950 border border-amber-800 px-1 py-0.2 rounded">Salida</span>
+                      <span className="text-[9px] text-amber-700 uppercase font-bold block">% G. Cocido</span>
+                      <span className="text-[8px] font-black text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">Salida</span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] mt-0.5">
                       <span className="text-slate-500 text-[10px]">Entrada: N/A</span>
                       <span className="text-slate-600">➔</span>
-                      <span className="font-black text-amber-300 font-mono">{formData.G_COCIDO !== undefined && formData.G_COCIDO !== null ? `${formData.G_COCIDO}%` : "-"}</span>
+                      <span className="font-black text-amber-700 font-mono">{formData.G_COCIDO !== undefined && formData.G_COCIDO !== null ? `${formData.G_COCIDO}%` : "-"}</span>
                     </div>
-                    <span className="text-[9px] font-bold text-amber-400/90 block mt-0.5">
+                    <span className="text-[9px] font-bold text-amber-700 block mt-0.5">
                       Gelatinización Salida
                     </span>
                   </div>
 
-                  <div className="bg-slate-950 p-2 rounded-lg border border-slate-800">
-                    <span className="text-[9px] text-slate-400 uppercase font-bold block">% Rend. Blanco (RB)</span>
+                  <div className="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                    <span className="text-[9px] text-slate-600 uppercase font-bold block">% Rend. Blanco (RB)</span>
                     <div className="flex items-center justify-between text-[11px] mt-0.5">
-                      <span className="text-slate-400">{deltaCalc.rbIng}%</span>
+                      <span className="text-slate-600">{deltaCalc.rbIng}%</span>
                       <span className="text-slate-600">➔</span>
-                      <span className="font-black text-emerald-400">{deltaCalc.rbSalida}%</span>
+                      <span className="font-black text-emerald-700">{deltaCalc.rbSalida}%</span>
                     </div>
-                    <span className="text-[9px] font-bold text-emerald-400 block mt-0.5">
+                    <span className="text-[9px] font-bold text-emerald-700 block mt-0.5">
                       Δ Rend.: {deltaCalc.deltaRB >= 0 ? `+${deltaCalc.deltaRB}%` : `${deltaCalc.deltaRB}%`}
                     </span>
                   </div>
@@ -2130,25 +2130,25 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               </div>
 
               {/* SECCIÓN DE HUMEDAD: HUMEDAD FINAL DE SALIDA / VAPORIZADO (DIFERENCIADA DE INGRESO) */}
-              <div className="bg-slate-900/80 p-3.5 rounded-xl border border-cyan-500/30 space-y-2.5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div className="bg-white p-3.5 rounded-xl border border-cyan-300 space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
                   <div className="flex items-center gap-2">
-                    <Droplets className="w-4 h-4 text-cyan-400" />
-                    <span className="text-[11px] font-black text-cyan-300 uppercase tracking-wider">
+                    <Droplets className="w-4 h-4 text-cyan-700" />
+                    <span className="text-[11px] font-black text-cyan-700 uppercase tracking-wider">
                       Humedad Final de Salida / Vaporizado (Salida de Secado: 11.5% - 13.0%)
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs text-slate-300">
-                      Promedio Salida: <strong className="text-cyan-300 font-black text-sm">{formData.HUMEDAD !== undefined && formData.HUMEDAD !== null ? `${formData.HUMEDAD}%` : "Pendiente"}</strong>
+                    <span className="text-xs text-slate-700">
+                      Promedio Salida: <strong className="text-cyan-700 font-black text-sm">{formData.HUMEDAD !== undefined && formData.HUMEDAD !== null ? `${formData.HUMEDAD}%` : "Pendiente"}</strong>
                     </span>
-                    <span className="text-xs text-slate-300">
-                      Desv: <strong className="text-amber-300 font-black">{formData.DESV_HUMEDAD !== undefined && formData.DESV_HUMEDAD !== null ? `${formData.DESV_HUMEDAD}%` : "-"}</strong>
+                    <span className="text-xs text-slate-700">
+                      Desv: <strong className="text-amber-700 font-black">{formData.DESV_HUMEDAD !== undefined && formData.DESV_HUMEDAD !== null ? `${formData.DESV_HUMEDAD}%` : "-"}</strong>
                     </span>
                     <button
                       type="button"
                       onClick={() => handleAutollenarTomasHumedad(formData.HUMEDAD || 12.5)}
-                      className="px-2.5 py-1 bg-cyan-900/60 hover:bg-cyan-800 text-cyan-200 border border-cyan-700/50 rounded-lg text-[10px] font-bold cursor-pointer"
+                      className="px-2.5 py-1 bg-cyan-100 hover:bg-cyan-100 text-cyan-800 border border-cyan-300 rounded-lg text-[10px] font-bold cursor-pointer"
                     >
                       Autollenar 18 Tomas de Salida
                     </button>
@@ -2159,15 +2159,15 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   {Array.from({ length: 18 }).map((_, idx) => {
                     const val = formData.HUMEDADES_TOMAS?.[idx];
                     return (
-                      <div key={`hum-toma-${idx}`} className="bg-slate-950 p-1.5 rounded-lg border border-slate-800">
-                        <span className="text-[9px] text-slate-400 font-bold block mb-0.5">H{idx + 1}</span>
+                      <div key={`hum-toma-${idx}`} className="bg-slate-50 p-1.5 rounded-lg border border-slate-200">
+                        <span className="text-[9px] text-slate-600 font-bold block mb-0.5">H{idx + 1}</span>
                         <input
                           type="number"
                           step="0.1"
                           value={safeNumVal(val)}
                           placeholder="-"
                           onChange={(e) => handleActualizarTomaHumedad(idx, parseNumberOrZero(e.target.value))}
-                          className="w-full bg-transparent text-center font-extrabold text-cyan-300 text-xs focus:outline-none focus:bg-slate-900 rounded"
+                          className="w-full bg-transparent text-center font-extrabold text-cyan-700 text-xs focus:outline-none focus:bg-white rounded"
                         />
                       </div>
                     );
@@ -2176,9 +2176,9 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               </div>
 
               {/* PARÁMETROS FÍSICOS & RENDIMIENTOS (16 PARÁMETROS OFICIALES EXACTAMENTE IGUALES A INGRESO) */}
-              <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                  <span className="text-[11px] font-black text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span className="text-[11px] font-black text-purple-700 uppercase tracking-wider flex items-center gap-1.5">
                     <Scale className="w-3.5 h-3.5" />
                     Parámetros Físicos y Rendimiento de Pilado / Vaporizado (16 Parámetros Oficiales + G. Cocido en Salida)
                   </span>
@@ -2186,14 +2186,14 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                     <button
                       type="button"
                       onClick={handleAutoCalcularRemocion}
-                      className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded text-[10px] font-bold cursor-pointer"
+                      className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded text-[10px] font-bold cursor-pointer"
                     >
                       Calcular %REM (RI - RB)
                     </button>
                     <button
                       type="button"
                       onClick={handleAutoCalcularEntero}
-                      className="px-2.5 py-0.5 bg-purple-900/60 hover:bg-purple-800 text-purple-200 border border-purple-700/50 rounded text-[10px] font-bold cursor-pointer"
+                      className="px-2.5 py-0.5 bg-purple-100 hover:bg-purple-100 text-purple-800 border border-purple-300 rounded text-[10px] font-bold cursor-pointer"
                     >
                       Calcular %Entero (RB - QB)
                     </button>
@@ -2202,43 +2202,43 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Impurezas (IMP)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Impurezas (IMP)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.IMPUREZAS)}
                       onChange={(e) => setFormData(p => ({ ...p, IMPUREZAS: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% R. Integral (R. I)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% R. Integral (R. I)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.RI)}
                       onChange={(e) => setFormData(p => ({ ...p, RI: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-emerald-400 mb-1">% R. Blanco (R. B)</label>
+                    <label className="block text-[10px] font-bold text-emerald-700 mb-1">% R. Blanco (R. B)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.RB)}
                       onChange={(e) => setFormData(p => ({ ...p, RB: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-emerald-400 font-black"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-emerald-700 font-black"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Remoción (% REM)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Remoción (% REM)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -2248,12 +2248,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         const val = parseOptionalNumber(e.target.value);
                         return { ...p, RM: val, R_POLVILLO: val };
                       })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-amber-400 mb-1">% Q. Integral (%Q. INT)</label>
+                    <label className="block text-[10px] font-bold text-amber-700 mb-1">% Q. Integral (%Q. INT)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -2263,48 +2263,48 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         const val = parseOptionalNumber(e.target.value);
                         return { ...p, QI: val, QUEBRADO: val };
                       })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-amber-400 font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-amber-700 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-amber-400 mb-1">% Q. Blanco (% Q. BL)</label>
+                    <label className="block text-[10px] font-bold text-amber-700 mb-1">% Q. Blanco (% Q. BL)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.QB)}
                       onChange={(e) => setFormData(p => ({ ...p, QB: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-amber-300 font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-amber-700 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-emerald-300 mb-1">% Grano Entero (% ENTERO)</label>
+                    <label className="block text-[10px] font-bold text-emerald-700 mb-1">% Grano Entero (% ENTERO)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.ENTERO)}
                       onChange={(e) => setFormData(p => ({ ...p, ENTERO: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-emerald-300 font-black"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-emerald-700 font-black"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">Blancura Integral (BL. INT)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">Blancura Integral (BL. INT)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.BLI)}
                       onChange={(e) => setFormData(p => ({ ...p, BLI: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">Blancura de Pulido (B. PULIDO)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">Blancura de Pulido (B. PULIDO)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -2314,24 +2314,24 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         const val = parseOptionalNumber(e.target.value);
                         return { ...p, B_PULIDO: val, BL: val };
                       })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Mezcla Var. (% MEZCLA VAR)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Mezcla Var. (% MEZCLA VAR)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.M_VARIETAL)}
                       onChange={(e) => setFormData(p => ({ ...p, M_VARIETAL: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Tiza Total (% T. TOT)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Tiza Total (% T. TOT)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -2341,14 +2341,14 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         const val = parseOptionalNumber(e.target.value);
                         return { ...p, TT: val, TIZA: val };
                       })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   {/* G. COCIDO - EVALUACIÓN EXCLUSIVA DE LA SALIDA DE ARROZ VAPORIZADO (DESPUÉS DE TIZA TOTAL) */}
-                  <div className="bg-amber-500/10 p-2 rounded-lg border border-amber-500/40 relative">
+                  <div className="bg-amber-50 p-2 rounded-lg border border-amber-300 relative">
                     <div className="flex items-center justify-between mb-1">
-                      <label className="block text-[10px] font-extrabold text-amber-300 truncate">
+                      <label className="block text-[10px] font-extrabold text-amber-700 truncate">
                         % G. Cocido (% G. COC)
                       </label>
                       <span className="text-[8px] font-black uppercase px-1 py-0.5 rounded bg-amber-500 text-slate-950 shrink-0">
@@ -2361,39 +2361,39 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                       placeholder="0.0"
                       value={safeNumVal(formData.G_COCIDO)}
                       onChange={(e) => setFormData(p => ({ ...p, G_COCIDO: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-amber-500/50 rounded px-2 py-1.5 text-xs text-amber-200 font-black focus:outline-none focus:ring-1 focus:ring-amber-400"
+                      className="w-full bg-white border border-amber-300 rounded px-2 py-1.5 text-xs text-amber-900 font-black focus:outline-none focus:ring-1 focus:ring-amber-400"
                     />
-                    <span className="text-[9px] text-amber-300/80 block mt-1 leading-tight font-medium">
+                    <span className="text-[9px] text-amber-700 block mt-1 leading-tight font-medium">
                       Exclusivo salida arroz vaporizado
                     </span>
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Tiza Parcial (%T. PARC)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Tiza Parcial (%T. PARC)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.TP)}
                       onChange={(e) => setFormData(p => ({ ...p, TP: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Tiza Puntual (%T. PUNT)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Tiza Puntual (%T. PUNT)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.TIZA_PUNTUAL)}
                       onChange={(e) => setFormData(p => ({ ...p, TIZA_PUNTUAL: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-amber-400 mb-1">% Mancha (% M)</label>
+                    <label className="block text-[10px] font-bold text-amber-700 mb-1">% Mancha (% M)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -2403,12 +2403,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         const val = parseOptionalNumber(e.target.value);
                         return { ...p, MANCHADO: val, M: val };
                       })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-amber-400 font-bold"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-amber-700 font-bold"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-rose-400 mb-1">% Trizado (% TZ)</label>
+                    <label className="block text-[10px] font-bold text-rose-600 mb-1">% Trizado (% TZ)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -2418,55 +2418,55 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         const val = parseOptionalNumber(e.target.value);
                         return { ...p, TRIZADO: val, TZ: val };
                       })}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-rose-400 font-black"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-rose-600 font-black"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Grano Rojo (% G. R)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Grano Rojo (% G. R)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.GR)}
                       onChange={(e) => setFormData(p => ({ ...p, GR: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% G. Inmaduro (% G. INM)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% G. Inmaduro (% G. INM)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.GI)}
                       onChange={(e) => setFormData(p => ({ ...p, GI: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1">% Grano Verde (% G. V)</label>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1">% Grano Verde (% G. V)</label>
                     <input
                       type="number"
                       step="0.1"
                       placeholder="0.0"
                       value={safeNumVal(formData.G_VERDE)}
                       onChange={(e) => setFormData(p => ({ ...p, G_VERDE: parseOptionalNumber(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1.5 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1.5 text-xs text-slate-900"
                     />
                   </div>
                 </div>
               </div>
 
               {/* DEFECTOS CUALITATIVOS / ORGANOLÉPTICOS (6 PARÁMETROS OFICIALES: PALOTE, VANO, IMPUREZA, OLOR, FALSO CARBÓN, HONGO - MISMOS CRITERIOS DE INGRESO) */}
-              <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-800 pb-2">
-                  <div className="flex items-center gap-2 text-xs font-bold text-amber-400 uppercase tracking-wider">
+              <div className="bg-white p-3.5 rounded-xl border border-slate-200 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-200 pb-2">
+                  <div className="flex items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider">
                     <span>Propiedades Organolépticas & Defectos Cualitativos</span>
                   </div>
-                  <span className="text-[10px] text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800 font-mono">
+                  <span className="text-[10px] text-slate-600 bg-slate-50 px-2 py-0.5 rounded border border-slate-200 font-mono">
                     Escala Oficial: P (Poco) • R (Regular) • V (Variado) • B (Bastante)
                   </span>
                 </div>
@@ -2569,42 +2569,42 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               {/* OBSERVACIONES Y FIRMAS */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">Observaciones</label>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">Observaciones</label>
                   <textarea
                     id="textarea-av-obs"
                     rows={2}
                     value={formData.OBSERVACIONES || ""}
                     onChange={(e) => setFormData((p) => ({ ...p, OBSERVACIONES: e.target.value }))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder-slate-400"
                     placeholder="Grano con óptima gelatinización en autoclave. Conforme al estándar de Molino Don Julio."
                   />
                 </div>
 
                 <div className="space-y-2">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">Responsable Análisis</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">Responsable Análisis</label>
                     <input
                       type="text"
                       value={formData.RESPONSABLE_ANALISIS || "Analista de Control de Calidad"}
                       onChange={(e) => setFormData(p => ({ ...p, RESPONSABLE_ANALISIS: e.target.value }))}
-                      className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-xs text-white font-semibold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1 text-xs text-slate-900 font-semibold"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase mb-0.5">V°B° Jefe de Área</label>
+                    <label className="block text-[10px] font-bold text-slate-600 uppercase mb-0.5">V°B° Jefe de Área</label>
                     <input
                       type="text"
                       value={formData.VB_JEFE_AREA || "Ing. Jefe de Planta y Calidad"}
                       onChange={(e) => setFormData(p => ({ ...p, VB_JEFE_AREA: e.target.value }))}
-                      className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-xs text-white font-semibold"
+                      className="w-full bg-white border border-slate-300 rounded px-2.5 py-1 text-xs text-slate-900 font-semibold"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-750">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-200">
                 {saveSuccess && (
-                  <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-bold">
+                  <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-bold">
                     <CheckCircle2 className="w-4 h-4" />
                     Muestra registrada correctamente con formato Molino Don Julio.
                   </div>
@@ -2613,15 +2613,15 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setSelectedAnalisisForBoleta(formData as AnalisisVaporizado)}
-                    className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-purple-300 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-purple-500/30 cursor-pointer"
+                    className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-purple-700 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-purple-300 cursor-pointer"
                   >
-                    <FileText className="w-3.5 h-3.5 text-purple-400" />
+                    <FileText className="w-3.5 h-3.5 text-purple-600" />
                     <span>Previsualizar Boleta Oficial</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+                    className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-300 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Vaciar
@@ -2643,37 +2643,37 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
           {/* Panel Lateral: Estadísticas y Muestras Registradas */}
           <div className="space-y-4">
             {/* Promedios del Batch */}
-            <div className="bg-slate-850 rounded-2xl border border-slate-750 p-4 shadow-md space-y-3">
-              <h4 className="text-xs font-black text-purple-300 uppercase tracking-wider flex items-center gap-2">
-                <Scale className="w-4 h-4 text-purple-400" />
+            <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-md space-y-3">
+              <h4 className="text-xs font-black text-purple-700 uppercase tracking-wider flex items-center gap-2">
+                <Scale className="w-4 h-4 text-purple-600" />
                 <span>Promedios de Salida del Batch</span>
               </h4>
 
               <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block font-bold">Humedad Media</span>
-                  <span className="text-sm font-black text-cyan-300">
+                <div className="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span className="text-[10px] text-slate-600 block font-bold">Humedad Media</span>
+                  <span className="text-sm font-black text-cyan-700">
                     {batchStats.avgHumedad !== null ? `${batchStats.avgHumedad}%` : "--"}
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block font-bold">Quebrado (QI)</span>
-                  <span className="text-sm font-black text-amber-300">
+                <div className="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span className="text-[10px] text-slate-600 block font-bold">Quebrado (QI)</span>
+                  <span className="text-sm font-black text-amber-700">
                     {batchStats.avgQI !== null ? `${batchStats.avgQI}%` : "--"}
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block font-bold">Blancura Kett</span>
-                  <span className="text-sm font-black text-white">
+                <div className="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span className="text-[10px] text-slate-600 block font-bold">Blancura Kett</span>
+                  <span className="text-sm font-black text-slate-900">
                     {batchStats.avgBL !== null ? `${batchStats.avgBL}°` : "--"}
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
-                  <span className="text-[10px] text-slate-400 block font-bold">Rend. Blanco (RB)</span>
-                  <span className="text-sm font-black text-emerald-400">
+                <div className="bg-white p-2.5 rounded-xl border border-slate-200">
+                  <span className="text-[10px] text-slate-600 block font-bold">Rend. Blanco (RB)</span>
+                  <span className="text-sm font-black text-emerald-700">
                     {batchStats.avgRB !== null ? `${batchStats.avgRB}%` : "--"}
                   </span>
                 </div>
@@ -2681,60 +2681,60 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
             </div>
 
             {/* Lista de Muestras Registradas */}
-            <div className="bg-slate-850 rounded-2xl border border-slate-750 p-4 shadow-md space-y-3">
-              <h4 className="text-xs font-black text-slate-200 uppercase tracking-wider flex items-center justify-between">
+            <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 shadow-md space-y-3">
+              <h4 className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-purple-400" />
+                  <Layers className="w-3.5 h-3.5 text-purple-600" />
                   Muestras del Batch ({currentBatchAnalisis.length})
                 </span>
-                <span className="text-[10px] text-slate-400 font-bold">
+                <span className="text-[10px] text-slate-600 font-bold">
                   {currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}
                 </span>
               </h4>
 
               <div className="space-y-2 max-h-[440px] overflow-y-auto pr-1">
                 {currentBatchAnalisis.map((av, idx) => (
-                  <div key={`av-sample-${av.ANALISIS_VAPORIZADO_ID || av.MUESTRA_NRO || idx}-${idx}`} className="bg-slate-900/90 p-3 rounded-xl border border-slate-800 text-xs space-y-2">
+                  <div key={`av-sample-${av.ANALISIS_VAPORIZADO_ID || av.MUESTRA_NRO || idx}-${idx}`} className="bg-white/95 p-3 rounded-xl border border-slate-200 text-xs space-y-2">
                     <div className="flex justify-between items-center font-bold">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-purple-300 font-black">Muestra #{av.MUESTRA_NRO}</span>
+                        <span className="text-purple-700 font-black">Muestra #{av.MUESTRA_NRO}</span>
                         {av.NUM_BOLETA && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">
+                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-700 font-mono">
                             Nº {av.NUM_BOLETA}
                           </span>
                         )}
                       </div>
-                      <span className="text-slate-400 text-[10px]">{av.FECHA_ANALISIS}</span>
+                      <span className="text-slate-600 text-[10px]">{av.FECHA_ANALISIS}</span>
                     </div>
                     
-                    <div className="grid grid-cols-3 gap-1 text-[11px] text-slate-300">
-                      <div>Hum: <strong className="text-cyan-300">{av.HUMEDAD ?? "--"}%</strong></div>
-                      <div>QI: <strong className="text-amber-300">{av.QI ?? av.QUEBRADO ?? "--"}%</strong></div>
-                      <div>BL: <strong className="text-white">{av.BL ?? "--"}</strong></div>
-                      <div>RB: <strong className="text-emerald-400">{av.RB ?? "--"}%</strong></div>
-                      <div>TT: <strong className="text-slate-200">{av.TT ?? "--"}%</strong></div>
-                      <div>G.Coc: <strong className="text-amber-300 font-mono">{av.G_COCIDO !== undefined ? `${av.G_COCIDO}%` : "0.2%"}</strong></div>
-                      <div>TZ: <strong className="text-rose-300">{av.TZ ?? "--"}%</strong></div>
+                    <div className="grid grid-cols-3 gap-1 text-[11px] text-slate-700">
+                      <div>Hum: <strong className="text-cyan-700">{av.HUMEDAD ?? "--"}%</strong></div>
+                      <div>QI: <strong className="text-amber-700">{av.QI ?? av.QUEBRADO ?? "--"}%</strong></div>
+                      <div>BL: <strong className="text-slate-900">{av.BL ?? "--"}</strong></div>
+                      <div>RB: <strong className="text-emerald-700">{av.RB ?? "--"}%</strong></div>
+                      <div>TT: <strong className="text-slate-800">{av.TT ?? "--"}%</strong></div>
+                      <div>G.Coc: <strong className="text-amber-700 font-mono">{av.G_COCIDO !== undefined ? `${av.G_COCIDO}%` : "0.2%"}</strong></div>
+                      <div>TZ: <strong className="text-rose-700">{av.TZ ?? "--"}%</strong></div>
                     </div>
 
-                    <div className="pt-1.5 border-t border-slate-800 flex items-center justify-between gap-1.5">
-                      <span className="text-[10px] text-slate-400 italic truncate max-w-[130px]">
+                    <div className="pt-1.5 border-t border-slate-200 flex items-center justify-between gap-1.5">
+                      <span className="text-[10px] text-slate-600 italic truncate max-w-[130px]">
                         {av.OBSERVACIONES || "Conforme Molino Don Julio"}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => setSelectedAnalisisForBoleta(av)}
-                          className="px-2 py-1 bg-purple-950/80 hover:bg-purple-900 text-purple-200 border border-purple-800/60 rounded text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-all"
+                          className="px-2 py-1 bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-300 rounded text-[10px] font-bold flex items-center gap-1 cursor-pointer transition-all"
                           title="Ver Boleta Oficial"
                         >
-                          <FileText className="w-3 h-3 text-amber-400" />
+                          <FileText className="w-3 h-3 text-amber-700" />
                           <span>Boleta</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setSampleToDelete(av)}
-                          className="p-1 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded border border-transparent hover:border-rose-500/30 transition-all cursor-pointer"
+                          className="p-1 text-slate-600 hover:text-rose-800 hover:bg-rose-100 rounded border border-transparent hover:border-rose-300 transition-all cursor-pointer"
                           title={`Borrar Muestra #${av.MUESTRA_NRO || ""}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -2744,7 +2744,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                   </div>
                 ))}
                 {currentBatchAnalisis.length === 0 && (
-                  <div className="text-center py-8 text-slate-500 text-xs italic bg-slate-900/50 rounded-xl border border-slate-800">
+                  <div className="text-center py-8 text-slate-500 text-xs italic bg-white rounded-xl border border-slate-200">
                     No hay muestras físicas registradas para este batch aún. Ingrese una muestra con el formulario.
                   </div>
                 )}
@@ -2763,12 +2763,12 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
             onEdit={() => setIsEditingCoccionForm(!isEditingCoccionForm)}
           />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-850 p-4 rounded-xl border border-slate-750">
+          <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black text-slate-300 uppercase tracking-wider">
-                Batch Evaluado: <strong className="text-amber-400">{currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}</strong>
+              <span className="text-xs font-black text-slate-700 uppercase tracking-wider">
+                Batch Evaluado: <strong className="text-amber-700">{currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}</strong>
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+              <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold border border-emerald-300">
                 {coccionBatch ? "Dato Real Vinculado" : "Valores de Laboratorio Homologados"}
               </span>
             </div>
@@ -2777,14 +2777,14 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowFichaControlModal(true)}
-                className="px-3.5 py-2 bg-purple-900/60 hover:bg-purple-800 text-purple-200 border border-purple-500/40 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow"
+                className="px-3.5 py-2 bg-purple-100 hover:bg-purple-100 text-purple-800 border border-purple-300 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow"
               >
-                <FileText className="w-4 h-4 text-amber-400" />
+                <FileText className="w-4 h-4 text-amber-700" />
                 <span>Ver Ficha Control de Batch (Oficial)</span>
               </button>
               <button
                 onClick={() => setIsEditingCoccionForm(!isEditingCoccionForm)}
-                className="px-3.5 py-2 bg-slate-800 hover:bg-slate-750 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200/70 text-amber-700 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Edit3 className="w-4 h-4" />
                 <span>{isEditingCoccionForm ? "Cerrar Editor" : "Editar / Registrar Cocción"}</span>
@@ -2794,66 +2794,66 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
           {/* Formulario de Edición de Cocción (si está activo) */}
           {isEditingCoccionForm && (
-            <div className="bg-slate-850 rounded-2xl border-2 border-amber-500/50 p-5 shadow-2xl space-y-5 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between border-b border-slate-750 pb-3">
+            <div className="bg-slate-50 rounded-2xl border-2 border-amber-300 p-5 shadow-2xl space-y-5 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
                 <div>
-                  <h3 className="text-sm font-black text-amber-300 flex items-center gap-2">
+                  <h3 className="text-sm font-black text-amber-700 flex items-center gap-2">
                     <Edit3 className="w-4 h-4" />
                     <span>Registro Oficial de Variables de Cocción — Batch {currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}</span>
                   </h3>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Configure las variables sintéticas requeridas por el sistema para evaluación de grano y determinación del envase proyectado.
                   </p>
                 </div>
-                <span className="text-[11px] font-mono font-bold px-2 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="text-[11px] font-mono font-bold px-2 py-1 rounded bg-amber-100 text-amber-700 border border-amber-300">
                   Panel Laboratorio
                 </span>
               </div>
 
               <form onSubmit={handleSaveCoccionBatch} className="space-y-5">
                 {/* 1. DOSIFICACIÓN */}
-                <div className="p-4 bg-slate-900/90 rounded-xl border border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <div className="p-4 bg-white/95 rounded-xl border border-slate-200 space-y-3">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                       <Scale className="w-4 h-4" />
                       1. Dosificación
                     </span>
-                    <span className="text-[10px] text-slate-400">Parámetros estándar de prueba</span>
+                    <span className="text-[10px] text-slate-600">Parámetros estándar de prueba</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Tazas Arroz</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Tazas Arroz</label>
                       <input
                         type="number"
                         step="0.5"
                         value={coccionFormData.tazasArroz ?? 3}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, tazasArroz: Number(e.target.value) }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-bold"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Tazas Agua</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Tazas Agua</label>
                       <input
                         type="text"
                         value={coccionFormData.tazasAgua || "3 1/2"}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, tazasAgua: e.target.value }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-cyan-300 font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-cyan-700 font-bold"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Tiempo de Cocción (min)</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Tiempo de Cocción (min)</label>
                       <input
                         type="number"
                         min="1"
                         max="120"
                         value={typeof coccionFormData.tiempoCoccionMin === "number" ? coccionFormData.tiempoCoccionMin : 30}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, tiempoCoccionMin: Number(e.target.value) }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-400 font-black"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-amber-700 font-black"
                         required
                       />
                     </div>
@@ -2861,40 +2861,40 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 </div>
 
                 {/* 2. EVALUACIÓN DE GRANO COCIDO */}
-                <div className="p-4 bg-slate-900/90 rounded-xl border border-slate-800 space-y-3">
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                    <span className="text-xs font-black uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                <div className="p-4 bg-white/95 rounded-xl border border-slate-200 space-y-3">
+                  <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-cyan-700 flex items-center gap-1.5">
                       <Layers className="w-4 h-4" />
                       2. Evaluación de Grano Cocido
                     </span>
-                    <span className="text-[10px] text-slate-400">Métricas organolépticas en olla</span>
+                    <span className="text-[10px] text-slate-600">Métricas organolépticas en olla</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Sabor</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Sabor</label>
                       <input
                         type="text"
                         value={coccionFormData.sabor || ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, sabor: e.target.value }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-bold"
                         placeholder="Ej: Neutro Característico"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Desplazamiento (seg)</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Desplazamiento (seg)</label>
                       <input
                         type="text"
                         value={coccionFormData.desplazamientoSeg || ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, desplazamientoSeg: e.target.value }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-cyan-300 font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-cyan-700 font-bold"
                         placeholder="Ej: 15 seg"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">% Grano Quebrado</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">% Grano Quebrado</label>
                       <input
                         type="number"
                         step="0.1"
@@ -2902,13 +2902,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         max="100"
                         value={coccionFormData.granoQuebradoOllaPct ?? ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, granoQuebradoOllaPct: e.target.value === "" ? undefined : Number(e.target.value) }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-300 font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-amber-700 font-bold"
                         placeholder="0.0"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">% Grano Hinchado</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">% Grano Hinchado</label>
                       <input
                         type="number"
                         step="0.1"
@@ -2916,13 +2916,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         max="100"
                         value={coccionFormData.granoHinchadoPct ?? ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, granoHinchadoPct: e.target.value === "" ? undefined : Number(e.target.value) }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-purple-300 font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-purple-700 font-bold"
                         placeholder="0.0"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">% Grano Abierto</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">% Grano Abierto</label>
                       <input
                         type="number"
                         step="0.1"
@@ -2930,18 +2930,18 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         max="100"
                         value={coccionFormData.granoAbiertoPct ?? ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, granoAbiertoPct: e.target.value === "" ? undefined : Number(e.target.value) }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-rose-300 font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-rose-700 font-bold"
                         placeholder="0.0"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1">Textura al Frío</label>
+                      <label className="block text-xs font-bold text-slate-700 mb-1">Textura al Frío</label>
                       <input
                         type="text"
                         value={coccionFormData.texturaFrio || ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, texturaFrio: e.target.value }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-emerald-300 font-bold"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-emerald-700 font-bold"
                         placeholder="Ej: Suave / Firme"
                       />
                     </div>
@@ -2949,20 +2949,20 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 </div>
 
                 {/* 3. ENVASE PROYECTADO .... ESO SE EVALUA EN COCCIÓN */}
-                <div className="p-4 bg-gradient-to-r from-amber-500/10 via-slate-900/95 to-amber-500/10 rounded-xl border-2 border-amber-500/40 space-y-3">
-                  <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
-                    <span className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <div className="p-4 bg-gradient-to-r from-amber-50 via-slate-50 to-amber-50 rounded-xl border-2 border-amber-300 space-y-3">
+                  <div className="flex items-center justify-between border-b border-amber-300 pb-2">
+                    <span className="text-xs font-black uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                       <Package className="w-4 h-4" />
                       3. ENVASE PROYECTADO (SE EVALÚA EN COCCIÓN)
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300">
                       ★ Decisión Comercial basada en Olla
                     </span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-200 mb-1">
+                      <label className="block text-xs font-bold text-slate-800 mb-1">
                         Presentación / Envase Proyectado Oficial
                       </label>
                       <div className="flex gap-2">
@@ -2971,7 +2971,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           value={coccionFormData.envaseProyectado || ""}
                           onChange={(e) => setCoccionFormData(p => ({ ...p, envaseProyectado: e.target.value }))}
                           list="lista-envases-proyectados"
-                          className="w-full bg-slate-950 border border-amber-500/50 rounded-lg px-3 py-2 text-xs text-white font-black"
+                          className="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-black"
                           placeholder="Ej: Saco 50 kg Don Julio Extra Selección"
                         />
                         <datalist id="lista-envases-proyectados">
@@ -2983,13 +2983,13 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                           <option value="Saco 50 kg Corriente / Granel" />
                         </datalist>
                       </div>
-                      <span className="text-[10px] text-slate-400 block mt-1">
+                      <span className="text-[10px] text-slate-600 block mt-1">
                         Seleccione de la lista o ingrese la presentación comercial determinada por la prueba de cocción.
                       </span>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-200 mb-1">
+                      <label className="block text-xs font-bold text-slate-800 mb-1">
                         Puntaje / Calificación Global de Cocción (0 - 100)
                       </label>
                       <input
@@ -2998,10 +2998,10 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                         max="100"
                         value={coccionFormData.puntajeCoccion ?? ""}
                         onChange={(e) => setCoccionFormData(p => ({ ...p, puntajeCoccion: e.target.value === "" ? undefined : Number(e.target.value) }))}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-400 font-black"
+                        className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-amber-700 font-black"
                         placeholder="Ej: 95"
                       />
-                      <span className="text-[10px] text-slate-400 block mt-1">
+                      <span className="text-[10px] text-slate-600 block mt-1">
                         Ponderación para el Índice de Eficiencia de Proceso (IEP).
                       </span>
                     </div>
@@ -3011,31 +3011,31 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 {/* OBSERVACIONES Y PANELISTA */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-slate-300 mb-1">Observaciones de Cocción</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Observaciones de Cocción</label>
                     <textarea
                       rows={2}
                       value={coccionFormData.observaciones || ""}
                       onChange={(e) => setCoccionFormData(p => ({ ...p, observaciones: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900"
                       placeholder="Comportamiento en olla, gelatinización, textura al frío..."
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">Panelista / Evaluador</label>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">Panelista / Evaluador</label>
                     <input
                       type="text"
                       value={coccionFormData.panelista || ""}
                       onChange={(e) => setCoccionFormData(p => ({ ...p, panelista: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-bold"
                       placeholder="Panelista / Evaluador"
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-slate-750">
+                <div className="flex items-center justify-between pt-3 border-t border-slate-200">
                   {coccionSaveSuccess && (
-                    <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-bold">
+                    <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-bold">
                       <CheckCircle2 className="w-4 h-4" />
                       Resultados y Envase Proyectado guardados y enlazados exitosamente al Batch.
                     </div>
@@ -3044,7 +3044,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsEditingCoccionForm(false)}
-                      className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                      className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold border border-slate-300 cursor-pointer"
                     >
                       Cancelar
                     </button>
@@ -3067,25 +3067,25 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
       {activeSubTab === "benchmarking_batch" && (
         <div className="space-y-6">
           {evaluacionBatch && (
-            <div className="bg-slate-850 rounded-2xl border border-slate-750 p-5 shadow-lg space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-750 pb-4">
+            <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 shadow-lg space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <Award className="w-5 h-5 text-amber-400" />
-                    <h3 className="text-base font-black text-white">
+                    <Award className="w-5 h-5 text-amber-700" />
+                    <h3 className="text-base font-black text-slate-900">
                       Índice de Éxito del Proceso (IEP) — Batch {evaluacionBatch.correlativo || evaluacionBatch.batchId}
                     </h3>
                   </div>
-                  <p className="text-xs text-slate-400 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     Evaluación multicriterio ponderada: Quebrado (35%), Defectos (25%), Cocción (20%), Blancura (10%) y Cumplimiento de Receta (10%).
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <div className="text-right">
-                    <span className="text-[10px] text-slate-400 uppercase font-bold block">Puntaje Global IEP</span>
-                    <span className="text-xl font-black text-amber-400">
-                      {evaluacionBatch.iepScore} <span className="text-xs text-slate-400 font-normal">/ 100 pts</span>
+                    <span className="text-[10px] text-slate-600 uppercase font-bold block">Puntaje Global IEP</span>
+                    <span className="text-xl font-black text-amber-700">
+                      {evaluacionBatch.iepScore} <span className="text-xs text-slate-600 font-normal">/ 100 pts</span>
                     </span>
                   </div>
                 </div>
@@ -3093,67 +3093,67 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
               {/* Desglose de Criterios IEP */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-300">1. Control Quebrado</span>
-                    <span className="text-xs font-black text-amber-400">{evaluacionBatch.puntosQuebrado} / 35</span>
+                    <span className="text-xs font-bold text-slate-700">1. Control Quebrado</span>
+                    <span className="text-xs font-black text-amber-700">{evaluacionBatch.puntosQuebrado} / 35</span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                     <div 
                       className="bg-amber-400 h-full rounded-full transition-all" 
                       style={{ width: `${(evaluacionBatch.puntosQuebrado / 35) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-400 block">
-                    Δ Quebrado: <strong className="text-white">+{evaluacionBatch.deltaQuebrado}%</strong>
+                  <span className="text-[10px] text-slate-600 block">
+                    Δ Quebrado: <strong className="text-slate-900">+{evaluacionBatch.deltaQuebrado}%</strong>
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-300">2. Control Trizado</span>
-                    <span className="text-xs font-black text-rose-400">{evaluacionBatch.puntosTrizado} / 25</span>
+                    <span className="text-xs font-bold text-slate-700">2. Control Trizado</span>
+                    <span className="text-xs font-black text-rose-600">{evaluacionBatch.puntosTrizado} / 25</span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                     <div 
                       className="bg-rose-400 h-full rounded-full transition-all" 
                       style={{ width: `${(evaluacionBatch.puntosTrizado / 25) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-400 block">
-                    Δ Trizado: <strong className="text-white">+{evaluacionBatch.deltaTrizado}%</strong>
+                  <span className="text-[10px] text-slate-600 block">
+                    Δ Trizado: <strong className="text-slate-900">+{evaluacionBatch.deltaTrizado}%</strong>
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-300">3. Control Defectos</span>
-                    <span className="text-xs font-black text-emerald-400">{evaluacionBatch.puntosDefectos} / 20</span>
+                    <span className="text-xs font-bold text-slate-700">3. Control Defectos</span>
+                    <span className="text-xs font-black text-emerald-700">{evaluacionBatch.puntosDefectos} / 20</span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                     <div 
                       className="bg-emerald-400 h-full rounded-full transition-all" 
                       style={{ width: `${(evaluacionBatch.puntosDefectos / 20) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-400 block">
-                    Defectos salida: <strong className="text-white">{evaluacionBatch.tizaSalida + evaluacionBatch.manchadoSalida}%</strong>
+                  <span className="text-[10px] text-slate-600 block">
+                    Defectos salida: <strong className="text-slate-900">{evaluacionBatch.tizaSalida + evaluacionBatch.manchadoSalida}%</strong>
                   </span>
                 </div>
 
-                <div className="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-xs font-bold text-slate-300">4. Cocción en Olla</span>
-                    <span className="text-xs font-black text-purple-400">{evaluacionBatch.puntosCoccion} / 20</span>
+                    <span className="text-xs font-bold text-slate-700">4. Cocción en Olla</span>
+                    <span className="text-xs font-black text-purple-600">{evaluacionBatch.puntosCoccion} / 20</span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                  <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                     <div 
                       className="bg-purple-400 h-full rounded-full transition-all" 
                       style={{ width: `${(evaluacionBatch.puntosCoccion / 20) * 100}%` }}
                     />
                   </div>
-                  <span className="text-[10px] text-slate-400 block">
-                    Score: <strong className="text-white">★ {evaluacionBatch.coccionScore} pts</strong>
+                  <span className="text-[10px] text-slate-600 block">
+                    Score: <strong className="text-slate-900">★ {evaluacionBatch.coccionScore} pts</strong>
                   </span>
                 </div>
               </div>
@@ -3218,39 +3218,39 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
 
       {/* Modal de Confirmación para Borrar Muestra de Calidad */}
       {sampleToDelete && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-slate-900 border border-rose-500/40 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex items-center gap-3 text-rose-400">
-              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30">
-                <Trash2 className="w-6 h-6 text-rose-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white border border-rose-300 rounded-2xl p-5 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex items-center gap-3 text-rose-600">
+              <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300">
+                <Trash2 className="w-6 h-6 text-rose-600" />
               </div>
               <div>
-                <h3 className="text-base font-black text-white">¿Borrar Muestra del Batch?</h3>
-                <p className="text-xs text-slate-400">Esta acción eliminará el registro de calidad física.</p>
+                <h3 className="text-base font-black text-slate-900">¿Borrar Muestra del Batch?</h3>
+                <p className="text-xs text-slate-600">Esta acción eliminará el registro de calidad física.</p>
               </div>
             </div>
 
-            <div className="p-3 bg-slate-950/70 border border-slate-800 rounded-xl space-y-1.5 text-xs">
+            <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-400">Batch:</span>
-                <span className="font-bold text-amber-300">{currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}</span>
+                <span className="text-slate-600">Batch:</span>
+                <span className="font-bold text-amber-700">{currentBatch?.CORRELATIVO || currentBatch?.BATCH_ID}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Muestra Nº:</span>
-                <span className="font-bold text-purple-300">#{sampleToDelete.MUESTRA_NRO || "--"}</span>
+                <span className="text-slate-600">Muestra Nº:</span>
+                <span className="font-bold text-purple-700">#{sampleToDelete.MUESTRA_NRO || "--"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">ID Análisis:</span>
-                <span className="font-mono text-slate-300">{sampleToDelete.ANALISIS_VAPORIZADO_ID}</span>
+                <span className="text-slate-600">ID Análisis:</span>
+                <span className="font-mono text-slate-700">{sampleToDelete.ANALISIS_VAPORIZADO_ID}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Fecha:</span>
-                <span className="text-slate-300">{sampleToDelete.FECHA_ANALISIS || "--"}</span>
+                <span className="text-slate-600">Fecha:</span>
+                <span className="text-slate-700">{sampleToDelete.FECHA_ANALISIS || "--"}</span>
               </div>
-              <div className="grid grid-cols-3 gap-1 pt-2 border-t border-slate-800 text-[11px] text-center font-mono">
-                <div className="bg-slate-900 p-1 rounded">Hum: <strong className="text-cyan-300">{sampleToDelete.HUMEDAD ?? "--"}%</strong></div>
-                <div className="bg-slate-900 p-1 rounded">QI: <strong className="text-amber-300">{sampleToDelete.QI ?? sampleToDelete.QUEBRADO ?? "--"}%</strong></div>
-                <div className="bg-slate-900 p-1 rounded">BL: <strong className="text-white">{sampleToDelete.BL ?? "--"}</strong></div>
+              <div className="grid grid-cols-3 gap-1 pt-2 border-t border-slate-200 text-[11px] text-center font-mono">
+                <div className="bg-white p-1 rounded">Hum: <strong className="text-cyan-700">{sampleToDelete.HUMEDAD ?? "--"}%</strong></div>
+                <div className="bg-white p-1 rounded">QI: <strong className="text-amber-700">{sampleToDelete.QI ?? sampleToDelete.QUEBRADO ?? "--"}%</strong></div>
+                <div className="bg-white p-1 rounded">BL: <strong className="text-slate-900">{sampleToDelete.BL ?? "--"}</strong></div>
               </div>
             </div>
 
@@ -3259,7 +3259,7 @@ export const AnalisisVaporizadoView: React.FC<AnalisisVaporizadoViewProps> = ({
                 type="button"
                 disabled={isDeletingSample}
                 onClick={() => setSampleToDelete(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 border border-slate-700 cursor-pointer transition-all"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-300 cursor-pointer transition-all"
               >
                 Cancelar
               </button>

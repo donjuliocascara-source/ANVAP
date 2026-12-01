@@ -417,28 +417,28 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-md overflow-y-auto">
       <div
         ref={sheetRef}
-        className="bg-slate-900 border border-slate-700 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[94vh]"
+        className="bg-white border border-slate-300 w-full max-w-5xl rounded-2xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[94vh]"
       >
         
         {/* TOP BAR / ACTIONS */}
-        <div className="px-5 py-3.5 bg-slate-800/95 border-b border-slate-700 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div className="px-5 py-3.5 bg-slate-100 border-b border-slate-300 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-400">
+            <div className="p-2.5 bg-amber-50 border border-amber-300 rounded-xl text-amber-700">
               <FileText className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-wide">
                   FORMATO DE REGISTRO DE AÑEJAMIENTO / VAPORIZADO
                 </h2>
-                <span className="hidden sm:inline px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="hidden sm:inline px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-700 border border-amber-300">
                   Ficha Oficial de Planta
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600">
                 Control Oficial: Parte 1 (Descripción), Parte 3 (Cocción / Dosificación), Parte 4 (Análisis Organoléptico) y Envase Proyectado
               </p>
             </div>
@@ -447,29 +447,29 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           <div className="flex items-center gap-1.5 flex-wrap">
             <button
               onClick={handleCargarEjemplo1664}
-              className="px-2.5 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-100 border border-amber-300 text-amber-700 rounded-lg text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer"
               title="Cargar valores exactos de la ficha fotográfica del Batch 1664"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              <Sparkles className="w-3.5 h-3.5 text-amber-700" />
               <span>⭐ Cargar Batch 1664</span>
             </button>
             <button
               onClick={handleCargarEjemploV272}
-              className="px-2.5 py-1.5 bg-slate-700/80 hover:bg-slate-600 border border-slate-600 text-slate-200 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 border border-slate-300 text-slate-800 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
               title="Cargar valores del Batch V272"
             >
               <span>Batch V272</span>
             </button>
             <button
               onClick={handleLimpiarFormulario}
-              className="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-400 hover:text-slate-200 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-600 hover:text-slate-800 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
               title="Limpiar campos"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={handlePrint}
-              className="px-2.5 py-1.5 bg-slate-700/80 hover:bg-slate-600 border border-slate-600 text-slate-200 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 border border-slate-300 text-slate-800 rounded-lg text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
               title="Imprimir formato oficial"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -477,14 +477,14 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
             </button>
             <button
               onClick={handleGuardar}
-              className="px-3.5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-bold shadow-md shadow-emerald-900/30 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3.5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-bold shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Guardar e Integrar</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-colors ml-1 cursor-pointer"
+              className="p-1.5 text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors ml-1 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -493,52 +493,52 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
 
         {/* TOAST NOTIFICATION */}
         {toastMessage && (
-          <div className="mx-6 mt-3 p-2.5 bg-emerald-900/40 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs font-semibold flex items-center gap-2 animate-fadeIn">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+          <div className="mx-6 mt-3 p-2.5 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-700 text-xs font-semibold flex items-center gap-2 animate-fadeIn">
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 flex-shrink-0" />
             {toastMessage}
           </div>
         )}
 
         {/* FORM BODY */}
-        <div className="p-5 overflow-y-auto space-y-5 text-slate-200 text-xs">
+        <div className="p-5 overflow-y-auto space-y-5 text-slate-800 text-xs">
           
           {/* ========================================================= */}
           {/* HEADER ROW: FECHA / TURNO / ANALISTA                     */}
           {/* ========================================================= */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+              <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                 FECHA DE REGISTRO:
               </label>
               <input
                 type="text"
                 value={formData.fecha}
                 onChange={(e) => setFormData({ ...formData, fecha: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 font-semibold focus:border-amber-500 outline-none"
+                className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-semibold focus:border-amber-500 outline-none"
                 placeholder="24-08-2026"
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+              <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                 TURNO:
               </label>
               <input
                 type="text"
                 value={formData.turno}
                 onChange={(e) => setFormData({ ...formData, turno: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 font-semibold focus:border-amber-500 outline-none"
+                className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-semibold focus:border-amber-500 outline-none"
                 placeholder="Noche"
               />
             </div>
             <div>
-              <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+              <label className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                 ANALISTA / PANELISTA:
               </label>
               <input
                 type="text"
                 value={formData.analista}
                 onChange={(e) => setFormData({ ...formData, analista: e.target.value })}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-slate-100 font-semibold focus:border-amber-500 outline-none"
+                className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 font-semibold focus:border-amber-500 outline-none"
                 placeholder="Solange Vilches"
               />
             </div>
@@ -547,88 +547,88 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           {/* ========================================================= */}
           {/* 1. DESCRIPCION DE LA MUESTRA                              */}
           {/* ========================================================= */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-2 bg-slate-800/80 border-b border-slate-800 flex items-center justify-between">
-              <span className="font-bold text-amber-300 tracking-wider flex items-center gap-2">
-                <FileText className="w-4 h-4 text-amber-400" />
+          <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+            <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+              <span className="font-bold text-amber-700 tracking-wider flex items-center gap-2">
+                <FileText className="w-4 h-4 text-amber-700" />
                 1. DESCRIPCIÓN DE LA MUESTRA
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-slate-600 font-mono">
                 Identificación de Lotes, Maquila & Condiciones de Planta
               </span>
             </div>
             
             <div className="p-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3">
               <div>
-                <label className="text-[10px] font-bold text-amber-300 uppercase block mb-1">N° BATCH</label>
+                <label className="text-[10px] font-bold text-amber-700 uppercase block mb-1">N° BATCH</label>
                 <input
                   type="text"
                   value={formData.batchNumero}
                   onChange={(e) => setFormData({ ...formData, batchNumero: e.target.value })}
-                  className="w-full bg-slate-900 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-amber-300 font-black focus:border-amber-500 outline-none text-sm"
+                  className="w-full bg-white border border-amber-300 rounded-lg px-2.5 py-1.5 text-amber-700 font-black focus:border-amber-500 outline-none text-sm"
                   placeholder="1664"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">AÑEJADORA (EQUIPO)</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">AÑEJADORA (EQUIPO)</label>
                 <input
                   type="text"
                   value={formData.anejadora ?? ""}
                   onChange={(e) => setFormData({ ...formData, anejadora: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-bold focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-bold focus:border-amber-500 outline-none"
                   placeholder="2"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">MAQUILA</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">MAQUILA</label>
                 <input
                   type="text"
                   value={formData.maquila ?? ""}
                   onChange={(e) => setFormData({ ...formData, maquila: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-medium focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:border-amber-500 outline-none"
                   placeholder="2853 / 2963"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">VARIEDAD</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">VARIEDAD</label>
                 <input
                   type="text"
                   value={formData.variedad}
                   onChange={(e) => setFormData({ ...formData, variedad: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-emerald-400 font-bold focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-emerald-700 font-bold focus:border-amber-500 outline-none"
                   placeholder="Santa Cruz"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">PROCEDENCIA</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">PROCEDENCIA</label>
                 <input
                   type="text"
                   value={formData.procedencia}
                   onChange={(e) => setFormData({ ...formData, procedencia: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-medium focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:border-amber-500 outline-none"
                   placeholder="Mochumí"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">FECHA MUESTRA</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">FECHA MUESTRA</label>
                 <input
                   type="text"
                   value={formData.fechaMuestra ?? ""}
                   onChange={(e) => setFormData({ ...formData, fechaMuestra: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-medium focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:border-amber-500 outline-none"
                   placeholder="24/08"
                 />
               </div>
 
               {/* Variables de Ambiente / Termometría */}
-              <div className="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
-                <label className="text-[10px] font-bold text-cyan-300 uppercase block mb-1 flex items-center gap-1">
-                  <Thermometer className="w-3 h-3 text-cyan-400" />
+              <div className="bg-white p-2 rounded-lg border border-slate-200">
+                <label className="text-[10px] font-bold text-cyan-700 uppercase block mb-1 flex items-center gap-1">
+                  <Thermometer className="w-3 h-3 text-cyan-700" />
                   T° GRANO
                 </label>
                 <div className="flex items-center gap-1">
@@ -637,16 +637,16 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     step="0.1"
                     value={formData.temperaturaGrano ?? ""}
                     onChange={(e) => setFormData({ ...formData, temperaturaGrano: e.target.value ? Number(e.target.value) : undefined })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-bold text-center focus:border-cyan-500 outline-none"
+                    className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-bold text-center focus:border-cyan-500 outline-none"
                     placeholder="28.1"
                   />
-                  <span className="text-slate-400 text-[10px] font-bold">°C</span>
+                  <span className="text-slate-600 text-[10px] font-bold">°C</span>
                 </div>
               </div>
 
-              <div className="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
-                <label className="text-[10px] font-bold text-amber-300 uppercase block mb-1 flex items-center gap-1">
-                  <Thermometer className="w-3 h-3 text-amber-400" />
+              <div className="bg-white p-2 rounded-lg border border-slate-200">
+                <label className="text-[10px] font-bold text-amber-700 uppercase block mb-1 flex items-center gap-1">
+                  <Thermometer className="w-3 h-3 text-amber-700" />
                   T° AMBIENTE
                 </label>
                 <div className="flex items-center gap-1">
@@ -655,16 +655,16 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     step="0.1"
                     value={formData.temperaturaAmbiente ?? ""}
                     onChange={(e) => setFormData({ ...formData, temperaturaAmbiente: e.target.value ? Number(e.target.value) : undefined })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-amber-300 font-bold text-center focus:border-amber-500 outline-none"
+                    className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-bold text-center focus:border-amber-500 outline-none"
                     placeholder="34.2"
                   />
-                  <span className="text-slate-400 text-[10px] font-bold">°C</span>
+                  <span className="text-slate-600 text-[10px] font-bold">°C</span>
                 </div>
               </div>
 
-              <div className="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
-                <label className="text-[10px] font-bold text-blue-300 uppercase block mb-1 flex items-center gap-1">
-                  <Droplets className="w-3 h-3 text-blue-400" />
+              <div className="bg-white p-2 rounded-lg border border-slate-200">
+                <label className="text-[10px] font-bold text-blue-700 uppercase block mb-1 flex items-center gap-1">
+                  <Droplets className="w-3 h-3 text-blue-600" />
                   HR (HUMEDAD REL.)
                 </label>
                 <div className="flex items-center gap-1">
@@ -672,42 +672,42 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     type="number"
                     value={formData.humedadRelativa ?? ""}
                     onChange={(e) => setFormData({ ...formData, humedadRelativa: e.target.value ? Number(e.target.value) : undefined })}
-                    className="w-full bg-slate-800 border border-slate-700 rounded px-2 py-1 text-blue-300 font-bold text-center focus:border-blue-500 outline-none"
+                    className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-blue-700 font-bold text-center focus:border-blue-500 outline-none"
                     placeholder="52"
                   />
-                  <span className="text-slate-400 text-[10px] font-bold">%</span>
+                  <span className="text-slate-600 text-[10px] font-bold">%</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">CÓDIGO (LOTES)</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">CÓDIGO (LOTES)</label>
                 <input
                   type="text"
                   value={formData.codigo}
                   onChange={(e) => setFormData({ ...formData, codigo: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-medium focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:border-amber-500 outline-none"
                   placeholder="MAQ-2853-2963"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">N° SACOS</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">N° SACOS</label>
                 <input
                   type="number"
                   value={formData.numeroSacos ?? ""}
                   onChange={(e) => setFormData({ ...formData, numeroSacos: e.target.value ? Number(e.target.value) : undefined })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-semibold focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-semibold focus:border-amber-500 outline-none"
                   placeholder="400"
                 />
               </div>
 
               <div>
-                <label className="text-[10px] font-bold text-slate-400 uppercase block mb-1">PROCESO</label>
+                <label className="text-[10px] font-bold text-slate-600 uppercase block mb-1">PROCESO</label>
                 <input
                   type="text"
                   value={formData.tipoVaporizado}
                   onChange={(e) => setFormData({ ...formData, tipoVaporizado: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 font-medium focus:border-amber-500 outline-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-900 font-medium focus:border-amber-500 outline-none"
                   placeholder="Añejamiento / Vaporizado"
                 />
               </div>
@@ -717,13 +717,13 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           {/* ========================================================= */}
           {/* 3. COCCION (DOSIFICACIÓN) - FORMATO COMPARATIVO FÍSICO    */}
           {/* ========================================================= */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-2 bg-slate-800/80 border-b border-slate-800 flex items-center justify-between">
-              <span className="font-bold text-amber-300 tracking-wider flex items-center gap-2">
-                <Flame className="w-4 h-4 text-amber-400" />
+          <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+            <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+              <span className="font-bold text-amber-700 tracking-wider flex items-center gap-2">
+                <Flame className="w-4 h-4 text-amber-700" />
                 3. COCCIÓN (DOSIFICACIÓN Y PARÁMETROS EN OLLA)
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-slate-600 font-mono">
                 Protocolo Estándar de Laboratorio: Materia Prima vs Descarga vs Reproceso
               </span>
             </div>
@@ -731,19 +731,19 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
+                  <tr className="bg-white/95 border-b border-slate-200 text-slate-600 text-[10px] uppercase font-bold tracking-wider">
                     <th className="py-2 px-4 w-2/5">PARÁMETROS DE DOSIFICACIÓN</th>
-                    <th className="py-2 px-3 text-center bg-slate-800/50 text-blue-300">MATERIA PRIMA</th>
-                    <th className="py-2 px-3 text-center bg-amber-950/30 text-amber-300">DESCARGA (AÑEJADO)</th>
-                    <th className="py-2 px-3 text-center bg-purple-950/30 text-purple-300">REPROCESO</th>
-                    <th className="py-2 px-3 text-center text-slate-400">RELACIÓN / OBSERVACIÓN</th>
+                    <th className="py-2 px-3 text-center bg-slate-100 text-blue-700">MATERIA PRIMA</th>
+                    <th className="py-2 px-3 text-center bg-amber-50 text-amber-700">DESCARGA (AÑEJADO)</th>
+                    <th className="py-2 px-3 text-center bg-purple-50 text-purple-700">REPROCESO</th>
+                    <th className="py-2 px-3 text-center text-slate-600">RELACIÓN / OBSERVACIÓN</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 font-mono">
+                <tbody className="divide-y divide-slate-200 font-mono">
                   
                   {/* Tazas de arroz */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-semibold">
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-semibold">
                       Tazas de arroz:
                     </td>
                     <td className="py-1.5 px-3 text-center">
@@ -757,7 +757,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             tazasArroz: { ...formData.dosificacion?.tazasArroz, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                           }
                         })}
-                        className="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                        className="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -776,7 +776,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             }
                           });
                         }}
-                        className="w-16 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold"
+                        className="w-16 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -791,18 +791,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             tazasArroz: { ...formData.dosificacion?.tazasArroz, reproceso: e.target.value ? Number(e.target.value) : undefined }
                           }
                         })}
-                        className="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300 font-bold"
+                        className="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700 font-bold"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1.5 px-3 text-center text-slate-400 font-sans text-[11px]">
+                    <td className="py-1.5 px-3 text-center text-slate-600 font-sans text-[11px]">
                       Dosis estándar de prueba (3 tazas)
                     </td>
                   </tr>
 
                   {/* Tazas de agua */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-semibold">
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-semibold">
                       Tazas de agua:
                     </td>
                     <td className="py-1.5 px-3 text-center">
@@ -816,7 +816,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             tazasAgua: { ...formData.dosificacion?.tazasAgua, materiaPrima: e.target.value }
                           }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -835,7 +835,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             }
                           });
                         }}
-                        className="w-20 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold"
+                        className="w-20 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -850,18 +850,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             tazasAgua: { ...formData.dosificacion?.tazasAgua, reproceso: e.target.value }
                           }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300 font-bold"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700 font-bold"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1.5 px-3 text-center text-emerald-400 font-sans text-[11px] font-semibold">
+                    <td className="py-1.5 px-3 text-center text-emerald-700 font-sans text-[11px] font-semibold">
                       Mayor absorción de agua en descarga
                     </td>
                   </tr>
 
                   {/* Tiempo de cocción */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-semibold">
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-semibold">
                       Tiempo de cocción:
                     </td>
                     <td className="py-1.5 px-3 text-center">
@@ -876,7 +876,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                               tiempoCoccionMin: { ...formData.dosificacion?.tiempoCoccionMin, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                             }
                           })}
-                          className="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                          className="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                           placeholder="-"
                         />
                         <span className="text-[10px] text-slate-500 font-sans font-bold">MIN</span>
@@ -898,7 +898,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                               }
                             });
                           }}
-                          className="w-16 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold"
+                          className="w-16 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold"
                           placeholder="-"
                         />
                         <span className="text-[10px] text-slate-500 font-sans font-bold">MIN</span>
@@ -916,13 +916,13 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                               tiempoCoccionMin: { ...formData.dosificacion?.tiempoCoccionMin, reproceso: e.target.value ? Number(e.target.value) : undefined }
                             }
                           })}
-                          className="w-16 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300 font-bold"
+                          className="w-16 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700 font-bold"
                           placeholder="-"
                         />
                         <span className="text-[10px] text-slate-500 font-sans font-bold">MIN</span>
                       </div>
                     </td>
-                    <td className="py-1.5 px-3 text-center text-slate-400 font-sans text-[11px]">
+                    <td className="py-1.5 px-3 text-center text-slate-600 font-sans text-[11px]">
                       Ciclo de cocción a fuego estándar
                     </td>
                   </tr>
@@ -935,13 +935,13 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           {/* ========================================================= */}
           {/* 4. ANALISIS ORGANOLEPTICO (GRANO COCIDO)                   */}
           {/* ========================================================= */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl overflow-hidden">
-            <div className="px-4 py-2 bg-slate-800/80 border-b border-slate-800 flex items-center justify-between">
-              <span className="font-bold text-amber-300 tracking-wider flex items-center gap-2">
-                <FlaskConical className="w-4 h-4 text-amber-400" />
+          <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+            <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+              <span className="font-bold text-amber-700 tracking-wider flex items-center gap-2">
+                <FlaskConical className="w-4 h-4 text-amber-700" />
                 4. ANÁLISIS ORGANOLÉPTICO (EVALUACIÓN DE GRANO COCIDO)
               </span>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-[10px] text-slate-600 font-mono">
                 Evaluación Culinaria Post-Cocción: Materia Prima vs Descarga vs Reproceso
               </span>
             </div>
@@ -949,19 +949,19 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
+                  <tr className="bg-white/95 border-b border-slate-200 text-slate-600 text-[10px] uppercase font-bold tracking-wider">
                     <th className="py-2 px-4 w-2/5">PARÁMETROS ORGANOLÉPTICOS</th>
-                    <th className="py-2 px-3 text-center bg-slate-800/50 text-blue-300">MATERIA PRIMA</th>
-                    <th className="py-2 px-3 text-center bg-amber-950/30 text-amber-300">DESCARGA</th>
-                    <th className="py-2 px-3 text-center bg-purple-950/30 text-purple-300">REPROCESO</th>
-                    <th className="py-2 px-3 text-center text-slate-400">IMPACTO CULINARIO</th>
+                    <th className="py-2 px-3 text-center bg-slate-100 text-blue-700">MATERIA PRIMA</th>
+                    <th className="py-2 px-3 text-center bg-amber-50 text-amber-700">DESCARGA</th>
+                    <th className="py-2 px-3 text-center bg-purple-50 text-purple-700">REPROCESO</th>
+                    <th className="py-2 px-3 text-center text-slate-600">IMPACTO CULINARIO</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 font-mono">
+                <tbody className="divide-y divide-slate-200 font-mono">
                   
                   {/* Sabor */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-semibold">Sabor:</td>
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-semibold">Sabor:</td>
                     <td className="py-1 px-3 text-center">
                       <input
                         type="text"
@@ -970,7 +970,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           sabor: { ...formData.sabor, materiaPrima: e.target.value }
                         })}
-                        className="w-36 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 text-[11px]"
+                        className="w-36 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 text-[11px]"
                         placeholder="ej: Neutro Característico"
                       />
                     </td>
@@ -982,7 +982,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           sabor: { ...formData.sabor, descarga: e.target.value }
                         })}
-                        className="w-36 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold text-[11px]"
+                        className="w-36 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold text-[11px]"
                         placeholder="ej: Neutro Característico"
                       />
                     </td>
@@ -994,19 +994,19 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           sabor: { ...formData.sabor, reproceso: e.target.value }
                         })}
-                        className="w-32 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300 text-[11px]"
+                        className="w-32 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700 text-[11px]"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-slate-400 font-sans text-[11px]">
+                    <td className="py-1 px-3 text-center text-slate-600 font-sans text-[11px]">
                       Sabor limpio, sin olores rancios ni extraños
                     </td>
                   </tr>
 
                   {/* Desplazamiento */}
-                  <tr className="hover:bg-slate-800/30 bg-amber-500/5">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-bold flex items-center gap-1.5">
-                      <Timer className="w-3.5 h-3.5 text-amber-400" />
+                  <tr className="hover:bg-slate-100 bg-amber-50">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-bold flex items-center gap-1.5">
+                      <Timer className="w-3.5 h-3.5 text-amber-700" />
                       <span>Desplazamiento (seg / fluidez):</span>
                     </td>
                     <td className="py-1 px-3 text-center">
@@ -1017,7 +1017,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           desplazamientoSeg: { ...formData.desplazamientoSeg, materiaPrima: e.target.value }
                         })}
-                        className="w-24 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                        className="w-24 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                         placeholder="ej: 44.6 seg"
                       />
                     </td>
@@ -1029,7 +1029,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           desplazamientoSeg: { ...formData.desplazamientoSeg, descarga: e.target.value }
                         })}
-                        className="w-24 bg-slate-900 border border-emerald-500/60 rounded px-2 py-1 text-center text-emerald-300 font-black text-sm shadow-sm"
+                        className="w-24 bg-white border border-emerald-300 rounded px-2 py-1 text-center text-emerald-700 font-black text-sm shadow-sm"
                         placeholder="ej: 12.6 seg"
                       />
                     </td>
@@ -1041,18 +1041,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           desplazamientoSeg: { ...formData.desplazamientoSeg, reproceso: e.target.value }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-emerald-400 font-sans text-[11px] font-bold">
+                    <td className="py-1 px-3 text-center text-emerald-700 font-sans text-[11px] font-bold">
                       {formData.desplazamientoSeg?.descarga ? `Descarga: ${formData.desplazamientoSeg.descarga} (Soltura evaluada)` : "Soltura y fluidez de grano en caída"}
                     </td>
                   </tr>
 
                   {/* % G. Hinchado */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-medium">% G. Hinchado:</td>
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-medium">% G. Hinchado:</td>
                     <td className="py-1 px-3 text-center">
                       <input
                         type="number"
@@ -1062,7 +1062,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoHinchadoPct: { ...formData.granoHinchadoPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -1075,7 +1075,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoHinchadoPct: { ...formData.granoHinchadoPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold"
+                        className="w-20 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -1088,18 +1088,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoHinchadoPct: { ...formData.granoHinchadoPct, reproceso: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-emerald-400 font-sans text-[11px]">
+                    <td className="py-1 px-3 text-center text-emerald-700 font-sans text-[11px]">
                       {formData.granoHinchadoPct?.descarga !== undefined ? `Descarga: ${formData.granoHinchadoPct.descarga}%` : "Control de hidratación y expansión"}
                     </td>
                   </tr>
 
                   {/* % G. Quebrado */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-medium">% G. Quebrado (en olla):</td>
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-medium">% G. Quebrado (en olla):</td>
                     <td className="py-1 px-3 text-center">
                       <input
                         type="number"
@@ -1109,7 +1109,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoQuebradoOllaPct: { ...formData.granoQuebradoOllaPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -1122,7 +1122,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoQuebradoOllaPct: { ...formData.granoQuebradoOllaPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold"
+                        className="w-20 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -1135,18 +1135,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoQuebradoOllaPct: { ...formData.granoQuebradoOllaPct, reproceso: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-emerald-400 font-sans text-[11px]">
+                    <td className="py-1 px-3 text-center text-emerald-700 font-sans text-[11px]">
                       {formData.granoQuebradoOllaPct?.descarga !== undefined ? `Quebrado en cocción: ${formData.granoQuebradoOllaPct.descarga}%` : "Resistencia del grano al batido y cocción"}
                     </td>
                   </tr>
 
                   {/* % G. Abierto */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-medium">% G. Abierto (Apertura de grano):</td>
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-medium">% G. Abierto (Apertura de grano):</td>
                     <td className="py-1 px-3 text-center">
                       <input
                         type="number"
@@ -1156,7 +1156,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoAbiertoPct: { ...formData.granoAbiertoPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 font-bold"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -1169,7 +1169,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoAbiertoPct: { ...formData.granoAbiertoPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold"
+                        className="w-20 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold"
                         placeholder="-"
                       />
                     </td>
@@ -1182,18 +1182,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           granoAbiertoPct: { ...formData.granoAbiertoPct, reproceso: e.target.value ? Number(e.target.value) : undefined }
                         })}
-                        className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300"
+                        className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-emerald-400 font-sans text-[11px]">
+                    <td className="py-1 px-3 text-center text-emerald-700 font-sans text-[11px]">
                       {formData.granoAbiertoPct?.descarga !== undefined ? `Grano abierto: ${formData.granoAbiertoPct.descarga}% (tolerancia ≤2.0%)` : "Grano sellado y protegido, mínimo reventado"}
                     </td>
                   </tr>
 
                   {/* Pegoteo */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-medium">Pegoteo / Adhesividad:</td>
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-medium">Pegoteo / Adhesividad:</td>
                     <td className="py-1 px-3 text-center">
                       <input
                         type="text"
@@ -1202,7 +1202,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           pegoteo: { ...formData.pegoteo, materiaPrima: e.target.value }
                         })}
-                        className="w-32 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 text-[11px]"
+                        className="w-32 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 text-[11px]"
                         placeholder="ej: Sin pegoteo"
                       />
                     </td>
@@ -1214,7 +1214,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           pegoteo: { ...formData.pegoteo, descarga: e.target.value }
                         })}
-                        className="w-32 bg-slate-900 border border-amber-500/40 rounded px-2 py-1 text-center text-amber-300 font-bold text-[11px]"
+                        className="w-32 bg-white border border-amber-300 rounded px-2 py-1 text-center text-amber-700 font-bold text-[11px]"
                         placeholder="ej: Sin pegoteo"
                       />
                     </td>
@@ -1226,18 +1226,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           pegoteo: { ...formData.pegoteo, reproceso: e.target.value }
                         })}
-                        className="w-28 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300 text-[11px]"
+                        className="w-28 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700 text-[11px]"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-slate-400 font-sans text-[11px]">
+                    <td className="py-1 px-3 text-center text-slate-600 font-sans text-[11px]">
                       Granos individuales bien diferenciados
                     </td>
                   </tr>
 
                   {/* Textura al frío */}
-                  <tr className="hover:bg-slate-800/30">
-                    <td className="py-2 px-4 text-slate-200 font-sans font-medium">Textura al frío:</td>
+                  <tr className="hover:bg-slate-100">
+                    <td className="py-2 px-4 text-slate-800 font-sans font-medium">Textura al frío:</td>
                     <td className="py-1 px-3 text-center">
                       <input
                         type="text"
@@ -1246,7 +1246,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           texturaFrio: { ...formData.texturaFrio, materiaPrima: e.target.value }
                         })}
-                        className="w-32 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 text-[11px]"
+                        className="w-32 bg-white border border-slate-300 rounded px-2 py-1 text-center text-blue-700 text-[11px]"
                         placeholder="ej: Firme"
                       />
                     </td>
@@ -1258,7 +1258,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           texturaFrio: { ...formData.texturaFrio, descarga: e.target.value }
                         })}
-                        className="w-32 bg-slate-900 border border-teal-500/50 rounded px-2 py-1 text-center text-teal-300 font-bold text-[11px]"
+                        className="w-32 bg-white border border-teal-300 rounded px-2 py-1 text-center text-teal-700 font-bold text-[11px]"
                         placeholder="ej: Suave al frío"
                       />
                     </td>
@@ -1270,11 +1270,11 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                           ...formData,
                           texturaFrio: { ...formData.texturaFrio, reproceso: e.target.value }
                         })}
-                        className="w-28 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center text-purple-300 text-[11px]"
+                        className="w-28 bg-white border border-slate-300 rounded px-2 py-1 text-center text-purple-700 text-[11px]"
                         placeholder="-"
                       />
                     </td>
-                    <td className="py-1 px-3 text-center text-teal-400 font-sans text-[11px] font-semibold">
+                    <td className="py-1 px-3 text-center text-teal-700 font-sans text-[11px] font-semibold">
                       Permanece suave sin endurecer al enfriarse
                     </td>
                   </tr>
@@ -1287,15 +1287,15 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           {/* ========================================================= */}
           {/* SECCIÓN CRÍTICA: ENVASE PROYECTADO (SE EVALÚA EN COCCIÓN)  */}
           {/* ========================================================= */}
-          <div className="bg-gradient-to-br from-amber-950/40 via-slate-900 to-emerald-950/40 border-2 border-amber-500/60 rounded-xl overflow-hidden shadow-lg">
-            <div className="px-4 py-2.5 bg-amber-500/20 border-b border-amber-500/40 flex items-center justify-between">
+          <div className="bg-gradient-to-br from-amber-50 via-slate-50 to-emerald-50 border-2 border-amber-300 rounded-xl overflow-hidden shadow-lg">
+            <div className="px-4 py-2.5 bg-amber-100 border-b border-amber-300 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <PackageCheck className="w-5 h-5 text-amber-400" />
-                <span className="font-black text-amber-300 text-sm tracking-wider uppercase">
+                <PackageCheck className="w-5 h-5 text-amber-700" />
+                <span className="font-black text-amber-700 text-sm tracking-wider uppercase">
                   ENVASE PROYECTADO (EVALUADO Y DICTAMINADO EN COCCIÓN)
                 </span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black border border-emerald-500/30 uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-black border border-emerald-300 uppercase tracking-wider">
                 Requisito Oficial de Liberación
               </span>
             </div>
@@ -1303,16 +1303,16 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
             <div className="p-4 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Envase asignado */}
-                <div className="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
-                  <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
-                    <PackageCheck className="w-4 h-4 text-amber-400" />
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                  <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+                    <PackageCheck className="w-4 h-4 text-amber-700" />
                     Destino / Envase Comercial Proyectado:
                   </label>
                   <input
                     type="text"
                     value={formData.envaseProyectado ?? ""}
                     onChange={(e) => setFormData({ ...formData, envaseProyectado: e.target.value })}
-                    className="w-full bg-slate-900 border border-amber-500/50 rounded-lg px-3 py-2 text-amber-300 font-black text-sm focus:border-amber-400 outline-none"
+                    className="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-amber-700 font-black text-sm focus:border-amber-400 outline-none"
                     placeholder="ej: Saco 50 kg Don Julio Extra Selección"
                   />
                   <div className="flex items-center gap-1.5 mt-2 flex-wrap text-[10px]">
@@ -1320,21 +1320,21 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, envaseProyectado: "Saco 50 kg Don Julio Extra Selección" })}
-                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
                       Saco 50kg Extra
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, envaseProyectado: "Saco 50 kg Don Julio Superior" })}
-                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
                       Saco 50kg Superior
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormData({ ...formData, envaseProyectado: "Bolsa 5 kg Don Julio Extra" })}
-                      className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                      className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer"
                     >
                       Bolsa 5kg Extra
                     </button>
@@ -1342,15 +1342,15 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                 </div>
 
                 {/* Dictamen */}
-                <div className="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
-                  <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                  <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-emerald-700" />
                     Dictamen de Aptitud de Envasado:
                   </label>
                   <select
                     value={formData.dictamenEnvasado ?? ""}
                     onChange={(e) => setFormData({ ...formData, dictamenEnvasado: e.target.value })}
-                    className="w-full bg-slate-900 border border-emerald-500/50 rounded-lg px-3 py-2 text-emerald-300 font-bold text-sm focus:border-emerald-400 outline-none cursor-pointer"
+                    className="w-full bg-white border border-emerald-300 rounded-lg px-3 py-2 text-emerald-700 font-bold text-sm focus:border-emerald-400 outline-none cursor-pointer"
                   >
                     <option value="">-- SELECCIONAR DICTAMEN --</option>
                     <option value="CONFORME PARA LÍNEA DE ENVASADO">✅ CONFORME PARA LÍNEA DE ENVASADO</option>
@@ -1358,7 +1358,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     <option value="RESERVADO PARA REPROCESO">🔄 RESERVADO PARA REPROCESO</option>
                     <option value="NO APTO PARA ENVASADO PREMIUM">❌ NO APTO PARA ENVASADO PREMIUM</option>
                   </select>
-                  <p className="text-[10px] text-slate-400 mt-2">
+                  <p className="text-[10px] text-slate-600 mt-2">
                     El dictamen valida que el comportamiento en olla (soltura, grano abierto y textura) cumple los estándares de marca.
                   </p>
                 </div>
@@ -1366,49 +1366,49 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
 
               {/* Matriz de verificación culinaria para envasado */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2.5 text-center">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">Soltura / Desplazamiento</span>
-                  <span className="text-sm font-black text-emerald-400 font-mono">
+                <div className="bg-white/95 border border-emerald-300 rounded-lg p-2.5 text-center">
+                  <span className="text-[10px] text-slate-600 font-bold block uppercase">Soltura / Desplazamiento</span>
+                  <span className="text-sm font-black text-emerald-700 font-mono">
                     {formData.desplazamientoSeg?.descarga || "--"}
                   </span>
                   <span className="text-[9px] text-emerald-500 block font-semibold">✓ Óptimo (&lt; 15s)</span>
                 </div>
 
-                <div className="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2.5 text-center">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">% Grano Abierto</span>
-                  <span className="text-sm font-black text-emerald-400 font-mono">
+                <div className="bg-white/95 border border-emerald-300 rounded-lg p-2.5 text-center">
+                  <span className="text-[10px] text-slate-600 font-bold block uppercase">% Grano Abierto</span>
+                  <span className="text-sm font-black text-emerald-700 font-mono">
                     {formData.granoAbiertoPct?.descarga !== undefined ? `${formData.granoAbiertoPct.descarga}%` : "--"}
                   </span>
                   <span className="text-[9px] text-emerald-500 block font-semibold">✓ Tolerancia (&le; 2.0%)</span>
                 </div>
 
-                <div className="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2.5 text-center">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">Quebrado en Olla</span>
-                  <span className="text-sm font-black text-amber-300 font-mono">
+                <div className="bg-white/95 border border-emerald-300 rounded-lg p-2.5 text-center">
+                  <span className="text-[10px] text-slate-600 font-bold block uppercase">Quebrado en Olla</span>
+                  <span className="text-sm font-black text-amber-700 font-mono">
                     {formData.granoQuebradoOllaPct?.descarga !== undefined ? `${formData.granoQuebradoOllaPct.descarga}%` : "--"}
                   </span>
-                  <span className="text-[9px] text-amber-400 block font-semibold">✓ Conforme (&le; 15.0%)</span>
+                  <span className="text-[9px] text-amber-700 block font-semibold">✓ Conforme (&le; 15.0%)</span>
                 </div>
 
-                <div className="bg-slate-900/90 border border-emerald-500/30 rounded-lg p-2.5 text-center">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">Textura y Pegoteo</span>
-                  <span className="text-sm font-black text-teal-300 font-sans">
+                <div className="bg-white/95 border border-emerald-300 rounded-lg p-2.5 text-center">
+                  <span className="text-[10px] text-slate-600 font-bold block uppercase">Textura y Pegoteo</span>
+                  <span className="text-sm font-black text-teal-700 font-sans">
                     {formData.texturaFrio?.descarga || "--"}
                   </span>
-                  <span className="text-[9px] text-teal-400 block font-semibold">✓ Sin apelmazamiento</span>
+                  <span className="text-[9px] text-teal-700 block font-semibold">✓ Sin apelmazamiento</span>
                 </div>
               </div>
 
               {/* Justificación técnica */}
               <div>
-                <label className="text-[11px] font-bold text-slate-300 uppercase tracking-wider block mb-1">
+                <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block mb-1">
                   Justificación Técnica de Aprobación de Envase:
                 </label>
                 <textarea
                   rows={2}
                   value={formData.justificacionEnvase ?? ""}
                   onChange={(e) => setFormData({ ...formData, justificacionEnvase: e.target.value })}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 text-xs focus:border-amber-500 outline-none resize-none"
+                  className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 text-xs focus:border-amber-500 outline-none resize-none"
                   placeholder="Justificación del analista: Comportamiento culinario evaluado, soltura de grano, apertura y textura..."
                 />
               </div>
@@ -1418,22 +1418,22 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           {/* ========================================================= */}
           {/* 2. ANALISIS FISICO (COMPLEMENTARIO / PLEGABLE)            */}
           {/* ========================================================= */}
-          <div className="bg-slate-950/40 border border-slate-800 rounded-xl overflow-hidden">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
             <button
               type="button"
               onClick={() => setMostrarParte2Fisico(!mostrarParte2Fisico)}
-              className="w-full px-4 py-2.5 bg-slate-800/60 hover:bg-slate-800 border-b border-slate-800 flex items-center justify-between text-left transition-colors cursor-pointer"
+              className="w-full px-4 py-2.5 bg-slate-100 hover:bg-slate-100 border-b border-slate-200 flex items-center justify-between text-left transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-slate-400" />
-                <span className="font-bold text-slate-300 tracking-wider">
+                <Layers className="w-4 h-4 text-slate-600" />
+                <span className="font-bold text-slate-700 tracking-wider">
                   2. ANÁLISIS FÍSICO (COMPLEMENTARIO)
                 </span>
                 <span className="text-[10px] text-slate-500 font-normal">
                   (Quebrado 3.7% vs 4.78%, Blancura 41 vs 29.6 °BL, Humedad 12% vs 11.5%)
                 </span>
               </div>
-              <div className="flex items-center gap-1 text-slate-400 text-xs font-semibold">
+              <div className="flex items-center gap-1 text-slate-600 text-xs font-semibold">
                 <span>{mostrarParte2Fisico ? "Ocultar" : "Mostrar"}</span>
                 {mostrarParte2Fisico ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </div>
@@ -1443,18 +1443,18 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
               <div className="overflow-x-auto p-2">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-900/90 border-b border-slate-800 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
+                    <tr className="bg-white/95 border-b border-slate-200 text-slate-600 text-[10px] uppercase font-bold tracking-wider">
                       <th className="py-2 px-3 w-1/3">PARÁMETROS FÍSICOS</th>
-                      <th className="py-2 px-3 text-center bg-slate-800/50 text-blue-300">MATERIA PRIMA</th>
-                      <th className="py-2 px-3 text-center bg-amber-950/30 text-amber-300">DESCARGA</th>
-                      <th className="py-2 px-3 text-center text-slate-400">VARIACIÓN (Δ)</th>
+                      <th className="py-2 px-3 text-center bg-slate-100 text-blue-700">MATERIA PRIMA</th>
+                      <th className="py-2 px-3 text-center bg-amber-50 text-amber-700">DESCARGA</th>
+                      <th className="py-2 px-3 text-center text-slate-600">VARIACIÓN (Δ)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono text-[11px]">
+                  <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
                     
                     {/* % Quebrado */}
-                    <tr className="hover:bg-slate-800/30">
-                      <td className="py-1.5 px-3 text-slate-300 font-sans">% Quebrado</td>
+                    <tr className="hover:bg-slate-100">
+                      <td className="py-1.5 px-3 text-slate-700 font-sans">% Quebrado</td>
                       <td className="py-1 px-3 text-center">
                         <input
                           type="number"
@@ -1464,7 +1464,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             quebradoPct: { ...formData.quebradoPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-blue-300 font-bold"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-blue-700 font-bold"
                           placeholder="-"
                         />
                       </td>
@@ -1477,11 +1477,11 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             quebradoPct: { ...formData.quebradoPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-amber-500/40 rounded px-2 py-0.5 text-center text-amber-300 font-bold"
+                          className="w-20 bg-white border border-amber-300 rounded px-2 py-0.5 text-center text-amber-700 font-bold"
                           placeholder="-"
                         />
                       </td>
-                      <td className="py-1 px-3 text-center text-slate-400 font-sans text-[10px]">
+                      <td className="py-1 px-3 text-center text-slate-600 font-sans text-[10px]">
                         {formData.quebradoPct?.descarga !== undefined && formData.quebradoPct?.materiaPrima !== undefined
                           ? `${(formData.quebradoPct.descarga - formData.quebradoPct.materiaPrima) >= 0 ? "+" : ""}${(formData.quebradoPct.descarga - formData.quebradoPct.materiaPrima).toFixed(2)}%`
                           : "-"}
@@ -1489,8 +1489,8 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     </tr>
 
                     {/* % Trizado */}
-                    <tr className="hover:bg-slate-800/30">
-                      <td className="py-1.5 px-3 text-slate-300 font-sans">% Trizado</td>
+                    <tr className="hover:bg-slate-100">
+                      <td className="py-1.5 px-3 text-slate-700 font-sans">% Trizado</td>
                       <td className="py-1 px-3 text-center">
                         <input
                           type="number"
@@ -1500,7 +1500,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             trizadoPct: { ...formData.trizadoPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-blue-300 font-bold"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-blue-700 font-bold"
                           placeholder="-"
                         />
                       </td>
@@ -1513,7 +1513,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             trizadoPct: { ...formData.trizadoPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-amber-300"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-amber-700"
                           placeholder="-"
                         />
                       </td>
@@ -1521,8 +1521,8 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     </tr>
 
                     {/* % Cuarteado */}
-                    <tr className="hover:bg-slate-800/30">
-                      <td className="py-1.5 px-3 text-slate-300 font-sans">% Cuarteado</td>
+                    <tr className="hover:bg-slate-100">
+                      <td className="py-1.5 px-3 text-slate-700 font-sans">% Cuarteado</td>
                       <td className="py-1 px-3 text-center">
                         <input
                           type="number"
@@ -1532,7 +1532,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             cuarteadoPct: { ...formData.cuarteadoPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-blue-300"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-blue-700"
                           placeholder="-"
                         />
                       </td>
@@ -1545,11 +1545,11 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             cuarteadoPct: { ...formData.cuarteadoPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-amber-300 font-bold"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-amber-700 font-bold"
                           placeholder="-"
                         />
                       </td>
-                      <td className="py-1 px-3 text-center text-slate-400 font-sans text-[10px]">
+                      <td className="py-1 px-3 text-center text-slate-600 font-sans text-[10px]">
                         {formData.cuarteadoPct?.descarga !== undefined && formData.cuarteadoPct?.materiaPrima !== undefined
                           ? `${(formData.cuarteadoPct.descarga - formData.cuarteadoPct.materiaPrima) >= 0 ? "+" : ""}${(formData.cuarteadoPct.descarga - formData.cuarteadoPct.materiaPrima).toFixed(2)}%`
                           : "-"}
@@ -1557,8 +1557,8 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     </tr>
 
                     {/* °BL (Blancura Kett) */}
-                    <tr className="hover:bg-slate-800/30">
-                      <td className="py-1.5 px-3 text-slate-300 font-sans">°BL (Blancura Kett)</td>
+                    <tr className="hover:bg-slate-100">
+                      <td className="py-1.5 px-3 text-slate-700 font-sans">°BL (Blancura Kett)</td>
                       <td className="py-1 px-3 text-center">
                         <input
                           type="number"
@@ -1568,7 +1568,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             blancuraBlancoKett: { ...formData.blancuraBlancoKett, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-blue-300 font-bold"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-blue-700 font-bold"
                           placeholder="-"
                         />
                       </td>
@@ -1581,11 +1581,11 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             blancuraBlancoKett: { ...formData.blancuraBlancoKett, descarga: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-amber-500/40 rounded px-2 py-0.5 text-center text-amber-300 font-bold"
+                          className="w-20 bg-white border border-amber-300 rounded px-2 py-0.5 text-center text-amber-700 font-bold"
                           placeholder="-"
                         />
                       </td>
-                      <td className="py-1 px-3 text-center text-amber-400 font-sans text-[10px]">
+                      <td className="py-1 px-3 text-center text-amber-700 font-sans text-[10px]">
                         {formData.blancuraBlancoKett?.descarga !== undefined && formData.blancuraBlancoKett?.materiaPrima !== undefined
                           ? `${(formData.blancuraBlancoKett.descarga - formData.blancuraBlancoKett.materiaPrima).toFixed(1)} °BL`
                           : "-"}
@@ -1593,8 +1593,8 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                     </tr>
 
                     {/* % Humedad */}
-                    <tr className="hover:bg-slate-800/30">
-                      <td className="py-1.5 px-3 text-slate-300 font-sans">% Humedad</td>
+                    <tr className="hover:bg-slate-100">
+                      <td className="py-1.5 px-3 text-slate-700 font-sans">% Humedad</td>
                       <td className="py-1 px-3 text-center">
                         <input
                           type="number"
@@ -1604,7 +1604,7 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             humedadBlancoPct: { ...formData.humedadBlancoPct, materiaPrima: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-blue-300 font-bold"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-blue-700 font-bold"
                           placeholder="-"
                         />
                       </td>
@@ -1617,11 +1617,11 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
                             ...formData,
                             humedadBlancoPct: { ...formData.humedadBlancoPct, descarga: e.target.value ? Number(e.target.value) : undefined }
                           })}
-                          className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-0.5 text-center text-amber-300 font-bold"
+                          className="w-20 bg-white border border-slate-300 rounded px-2 py-0.5 text-center text-amber-700 font-bold"
                           placeholder="-"
                         />
                       </td>
-                      <td className="py-1 px-3 text-center text-emerald-400 font-sans text-[10px]">
+                      <td className="py-1 px-3 text-center text-emerald-700 font-sans text-[10px]">
                         {formData.humedadBlancoPct?.descarga !== undefined && formData.humedadBlancoPct?.materiaPrima !== undefined
                           ? `${(formData.humedadBlancoPct.descarga - formData.humedadBlancoPct.materiaPrima) >= 0 ? "+" : ""}${(formData.humedadBlancoPct.descarga - formData.humedadBlancoPct.materiaPrima).toFixed(1)}%`
                           : "-"}
@@ -1637,15 +1637,15 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
           {/* ========================================================= */}
           {/* 5. OBSERVACIONES                                          */}
           {/* ========================================================= */}
-          <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3.5">
-            <label className="text-[11px] font-bold text-amber-300 uppercase tracking-wider block mb-1.5">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <label className="text-[11px] font-bold text-amber-700 uppercase tracking-wider block mb-1.5">
               5. OBSERVACIONES Y NOTAS DE PLANTA
             </label>
             <textarea
               rows={2}
               value={formData.observaciones}
               onChange={(e) => setFormData({ ...formData, observaciones: e.target.value })}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-200 text-xs font-sans focus:border-amber-500 outline-none resize-none"
+              className="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 text-xs font-sans focus:border-amber-500 outline-none resize-none"
               placeholder="Notas del analista sobre la soltura, gelatinización, comportamiento en olla o envasado..."
             />
           </div>
@@ -1653,22 +1653,22 @@ export const FormatoRegistroVaporizadoModal: React.FC<FormatoRegistroVaporizadoM
         </div>
 
         {/* FOOTER ACTIONS */}
-        <div className="px-5 py-3 bg-slate-950 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-[11px] text-slate-400">
-            <Check className="w-4 h-4 text-emerald-400" />
+        <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-[11px] text-slate-600">
+            <Check className="w-4 h-4 text-emerald-700" />
             <span>Formato oficial sincronizado con localStorage y comparador analítico.</span>
           </div>
 
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition-colors cursor-pointer"
             >
               Cerrar
             </button>
             <button
               onClick={handleGuardar}
-              className="px-5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-black shadow-lg shadow-emerald-950/50 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-lg text-xs font-black shadow-lg shadow-emerald-500/20 flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>Guardar Evaluación de Cocción</span>

@@ -92,13 +92,13 @@ import { guardarProgramacionesOficiales, cargarProgramacionesOficiales } from ".
 const ViewLoadingFallback = () => (
   <div className="flex flex-col items-center justify-center min-h-[420px] w-full p-8 text-center animate-in fade-in duration-300">
     <div className="relative w-14 h-14 mb-4">
-      <div className="absolute inset-0 rounded-full border-4 border-slate-800"></div>
+      <div className="absolute inset-0 rounded-full border-4 border-slate-200"></div>
       <div className="absolute inset-0 rounded-full border-4 border-amber-500 border-t-transparent animate-spin"></div>
     </div>
-    <div className="text-sm font-semibold text-slate-200 tracking-wide">
+    <div className="text-sm font-semibold text-slate-800 tracking-wide">
       Cargando módulo operativo...
     </div>
-    <div className="text-xs text-slate-400 mt-1">
+    <div className="text-xs text-slate-600 mt-1">
       Optimización y carga diferida en progreso
     </div>
   </div>
@@ -741,10 +741,10 @@ export default function App() {
           const blB = (bl.BATCH_ID || "").toUpperCase();
           return blB === bIdUpper || (corrUpper && blB === corrUpper);
         });
+        cloudSyncService.replaceBatchLotesInCloud(saved.BATCH_ID, batchLotesToSync).catch((err) => {
+          console.warn("[App] Error syncing batchLotes to cloud:", err);
+        });
         if (batchLotesToSync.length > 0) {
-          cloudSyncService.syncBatchLotes(batchLotesToSync).catch((err) => {
-            console.warn("[App] Error syncing batchLotes to cloud:", err);
-          });
           const loteIdsSet = new Set(batchLotesToSync.map((bl) => (bl.LOTE_ID || "").toUpperCase()));
           (dbState.lotes || []).forEach((l) => {
             if (loteIdsSet.has((l.LOTE_ID || "").toUpperCase())) {
@@ -757,17 +757,16 @@ export default function App() {
       const progs = localDB.getProgramacionesOficiales();
       if (Array.isArray(progs) && progs.length > 0) {
         setProgramaciones(progs);
-        guardarProgramacionesOficiales(progs);
-        window.dispatchEvent(new CustomEvent("programaciones-oficiales-updated"));
+        guardarProgramacionesOficiales(progs, { syncCloud: false });
         if (saved && saved.BATCH_ID) {
           const bIdUpper = saved.BATCH_ID.toUpperCase();
-          const corrUpper = (saved.CORRELATIVO || "").toUpperCase();
+          const corrUpper = (saved.CORRELATIVO || "").toString().toUpperCase();
           const matchedProg = progs.find((p: any) => {
             const pB = (p?.batch || p?.id || "").toString().toUpperCase();
             return pB === bIdUpper || (corrUpper && pB === corrUpper);
           });
           if (matchedProg) {
-            cloudSyncService.syncProgramacion(matchedProg).catch((err) => {
+            cloudSyncService.syncProgramacion(matchedProg, { cleanupDuplicates: true }).catch((err) => {
               console.warn("[App] Error syncing programacion to cloud:", err);
             });
           }
@@ -967,16 +966,16 @@ export default function App() {
     }
   };
 
-  const handleDeleteBatch = async (batchId: string, force: boolean = false): Promise<void> => {
+  const handleDeleteBatch = async (batchId: string, force: boolean = false): Promise<boolean> => {
     try {
       const rawId = (batchId || "").trim();
-      if (!rawId) return;
+      if (!rawId) return false;
       const cleanId = rawId.toUpperCase();
 
-      // 1. Recopilar todas las claves e identificadores asociados al batch
+      // 1. Recopilar solo identificadores únicos asociados al batch (nunca p.caso numérico)
       const targetKeys = new Set<string>([cleanId]);
 
-      const foundBatch = batches.find((b) => 
+      const foundBatch = batches.find((b) =>
         (b.BATCH_ID && b.BATCH_ID.trim().toUpperCase() === cleanId) ||
         (b.CORRELATIVO && b.CORRELATIVO.trim().toUpperCase() === cleanId) ||
         ((b as any).id && String((b as any).id).trim().toUpperCase() === cleanId)
@@ -996,11 +995,11 @@ export default function App() {
       progs.forEach((p: any) => {
         const pId = (p.id || "").trim().toUpperCase();
         const pBatch = (p.batch || "").trim().toUpperCase();
-        const pCaso = (p.caso || "").trim().toUpperCase();
-        if (targetKeys.has(pId) || targetKeys.has(pBatch) || targetKeys.has(pCaso)) {
+        const pProgId = (p.PROGRAMACION_ID || "").trim().toUpperCase();
+        if (targetKeys.has(pId) || targetKeys.has(pBatch) || (pProgId && targetKeys.has(pProgId))) {
           if (pId) targetKeys.add(pId);
           if (pBatch) targetKeys.add(pBatch);
-          if (pCaso) targetKeys.add(pCaso);
+          if (pProgId) targetKeys.add(pProgId);
         }
       });
 
@@ -1049,7 +1048,7 @@ export default function App() {
         });
 
         console.warn(`[App] Eliminación con dependencias: Batch ${displayCode} tiene ${associatedControles.length} controles dependientes. Abriendo diálogo de confirmación.`);
-        return;
+        return false;
       }
 
       // Si force === true o no existen controles, proceder con la eliminación segura
@@ -1072,8 +1071,10 @@ export default function App() {
       setProgramaciones(dbState.programacionesOficiales || []);
       setControles(dbState.controlVaporizado || []);
       setBatchDeleteBlockedAlert(null);
+      return true;
     } catch (err) {
       console.error("Error en handleDeleteBatch:", err);
+      return false;
     }
   };
 
@@ -1276,7 +1277,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
       {/* Top Main Navigation Header */}
       <Header
         currentUser={currentUser}
@@ -1654,35 +1655,35 @@ export default function App() {
       {/* Alerta de Batch Bloqueado por Controles de Vaporizado Asociados */}
       {batchDeleteBlockedAlert && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-in fade-in duration-200"
           role="alertdialog"
           aria-modal="true"
           aria-labelledby="blocked-batch-title"
         >
-          <div className="bg-slate-900 border-2 border-amber-500/80 rounded-2xl shadow-2xl max-w-lg w-full p-6 text-white relative overflow-hidden">
+          <div className="bg-white border-2 border-amber-300 rounded-2xl shadow-2xl max-w-lg w-full p-6 text-slate-900 relative overflow-hidden">
             {/* Ambient glow background */}
-            <div className="absolute -top-16 -right-16 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute -bottom-16 -left-16 w-32 h-32 bg-red-500/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -top-16 -right-16 w-32 h-32 bg-amber-50 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute -bottom-16 -left-16 w-32 h-32 bg-red-50 rounded-full blur-2xl pointer-events-none" />
 
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0 text-amber-400 shadow-inner">
+              <div className="w-12 h-12 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shrink-0 text-amber-700 shadow-inner">
                 <AlertTriangle className="w-7 h-7" />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 id="blocked-batch-title" className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                <h3 id="blocked-batch-title" className="text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
                   <span>Eliminación Bloqueada</span>
-                  <span className="px-2 py-0.5 text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full">
+                  <span className="px-2 py-0.5 text-xs font-semibold bg-amber-100 text-amber-700 border border-amber-300 rounded-full">
                     {batchDeleteBlockedAlert.batchCode}
                   </span>
                 </h3>
-                <p className="text-xs text-amber-400/90 font-medium mt-0.5">
+                <p className="text-xs text-amber-700 font-medium mt-0.5">
                   El batch registra controles dependientes en el sistema
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setBatchDeleteBlockedAlert(null)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition-colors"
+                className="text-slate-600 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors"
                 title="Cerrar"
               >
                 <X className="w-5 h-5" />
@@ -1690,28 +1691,28 @@ export default function App() {
             </div>
 
             <div className="mt-4 space-y-3">
-              <div className="bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 leading-relaxed">
+              <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 text-sm text-amber-900 leading-relaxed">
                 <p>
-                  No se puede eliminar el batch <strong className="text-white font-semibold">{batchDeleteBlockedAlert.batchCode}</strong> porque tiene <strong className="text-amber-300 font-bold">{batchDeleteBlockedAlert.controlesCount} registro(s) de control de vaporizado</strong> vinculado(s).
+                  No se puede eliminar el batch <strong className="text-slate-900 font-semibold">{batchDeleteBlockedAlert.batchCode}</strong> porque tiene <strong className="text-amber-700 font-bold">{batchDeleteBlockedAlert.controlesCount} registro(s) de control de vaporizado</strong> vinculado(s).
                 </p>
-                <p className="mt-2 text-xs text-amber-300/80">
-                  ⚠️ Por normas de trazabilidad e integridad de los datos de calidad, debe eliminar primero los registros de control de forma manual en la pestaña <span className="font-semibold text-white">Control de Vaporizado</span> antes de retirar este batch.
+                <p className="mt-2 text-xs text-amber-700">
+                  ⚠️ Por normas de trazabilidad e integridad de los datos de calidad, debe eliminar primero los registros de control de forma manual en la pestaña <span className="font-semibold text-slate-900">Control de Vaporizado</span> antes de retirar este batch.
                 </p>
               </div>
 
               {batchDeleteBlockedAlert.controles.length > 0 && (
-                <div className="bg-slate-800/80 border border-slate-700/60 rounded-xl p-3 max-h-36 overflow-y-auto custom-scrollbar">
-                  <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                <div className="bg-slate-100 border border-slate-300 rounded-xl p-3 max-h-36 overflow-y-auto custom-scrollbar">
+                  <div className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider mb-2">
                     Controles Dependientes Detectados:
                   </div>
                   <div className="space-y-1.5">
                     {batchDeleteBlockedAlert.controles.map((c, idx) => (
-                      <div key={c.id || idx} className="flex items-center justify-between text-xs bg-slate-900/60 p-2 rounded border border-slate-700/40">
+                      <div key={c.id || idx} className="flex items-center justify-between text-xs bg-white p-2 rounded border border-slate-300">
                         <div className="flex items-center gap-2 truncate">
                           <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
-                          <span className="font-mono font-medium text-slate-200 truncate">{c.id}</span>
+                          <span className="font-mono font-medium text-slate-800 truncate">{c.id}</span>
                         </div>
-                        <div className="text-[11px] text-slate-400 text-right shrink-0">
+                        <div className="text-[11px] text-slate-600 text-right shrink-0">
                           <span>{c.fecha}</span>
                           {c.operador && <span className="ml-2 text-slate-500">({c.operador})</span>}
                         </div>
@@ -1722,11 +1723,11 @@ export default function App() {
               )}
             </div>
 
-            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
+            <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => setBatchDeleteBlockedAlert(null)}
-                className="px-3.5 py-2 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors border border-slate-700 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors border border-slate-300 cursor-pointer"
               >
                 Cancelar
               </button>
@@ -1737,7 +1738,7 @@ export default function App() {
                   setBatchDeleteBlockedAlert(null);
                   handleNavigate("control-vaporizado", targetCode);
                 }}
-                className="px-3.5 py-2 text-xs font-semibold text-amber-200 bg-amber-950/80 hover:bg-amber-900 border border-amber-600/50 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-semibold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>Revisar en Control</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -1749,7 +1750,7 @@ export default function App() {
                   await handleDeleteBatch(id, true);
                   setBatchDeleteBlockedAlert(null);
                 }}
-                className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 active:bg-rose-700 rounded-lg transition-colors shadow-lg shadow-rose-900/30 flex items-center justify-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 active:bg-rose-700 rounded-lg transition-colors shadow-lg shadow-rose-500/20 flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Eliminar en Cascada (Batch + Controles)</span>
@@ -1761,25 +1762,25 @@ export default function App() {
 
       {/* Modal Confirmación de Eliminación de Información para Iniciar Pruebas */}
       {isResetTestingModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
           <div 
             id="reset-testing-modal"
-            className="relative w-full max-w-lg bg-slate-900 border border-rose-800/60 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
+            className="relative w-full max-w-lg bg-white border border-rose-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-5 border-b border-slate-800 bg-gradient-to-r from-rose-950/50 via-slate-900 to-amber-950/30">
+            <div className="flex items-center justify-between p-5 border-b border-slate-200 bg-gradient-to-r from-rose-50 via-slate-50 to-amber-50">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-rose-500/20 border border-rose-500/30 text-rose-400 rounded-xl">
-                  <RotateCcw className="w-5 h-5 text-rose-400" />
+                <div className="p-2.5 bg-rose-100 border border-rose-300 text-rose-600 rounded-xl">
+                  <RotateCcw className="w-5 h-5 text-rose-600" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                     Iniciar Pruebas del Sistema
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 uppercase">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-300 uppercase">
                       Limpieza Total
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600">
                     Eliminar registros existentes para comenzar pruebas desde cero
                   </p>
                 </div>
@@ -1790,7 +1791,7 @@ export default function App() {
                   if (!isResettingData) setIsResetTestingModalOpen(false);
                 }}
                 disabled={isResettingData}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors disabled:opacity-50"
+                className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-colors disabled:opacity-50"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1799,30 +1800,30 @@ export default function App() {
             {/* Body */}
             <div className="p-6 space-y-4">
               {resetSuccessMessage ? (
-                <div className="p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-xl flex items-center gap-3 text-emerald-300 text-xs animate-fade-in">
-                  <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-400" />
+                <div className="p-4 bg-emerald-50 border border-emerald-300 rounded-xl flex items-center gap-3 text-emerald-700 text-xs animate-fade-in">
+                  <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-700" />
                   <span className="font-medium">{resetSuccessMessage}</span>
                 </div>
               ) : (
                 <>
-                  <div className="p-3.5 bg-rose-950/30 border border-rose-500/30 rounded-xl flex items-start gap-3">
-                    <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                    <div className="text-xs text-rose-200 leading-relaxed space-y-1.5">
-                      <p className="font-semibold text-rose-100">
+                  <div className="p-3.5 bg-rose-50 border border-rose-300 rounded-xl flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                    <div className="text-xs text-rose-800 leading-relaxed space-y-1.5">
+                      <p className="font-semibold text-rose-800">
                         ¿Estás seguro de que deseas eliminar toda la información registrada?
                       </p>
-                      <p className="text-slate-300">
+                      <p className="text-slate-700">
                         Esta acción borrará de manera inmediata todos los <strong>lotes, análisis húmedos, registros de humedad, controles y batches</strong> tanto en la nube de Firebase como en el almacenamiento local de este navegador.
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-3.5 bg-slate-950/40 border border-slate-800 rounded-xl space-y-2 text-xs text-slate-300">
-                    <div className="font-semibold text-slate-200 flex items-center gap-2">
+                  <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2 text-xs text-slate-700">
+                    <div className="font-semibold text-slate-800 flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       Estado después de la limpieza:
                     </div>
-                    <ul className="list-disc list-inside space-y-1 text-slate-400 text-[11px]">
+                    <ul className="list-disc list-inside space-y-1 text-slate-600 text-[11px]">
                       <li>Base de datos vacía lista para registrar tus propios lotes y datos reales.</li>
                       <li>Catálogo de usuarios, equipos y configuraciones maestras se mantienen intactos.</li>
                       <li>Sincronización en la nube totalmente limpia y sin errores de cuota o saturación.</li>
@@ -1834,12 +1835,12 @@ export default function App() {
 
             {/* Actions */}
             {!resetSuccessMessage && (
-              <div className="p-4 border-t border-slate-800 bg-slate-950/40 flex items-center justify-end gap-3">
+              <div className="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setIsResetTestingModalOpen(false)}
                   disabled={isResettingData}
-                  className="px-4 py-2 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -1848,7 +1849,7 @@ export default function App() {
                   type="button"
                   onClick={handleExecuteResetTesting}
                   disabled={isResettingData}
-                  className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 active:bg-rose-700 rounded-xl transition-all shadow-lg shadow-rose-900/40 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 active:bg-rose-700 rounded-xl transition-all shadow-lg shadow-rose-500/20 flex items-center gap-2 disabled:opacity-50 cursor-pointer"
                 >
                   <Trash2 className="w-4 h-4" />
                   {isResettingData ? "Eliminando registros..." : "Sí, Eliminar Todo y Comenzar Pruebas"}

@@ -324,17 +324,17 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Switcher Superior de Modo */}
-      <div className="flex flex-wrap items-center gap-2 bg-slate-900 border border-slate-750 p-1.5 rounded-2xl w-fit shadow-md">
+      <div className="flex flex-wrap items-center gap-2 bg-white border border-slate-200 p-1.5 rounded-2xl w-fit shadow-md">
         <button
           type="button"
           onClick={() => setModoVista("defectos_coccion")}
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             modoVista === "defectos_coccion"
               ? "bg-amber-500 text-slate-950 font-black shadow-md ring-2 ring-amber-300"
-              : "text-slate-300 hover:text-white"
+              : "text-slate-700 hover:text-slate-900"
           }`}
         >
-          <Award className="w-4 h-4 text-emerald-400" />
+          <Award className="w-4 h-4 text-emerald-700" />
           <span>Matriz de Incrementos de Defectos & Cocción</span>
         </button>
 
@@ -344,10 +344,10 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
             modoVista === "bandeja"
               ? "bg-amber-500 text-slate-950 font-black shadow-md ring-2 ring-amber-300"
-              : "text-slate-300 hover:text-white"
+              : "text-slate-700 hover:text-slate-900"
           }`}
         >
-          <Flame className="w-4 h-4 text-amber-400" />
+          <Flame className="w-4 h-4 text-amber-700" />
           <span>Bandeja de Pruebas de Cocción ({pendientesCount} pend.)</span>
         </button>
       </div>
@@ -371,19 +371,19 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
       ) : (
         <>
           {/* Banner de Cabecera con Contexto Operativo */}
-          <div className="bg-slate-850 rounded-2xl border border-amber-500/30 p-5 shadow-xl relative overflow-hidden">
-        <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-amber-600/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-slate-50 rounded-2xl border border-amber-300 p-5 shadow-xl relative overflow-hidden">
+        <div className="absolute -right-10 -bottom-10 w-48 h-48 bg-amber-50 rounded-full blur-3xl pointer-events-none" />
         
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-1.5">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1.5">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 border border-amber-300 flex items-center gap-1.5">
                 <Flame className="w-3 h-3" />
                 Evaluación Culinaria en Olla & Sensorial
               </span>
-              <span className="text-xs text-slate-400">• Determinación de Envase Proyectado</span>
+              <span className="text-xs text-slate-600">• Determinación de Envase Proyectado</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
               <span>Resultados de Cocción</span>
               {pendientesCount > 0 && (
                 <span className="px-2 py-0.5 rounded-lg text-xs font-black bg-amber-500 text-slate-950">
@@ -391,8 +391,8 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
                 </span>
               )}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-              Bandeja operativa de batches que <strong className="text-amber-300">tienen pendiente la evaluación de cocción en olla</strong> (dosificación de agua/arroz, tiempo de cocción, soltura y grano cocido). Una vez completados y guardados los resultados, el batch <strong className="text-emerald-300">desaparece automáticamente</strong> de esta lista.
+            <p className="text-xs sm:text-sm text-slate-700 mt-1 max-w-2xl">
+              Bandeja operativa de batches que <strong className="text-amber-700">tienen pendiente la evaluación de cocción en olla</strong> (dosificación de agua/arroz, tiempo de cocción, soltura y grano cocido). Una vez completados y guardados los resultados, el batch <strong className="text-emerald-700">desaparece automáticamente</strong> de esta lista.
             </p>
           </div>
 
@@ -400,7 +400,7 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
             {onRefreshData && (
               <button
                 onClick={onRefreshData}
-                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white text-xs font-bold border border-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 hover:text-slate-900 text-xs font-bold border border-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Actualizar datos"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -411,31 +411,31 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
         </div>
 
         {/* Métricas Resumen */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-750/80">
-          <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
-            <div className="text-[11px] font-bold text-slate-400">Total Batches</div>
-            <div className="text-lg font-black text-white mt-0.5">{batches.length}</div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-slate-200">
+          <div className="bg-white p-3 rounded-xl border border-slate-200">
+            <div className="text-[11px] font-bold text-slate-600">Total Batches</div>
+            <div className="text-lg font-black text-slate-900 mt-0.5">{batches.length}</div>
           </div>
-          <div className="bg-amber-950/20 p-3 rounded-xl border border-amber-800/40">
-            <div className="text-[11px] font-bold text-amber-400 flex items-center gap-1">
+          <div className="bg-amber-50 p-3 rounded-xl border border-amber-300">
+            <div className="text-[11px] font-bold text-amber-700 flex items-center gap-1">
               <Clock className="w-3 h-3" />
               <span>Pendientes de Cocción</span>
             </div>
-            <div className="text-lg font-black text-amber-300 mt-0.5">{pendientesCount}</div>
+            <div className="text-lg font-black text-amber-700 mt-0.5">{pendientesCount}</div>
           </div>
-          <div className="bg-emerald-950/20 p-3 rounded-xl border border-emerald-800/40">
-            <div className="text-[11px] font-bold text-emerald-400 flex items-center gap-1">
+          <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-300">
+            <div className="text-[11px] font-bold text-emerald-700 flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3" />
               <span>Cocciones Evaluadas</span>
             </div>
-            <div className="text-lg font-black text-emerald-300 mt-0.5">{completadosCount}</div>
+            <div className="text-lg font-black text-emerald-700 mt-0.5">{completadosCount}</div>
           </div>
-          <div className="bg-cyan-950/20 p-3 rounded-xl border border-cyan-800/40">
-            <div className="text-[11px] font-bold text-cyan-300 flex items-center gap-1">
+          <div className="bg-cyan-50 p-3 rounded-xl border border-cyan-300">
+            <div className="text-[11px] font-bold text-cyan-700 flex items-center gap-1">
               <Award className="w-3 h-3" />
               <span>Con Análisis Descarga</span>
             </div>
-            <div className="text-lg font-black text-cyan-300 mt-0.5">
+            <div className="text-lg font-black text-cyan-700 mt-0.5">
               {batchesConCoccion.filter(b => b.tieneDescarga).length}
             </div>
           </div>
@@ -443,15 +443,15 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
       </div>
 
       {/* Filtros de Pestaña y Buscador */}
-      <div className="bg-slate-850 rounded-xl border border-slate-750 p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-slate-50 rounded-xl border border-slate-200 p-3 flex flex-col sm:flex-row items-center justify-between gap-3">
         {/* Pestañas de Estado */}
-        <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800 w-full sm:w-auto">
+        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 w-full sm:w-auto">
           <button
             onClick={() => setActiveFilter("PENDIENTES")}
             className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeFilter === "PENDIENTES"
                 ? "bg-amber-500 text-slate-950 shadow-md"
-                : "text-slate-400 hover:text-white"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -463,7 +463,7 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
             className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-lg text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
               activeFilter === "COMPLETADOS"
                 ? "bg-emerald-600 text-white shadow-md"
-                : "text-slate-400 hover:text-white"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -475,7 +475,7 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
             className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               activeFilter === "TODOS"
                 ? "bg-amber-600 text-white"
-                : "text-slate-400 hover:text-white"
+                : "text-slate-600 hover:text-slate-900"
             }`}
           >
             Todos ({batchesConCoccion.length})
@@ -485,20 +485,20 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
         {/* Buscador y Selector de Variedad */}
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <div className="relative flex-1 sm:w-60">
-            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar batch, lote, variedad..."
-              className="w-full bg-slate-900 border border-slate-700 pl-8 pr-3 py-1.5 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+              className="w-full bg-white border border-slate-300 pl-8 pr-3 py-1.5 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
             />
           </div>
 
           <select
             value={variedadFilter}
             onChange={(e) => setVariedadFilter(e.target.value)}
-            className="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 px-3 py-1.5 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-amber-500"
           >
             <option value="TODAS">Variedad: Todas</option>
             {listaVariedades.map(v => (
@@ -510,16 +510,16 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
 
       {/* LISTA DE BATCHES */}
       {batchesFiltrados.length === 0 ? (
-        <div className="bg-slate-850 rounded-2xl border border-slate-750 p-12 text-center shadow-lg">
-          <div className="w-16 h-16 bg-emerald-950/40 border border-emerald-800/60 rounded-full flex items-center justify-center mx-auto mb-4">
-            <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+        <div className="bg-slate-50 rounded-2xl border border-slate-200 p-12 text-center shadow-lg">
+          <div className="w-16 h-16 bg-emerald-50 border border-emerald-300 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CheckCircle2 className="w-8 h-8 text-emerald-700" />
           </div>
-          <h3 className="text-base font-black text-white">
+          <h3 className="text-base font-black text-slate-900">
             {activeFilter === "PENDIENTES" 
               ? "¡Al día! No hay batches pendientes de evaluación de cocción" 
               : "No se encontraron batches con los filtros seleccionados"}
           </h3>
-          <p className="text-xs text-slate-400 mt-1.5 max-w-md mx-auto">
+          <p className="text-xs text-slate-600 mt-1.5 max-w-md mx-auto">
             {activeFilter === "PENDIENTES"
               ? "Todos los batches vaporizados cuentan con sus variables de cocción en olla registradas y envase proyectado."
               : "Intente limpiar los filtros de búsqueda o cambiar la variedad seleccionada."}
@@ -527,7 +527,7 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
           {activeFilter === "PENDIENTES" && completadosCount > 0 && (
             <button
               onClick={() => setActiveFilter("COMPLETADOS")}
-              className="mt-4 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
+              className="mt-4 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs font-bold border border-slate-300 transition-colors cursor-pointer"
             >
               Ver {completadosCount} Batches Evaluados
             </button>
@@ -544,10 +544,10 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
             return (
               <div
                 key={b.BATCH_ID}
-                className={`bg-slate-850 rounded-2xl border transition-all duration-200 p-5 flex flex-col justify-between shadow-lg relative overflow-hidden ${
+                className={`bg-slate-50 rounded-2xl border transition-all duration-200 p-5 flex flex-col justify-between shadow-lg relative overflow-hidden ${
                   esPendiente
-                    ? "border-amber-500/50 hover:border-amber-400 ring-1 ring-amber-500/20"
-                    : "border-slate-750 hover:border-slate-650"
+                    ? "border-amber-300 hover:border-amber-400 ring-1 ring-amber-500/20"
+                    : "border-slate-200 hover:border-slate-650"
                 }`}
               >
                 {/* Cabecera del Card */}
@@ -555,54 +555,54 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
                   <div className="flex items-start justify-between gap-2 mb-3">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-base font-black text-white tracking-tight">
+                        <span className="text-base font-black text-slate-900 tracking-tight">
                           Batch {corr}
                         </span>
                         {esPendiente ? (
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-amber-100 text-amber-700 border border-amber-300 animate-pulse flex items-center gap-1">
                             <Clock className="w-2.5 h-2.5" />
                             Falta Cocción
                           </span>
                         ) : (
-                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center gap-1">
                             <CheckCircle2 className="w-2.5 h-2.5" />
                             Cocción {cocc?.puntajeCoccion || 95} pts
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-[11px] font-mono text-slate-600">
                         ID: {b.BATCH_ID}
                       </span>
                     </div>
 
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">
                       {b.FECHA_PROGRAMADA || b.FECHA_REGISTRO || "Fecha n/d"}
                     </span>
                   </div>
 
                   {/* Datos del Batch */}
-                  <div className="grid grid-cols-2 gap-2 text-xs bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 mb-2.5">
+                  <div className="grid grid-cols-2 gap-2 text-xs bg-white p-2.5 rounded-xl border border-slate-200 mb-2.5">
                     <div>
-                      <span className="text-[10px] font-bold text-slate-400 block">Variedad</span>
-                      <span className="font-black text-amber-400 truncate block">
+                      <span className="text-[10px] font-bold text-slate-600 block">Variedad</span>
+                      <span className="font-black text-amber-700 truncate block">
                         {item.variedadPredominante}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold text-slate-400 block">Cliente Principal</span>
-                      <span className="font-bold text-slate-200 truncate block">
+                      <span className="text-[10px] font-bold text-slate-600 block">Cliente Principal</span>
+                      <span className="font-bold text-slate-800 truncate block">
                         {item.clientePrincipal}
                       </span>
                     </div>
-                    <div className="col-span-2 pt-1 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
-                      <span className="text-slate-400">Estado Análisis Descarga:</span>
+                    <div className="col-span-2 pt-1 border-t border-slate-200 flex items-center justify-between text-[11px]">
+                      <span className="text-slate-600">Estado Análisis Descarga:</span>
                       {item.tieneDescarga ? (
-                        <span className="text-emerald-400 font-bold flex items-center gap-1">
+                        <span className="text-emerald-700 font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Muestra Registrada
                         </span>
                       ) : (
-                        <span className="text-amber-400/80 font-bold">
+                        <span className="text-amber-700 font-bold">
                           Pendiente Muestra Física
                         </span>
                       )}
@@ -611,7 +611,7 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
 
                   {/* Lotes que componen este batch */}
                   <div className="mb-3">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">
+                    <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block mb-1">
                       Lotes del Batch ({item.lotesDetalle.length})
                     </span>
                     <div className="flex flex-wrap gap-1">
@@ -619,7 +619,7 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
                         item.lotesDetalle.map((l, lIdx) => (
                           <span
                             key={`${l.loteId}-${lIdx}`}
-                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700"
+                            className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-700 border border-slate-300"
                           >
                             {l.loteId} ({l.sacos} s.)
                           </span>
@@ -632,43 +632,43 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
 
                   {/* Si ya tiene cocción completa, mostrar resumen de variables */}
                   {!esPendiente && cocc && (
-                    <div className="bg-emerald-950/20 border border-emerald-800/40 p-2.5 rounded-xl text-xs space-y-1.5 mb-3">
+                    <div className="bg-emerald-50 border border-emerald-300 p-2.5 rounded-xl text-xs space-y-1.5 mb-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-emerald-400 uppercase">
+                        <span className="text-[10px] font-bold text-emerald-700 uppercase">
                           Variables de Cocción Registradas
                         </span>
                         <span className="px-1.5 py-0.2 rounded text-[10px] font-black bg-emerald-500 text-slate-950">
                           {cocc.puntajeCoccion || 95} / 100
                         </span>
                       </div>
-                      <div className="grid grid-cols-3 gap-1 text-[10px] font-mono text-slate-300 pt-1">
+                      <div className="grid grid-cols-3 gap-1 text-[10px] font-mono text-slate-700 pt-1">
                         <div>
                           <span className="text-slate-500 block">Tiempo Olla</span>
-                          <span className="font-bold text-white">{cocc.tiempoCoccionMin} min</span>
+                          <span className="font-bold text-slate-900">{cocc.tiempoCoccionMin} min</span>
                         </div>
                         <div>
                           <span className="text-slate-500 block">Dosificación</span>
-                          <span className="font-bold text-white">{cocc.tazasArroz} / {cocc.tazasAgua}</span>
+                          <span className="font-bold text-slate-900">{cocc.tazasArroz} / {cocc.tazasAgua}</span>
                         </div>
                         <div>
                           <span className="text-slate-500 block">Soltura</span>
-                          <span className="font-bold text-white">{cocc.desplazamientoSeg || "15s"}</span>
+                          <span className="font-bold text-slate-900">{cocc.desplazamientoSeg || "15s"}</span>
                         </div>
                       </div>
-                      <div className="text-[10px] text-slate-300 pt-1 border-t border-emerald-800/40 truncate">
+                      <div className="text-[10px] text-slate-700 pt-1 border-t border-emerald-300 truncate">
                         <span className="text-slate-500">Envase: </span>
-                        <span className="font-bold text-emerald-300">{cocc.envaseProyectado || "Don Julio Extra"}</span>
+                        <span className="font-bold text-emerald-700">{cocc.envaseProyectado || "Don Julio Extra"}</span>
                       </div>
                     </div>
                   )}
 
                   {/* Si está pendiente, aviso de variables faltantes */}
                   {esPendiente && (
-                    <div className="bg-amber-950/20 border border-amber-800/40 p-2.5 rounded-xl text-xs space-y-1 mb-3">
-                      <span className="text-[10px] font-bold text-amber-300 uppercase tracking-wider block">
+                    <div className="bg-amber-50 border border-amber-300 p-2.5 rounded-xl text-xs space-y-1 mb-3">
+                      <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
                         Falta registrar en olla:
                       </span>
-                      <ul className="text-[11px] text-slate-300 space-y-0.5 list-disc list-inside">
+                      <ul className="text-[11px] text-slate-700 space-y-0.5 list-disc list-inside">
                         <li>Dosificación (Tazas arroz / agua)</li>
                         <li>Tiempo de cocción en minutos</li>
                         <li>Evaluación de grano cocido & soltura</li>
@@ -679,13 +679,13 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
                 </div>
 
                 {/* BOTONES DE ACCIÓN: ACCESO DIRECTO A EVALUACIÓN DE COCCIÓN EN OLLA */}
-                <div className="pt-3 border-t border-slate-750 flex flex-col sm:flex-row items-center gap-2 mt-auto">
+                <div className="pt-3 border-t border-slate-200 flex flex-col sm:flex-row items-center gap-2 mt-auto">
                   <button
                     onClick={() => handleAccesoDirectoCoccion(b.BATCH_ID)}
                     className={`flex-1 w-full py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md ${
                       esPendiente
                         ? "bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/25 ring-1 ring-amber-300 font-black"
-                        : "bg-slate-800 hover:bg-slate-750 text-amber-300 border border-amber-800/50"
+                        : "bg-slate-100 hover:bg-slate-200/70 text-amber-700 border border-amber-300"
                     }`}
                     title="Acceso directo a la pestaña 2: Evaluación de Cocción en Olla ★"
                   >
@@ -698,10 +698,10 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
 
                   <button
                     onClick={() => handleOpenCargaRapida(item)}
-                    className="w-full sm:w-auto px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full sm:w-auto px-3 py-2.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-900 border border-slate-300 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                     title="Cargar rápidamente parámetros de cocción sin salir"
                   >
-                    <Edit3 className="w-3.5 h-3.5 text-amber-400" />
+                    <Edit3 className="w-3.5 h-3.5 text-amber-700" />
                     <span className="hidden sm:inline">Rápido</span>
                   </button>
                 </div>
@@ -713,21 +713,21 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
 
       {/* Modal de Carga Rápida de Cocción */}
       {batchParaCoccionRapida && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-xl w-full p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
-                <h3 className="text-base font-black text-white flex items-center gap-2">
-                  <Flame className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-amber-700" />
                   <span>Registro Rápido de Cocción en Olla</span>
                 </h3>
-                <p className="text-xs text-slate-400">
-                  Batch: <strong className="text-white">{batchParaCoccionRapida.CORRELATIVO || batchParaCoccionRapida.BATCH_ID}</strong> ({batchParaCoccionRapida.VARIEDAD || "Tinajones"})
+                <p className="text-xs text-slate-600">
+                  Batch: <strong className="text-slate-900">{batchParaCoccionRapida.CORRELATIVO || batchParaCoccionRapida.BATCH_ID}</strong> ({batchParaCoccionRapida.VARIEDAD || "Tinajones"})
                 </p>
               </div>
               <button
                 onClick={() => setBatchParaCoccionRapida(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -736,64 +736,64 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
             {/* Formulario de variables de cocción */}
             <div className="space-y-3 text-xs">
               {/* 1. Dosificación y Tiempos */}
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-800 space-y-2.5">
-                <span className="text-[10px] font-black text-amber-400 uppercase tracking-wider block">
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+                <span className="text-[10px] font-black text-amber-700 uppercase tracking-wider block">
                   1. Dosificación y Tiempo en Olla
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Tazas Arroz</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Tazas Arroz</label>
                     <input
                       type="number"
                       value={formDataCoccion.tazasArroz}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, tazasArroz: Number(e.target.value) })}
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white font-mono"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900 font-mono"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Tazas Agua</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Tazas Agua</label>
                     <input
                       type="text"
                       value={formDataCoccion.tazasAgua}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, tazasAgua: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white font-mono"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900 font-mono"
                       placeholder="3 1/2"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Tiempo (min)</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Tiempo (min)</label>
                     <input
                       type="number"
                       value={formDataCoccion.tiempoCoccionMin}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, tiempoCoccionMin: Number(e.target.value) })}
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white font-mono font-bold text-amber-400"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900 font-mono font-bold text-amber-700"
                     />
                   </div>
                 </div>
               </div>
 
               {/* 2. Grano Cocido y Soltura */}
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-800 space-y-2.5">
-                <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider block">
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+                <span className="text-[10px] font-black text-emerald-700 uppercase tracking-wider block">
                   2. Evaluación de Grano Cocido & Textura
                 </span>
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Soltura (Desplazamiento)</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Soltura (Desplazamiento)</label>
                     <input
                       type="text"
                       value={formDataCoccion.desplazamientoSeg}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, desplazamientoSeg: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900"
                       placeholder="Ej: 15 seg"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Textura al Frío</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Textura al Frío</label>
                     <select
                       value={formDataCoccion.texturaFrio}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, texturaFrio: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900"
                     >
                       <option value="">-- Seleccionar Textura --</option>
                       <option value="Suave">Suave al frío</option>
@@ -802,41 +802,41 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">% Quebrado Olla</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">% Quebrado Olla</label>
                     <input
                       type="number"
                       step="0.1"
                       value={formDataCoccion.granoQuebradoOllaPct ?? ""}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, granoQuebradoOllaPct: e.target.value })}
                       placeholder="0.0"
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white font-mono"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900 font-mono"
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Sabor en Boca</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Sabor en Boca</label>
                     <input
                       type="text"
                       value={formDataCoccion.sabor}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, sabor: e.target.value })}
                       placeholder="Ej: Neutro Característico"
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900"
                     />
                   </div>
                 </div>
               </div>
 
               {/* 3. Envase Proyectado y Score */}
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-800 space-y-2.5">
-                <span className="text-[10px] font-black text-cyan-400 uppercase tracking-wider block">
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2.5">
+                <span className="text-[10px] font-black text-cyan-700 uppercase tracking-wider block">
                   3. Destino de Envase Proyectado
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="col-span-2">
-                    <label className="text-[10px] text-slate-400 block mb-1">Envase Proyectado</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Envase Proyectado</label>
                     <select
                       value={formDataCoccion.envaseProyectado}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, envaseProyectado: e.target.value })}
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white font-bold"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900 font-bold"
                     >
                       <option value="">-- Seleccionar Envase Proyectado --</option>
                       <option value="Saco 50 kg Don Julio Extra Selección">Saco 50 kg Don Julio Extra Selección (≥95 pts)</option>
@@ -845,13 +845,13 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="text-[10px] text-slate-400 block mb-1">Puntaje Cocción</label>
+                    <label className="text-[10px] text-slate-600 block mb-1">Puntaje Cocción</label>
                     <input
                       type="number"
                       value={formDataCoccion.puntajeCoccion ?? ""}
                       onChange={(e) => setFormDataCoccion({ ...formDataCoccion, puntajeCoccion: e.target.value })}
                       placeholder="Ej: 95"
-                      className="w-full bg-slate-900 border border-slate-700 p-2 rounded-lg text-white font-black text-amber-400 font-mono"
+                      className="w-full bg-white border border-slate-300 p-2 rounded-lg text-slate-900 font-black text-amber-700 font-mono"
                     />
                   </div>
                 </div>
@@ -859,11 +859,11 @@ export const ResultadosCoccionView: React.FC<ResultadosCoccionViewProps> = ({
             </div>
 
             {/* Acciones del Modal */}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => setBatchParaCoccionRapida(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 Cancelar
               </button>

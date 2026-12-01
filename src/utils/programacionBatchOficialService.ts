@@ -1,6 +1,6 @@
 import { AnalisisHumedo, Lote, Presecado } from "../types";
 import { formatLoteCode } from "./formatLoteCode";
-import { localDB, getDeletedLotesTombstones, isV200BatchReference, isProgramacionTombstoned, tieneInformacionEnHojaVaporizado } from "./localDB";
+import { localDB, getDeletedLotesTombstones, isV200BatchReference, isProgramacionTombstoned, tieneInformacionEnHojaVaporizado, sameBatchKey } from "./localDB";
 import { cloudSyncService } from "../services/cloudSyncService";
 
 export interface LoteProgramacionFila {
@@ -338,7 +338,8 @@ export function calcularSaldoDisponibleLoteParaBatch(
   batches: any[] = [],
   batchLotes: any[] = [],
   currentEditingProgId?: string | null,
-  currentBatchCode?: string | null
+  currentBatchCode?: string | null,
+  originalBatchCode?: string | null
 ): {
   originalSacos: number;
   originalPesoKg: number;
@@ -370,9 +371,34 @@ export function calcularSaldoDisponibleLoteParaBatch(
     return Boolean(normId && cNorm && normId === cNorm);
   };
 
-  const loteObj = lotes.find(l => matchesId(l?.LOTE_ID || l?.loteId || l?.id));
-  const rawSacos = Number(loteObj?.SACOS ?? loteObj?.CANT_SACOS ?? (loteObj as any)?.["Sacos"]) || 0;
-  const rawPeso = Number(loteObj?.PESO_KG ?? loteObj?.PESO_NETO ?? (loteObj as any)?.["Peso (kg)"]) || 0;
+  // Buscar el lote en la lista proporcionada o en localDB
+  let loteObj = (Array.isArray(lotes) ? lotes : []).find(l => matchesId(l?.LOTE_ID || l?.loteId || l?.id));
+  if (!loteObj && typeof localDB !== "undefined" && typeof localDB.getLotes === "function") {
+    try {
+      const allDbLotes = localDB.getLotes();
+      loteObj = allDbLotes.find((l: any) => matchesId(l?.LOTE_ID || l?.loteId || l?.id));
+    } catch {
+      // ignore
+    }
+  }
+
+  let rawSacos = Number(loteObj?.SACOS ?? loteObj?.CANT_SACOS ?? (loteObj as any)?.["Sacos"]) || 0;
+  let rawPeso = Number(loteObj?.PESO_KG ?? loteObj?.PESO_NETO ?? (loteObj as any)?.["Peso (kg)"]) || 0;
+
+  // Fallback si no está en la lista de lotes: buscar la capacidad original registrada en filasLote
+  if (rawSacos <= 0 && rawPeso <= 0 && Array.isArray(programaciones)) {
+    for (const prog of programaciones) {
+      if (Array.isArray(prog?.filasLote)) {
+        const foundFila = prog.filasLote.find((f: any) => matchesId(f?.loteId || f?.LOTE_ID));
+        if (foundFila) {
+          rawSacos = Number(foundFila.sacos || foundFila.sacProg) || 0;
+          rawPeso = Number(foundFila.peso || foundFila.pesoProg) || 0;
+          if (rawSacos > 0 || rawPeso > 0) break;
+        }
+      }
+    }
+  }
+
   const originalSacos = rawSacos > 0 ? rawSacos : (rawPeso > 0 ? Math.max(1, Math.round(rawPeso / 50)) : 0);
   const originalPesoKg = rawPeso > 0 ? rawPeso : (originalSacos * 50);
 
@@ -383,14 +409,49 @@ export function calcularSaldoDisponibleLoteParaBatch(
   // Registro de uso por batch (evitar contar dos veces el mismo batch en programaciones y batchLotes)
   const usageByBatch = new Map<string, { batch: string; sacos: number; pesoKg: number }>();
 
-  const currentCode = (currentBatchCode || "").trim().toUpperCase();
-  const currentProgId = (currentEditingProgId || "").trim();
+  const normalizeBatchKey = (code?: string) => {
+    if (!code) return "";
+    return code
+      .toString()
+      .trim()
+      .toUpperCase()
+      .replace(/^(PROG-BATCH|BATCH|PROG|BAT|B|LOTE|COD)[\s\-_:]*/i, "")
+      .replace(/[\s\-_]/g, "");
+  };
+
+  const isSameBatchRef = (a?: string, b?: string) => {
+    if (!a || !b) return false;
+    const ua = a.toString().trim().toUpperCase();
+    const ub = b.toString().trim().toUpperCase();
+    if (ua === ub) return true;
+    const na = normalizeBatchKey(ua);
+    const nb = normalizeBatchKey(ub);
+    return Boolean(na && nb && na === nb);
+  };
+
+  const isCurrentTarget = (candidateId?: string, candidateBatch?: string, candidateCorrelativo?: string) => {
+    // Si no se está editando una programación existente, NUNCA se debe ignorar un batch ya guardado
+    if (!currentEditingProgId && !originalBatchCode) {
+      return false;
+    }
+    const targets = [currentEditingProgId, originalBatchCode].filter(Boolean) as string[];
+    if (targets.length === 0) return false;
+
+    for (const t of targets) {
+      if (candidateId && (sameBatchKey(candidateId, t) || isSameBatchRef(candidateId, t))) return true;
+      if (candidateBatch && (sameBatchKey(candidateBatch, t) || isSameBatchRef(candidateBatch, t))) return true;
+      if (candidateCorrelativo && (sameBatchKey(candidateCorrelativo, t) || isSameBatchRef(candidateCorrelativo, t))) return true;
+    }
+    return false;
+  };
 
   // 1. Recorrer programaciones oficiales existentes
   for (const prog of programaciones) {
     if (!prog) continue;
     const progCode = (prog.batch || prog.id || "").trim().toUpperCase();
-    const isCurrent = (currentProgId && prog.id === currentProgId) || (currentCode && progCode === currentCode);
+    const isCurrent = isCurrentTarget(prog.id, prog.batch, (prog as any)?.correlativo) ||
+                      (prog.originalId && isCurrentTarget(prog.originalId, prog.originalBatch)) ||
+                      (prog.originalBatch && isCurrentTarget(undefined, prog.originalBatch));
     if (isCurrent) continue;
 
     if (Array.isArray(prog.filasLote)) {
@@ -411,7 +472,7 @@ export function calcularSaldoDisponibleLoteParaBatch(
     if (matchesId(bl?.LOTE_ID || bl?.loteId)) {
       const bObj = batches.find(b => b.BATCH_ID === bl.BATCH_ID || b.CORRELATIVO === bl.BATCH_ID);
       const bCode = (bObj?.CORRELATIVO || bl.BATCH_ID || "").trim().toUpperCase();
-      const isCurrent = (currentCode && bCode === currentCode) || (currentProgId && bl.BATCH_ID === currentProgId);
+      const isCurrent = isCurrentTarget(bl.BATCH_ID, bObj?.BATCH_ID, bObj?.CORRELATIVO);
       if (isCurrent) continue;
 
       if (!usageByBatch.has(bCode)) {
@@ -460,73 +521,57 @@ export function validarSacosYPesoLotesProgramacion(
   batches: any[] = [],
   batchLotes: any[] = [],
   currentEditingProgId?: string | null,
-  currentBatchCode?: string | null
+  currentBatchCode?: string | null,
+  originalBatchCode?: string | null
 ): {
   valido: boolean;
   errores: ErrorValidacionSacosLote[];
 } {
   const errores: ErrorValidacionSacosLote[] = [];
+  const activeLotes = (Array.isArray(lotes) && lotes.length > 0)
+    ? lotes
+    : (typeof localDB !== "undefined" && typeof localDB.getLotes === "function" ? localDB.getLotes() : []);
 
   for (const fila of filas) {
-    if (lotes && lotes.length > 0) {
-      const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
-        fila.loteId,
-        lotes,
-        programaciones,
-        batches,
-        batchLotes,
-        currentEditingProgId,
-        currentBatchCode
-      );
+    const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
+      fila.loteId,
+      activeLotes,
+      programaciones,
+      batches,
+      batchLotes,
+      currentEditingProgId,
+      currentBatchCode,
+      originalBatchCode
+    );
 
-      const maxSacos = saldoInfo.sacosDisponibles;
-      const maxPeso = saldoInfo.pesoDisponibleKg;
+    const maxSacos = (saldoInfo.sacosUsadosEnOtros > 0 || saldoInfo.sacosDisponibles > 0)
+      ? saldoInfo.sacosDisponibles
+      : (saldoInfo.originalSacos || 99999);
+    const maxPeso = (saldoInfo.pesoUsadoEnOtros > 0 || saldoInfo.pesoDisponibleKg > 0)
+      ? saldoInfo.pesoDisponibleKg
+      : (saldoInfo.originalPesoKg || (maxSacos * 50));
 
-      if (fila.sacProg > maxSacos) {
-        const detalleStr = saldoInfo.detalleUso.length > 0 
-          ? ` (ya se registraron ${saldoInfo.detalleUso.map(u => `${u.sacos} en ${u.batch}`).join(", ")})` 
-          : "";
-        errores.push({
-          loteId: fila.loteId,
-          sacProg: fila.sacProg,
-          sacosIngreso: maxSacos,
-          pesoProg: fila.pesoProg,
-          pesoIngreso: maxPeso,
-          mensaje: `No se puede colocar ${fila.sacProg} sacos del lote ${fila.loteId} porque solo quedan ${maxSacos} sacos disponibles${detalleStr}.`
-        });
-      } else if (maxPeso > 0 && fila.pesoProg > maxPeso + 0.1) {
-        errores.push({
-          loteId: fila.loteId,
-          sacProg: fila.sacProg,
-          sacosIngreso: maxSacos,
-          pesoProg: fila.pesoProg,
-          pesoIngreso: maxPeso,
-          mensaje: `El peso programado (${fila.pesoProg.toLocaleString()} kg) excede el saldo disponible (${maxPeso.toLocaleString()} kg) del lote ${fila.loteId}.`
-        });
-      }
-    } else {
-      const maxSacos = fila.sacos > 0 ? fila.sacos : 0;
-      const maxPeso = fila.peso > 0 ? fila.peso : (maxSacos * 50);
-
-      if (maxSacos > 0 && fila.sacProg > maxSacos) {
-        errores.push({
-          loteId: fila.loteId,
-          sacProg: fila.sacProg,
-          sacosIngreso: maxSacos,
-          pesoProg: fila.pesoProg,
-          pesoIngreso: maxPeso,
-          mensaje: `La cantidad de sacos programados (${fila.sacProg}) no puede exceder a la cantidad disponible (${maxSacos}) del lote ${fila.loteId}.`
-        });
-      } else if (maxPeso > 0 && fila.pesoProg > maxPeso + 0.1) {
-        errores.push({
-          loteId: fila.loteId,
-          sacProg: fila.sacProg,
-          sacosIngreso: maxSacos,
-          pesoProg: fila.pesoProg,
-          pesoIngreso: maxPeso,
-          mensaje: `El peso programado (${fila.pesoProg.toLocaleString()} kg) no puede exceder al peso disponible (${maxPeso.toLocaleString()} kg) del lote ${fila.loteId}.`
-        });
-      }
+    if (fila.sacProg > maxSacos) {
+      const detalleStr = saldoInfo.detalleUso.length > 0 
+        ? ` (ya se registraron ${saldoInfo.detalleUso.map(u => `${u.sacos} en ${u.batch}`).join(", ")})` 
+        : "";
+      errores.push({
+        loteId: fila.loteId,
+        sacProg: fila.sacProg,
+        sacosIngreso: maxSacos,
+        pesoProg: fila.pesoProg,
+        pesoIngreso: maxPeso,
+        mensaje: `No se puede colocar ${fila.sacProg} sacos del lote ${fila.loteId} porque solo quedan ${maxSacos} sacos disponibles${detalleStr}.`
+      });
+    } else if (maxPeso > 0 && fila.pesoProg > (maxPeso + 1.0)) {
+      errores.push({
+        loteId: fila.loteId,
+        sacProg: fila.sacProg,
+        sacosIngreso: maxSacos,
+        pesoProg: fila.pesoProg,
+        pesoIngreso: maxPeso,
+        mensaje: `El peso programado (${fila.pesoProg.toLocaleString()} kg) excede el saldo disponible (${maxPeso.toLocaleString()} kg) del lote ${fila.loteId}.`
+      });
     }
   }
 
@@ -669,16 +714,35 @@ export function generarSiguienteCorrelativoV(existentes: string[] = []): string 
 }
 
 /**
+ * Determina si un valor corresponde a un código de vaporizado (ej: V381, V381-2, V-381)
+ */
+export function esCodigoVaporizado(val?: string | number | null): boolean {
+  if (val === undefined || val === null) return false;
+  const s = String(val).trim().toUpperCase();
+  if (!s) return false;
+  if (/^V\s*[-_]?\s*\d+/i.test(s)) return true;
+  if (/^PROG-(?:BATCH-)?V\d+/i.test(s)) return true;
+  if (/^BATCH-V\d+/i.test(s)) return true;
+  if (/\bV\d+(?:-\d+)?\b/i.test(s)) return true;
+  return false;
+}
+
+/**
  * Extrae el número secuencial de un identificador de Batch / Caso.
- * Ignora códigos de vaporizado puros (ej: V350, V-01) y sufijos de parte (ej: PARTE 2).
+ * Ignora códigos de vaporizado puros (ej: V350, V381, V381-2) y asegura un número correlativo.
  */
 export function extraerNumeroBatch(val?: string | number | null): number | null {
   if (val === undefined || val === null) return null;
   const s = String(val).trim();
   if (!s) return null;
 
-  // Ignorar códigos de autoclave/vaporizado puros como V350, V-01, V350-2
-  if (/^V\s*[-_]?\s*\d+(?:\s*-\s*\d+)?$/i.test(s)) {
+  // Ignorar si es un código de vaporizado
+  if (esCodigoVaporizado(s)) {
+    return null;
+  }
+
+  // Ignorar identificadores timestamp internos
+  if (/^PROG-BATCH-\d{10,}$/i.test(s)) {
     return null;
   }
 
@@ -692,22 +756,23 @@ export function extraerNumeroBatch(val?: string | number | null): number | null 
     }
   }
 
-  // Quitar anotaciones como "(PARTE 2)" para no confundir la parte con el número de batch
+  // Quitar sufijos como "(PARTE 2)"
   const sinParte = s.replace(/\(?PARTE\s*\d+\)?/gi, "").trim();
 
-  // Buscar coincidencia con prefijos típicos: BATCH 2, CASO 2, BACTH 02, o solo número
-  const matchPrefijo = sinParte.match(/(?:BATCH|BACTH|CASO|B|#)?\s*(\d+)/i);
+  // Buscar coincidencia con prefijos típicos: BATCH 2, CASO 2, BACTH 02, o número puro
+  const matchPrefijo = sinParte.match(/^(?:BATCH|BACTH|CASO|B|#)?\s*(\d+)$/i);
   if (matchPrefijo) {
     const num = parseInt(matchPrefijo[1], 10);
-    if (!isNaN(num) && num > 0 && num < 100000) {
+    // Un número de batch en producción es correlativo secuencial (1, 2, 3... < 300)
+    // Los códigos de vaporizado de planta están en el rango 300+ (ej. 364, 371, 381)
+    if (!isNaN(num) && num > 0 && num < 300) {
       return num;
     }
   }
 
-  const matchCualquiera = sinParte.match(/(\d+)/);
-  if (matchCualquiera) {
-    const num = parseInt(matchCualquiera[1], 10);
-    if (!isNaN(num) && num > 0 && num < 100000) {
+  if (/^\d+$/.test(sinParte)) {
+    const num = parseInt(sinParte, 10);
+    if (!isNaN(num) && num > 0 && num < 300) {
       return num;
     }
   }
@@ -717,7 +782,7 @@ export function extraerNumeroBatch(val?: string | number | null): number | null 
 
 /**
  * Genera el siguiente número progresivo de BATCH (ej. Batch 1 -> Batch 2 -> Batch 3...)
- * siguiendo de forma progresiva con el anterior y considerando el máximo de todos los batches existentes.
+ * siguiendo de forma progresiva con el anterior batch programado.
  */
 export function generarSiguienteNombreBatch(
   existentesCasos: string[] = [],
@@ -725,8 +790,13 @@ export function generarSiguienteNombreBatch(
   _codigoVaporizadoSiguiente?: string
 ): string {
   let maxNum = 0;
+  let validCount = 0;
 
   const registrar = (val?: string | number | null) => {
+    if (!val) return;
+    const s = String(val).trim();
+    if (!s || esCodigoVaporizado(s)) return;
+    validCount++;
     const n = extraerNumeroBatch(val);
     if (n !== null && n > maxNum) {
       maxNum = n;
@@ -745,7 +815,7 @@ export function generarSiguienteNombreBatch(
     registrar(ultimoCaso);
   }
 
-  // 3. Fallback inteligente y exhaustivo sobre almacenamiento local
+  // 3. Fallback inteligente sobre almacenamiento local sin jalar nombres de lotes ni códigos V
   if (typeof window !== "undefined" && window.localStorage) {
     for (const k of [STORAGE_KEY_PROGRAMACIONES_OFICIALES]) {
       try {
@@ -755,7 +825,6 @@ export function generarSiguienteNombreBatch(
           if (Array.isArray(parsed)) {
             parsed.forEach((p: any) => {
               registrar(p?.caso);
-              registrar(p?.id);
             });
           }
         }
@@ -771,8 +840,6 @@ export function generarSiguienteNombreBatch(
         if (Array.isArray(parsedDb?.batchesVaporizado)) {
           parsedDb.batchesVaporizado.forEach((b: any) => {
             registrar(b?.CASO);
-            registrar(b?.NOMBRE_LOTE);
-            registrar(b?.BATCH_ID);
           });
         }
       }
@@ -781,8 +848,9 @@ export function generarSiguienteNombreBatch(
     }
   }
 
-  if (maxNum > 0) {
-    return String(maxNum + 1);
+  const baseCalculada = Math.max(maxNum, validCount);
+  if (baseCalculada > 0) {
+    return String(baseCalculada + 1);
   }
 
   return "1";
@@ -790,26 +858,40 @@ export function generarSiguienteNombreBatch(
 
 /**
  * Calcula el siguiente número secuencial de Batch a partir de las listas de programaciones y batches.
+ * En batch va en número y sigue correlativo sumando al anterior batch programado.
  */
 export function calcularSiguienteNumeroBatch(
   programaciones?: ProgramacionBatchOficial[],
   batches?: any[]
 ): string {
-  const casos: string[] = [];
+  let maxNum = 0;
+  let countProgramados = 0;
+
   if (Array.isArray(programaciones)) {
     programaciones.forEach(p => {
-      if (p?.caso) casos.push(String(p.caso));
+      if (!p) return;
+      countProgramados++;
+      const n = extraerNumeroBatch(p.caso);
+      if (n !== null && n > maxNum) {
+        maxNum = n;
+      }
     });
   }
+
   if (Array.isArray(batches)) {
     batches.forEach(b => {
-      if (b?.CASO) casos.push(String(b.CASO));
-      if (b?.NOMBRE_LOTE) casos.push(String(b.NOMBRE_LOTE));
-      if (b?.BATCH_ID) casos.push(String(b.BATCH_ID));
+      if (!b) return;
+      const n = extraerNumeroBatch(b.CASO);
+      if (n !== null && n > maxNum) {
+        maxNum = n;
+      }
     });
   }
-  return generarSiguienteNombreBatch(casos);
+
+  const base = Math.max(maxNum, countProgramados);
+  return String(base > 0 ? base + 1 : 1);
 }
+
 
 /**
  * Casos iniciales modelo exactamente extraídos de las 2 imágenes del usuario
@@ -827,6 +909,15 @@ export function cargarProgramacionesOficiales(): ProgramacionBatchOficial[] {
       if (isV200BatchReference(p.batch) || isV200BatchReference(p.id) || isV200BatchReference(p.caso)) return;
       const key = (p.batch || p.id || "").toString().trim().toUpperCase().replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "");
       if (!key || isV200BatchReference(key)) return;
+      // Sanitizar p.caso para asegurar que sea un número secuencial de Batch y no jale códigos de vaporizado
+      const casoStr = (p.caso || "").toString().trim();
+      const numCaso = extraerNumeroBatch(casoStr);
+      if (numCaso !== null) {
+        p.caso = String(numCaso);
+      } else if (!casoStr || esCodigoVaporizado(casoStr) || (p.batch && casoStr.toUpperCase() === p.batch.toUpperCase())) {
+        p.caso = String(pMap.size + 1);
+      }
+
       const existing = pMap.get(key);
       if (!existing) {
         pMap.set(key, p);
@@ -834,9 +925,9 @@ export function cargarProgramacionesOficiales(): ProgramacionBatchOficial[] {
         const existingTime = existing.updatedAt ? new Date(existing.updatedAt).getTime() : 0;
         const pTime = p.updatedAt ? new Date(p.updatedAt).getTime() : 0;
         if (existingTime >= pTime) {
-          pMap.set(key, { ...p, ...existing });
+          pMap.set(key, { ...p, ...existing, caso: p.caso || existing.caso });
         } else {
-          pMap.set(key, { ...existing, ...p });
+          pMap.set(key, { ...existing, ...p, caso: p.caso || existing.caso });
         }
       }
     };
@@ -880,7 +971,12 @@ export function cargarProgramacionesOficiales(): ProgramacionBatchOficial[] {
             });
             const hasData = tieneInformacionEnHojaVaporizado(ctrl);
             const est = (b?.ESTADO_BATCH || "").toString().trim().toUpperCase();
-            if (hasData && (est === "CERRADO" || est === "VAPORIZADO" || est === "COMPLETADO" || Boolean(b?.cerroCompletamente))) {
+            if (
+              Boolean(b?.liquidado) ||
+              Boolean(b?.cerroCompletamente) ||
+              (hasData && ["CERRADO", "VAPORIZADO", "LIQUIDADO", "ANALISIS_FINAL", "EVALUADO", "COMPLETADO", "TERMINADO", "FINALIZADO"].includes(est)) ||
+              ["VAPORIZADO", "LIQUIDADO", "ANALISIS_FINAL", "EVALUADO", "CERRADO", "COMPLETADO", "TERMINADO", "FINALIZADO"].includes(est)
+            ) {
               addClosedCode(b?.BATCH_ID);
               addClosedCode(b?.CORRELATIVO);
             }
@@ -890,9 +986,14 @@ export function cargarProgramacionesOficiales(): ProgramacionBatchOficial[] {
           parsedDb.controlVaporizado.forEach((c: any) => {
             if (!tieneInformacionEnHojaVaporizado(c)) return;
             const est = (c?.ESTADO_PROCESO || "").toString().trim().toUpperCase();
-            if (Boolean(c?.liquidado) || Boolean(c?.cerroCompletamente) || est === "LIQUIDADO" || est === "VAPORIZADO" || est === "CERRADO" || est === "FINALIZADO") {
+            if (
+              Boolean(c?.liquidado) ||
+              Boolean(c?.cerroCompletamente) ||
+              ["LIQUIDADO", "VAPORIZADO", "ANALISIS_FINAL", "EVALUADO", "CERRADO", "COMPLETADO", "TERMINADO", "FINALIZADO"].includes(est)
+            ) {
               addClosedCode(c?.BATCH_ID);
               addClosedCode(c?.CORRELATIVO);
+              addClosedCode(c?.datosIngreso?.codigo);
             }
           });
         }
@@ -909,6 +1010,101 @@ export function cargarProgramacionesOficiales(): ProgramacionBatchOficial[] {
         }
         if (Array.isArray(parsedDb?.programacionesOficiales)) {
           parsedDb.programacionesOficiales.forEach(addProg);
+        }
+        if (Array.isArray(parsedDb?.batchesVaporizado)) {
+          parsedDb.batchesVaporizado.forEach((b: any) => {
+            if (!b) return;
+            const bCode = (b.BATCH_ID || b.CORRELATIVO || "").toString().trim();
+            if (!bCode) return;
+            const bEst = (b.ESTADO_BATCH || "").toString().trim().toUpperCase();
+            const normB = bCode.toUpperCase().replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+            if (
+              Boolean(b.liquidado) ||
+              Boolean(b.cerroCompletamente) ||
+              closedBatchCodes.has(bCode.toUpperCase()) ||
+              (normB && closedBatchCodes.has(`NORM_${normB}`)) ||
+              ["CERRADO", "VAPORIZADO", "LIQUIDADO", "ANALISIS_FINAL", "EVALUADO", "COMPLETADO", "TERMINADO", "FINALIZADO"].includes(bEst)
+            ) {
+              return;
+            }
+            const key = bCode.toUpperCase().replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "");
+            if (!pMap.has(key)) {
+              const bls = Array.isArray(parsedDb?.batchLotes) ? parsedDb.batchLotes.filter((bl: any) => (bl?.BATCH_ID || "").toUpperCase() === bCode.toUpperCase()) : [];
+              const totalSacos = b.TOTAL_SACOS || bls.reduce((acc: number, bl: any) => acc + (Number(bl.SACOS) || 0), 0) || 360;
+              const totalKg = b.TOTAL_PESO_KG || b.PESO_TOTAL_KG || bls.reduce((acc: number, bl: any) => acc + (Number(bl.PESO_KG) || 0), 0) || (totalSacos * 50);
+              const bCasoNum = extraerNumeroBatch(b.CASO);
+              const bCasoFinal = bCasoNum !== null 
+                ? String(bCasoNum) 
+                : (b.CASO && !esCodigoVaporizado(b.CASO) ? String(b.CASO) : String(pMap.size + 1));
+              addProg({
+                id: `PROG-BATCH-${bCode.replace(/[\s\-_]/g, "")}`,
+                batch: bCode,
+                caso: bCasoFinal,
+                fecha: b.FECHA_PROGRAMADA || new Date().toISOString().split("T")[0],
+                turno: (b.TURNO || "").toString().toUpperCase().includes("NOCHE") ? "NOCHE" : "DIA",
+                clientePrincipal: b.CLIENTE || "MOLINO DON JULIO S.A.C.",
+                variedadPrincipal: b.VARIEDAD || "TINAJONES",
+                tipoServicio: b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT",
+                totalSacosProg: totalSacos,
+                pesoTotalKg: totalKg,
+                filasLote: bls.length > 0 ? bls.map((bl: any) => ({
+                  loteId: bl.LOTE_ID,
+                  cliente: bl.CLIENTE || b.CLIENTE || "Cliente",
+                  variedad: bl.VARIEDAD || b.VARIEDAD || "TINAJONES",
+                  sacos: Number(bl.SACOS || 0),
+                  peso: Number(bl.PESO_KG || 0),
+                  sacProg: Number(bl.SACOS || 0),
+                  pesoProg: Number(bl.PESO_KG || 0),
+                  ph: 14.0,
+                  desv: 1.2,
+                  blInt: 21.5,
+                  blBlanco: 39.0,
+                  qi: 7.5,
+                  qb: 15.5,
+                  tt: 1.5,
+                  tp: 2.5,
+                  tpun: 4.5,
+                  m: 0.8,
+                  triz: 1.8,
+                  condicion: "APTO",
+                  tipoServicio: bl.TIPO_SERVICIO || b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+                })) : [{
+                  loteId: bCode,
+                  cliente: b.CLIENTE || "MOLINO DON JULIO S.A.C.",
+                  variedad: b.VARIEDAD || "TINAJONES",
+                  sacos: totalSacos,
+                  peso: totalKg,
+                  sacProg: totalSacos,
+                  pesoProg: totalKg,
+                  ph: 14.0,
+                  desv: 1.2,
+                  blInt: 21.5,
+                  blBlanco: 39.0,
+                  qi: 7.5,
+                  qb: 15.5,
+                  tt: 1.5,
+                  tp: 2.5,
+                  tpun: 4.5,
+                  m: 0.8,
+                  triz: 1.8,
+                  condicion: "APTO",
+                  tipoServicio: b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+                }],
+                promedios: b.promedios || {
+                  ph: 14.0, desv: 1.2, blInt: 21.5, blBlanco: 39.0, qi: 7.5, qb: 15.5, tt: 1.5, tp: 2.5, tpun: 4.5, m: 0.8, triz: 1.8, condicion: "APTO"
+                },
+                parametrosDeterminados: b.parametrosDeterminados || {
+                  presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+                },
+                parametrosRecomendadosIA: b.parametrosRecomendadosIA || {
+                  presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+                },
+                observacion: b.OBSERVACIONES || "",
+                estado: bEst === "OBSERVADO" ? "OBSERVADO" : "PROGRAMADO",
+                updatedAt: b.updatedAt || new Date().toISOString()
+              });
+            }
+          });
         }
       } catch {
         // ignore
@@ -927,15 +1123,17 @@ export function cargarProgramacionesOficiales(): ProgramacionBatchOficial[] {
 
     const isClosedBatchProg = (p: ProgramacionBatchOficial) => {
       const pEst = (p?.estado || "").toString().trim().toUpperCase();
-      if (pEst === "CERRADO" || pEst === "VAPORIZADO" || pEst === "COMPLETADO") return true;
+      if (
+        Boolean((p as any)?.liquidado) ||
+        Boolean((p as any)?.cerroCompletamente) ||
+        ["CERRADO", "VAPORIZADO", "LIQUIDADO", "ANALISIS_FINAL", "EVALUADO", "COMPLETADO", "TERMINADO", "FINALIZADO"].includes(pEst)
+      ) {
+        return true;
+      }
       const bCode = (p?.batch || "").toString().trim().toUpperCase();
-      const pId = (p?.id || "").toString().trim().toUpperCase();
       if (bCode && closedBatchCodes.has(bCode)) return true;
-      if (pId && closedBatchCodes.has(pId)) return true;
       const normB = bCode.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
-      const normP = pId.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
       if (normB && closedBatchCodes.has(`NORM_${normB}`)) return true;
-      if (normP && closedBatchCodes.has(`NORM_${normP}`)) return true;
       return false;
     };
 
@@ -1102,19 +1300,29 @@ export function ordenarProgramacionesDeArribaHaciaAbajo(
     });
 }
 
-export function guardarProgramacionesOficiales(progs: ProgramacionBatchOficial[]): void {
+export function guardarProgramacionesOficiales(
+  progs: ProgramacionBatchOficial[],
+  options?: { syncCloud?: boolean; emitEvent?: boolean; targetProg?: ProgramacionBatchOficial }
+): void {
   try {
     const sinV200 = (progs || []).filter(p => !isV200BatchReference(p?.batch) && !isV200BatchReference(p?.id) && !isProgramacionTombstoned(p));
     const ordenadas = ordenarProgramacionesDeArribaHaciaAbajo(sinV200);
     const serialized = JSON.stringify(ordenadas);
-    localStorage.setItem(STORAGE_KEY_PROGRAMACIONES_OFICIALES, serialized);
-    if (typeof window !== "undefined") {
+    const prevSerialized = localStorage.getItem(STORAGE_KEY_PROGRAMACIONES_OFICIALES);
+    const changed = serialized !== prevSerialized;
+    if (changed) {
+      localStorage.setItem(STORAGE_KEY_PROGRAMACIONES_OFICIALES, serialized);
+    }
+    if (typeof window !== "undefined" && options?.emitEvent !== false && changed) {
       window.dispatchEvent(new CustomEvent("programaciones-oficiales-updated", { detail: ordenadas }));
     }
-    // Sincronizar en tiempo real cada programación oficial en Firestore
-    ordenadas.forEach(p => {
-      cloudSyncService.syncProgramacion(p).catch(() => {});
-    });
+    if (options?.targetProg) {
+      cloudSyncService.syncProgramacion(options.targetProg, { cleanupDuplicates: true }).catch(() => {});
+    } else if (options?.syncCloud === true) {
+      ordenadas.forEach(p => {
+        cloudSyncService.syncProgramacion(p).catch(() => {});
+      });
+    }
   } catch (e) {
     console.error("Error guardando programaciones oficiales", e);
   }
@@ -1174,7 +1382,8 @@ export function obtenerInfoLoteEnBatches(
       batches,
       batchLotes || [],
       currentEditingProgId,
-      currentEditingBatchCode
+      currentEditingBatchCode,
+      originalBatchCode
     );
 
     if (saldoInfo.sacosDisponibles > 0) {
@@ -1196,9 +1405,11 @@ export function obtenerInfoLoteEnBatches(
   // 1. Revisar en programaciones oficiales
   for (const prog of programaciones) {
     if (!prog || isV200BatchReference(prog.batch) || isV200BatchReference(prog.id)) continue;
-    const esMismo = (currentEditingProgId && prog.id === currentEditingProgId) ||
-                    (originalBatchCode && prog.batch === originalBatchCode) ||
-                    (currentEditingBatchCode && prog.batch === currentEditingBatchCode);
+    const esMismo = Boolean(
+      (currentEditingProgId && (sameBatchKey(prog.id, currentEditingProgId) || sameBatchKey(prog.batch, currentEditingProgId))) ||
+      (originalBatchCode && (sameBatchKey(prog.batch, originalBatchCode) || sameBatchKey(prog.id, originalBatchCode) || sameBatchKey(prog.caso, originalBatchCode))) ||
+      (currentEditingBatchCode && (sameBatchKey(prog.batch, currentEditingBatchCode) || sameBatchKey(prog.id, currentEditingBatchCode) || sameBatchKey(prog.caso, currentEditingBatchCode)))
+    );
 
     const inFilas = Array.isArray(prog.filasLote) && prog.filasLote.some(f => matchesId(f?.loteId || (f as any)?.LOTE_ID));
     const inLotes = Array.isArray((prog as any).lotes) && (prog as any).lotes.some((l: any) => matchesId(l?.LOTE_ID || l?.loteId || l));
@@ -1232,9 +1443,9 @@ export function obtenerInfoLoteEnBatches(
   for (const b of batches) {
     if (!b) continue;
     const esMismo = Boolean(
-      (currentEditingProgId && (b.ID === currentEditingProgId || b.BATCH_ID === currentEditingProgId)) ||
-      (originalBatchCode && (b.CORRELATIVO === originalBatchCode || b.BATCH_ID === originalBatchCode)) ||
-      (currentEditingBatchCode && (b.CORRELATIVO === currentEditingBatchCode || b.BATCH_ID === currentEditingBatchCode))
+      (currentEditingProgId && (sameBatchKey((b as any).ID, currentEditingProgId) || sameBatchKey(b.BATCH_ID, currentEditingProgId) || sameBatchKey(b.CORRELATIVO, currentEditingProgId))) ||
+      (originalBatchCode && (sameBatchKey(b.CORRELATIVO, originalBatchCode) || sameBatchKey(b.BATCH_ID, originalBatchCode))) ||
+      (currentEditingBatchCode && (sameBatchKey(b.CORRELATIVO, currentEditingBatchCode) || sameBatchKey(b.BATCH_ID, currentEditingBatchCode)))
     );
     const batchMacro = b.PROCESO_PADRE || (b.CORRELATIVO ? b.CORRELATIVO.split("-")[0] : null);
     const esMismoProceso = currentMacro && batchMacro && currentMacro.toUpperCase() === batchMacro.toUpperCase();

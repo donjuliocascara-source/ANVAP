@@ -284,27 +284,27 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
   return (
     <div 
       id="performance-overview-container"
-      className="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-sm transition-all"
+      className="bg-slate-100 rounded-xl border border-slate-300 overflow-hidden shadow-sm transition-all"
     >
       {/* Header bar with controls */}
       <div 
         id="performance-overview-header"
-        className="px-5 py-4 bg-slate-750 border-b border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="px-5 py-4 bg-slate-100 border-b border-slate-300 flex flex-col md:flex-row md:items-center justify-between gap-4"
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 flex items-center justify-center shadow-inner">
+          <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-300 flex items-center justify-center shadow-inner">
             <Droplets className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-base font-bold text-white tracking-wide">
+              <h3 className="text-base font-bold text-slate-900 tracking-wide">
                 Eficiencia de Humedad vs Meta de Producción
               </h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-950 text-cyan-300 border border-cyan-800">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-50 text-cyan-700 border border-cyan-300">
                 Supervisor Planta
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Comparativa de humedad promedio diaria frente al rango objetivo de secado ({currentTarget}% ± {tolerance}%)
             </p>
           </div>
@@ -313,7 +313,7 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
         {/* Filter Toolbar */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Stage Selector */}
-          <div className="bg-slate-900/80 p-1 rounded-lg border border-slate-700 flex items-center gap-1">
+          <div className="bg-white p-1 rounded-lg border border-slate-300 flex items-center gap-1">
             <button
               id="btn-stage-secado"
               onClick={() => {
@@ -323,7 +323,7 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
               className={`px-3 py-1 rounded text-xs font-semibold transition-all ${
                 stage === "SECADO_FINAL"
                   ? "bg-cyan-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Secado Final
@@ -337,7 +337,7 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
               className={`px-3 py-1 rounded text-xs font-semibold transition-all ${
                 stage === "INGRESO_PADDY"
                   ? "bg-amber-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Ingreso Paddy
@@ -345,14 +345,14 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
           </div>
 
           {/* Date Range Selector */}
-          <div className="bg-slate-900/80 p-1 rounded-lg border border-slate-700 flex items-center gap-1">
+          <div className="bg-white p-1 rounded-lg border border-slate-300 flex items-center gap-1">
             <button
               id="btn-range-7d"
               onClick={() => setDateRange("7d")}
               className={`px-2.5 py-1 rounded text-xs font-medium transition-all ${
                 dateRange === "7d"
-                  ? "bg-slate-700 text-cyan-300 font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-slate-200 text-cyan-700 font-bold"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               7 Días
@@ -362,8 +362,8 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
               onClick={() => setDateRange("14d")}
               className={`px-2.5 py-1 rounded text-xs font-medium transition-all ${
                 dateRange === "14d"
-                  ? "bg-slate-700 text-cyan-300 font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-slate-200 text-cyan-700 font-bold"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               14 Días
@@ -373,8 +373,8 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
               onClick={() => setDateRange("30d")}
               className={`px-2.5 py-1 rounded text-xs font-medium transition-all ${
                 dateRange === "30d"
-                  ? "bg-slate-700 text-cyan-300 font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-slate-200 text-cyan-700 font-bold"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               30 Días
@@ -386,86 +386,86 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
       {/* KPI Highlights Bar */}
       <div 
         id="performance-overview-kpis"
-        className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-slate-850/60 border-b border-slate-700/80"
+        className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-slate-50 border-b border-slate-300"
       >
         {/* KPI 1: Humedad Promedio */}
-        <div className="bg-slate-800/90 rounded-xl p-3 border border-slate-700 flex items-center justify-between">
+        <div className="bg-slate-100 rounded-xl p-3 border border-slate-300 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block">
               Promedio Periodo
             </span>
-            <div className="text-xl font-black text-white font-mono flex items-baseline gap-1 mt-0.5">
+            <div className="text-xl font-black text-slate-900 font-mono flex items-baseline gap-1 mt-0.5">
               {overallMetrics.hasData ? `${overallMetrics.avgMoisture}%` : "-"}
               {overallMetrics.hasData && (
                 <span className={`text-[11px] font-bold ${
                   Math.abs(overallMetrics.avgDeviation) <= tolerance
-                    ? "text-emerald-400"
+                    ? "text-emerald-700"
                     : overallMetrics.avgDeviation > 0
-                    ? "text-amber-400"
-                    : "text-rose-400"
+                    ? "text-amber-700"
+                    : "text-rose-600"
                 }`}>
                   {overallMetrics.avgDeviation >= 0 ? `+${overallMetrics.avgDeviation}` : overallMetrics.avgDeviation}%
                 </span>
               )}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-cyan-50 text-cyan-700 flex items-center justify-center">
             <Droplets className="w-5 h-5" />
           </div>
         </div>
 
         {/* KPI 2: Meta Objetivo */}
-        <div className="bg-slate-800/90 rounded-xl p-3 border border-slate-700 flex items-center justify-between">
+        <div className="bg-slate-100 rounded-xl p-3 border border-slate-300 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block">
               Meta Producción
             </span>
-            <div className="text-xl font-black text-emerald-400 font-mono flex items-baseline gap-1 mt-0.5">
+            <div className="text-xl font-black text-emerald-700 font-mono flex items-baseline gap-1 mt-0.5">
               {currentTarget.toFixed(1)}%
-              <span className="text-xs font-normal text-slate-400">
+              <span className="text-xs font-normal text-slate-600">
                 ±{tolerance}%
               </span>
             </div>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <Target className="w-5 h-5" />
           </div>
         </div>
 
         {/* KPI 3: Tasa de Cumplimiento / Eficiencia */}
-        <div className="bg-slate-800/90 rounded-xl p-3 border border-slate-700 flex items-center justify-between">
+        <div className="bg-slate-100 rounded-xl p-3 border border-slate-300 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block">
               Eficiencia de Batches
             </span>
-            <div className="text-xl font-black text-white font-mono flex items-baseline gap-1 mt-0.5">
+            <div className="text-xl font-black text-slate-900 font-mono flex items-baseline gap-1 mt-0.5">
               {overallMetrics.hasData ? `${overallMetrics.avgEfficiency}%` : "-"}
               {overallMetrics.hasData && (
-                <span className="text-[10px] px-1.5 py-0.2 rounded font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 ml-1">
+                <span className="text-[10px] px-1.5 py-0.2 rounded font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 ml-1">
                   {overallMetrics.avgEfficiency >= 90 ? "Óptimo" : "Atención"}
                 </span>
               )}
             </div>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <CheckCircle2 className="w-5 h-5" />
           </div>
         </div>
 
         {/* KPI 4: Días en Rango Óptimo */}
-        <div className="bg-slate-800/90 rounded-xl p-3 border border-slate-700 flex items-center justify-between">
+        <div className="bg-slate-100 rounded-xl p-3 border border-slate-300 flex items-center justify-between">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block">
               Días en Rango Óptimo
             </span>
-            <div className="text-xl font-black text-white font-mono flex items-baseline gap-1 mt-0.5">
+            <div className="text-xl font-black text-slate-900 font-mono flex items-baseline gap-1 mt-0.5">
               {overallMetrics.optimalDays} / {overallMetrics.totalDays}
-              <span className="text-xs font-normal text-slate-400 ml-1">
+              <span className="text-xs font-normal text-slate-600 ml-1">
                 ({overallMetrics.totalBatches} {stage === "SECADO_FINAL" ? "bat" : "lotes"})
               </span>
             </div>
           </div>
-          <div className="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center">
             <TrendingUp className="w-5 h-5" />
           </div>
         </div>
@@ -475,15 +475,15 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
       <div className="p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5 text-xs text-slate-300">
+            <div className="flex items-center gap-1.5 text-xs text-slate-700">
               <span className="w-3 h-3 rounded-sm bg-cyan-500 inline-block"></span>
               <span>Humedad Promedio Diaria</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-300">
+            <div className="flex items-center gap-1.5 text-xs text-slate-700">
               <span className="w-3 h-3 rounded-sm bg-slate-600 border border-emerald-400 border-dashed inline-block"></span>
               <span>Meta Objetivo ({currentTarget}%)</span>
             </div>
-            <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400">
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-600">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <span>Óptimo (±{tolerance}%)</span>
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 ml-1"></span>
@@ -493,22 +493,22 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-400 flex items-center gap-1">
-            <Info className="w-3.5 h-3.5 text-slate-400" />
+          <div className="text-[11px] text-slate-600 flex items-center gap-1">
+            <Info className="w-3.5 h-3.5 text-slate-600" />
             <span>Tolerancia de proceso: <strong>{currentTarget - tolerance}% - {currentTarget + tolerance}%</strong></span>
           </div>
         </div>
 
         {/* Empty State vs Recharts BarChart container */}
         {!overallMetrics.hasData ? (
-          <div className="h-72 w-full flex flex-col items-center justify-center p-6 text-center bg-slate-950/40 rounded-xl border border-dashed border-slate-750">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-3">
+          <div className="h-72 w-full flex flex-col items-center justify-center p-6 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-700 flex items-center justify-center mb-3">
               <Droplets className="w-6 h-6" />
             </div>
-            <h4 className="text-sm font-bold text-white">
+            <h4 className="text-sm font-bold text-slate-900">
               Sin datos de humedad registrados para este periodo ({dateRange === "7d" ? "7 días" : dateRange === "14d" ? "14 días" : "30 días"})
             </h4>
-            <p className="text-xs text-slate-400 mt-1 max-w-md">
+            <p className="text-xs text-slate-600 mt-1 max-w-md">
               {stage === "SECADO_FINAL"
                 ? "Aún no se han subido lotes ni registrado análisis de humedad post-secado. La gráfica y las barras diarias se generarán automáticamente a partir de los datos subidos al sistema."
                 : "Aún no se han subido lotes con análisis de humedad de ingreso. Sube lotes desde el módulo de Recepción de Lotes para monitorear la eficiencia."}
@@ -623,10 +623,10 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
         {/* Footer info & interactive shortcut */}
         <div 
           id="performance-overview-footer"
-          className="mt-4 pt-3 border-t border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400"
+          className="mt-4 pt-3 border-t border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600"
         >
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-slate-700 text-slate-300">
+            <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-slate-200 text-slate-700">
               {stage === "SECADO_FINAL" ? "Humedad Deseable Secado: 12.8% a 13.2%" : "Humedad Ingreso Aceptable: 13.8% a 14.5%"}
             </span>
             <span className="hidden sm:inline">•</span>
@@ -639,7 +639,7 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
                 <button
                   id="btn-nav-humedades"
                   onClick={() => onNavigate("humedad")}
-                  className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1 transition-colors"
+                  className="text-cyan-700 hover:text-cyan-800 font-semibold flex items-center gap-1 transition-colors"
                 >
                   Tabla de Humedades <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -647,7 +647,7 @@ export const PerformanceOverview: React.FC<PerformanceOverviewProps> = ({
                 <button
                   id="btn-nav-secado"
                   onClick={() => onNavigate("presecado-seco")}
-                  className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1 transition-colors"
+                  className="text-amber-700 hover:text-amber-800 font-semibold flex items-center gap-1 transition-colors"
                 >
                   Control Secado <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -685,18 +685,18 @@ const CustomMoistureTooltip: React.FC<CustomTooltipProps> = ({
   const isAlert = data.status === "ALERTA";
 
   return (
-    <div className="bg-slate-900/95 backdrop-blur-sm border border-slate-700 p-3.5 rounded-xl shadow-2xl min-w-[210px] text-xs">
-      <div className="flex items-center justify-between border-b border-slate-700/80 pb-2 mb-2">
-        <span className="font-bold text-white flex items-center gap-1.5">
-          <Calendar className="w-3.5 h-3.5 text-cyan-400" />
+    <div className="bg-white/95 backdrop-blur-sm border border-slate-300 p-3.5 rounded-xl shadow-2xl min-w-[210px] text-xs">
+      <div className="flex items-center justify-between border-b border-slate-300 pb-2 mb-2">
+        <span className="font-bold text-slate-900 flex items-center gap-1.5">
+          <Calendar className="w-3.5 h-3.5 text-cyan-700" />
           {data.dayName} {data.displayDate}
         </span>
         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
           isOptimal
-            ? "bg-emerald-950 text-emerald-300 border border-emerald-800"
+            ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
             : isAlert
-            ? "bg-amber-950 text-amber-300 border border-amber-800"
-            : "bg-rose-950 text-rose-300 border border-rose-800"
+            ? "bg-amber-50 text-amber-700 border border-amber-300"
+            : "bg-rose-50 text-rose-700 border border-rose-300"
         }`}>
           {isOptimal ? "ÓPTIMO" : isAlert ? "DESVIADO" : "CRÍTICO"}
         </span>
@@ -704,31 +704,31 @@ const CustomMoistureTooltip: React.FC<CustomTooltipProps> = ({
 
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Humedad Promedio:</span>
-          <span className="font-mono font-bold text-cyan-300 text-sm">
+          <span className="text-slate-600">Humedad Promedio:</span>
+          <span className="font-mono font-bold text-cyan-700 text-sm">
             {data.promedioHumedad}%
           </span>
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Meta Objetivo:</span>
-          <span className="font-mono font-semibold text-emerald-400">
+          <span className="text-slate-600">Meta Objetivo:</span>
+          <span className="font-mono font-semibold text-emerald-700">
             {data.targetHumedad}%
           </span>
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-slate-400">Desviación:</span>
+          <span className="text-slate-600">Desviación:</span>
           <span className={`font-mono font-bold ${
-            Math.abs(data.deviation) <= tolerance ? "text-emerald-400" : "text-amber-400"
+            Math.abs(data.deviation) <= tolerance ? "text-emerald-700" : "text-amber-700"
           }`}>
             {data.deviation >= 0 ? `+${data.deviation}` : data.deviation}%
           </span>
         </div>
 
-        <div className="border-t border-slate-800 pt-1.5 mt-1.5 flex items-center justify-between text-[11px]">
-          <span className="text-slate-400">Eficiencia Lotes:</span>
-          <span className="font-bold text-white">
+        <div className="border-t border-slate-200 pt-1.5 mt-1.5 flex items-center justify-between text-[11px]">
+          <span className="text-slate-600">Eficiencia Lotes:</span>
+          <span className="font-bold text-slate-900">
             {data.efficiencyRate}% ({data.withinTargetCount}/{data.batchCount})
           </span>
         </div>

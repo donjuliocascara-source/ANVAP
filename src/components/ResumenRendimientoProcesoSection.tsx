@@ -273,24 +273,24 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
   }
 
   return (
-    <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden my-6 transition-all">
+    <div className="bg-white border border-slate-200 rounded-2xl shadow-xl overflow-hidden my-6 transition-all">
       
       {/* HEADER DE LA SECCIÓN */}
-      <div className="p-4 sm:p-5 bg-slate-950/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-500/40 rounded-xl text-amber-400">
+          <div className="p-2.5 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-300 rounded-xl text-amber-700">
             <BarChart3 className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2.5">
-              <h3 className="text-base font-bold text-white tracking-wide">
+              <h3 className="text-base font-bold text-slate-900 tracking-wide">
                 Resumen de Rendimiento del Proceso
               </h3>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-300">
                 Cocción & Análisis Físico
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Promedios analíticos de incremento de trizado, cuarteado y defectos térmicos por batch finalizado
             </p>
           </div>
@@ -300,7 +300,7 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
           <button
             type="button"
             onClick={() => setIsExpanded(!isExpanded)}
-            className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer"
+            className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-lg transition-colors cursor-pointer"
             title={isExpanded ? "Minimizar sección" : "Expandir sección"}
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -312,12 +312,12 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
         <div className="p-4 sm:p-6 space-y-6">
 
           {/* BARRA DE FILTROS VISUALES (VARIEDAD & HUMEDAD INICIAL) */}
-          <div className="bg-slate-950/70 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
             
             {/* Filtros Grupales */}
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5 uppercase tracking-wider">
-                <Filter className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-xs font-bold text-slate-600 flex items-center gap-1.5 uppercase tracking-wider">
+                <Filter className="w-3.5 h-3.5 text-amber-700" />
                 Filtros de Rendimiento:
               </span>
 
@@ -327,7 +327,7 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                 <select
                   value={selectedVariedad}
                   onChange={(e) => setSelectedVariedad(e.target.value)}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300 font-semibold focus:border-amber-500 outline-none cursor-pointer"
+                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-amber-700 font-semibold focus:border-amber-500 outline-none cursor-pointer"
                 >
                   <option value="TODAS">🌾 Todas las Variedades ({todasEvaluaciones.length})</option>
                   {listaVariedades.map(v => (
@@ -340,11 +340,11 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
 
               {/* 2. Selector de Humedad Inicial */}
               <div className="flex items-center gap-1.5">
-                <Droplets className="w-3.5 h-3.5 text-cyan-400" />
+                <Droplets className="w-3.5 h-3.5 text-cyan-700" />
                 <select
                   value={selectedRangoHumedad}
                   onChange={(e) => setSelectedRangoHumedad(e.target.value)}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-cyan-300 font-semibold focus:border-cyan-500 outline-none cursor-pointer"
+                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-cyan-700 font-semibold focus:border-cyan-500 outline-none cursor-pointer"
                 >
                   <option value="TODAS">💧 Humedad Inicial: Todas</option>
                   <option value="BAJA">&lt; 14.0% (Baja)</option>
@@ -355,27 +355,27 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
               </div>
 
               {/* 3. Toggle Solo Finalizados */}
-              <label className="flex items-center gap-2 text-xs text-slate-300 font-medium cursor-pointer ml-1 bg-slate-900/80 px-2.5 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700">
+              <label className="flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer ml-1 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-slate-300">
                 <input
                   type="checkbox"
                   checked={soloFinalizados}
                   onChange={(e) => setSoloFinalizados(e.target.checked)}
-                  className="rounded border-slate-700 text-amber-500 focus:ring-amber-500 bg-slate-800"
+                  className="rounded border-slate-300 text-amber-500 focus:ring-amber-500 bg-white"
                 />
                 <span>Solo Batches Finalizados / Cocidos</span>
               </label>
             </div>
 
             {/* Selector de Agrupación para la Gráfica */}
-            <div className="flex items-center gap-1 bg-slate-900 p-1 rounded-lg border border-slate-800">
-              <span className="text-[10px] text-slate-400 font-bold px-2 uppercase">Vista:</span>
+            <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200">
+              <span className="text-[10px] text-slate-600 font-bold px-2 uppercase">Vista:</span>
               <button
                 type="button"
                 onClick={() => setModoAgrupacion("batch")}
                 className={`px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
                   modoAgrupacion === "batch"
                     ? "bg-amber-500 text-slate-950 shadow"
-                    : "text-slate-400 hover:text-slate-200"
+                    : "text-slate-600 hover:text-slate-800"
                 }`}
               >
                 Por Batch
@@ -386,7 +386,7 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                 className={`px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
                   modoAgrupacion === "variedad"
                     ? "bg-amber-500 text-slate-950 shadow"
-                    : "text-slate-400 hover:text-slate-200"
+                    : "text-slate-600 hover:text-slate-800"
                 }`}
               >
                 Por Variedad
@@ -397,7 +397,7 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                 className={`px-2.5 py-1 rounded text-xs font-semibold transition-all cursor-pointer ${
                   modoAgrupacion === "humedad"
                     ? "bg-amber-500 text-slate-950 shadow"
-                    : "text-slate-400 hover:text-slate-200"
+                    : "text-slate-600 hover:text-slate-800"
                 }`}
               >
                 Por Humedad
@@ -411,7 +411,7 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                     setSelectedRangoHumedad("TODAS");
                     setSoloFinalizados(true);
                   }}
-                  className="p-1 text-slate-400 hover:text-amber-300 ml-1 rounded hover:bg-slate-800"
+                  className="p-1 text-slate-600 hover:text-amber-800 ml-1 rounded hover:bg-slate-100"
                   title="Restablecer filtros"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -425,118 +425,118 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             
             {/* KPI 1: Promedio Incremento de Trizado */}
-            <div className="bg-slate-950/70 border border-amber-500/30 rounded-xl p-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-xl pointer-events-none" />
-              <div className="flex items-center justify-between text-xs text-amber-400 font-bold mb-1.5">
+            <div className="bg-slate-50 border border-amber-300 rounded-xl p-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-amber-50 rounded-full blur-xl pointer-events-none" />
+              <div className="flex items-center justify-between text-xs text-amber-700 font-bold mb-1.5">
                 <span className="flex items-center gap-1.5">
                   <Flame className="w-4 h-4" />
                   Incremento de Trizado (Δ)
                 </span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300">
                   Térmico
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black font-mono text-amber-300">
+                <span className="text-2xl font-black font-mono text-amber-700">
                   +{metricasGenerales.promDeltaTrizado}%
                 </span>
-                <span className="text-xs text-slate-400 font-medium">promedio</span>
+                <span className="text-xs text-slate-600 font-medium">promedio</span>
               </div>
-              <div className="mt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-2">
+              <div className="mt-2 text-[11px] text-slate-600 flex items-center justify-between border-t border-slate-200 pt-2">
                 <span>Estado:</span>
-                <strong className={metricasGenerales.promDeltaTrizado <= 1.5 ? "text-emerald-400 font-bold" : "text-amber-400 font-bold"}>
+                <strong className={metricasGenerales.promDeltaTrizado <= 1.5 ? "text-emerald-700 font-bold" : "text-amber-700 font-bold"}>
                   {metricasGenerales.promDeltaTrizado <= 1.5 ? "Estabilidad Alta (≤ 1.5%)" : "Control Térmico Activo"}
                 </strong>
               </div>
             </div>
 
             {/* KPI 2: Promedio Cuarteado / Δ Quebrado */}
-            <div className="bg-slate-950/70 border border-blue-500/30 rounded-xl p-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full blur-xl pointer-events-none" />
-              <div className="flex items-center justify-between text-xs text-cyan-400 font-bold mb-1.5">
+            <div className="bg-slate-50 border border-blue-300 rounded-xl p-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full blur-xl pointer-events-none" />
+              <div className="flex items-center justify-between text-xs text-cyan-700 font-bold mb-1.5">
                 <span className="flex items-center gap-1.5">
                   <Layers className="w-4 h-4" />
                   Cuarteado / Δ Quebrado
                 </span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-cyan-300 border border-blue-500/30">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-cyan-700 border border-blue-300">
                   Molienda / Olla
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black font-mono text-cyan-300">
+                <span className="text-2xl font-black font-mono text-cyan-700">
                   +{metricasGenerales.promCuarteado}%
                 </span>
-                <span className="text-xs text-slate-400 font-medium">promedio</span>
+                <span className="text-xs text-slate-600 font-medium">promedio</span>
               </div>
-              <div className="mt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-2">
+              <div className="mt-2 text-[11px] text-slate-600 flex items-center justify-between border-t border-slate-200 pt-2">
                 <span>Rendimiento Grano:</span>
-                <strong className="text-emerald-400 font-bold">
+                <strong className="text-emerald-700 font-bold">
                   {(100 - (metricasGenerales.promCuarteado + 9.5)).toFixed(1)}% Entero Est.
                 </strong>
               </div>
             </div>
 
             {/* KPI 3: Promedio Defectos */}
-            <div className="bg-slate-950/70 border border-rose-500/30 rounded-xl p-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-rose-500/5 rounded-full blur-xl pointer-events-none" />
-              <div className="flex items-center justify-between text-xs text-rose-400 font-bold mb-1.5">
+            <div className="bg-slate-50 border border-rose-300 rounded-xl p-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-rose-50 rounded-full blur-xl pointer-events-none" />
+              <div className="flex items-center justify-between text-xs text-rose-600 font-bold mb-1.5">
                 <span className="flex items-center gap-1.5">
                   <AlertTriangle className="w-4 h-4" />
                   Defectos Térmicos (Δ)
                 </span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 border border-rose-300">
                   Tiza + Mancha
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black font-mono text-rose-300">
+                <span className="text-2xl font-black font-mono text-rose-700">
                   {metricasGenerales.promDefectos > 0 ? `+${metricasGenerales.promDefectos}%` : `${metricasGenerales.promDefectos}%`}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">variación</span>
+                <span className="text-xs text-slate-600 font-medium">variación</span>
               </div>
-              <div className="mt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-2">
+              <div className="mt-2 text-[11px] text-slate-600 flex items-center justify-between border-t border-slate-200 pt-2">
                 <span>Impacto en Color:</span>
-                <strong className="text-slate-200 font-bold">
+                <strong className="text-slate-800 font-bold">
                   {metricasGenerales.promDefectos <= 0.8 ? "Mínimo (Conforme)" : "Moderado"}
                 </strong>
               </div>
             </div>
 
             {/* KPI 4: Resultados de Cocción / Score */}
-            <div className="bg-slate-950/70 border border-emerald-500/30 rounded-xl p-4 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl pointer-events-none" />
-              <div className="flex items-center justify-between text-xs text-emerald-400 font-bold mb-1.5">
+            <div className="bg-slate-50 border border-emerald-300 rounded-xl p-4 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-full blur-xl pointer-events-none" />
+              <div className="flex items-center justify-between text-xs text-emerald-700 font-bold mb-1.5">
                 <span className="flex items-center gap-1.5">
                   <Award className="w-4 h-4" />
                   Calidad Culinaria (Cocción)
                 </span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-300">
                   {metricasGenerales.conCoccionReal} fichas
                 </span>
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl font-black font-mono text-emerald-300">
+                <span className="text-2xl font-black font-mono text-emerald-700">
                   {metricasGenerales.promCoccionScore}
                 </span>
-                <span className="text-xs text-slate-400 font-medium">/ 100 pts</span>
+                <span className="text-xs text-slate-600 font-medium">/ 100 pts</span>
               </div>
-              <div className="mt-2 text-[11px] text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-2">
+              <div className="mt-2 text-[11px] text-slate-600 flex items-center justify-between border-t border-slate-200 pt-2">
                 <span>Masa & Soltura:</span>
-                <strong className="text-amber-300 font-bold">260% Rend. / 100% Suelto</strong>
+                <strong className="text-amber-700 font-bold">260% Rend. / 100% Suelto</strong>
               </div>
             </div>
 
           </div>
 
           {/* GRÁFICA DE BARRAS DE PROMEDIOS CON RECHARTS */}
-          <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
               <div>
-                <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-amber-400" />
+                <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-amber-700" />
                   Gráfica Comparativa: Incremento de Trizado, Cuarteado y Defectos (%)
                 </h4>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Visualización de {activeChartData.length} {modoAgrupacion === "batch" ? "batches evaluados" : modoAgrupacion === "variedad" ? "variedades" : "rangos de humedad"} con resultados analíticos vinculados
                 </p>
               </div>
@@ -545,15 +545,15 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
               <div className="flex flex-wrap items-center gap-3 text-[11px]">
                 <div className="flex items-center gap-1.5">
                   <span className="w-3 h-3 rounded-sm bg-amber-400 inline-block shadow-sm" />
-                  <span className="text-slate-300 font-medium">Incremento Trizado (%)</span>
+                  <span className="text-slate-700 font-medium">Incremento Trizado (%)</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="w-3 h-3 rounded-sm bg-cyan-400 inline-block shadow-sm" />
-                  <span className="text-slate-300 font-medium">Cuarteado / Δ Quebrado (%)</span>
+                  <span className="text-slate-700 font-medium">Cuarteado / Δ Quebrado (%)</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <span className="w-3 h-3 rounded-sm bg-rose-500 inline-block shadow-sm" />
-                  <span className="text-slate-300 font-medium">Defectos (%)</span>
+                  <span className="text-slate-700 font-medium">Defectos (%)</span>
                 </div>
               </div>
             </div>
@@ -571,10 +571,10 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                     barGap={4}
                     barCategoryGap="20%"
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#334155" opacity={0.5} vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.9} vertical={false} />
                     <XAxis 
                       dataKey="nombre" 
-                      stroke="#94a3b8" 
+                      stroke="#475569" 
                       fontSize={11}
                       tickLine={false}
                       interval={0}
@@ -583,7 +583,7 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                       height={60}
                     />
                     <YAxis 
-                      stroke="#94a3b8" 
+                      stroke="#475569" 
                       fontSize={11}
                       tickLine={false}
                       unit="%"
@@ -591,12 +591,12 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
                     />
                     <Tooltip 
                       contentStyle={{
-                        backgroundColor: "#0f172a",
-                        borderColor: "#334155",
+                        backgroundColor: "#ffffff",
+                        borderColor: "#cbd5e1",
                         borderRadius: "0.75rem",
-                        color: "#f8fafc",
+                        color: "#0f172a",
                         fontSize: "12px",
-                        boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.5)"
+                        boxShadow: "0 10px 25px -5px rgba(15, 23, 42, 0.12)"
                       }}
                       itemStyle={{ padding: "2px 0" }}
                       formatter={(value: any, name: any) => [`${value}%`, name]}
@@ -631,62 +631,62 @@ export const ResumenRendimientoProcesoSection: React.FC<ResumenRendimientoProces
             )}
 
             {/* TABLA RESUMEN DETALLADA POR BATCH FILTRADO */}
-            <div className="mt-6 pt-4 border-t border-slate-800">
+            <div className="mt-6 pt-4 border-t border-slate-200">
               <div className="flex items-center justify-between mb-3 text-xs">
-                <span className="font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-amber-400" />
+                <span className="font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <Scale className="w-3.5 h-3.5 text-amber-700" />
                   Desglose Numérico de Resultados Asociados ({evaluacionesFiltradas.length} batches)
                 </span>
                 <span className="text-[11px] text-slate-500 font-mono">
-                  Humedad Promedio: <strong className="text-cyan-300">{metricasGenerales.promHumedadInicial}%</strong>
+                  Humedad Promedio: <strong className="text-cyan-700">{metricasGenerales.promHumedadInicial}%</strong>
                 </span>
               </div>
 
-              <div className="overflow-x-auto rounded-lg border border-slate-800">
-                <table className="w-full text-left text-xs text-slate-300">
-                  <thead className="bg-slate-900/90 text-slate-400 font-bold border-b border-slate-800 text-[10px] uppercase">
+              <div className="overflow-x-auto rounded-lg border border-slate-200">
+                <table className="w-full text-left text-xs text-slate-700">
+                  <thead className="bg-white/95 text-slate-600 font-bold border-b border-slate-200 text-[10px] uppercase">
                     <tr>
                       <th className="py-2.5 px-3">Batch / Correlativo</th>
                       <th className="py-2.5 px-3">Variedad</th>
                       <th className="py-2.5 px-3 text-center">Hum. Inicial</th>
-                      <th className="py-2.5 px-3 text-center text-amber-300">Δ Trizado</th>
-                      <th className="py-2.5 px-3 text-center text-cyan-300">Cuarteado (Δ QB)</th>
-                      <th className="py-2.5 px-3 text-center text-rose-300">Δ Defectos</th>
-                      <th className="py-2.5 px-3 text-center text-emerald-300">Score Cocción</th>
+                      <th className="py-2.5 px-3 text-center text-amber-700">Δ Trizado</th>
+                      <th className="py-2.5 px-3 text-center text-cyan-700">Cuarteado (Δ QB)</th>
+                      <th className="py-2.5 px-3 text-center text-rose-700">Δ Defectos</th>
+                      <th className="py-2.5 px-3 text-center text-emerald-700">Score Cocción</th>
                       <th className="py-2.5 px-3 text-right">Diagnóstico Culinario</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-mono">
+                  <tbody className="divide-y divide-slate-200 font-mono">
                     {evaluacionesFiltradas.map((e) => {
                       const defectos = Number(((e.deltaTiza || 0) + (e.deltaManchado || 0)).toFixed(2));
                       return (
-                        <tr key={e.batchId} className="hover:bg-slate-800/40 transition-colors">
-                          <td className="py-2 px-3 font-bold text-white font-sans">
-                            <span className="text-amber-400 font-mono font-bold">
+                        <tr key={e.batchId} className="hover:bg-slate-100 transition-colors">
+                          <td className="py-2 px-3 font-bold text-slate-900 font-sans">
+                            <span className="text-amber-700 font-mono font-bold">
                               BATCH {e.correlativo || e.batchId}
                             </span>
                           </td>
                           <td className="py-2 px-3 font-sans">
-                            <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-semibold">
+                            <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-300 text-[10px] font-semibold">
                               {e.variedad || "Valor"}
                             </span>
                           </td>
-                          <td className="py-2 px-3 text-center font-bold text-cyan-300">
+                          <td className="py-2 px-3 text-center font-bold text-cyan-700">
                             {e.humIngreso}%
                           </td>
-                          <td className="py-2 px-3 text-center font-bold text-amber-300">
+                          <td className="py-2 px-3 text-center font-bold text-amber-700">
                             +{e.deltaTrizado}%
                           </td>
-                          <td className="py-2 px-3 text-center font-bold text-cyan-300">
+                          <td className="py-2 px-3 text-center font-bold text-cyan-700">
                             +{e.deltaQuebrado}%
                           </td>
-                          <td className="py-2 px-3 text-center font-bold text-rose-300">
+                          <td className="py-2 px-3 text-center font-bold text-rose-700">
                             {defectos > 0 ? `+${defectos}%` : `${defectos}%`}
                           </td>
-                          <td className="py-2 px-3 text-center font-bold text-emerald-400">
+                          <td className="py-2 px-3 text-center font-bold text-emerald-700">
                             {e.coccionScore} pts
                           </td>
-                          <td className="py-2 px-3 text-right font-sans text-[11px] text-slate-400">
+                          <td className="py-2 px-3 text-right font-sans text-[11px] text-slate-600">
                             {e.texturaFirmeza || "Suave"} • {e.expansionVolumetrica || "x2.6"}
                           </td>
                         </tr>

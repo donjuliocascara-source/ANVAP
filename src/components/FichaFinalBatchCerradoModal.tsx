@@ -1046,7 +1046,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
@@ -1054,22 +1054,22 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
         onClick={(e) => e.stopPropagation()}
       >
         {/* BARRA SUPERIOR DE ACCIONES (NO SE IMPRIME) */}
-        <div className="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 print:hidden shrink-0">
+        <div className="bg-white text-slate-900 px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 print:hidden shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400">
+            <div className="p-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-700">
               <FileCheck className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="font-black text-sm sm:text-base tracking-wide uppercase text-white">
+                <h2 className="font-black text-sm sm:text-base tracking-wide uppercase text-slate-900">
                   FICHA FINAL DE BATCH CERRADO — {fichaData.corr}
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-700 border border-emerald-300 flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" />
                   BATCH CERRADO
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600">
                 Expediente integral de cierre: Humedad, Rendimientos Físicos, Organolépticos, Tiempos de Vaporizado/Secado y Envase Proyectado
               </p>
             </div>
@@ -1088,7 +1088,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
             <button
               type="button"
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-all cursor-pointer"
+              className="p-2 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-all cursor-pointer"
               title="Cerrar Ficha Final"
             >
               <X className="w-5 h-5" />
@@ -1104,27 +1104,27 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
           {/* ===================================================================== */}
           {/* MEMBRETE OFICIAL Y DATOS GENERALES DEL BATCH CERRADO                  */}
           {/* ===================================================================== */}
-          <div data-pdf-section="true" className="border-2 border-slate-900 rounded-xl overflow-hidden shadow-xs">
-            <div className="bg-slate-900 text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div data-pdf-section="true" className="border-2 border-slate-200 rounded-xl overflow-hidden shadow-xs">
+            <div className="bg-white text-slate-900 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <Building2 className="w-7 h-7 text-amber-400 shrink-0" />
+                <Building2 className="w-7 h-7 text-amber-700 shrink-0" />
                 <div>
-                  <h1 className="text-lg sm:text-xl font-black tracking-tight uppercase text-white">
+                  <h1 className="text-lg sm:text-xl font-black tracking-tight uppercase text-slate-900">
                     FICHA FINAL DE BATCH CERRADO — MOLINO DON JULIO S.A.C.
                   </h1>
-                  <p className="text-[11px] font-bold text-amber-300 uppercase tracking-wider">
+                  <p className="text-[11px] font-bold text-amber-700 uppercase tracking-wider">
                     Liquidación Oficial de Proceso de Vaporizado, Secado, Calidad Física y Cocción
                   </p>
                 </div>
               </div>
               <div className="flex items-center gap-3 self-start sm:self-center">
-                <div className="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-right">
-                  <span className="text-[9px] font-bold text-slate-400 uppercase block">Batch Vinculado</span>
-                  <span className="text-base font-black text-amber-400 font-mono">{fichaData.corr}</span>
+                <div className="bg-slate-100 border border-slate-300 rounded-lg px-3 py-1.5 text-right">
+                  <span className="text-[9px] font-bold text-slate-600 uppercase block">Batch Vinculado</span>
+                  <span className="text-base font-black text-amber-700 font-mono">{fichaData.corr}</span>
                 </div>
-                <div className="bg-emerald-950 border border-emerald-500/50 rounded-lg px-3 py-1.5 text-right">
-                  <span className="text-[9px] font-bold text-emerald-300 uppercase block">Fecha de Cierre</span>
-                  <span className="text-sm font-black text-white font-mono">{fichaData.fechaCierreFinal}</span>
+                <div className="bg-emerald-50 border border-emerald-300 rounded-lg px-3 py-1.5 text-right">
+                  <span className="text-[9px] font-bold text-emerald-700 uppercase block">Fecha de Cierre</span>
+                  <span className="text-sm font-black text-slate-900 font-mono">{fichaData.fechaCierreFinal}</span>
                 </div>
               </div>
             </div>
@@ -1204,14 +1204,14 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
           {/* 1. HUMEDAD INICIAL DE BATCH COMPARANDO CON HUMEDAD FINAL VAPORIZADO    */}
           {/* ===================================================================== */}
           <div data-pdf-section="true" className="border-2 border-slate-300 rounded-xl overflow-hidden shadow-xs">
-            <div className="bg-slate-800 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-slate-100 text-slate-900 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Droplets className="w-4 h-4 text-cyan-400" />
+                <Droplets className="w-4 h-4 text-cyan-700" />
                 <span className="font-black text-xs uppercase tracking-wide">
                   1. HUMEDAD INICIAL DE BATCH COMPARANDO CON HUMEDAD FINAL DE VAPORIZADO / SECADO
                 </span>
               </div>
-              <span className="text-[10px] font-bold bg-cyan-500/20 text-cyan-200 px-2.5 py-0.5 rounded-full border border-cyan-400/30">
+              <span className="text-[10px] font-bold bg-cyan-100 text-cyan-800 px-2.5 py-0.5 rounded-full border border-cyan-300">
                 Meta de Secado Estándar: 11.5% – 13.0% (Base 12.0%)
               </span>
             </div>
@@ -1321,7 +1321,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                     <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-bold border border-slate-200">
                       H. Inicial: <strong className="text-slate-900">{fichaData.humedadInicialBatch}%</strong>
                     </span>
-                    <span className="text-slate-400 font-bold">➔</span>
+                    <span className="text-slate-600 font-bold">➔</span>
                     <span className="px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 font-black border border-cyan-200">
                       H. Final: <strong>{fichaData.humedadFinalBatch}%</strong>
                     </span>
@@ -1350,7 +1350,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                           <span className="px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200">
                             Humedad Ingreso: <strong>{fichaData.humedadInicialBatch}%</strong>
                           </span>
-                          <span className="text-slate-400 font-bold">➔</span>
+                          <span className="text-slate-600 font-bold">➔</span>
                           <span className="px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 border border-cyan-200 font-bold">
                             Humedad Salida: <strong>{fichaData.humedadFinalBatch}%</strong>
                           </span>
@@ -1363,8 +1363,8 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                   }
 
                   const svgW = 860;
-                  const svgH = 175;
-                  const pad = { top: 22, right: 35, bottom: 34, left: 45 };
+                  const svgH = 165;
+                  const pad = { top: 22, right: 35, bottom: 24, left: 45 };
                   const minH = fichaData.minCurveHum;
                   const maxH = fichaData.maxCurveHum;
 
@@ -1492,7 +1492,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                                 </text>
                                 <text
                                   x={cx}
-                                  y={svgH - pad.bottom + 13}
+                                  y={svgH - pad.bottom + 14}
                                   fill="#334155"
                                   fontSize="8.5"
                                   fontWeight="bold"
@@ -1500,17 +1500,6 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                                 >
                                   P{pt.perfil}
                                 </text>
-                                {pt.hora && (
-                                  <text
-                                    x={cx}
-                                    y={svgH - pad.bottom + 23}
-                                    fill="#64748b"
-                                    fontSize="7.5"
-                                    textAnchor="middle"
-                                  >
-                                    {pt.hora}
-                                  </text>
-                                )}
                               </g>
                             );
                           })}
@@ -1536,7 +1525,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                             {pt.tempProgramada !== undefined && pt.tempProgramada > 0 && (
                               <span className="text-[8px] text-rose-700 font-semibold">({pt.tempProgramada}°C)</span>
                             )}
-                            {i < points.length - 1 && <span className="text-slate-300 ml-0.5">➔</span>}
+                            {i < points.length - 1 && <span className="text-slate-700 ml-0.5">➔</span>}
                           </div>
                         ))}
                       </div>
@@ -1551,14 +1540,14 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
           {/* 2. PARÁMETROS FÍSICOS Y RENDIMIENTOS: INGRESO VS DESPUÉS DE VAPORIZADO */}
           {/* ===================================================================== */}
           <div data-pdf-section="true" className="border-2 border-slate-300 rounded-xl overflow-hidden shadow-xs">
-            <div className="bg-slate-800 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-slate-100 text-slate-900 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Layers className="w-4 h-4 text-amber-400" />
+                <Layers className="w-4 h-4 text-amber-700" />
                 <span className="font-black text-xs uppercase tracking-wide">
                   2. PARÁMETROS FÍSICOS Y RENDIMIENTOS DE INGRESO COMPARANDO CON DESPUÉS DE VAPORIZADO
                 </span>
               </div>
-              <span className="text-[10px] text-amber-300 font-bold">
+              <span className="text-[10px] text-amber-700 font-bold">
                 Evaluación Comparativa de Laboratorio: Materia Prima (Ingreso) vs Salida de Vaporizado
               </span>
             </div>
@@ -1570,7 +1559,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                   <span className="text-[10px] font-black text-slate-500 uppercase block">% Rendimiento Blanco (R.B)</span>
                   <div className="flex items-center justify-between mt-1 font-mono">
                     <span className="text-slate-600">{fichaData.ingRB}%</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
                     <span className="text-sm font-black text-emerald-700">{fichaData.salRB}%</span>
                   </div>
                   <span className="text-[10px] font-bold text-emerald-700 block mt-0.5 font-mono">
@@ -1582,7 +1571,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                   <span className="text-[10px] font-black text-slate-500 uppercase block">% Grano Entero</span>
                   <div className="flex items-center justify-between mt-1 font-mono">
                     <span className="text-slate-600">{fichaData.ingEntero}%</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
                     <span className="text-sm font-black text-emerald-700">{fichaData.salEntero}%</span>
                   </div>
                   <span className="text-[10px] font-bold text-emerald-700 block mt-0.5 font-mono">
@@ -1594,7 +1583,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                   <span className="text-[10px] font-black text-slate-500 uppercase block">% Quebrado Blanco (Q.B)</span>
                   <div className="flex items-center justify-between mt-1 font-mono">
                     <span className="text-slate-600">{fichaData.ingQB}%</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+                    <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
                     <span className="text-sm font-black text-amber-800">{fichaData.salQB}%</span>
                   </div>
                   <span className="text-[10px] font-bold text-amber-800 block mt-0.5 font-mono">
@@ -1648,7 +1637,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                           <td className="py-1.5 px-3 border-r border-slate-200 font-bold text-slate-800">
                             <div className="flex items-center justify-between gap-2">
                               <span>{row.nombre}</span>
-                              <span className="text-[9.5px] font-mono text-slate-400 font-bold shrink-0">
+                              <span className="text-[9.5px] font-mono text-slate-600 font-bold shrink-0">
                                 [{row.codigo}]
                               </span>
                             </div>
@@ -1688,14 +1677,14 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
           {/* 3. PROPIEDADES ORGANOLÉPTICAS & DEFECTOS CUALITATIVOS                 */}
           {/* ===================================================================== */}
           <div data-pdf-section="true" className="border-2 border-slate-300 rounded-xl overflow-hidden shadow-xs">
-            <div className="bg-slate-800 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-slate-100 text-slate-900 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-emerald-700" />
                 <span className="font-black text-xs uppercase tracking-wide">
                   3. PROPIEDADES ORGANOLÉPTICAS & DEFECTOS CUALITATIVOS
                 </span>
               </div>
-              <span className="text-[10px] font-mono text-emerald-300">
+              <span className="text-[10px] font-mono text-emerald-700">
                 Escala Oficial: N (Ninguno / NP) • P (Poco) • R (Regular) • V (Variado) • B (Bastante)
               </span>
             </div>
@@ -1709,7 +1698,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                   >
                     <div className="flex items-center justify-between border-b border-slate-100 pb-1.5 mb-2">
                       <span className="font-black text-slate-800 text-xs">{item.label}</span>
-                      <span className="text-[9.5px] font-mono font-bold text-slate-400">
+                      <span className="text-[9.5px] font-mono font-bold text-slate-600">
                         ({item.abrev})
                       </span>
                     </div>
@@ -1742,7 +1731,7 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
                       </div>
                     </div>
 
-                    <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-400">
+                    <div className="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px] text-slate-600">
                       <span>Criterio Apto:</span>
                       <strong className="text-slate-600">{item.criterioApto}</strong>
                     </div>
@@ -1756,14 +1745,14 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
           {/* 4. PARÁMETROS OPERATIVOS DE VAPORIZADO Y TIEMPOS TOTALES DE PROCESO   */}
           {/* ===================================================================== */}
           <div data-pdf-section="true" className="border-2 border-slate-300 rounded-xl overflow-hidden shadow-xs">
-            <div className="bg-slate-800 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-slate-100 text-slate-900 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-amber-400" />
+                <Clock className="w-4 h-4 text-amber-700" />
                 <span className="font-black text-xs uppercase tracking-wide">
                   4. PARÁMETROS OPERATIVOS DE VAPORIZADO, TIEMPO TOTAL DE VAPORIZADO Y TIEMPO TOTAL DE PROCESO DEL BATCH
                 </span>
               </div>
-              <span className="text-[10px] font-bold bg-amber-500/20 text-amber-300 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+              <span className="text-[10px] font-bold bg-amber-100 text-amber-700 px-2.5 py-0.5 rounded-full border border-amber-300">
                 Autoclave: {fichaData.equipoAutoclave} • {fichaData.modalidadPases === "2_PASES" ? "2 Pases (Seco - Anti - Trizado)" : "1 Solo Pase (Húmedo)"}
               </span>
             </div>
@@ -1901,14 +1890,14 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
               </div>
 
               {/* 4.C CRONOGRAMA INTEGRAL Y TIEMPO TOTAL DE PROCESO DEL BATCH */}
-              <div data-pdf-block="true" className="bg-slate-900 text-white rounded-xl p-4 space-y-3 shadow-md">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2.5">
+              <div data-pdf-block="true" className="bg-white text-slate-900 rounded-xl p-4 space-y-3 shadow-md">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2.5">
                   <div>
-                    <h4 className="text-xs sm:text-sm font-black uppercase text-amber-400 flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-amber-400" />
+                    <h4 className="text-xs sm:text-sm font-black uppercase text-amber-700 flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-amber-700" />
                       <span>4.3 Cronograma Integral de Etapas y Tiempo Total de Proceso del Batch</span>
                     </h4>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="text-[11px] text-slate-700">
                       Suma Total = <strong>T. Total Vaporizado + 1° Reposo + Enfriamiento + 2° Reposo + T. Secado + Enfriamiento Final</strong> (Jalado estrictamente de la Hoja de Control de Vaporizado)
                     </p>
                   </div>
@@ -1925,76 +1914,76 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
 
                 {/* Etapas reales de la Hoja de Control de Vaporizado del Batch */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono text-xs">
-                  <div className="bg-slate-800/90 border border-amber-500/40 rounded-lg p-2.5">
-                    <span className="text-[10px] font-sans font-black text-amber-300 uppercase block tracking-wide">
+                  <div className="bg-slate-100 border border-amber-300 rounded-lg p-2.5">
+                    <span className="text-[10px] font-sans font-black text-amber-700 uppercase block tracking-wide">
                       I. T. Total Vaporizado
                     </span>
-                    <strong className="text-base sm:text-lg font-black text-white block mt-1">
+                    <strong className="text-base sm:text-lg font-black text-slate-900 block mt-1">
                       {fichaData.tiempoTotalVaporizadoMin} min
                     </strong>
-                    <span className="text-[9px] text-slate-300 font-sans block mt-1 line-clamp-2" title="Tolva Pulmón + Inyección Vapor + Fallas + Batería Silos">
+                    <span className="text-[9px] text-slate-700 font-sans block mt-1 line-clamp-2" title="Tolva Pulmón + Inyección Vapor + Fallas + Batería Silos">
                       Tolva ({fichaData.tiempoLlenadoTolvaPulmonMin}m) + Iny. ({fichaData.tiempoInyeccionVaporMin}m) + Silos ({fichaData.tiempoBateriaSilosMin}m)
                     </span>
                   </div>
 
-                  <div className="bg-slate-800/90 border border-blue-400/40 rounded-lg p-2.5">
-                    <span className="text-[10px] font-sans font-black text-blue-300 uppercase block tracking-wide">
+                  <div className="bg-slate-100 border border-blue-300 rounded-lg p-2.5">
+                    <span className="text-[10px] font-sans font-black text-blue-700 uppercase block tracking-wide">
                       II. 1° Reposo Grano
                     </span>
-                    <strong className="text-base sm:text-lg font-black text-white block mt-1">
+                    <strong className="text-base sm:text-lg font-black text-slate-900 block mt-1">
                       {fichaData.calcReposo1Min} min
                     </strong>
-                    <span className="text-[9px] text-slate-300 font-sans block mt-1">
+                    <span className="text-[9px] text-slate-700 font-sans block mt-1">
                       {fichaData.calcReposo1Min > 0 ? `Reposo 1 (${fichaData.calcReposo1Min} min)` : "0 min"}
                     </span>
                   </div>
 
-                  <div className="bg-slate-800/90 border border-cyan-400/40 rounded-lg p-2.5">
-                    <span className="text-[10px] font-sans font-black text-cyan-300 uppercase block tracking-wide">
+                  <div className="bg-slate-100 border border-cyan-300 rounded-lg p-2.5">
+                    <span className="text-[10px] font-sans font-black text-cyan-700 uppercase block tracking-wide">
                       III. Enfriamiento Grano
                     </span>
-                    <strong className="text-base sm:text-lg font-black text-white block mt-1">
+                    <strong className="text-base sm:text-lg font-black text-slate-900 block mt-1">
                       {fichaData.calcEnfriamientoMin} min
                     </strong>
-                    <span className="text-[9px] text-slate-300 font-sans block mt-1">
+                    <span className="text-[9px] text-slate-700 font-sans block mt-1">
                       {fichaData.calcEnfriamientoMin > 0 ? `Enfriamiento (${fichaData.calcEnfriamientoMin} min)` : "0 min"}
                     </span>
                   </div>
 
-                  <div className="bg-slate-800/90 border border-indigo-400/40 rounded-lg p-2.5">
-                    <span className="text-[10px] font-sans font-black text-indigo-300 uppercase block tracking-wide">
+                  <div className="bg-slate-100 border border-indigo-300 rounded-lg p-2.5">
+                    <span className="text-[10px] font-sans font-black text-indigo-700 uppercase block tracking-wide">
                       IV. 2° Reposo Grano
                     </span>
-                    <strong className="text-base sm:text-lg font-black text-white block mt-1">
+                    <strong className="text-base sm:text-lg font-black text-slate-900 block mt-1">
                       {fichaData.calcReposo2Min} min
                     </strong>
-                    <span className="text-[9px] text-slate-300 font-sans block mt-1">
+                    <span className="text-[9px] text-slate-700 font-sans block mt-1">
                       {fichaData.calcReposo2Min > 0 ? `Reposo 2 (${fichaData.calcReposo2Min} min)` : "0 min"}
                     </span>
                   </div>
 
-                  <div className="bg-slate-800/90 border border-rose-400/40 rounded-lg p-2.5">
-                    <span className="text-[10px] font-sans font-black text-rose-300 uppercase block tracking-wide">
+                  <div className="bg-slate-100 border border-rose-300 rounded-lg p-2.5">
+                    <span className="text-[10px] font-sans font-black text-rose-700 uppercase block tracking-wide">
                       V. Tiempo de Secado
                     </span>
-                    <strong className="text-base sm:text-lg font-black text-white block mt-1">
+                    <strong className="text-base sm:text-lg font-black text-slate-900 block mt-1">
                       {fichaData.calcSecadoMin} min
                     </strong>
-                    <span className="text-[9px] text-slate-300 font-sans block mt-1">
+                    <span className="text-[9px] text-slate-700 font-sans block mt-1">
                       {fichaData.calcSecadoMin > 0
                         ? `${(fichaData.calcSecadoMin / 60).toFixed(1)} h secado`
                         : "0 min"}
                     </span>
                   </div>
 
-                  <div className="bg-slate-800/90 border border-teal-400/40 rounded-lg p-2.5">
-                    <span className="text-[10px] font-sans font-black text-teal-300 uppercase block tracking-wide">
+                  <div className="bg-slate-100 border border-teal-300 rounded-lg p-2.5">
+                    <span className="text-[10px] font-sans font-black text-teal-700 uppercase block tracking-wide">
                       VI. Enfr. Final Grano
                     </span>
-                    <strong className="text-base sm:text-lg font-black text-teal-300 block mt-1">
+                    <strong className="text-base sm:text-lg font-black text-teal-700 block mt-1">
                       {fichaData.calcEnfriamientoFinalMin} min
                     </strong>
-                    <span className="text-[9px] text-slate-300 font-sans block mt-1">
+                    <span className="text-[9px] text-slate-700 font-sans block mt-1">
                       {fichaData.calcEnfriamientoFinalMin > 0
                         ? `${fichaData.calcEnfriamientoFinalMin} min post-secado`
                         : "0 min"}
@@ -2009,14 +1998,14 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
           {/* 5. RESUMEN SINTÉTICO DE VARIABLES & ENVASE PROYECTADO                 */}
           {/* ===================================================================== */}
           <div data-pdf-section="true" className="border-2 border-slate-300 rounded-xl overflow-hidden shadow-xs">
-            <div className="bg-slate-800 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-slate-100 text-slate-900 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-amber-400" />
+                <Award className="w-4 h-4 text-amber-700" />
                 <span className="font-black text-xs uppercase tracking-wide">
                   5. RESUMEN SINTÉTICO DE VARIABLES DE COCCIÓN & ENVASE PROYECTADO
                 </span>
               </div>
-              <span className="text-[10px] font-black bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full border border-emerald-400/30">
+              <span className="text-[10px] font-black bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full border border-emerald-300">
                 Score Culinario: ★ {fichaData.puntajeCoccion} / 100 pts ({fichaData.solturaGrano})
               </span>
             </div>
@@ -2137,19 +2126,19 @@ export const FichaFinalBatchCerradoModal: React.FC<FichaFinalBatchCerradoModalPr
             </div>
 
             <div className="md:col-span-2 grid grid-cols-3 gap-4 items-end text-center pt-6">
-              <div className="border-t-2 border-slate-800 pt-2">
+              <div className="border-t-2 border-slate-200 pt-2">
                 <span className="font-black text-slate-900 text-xs block">{fichaData.operadorPlanta}</span>
                 <span className="text-[9.5px] font-bold text-slate-500 uppercase block">
                   Jefe / Operador de Vaporizado
                 </span>
               </div>
-              <div className="border-t-2 border-slate-800 pt-2">
+              <div className="border-t-2 border-slate-200 pt-2">
                 <span className="font-black text-slate-900 text-xs block">Laboratorio de Calidad</span>
                 <span className="text-[9.5px] font-bold text-slate-500 uppercase block">
                   Control de Calidad & Cocción
                 </span>
               </div>
-              <div className="border-t-2 border-slate-800 pt-2">
+              <div className="border-t-2 border-slate-200 pt-2">
                 <span className="font-black text-slate-900 text-xs block">{fichaData.supervisorPlanta}</span>
                 <span className="text-[9.5px] font-bold text-slate-500 uppercase block">
                   V°B° Cierre de Batch Planta

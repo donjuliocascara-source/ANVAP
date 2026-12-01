@@ -172,13 +172,13 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Top Header */}
-      <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <Droplet className="w-5 h-5 text-cyan-400" />
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <Droplet className="w-5 h-5 text-cyan-700" />
             Registro de Humedad de Ingreso (REGIS. HUM.)
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Muestreo de hasta 19 caladas (M1 - M19) con cálculo automático de Promedio, Desviación Estándar, Mínimo y Máximo.
           </p>
         </div>
@@ -187,7 +187,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
           <button
             type="button"
             onClick={handleResetSamples}
-            className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
             title="Limpiar caladas y vaciar campos"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -197,44 +197,44 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
           <button
             id="btn-ocr-humedad"
             onClick={onOpenOCR}
-            className="px-3.5 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 rounded-lg text-xs font-semibold flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+            className="px-3.5 py-2 bg-emerald-100 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-2 self-start sm:self-auto cursor-pointer"
           >
-            <Camera className="w-4 h-4 text-emerald-400" />
+            <Camera className="w-4 h-4 text-emerald-700" />
             Escanear Pantalla de Higrómetro (OCR)
           </button>
         </div>
       </div>
 
       {validationError && (
-        <div className="p-3 bg-rose-950/90 border border-rose-500 rounded-xl flex items-center gap-2.5 text-rose-200 text-xs">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+        <div className="p-3 bg-rose-50 border border-rose-500 rounded-xl flex items-center gap-2.5 text-rose-800 text-xs">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{validationError}</span>
         </div>
       )}
 
       {saveSuccess && (
-        <div className="p-3 bg-emerald-950/90 border border-emerald-500 rounded-xl flex items-center gap-2.5 text-emerald-200 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3 bg-emerald-50 border border-emerald-500 rounded-xl flex items-center gap-2.5 text-emerald-800 text-xs">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
           <span>¡Registro de caladas de humedad guardado con éxito para el lote <strong>{selectedLoteId}</strong>!</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Form Caladas */}
-        <div className="lg:col-span-2 bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
+        <div className="lg:col-span-2 bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Lote & Fecha Selector */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Lote de Arroz <span className="text-amber-400">*</span>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Lote de Arroz <span className="text-amber-700">*</span>
                 </label>
                 <select
                   id="select-humedad-lote"
                   aria-label="Seleccionar lote de arroz"
                   value={selectedLoteId}
                   onChange={(e) => handleSelectLote(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-cyan-500"
                   required
                 >
                   <option value="">Seleccione un Lote</option>
@@ -247,7 +247,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Fecha de Análisis (Automática / Hoy)
                 </label>
                 <input
@@ -255,7 +255,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                   type="date"
                   value={fechaAnalisis}
                   onChange={(e) => setFechaAnalisis(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-medium"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-cyan-500 font-medium"
                   required
                 />
               </div>
@@ -264,31 +264,31 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
             {/* Quick Presets / Caladas Grid */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                  <Calculator className="w-4 h-4 text-cyan-400" />
+                <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                  <Calculator className="w-4 h-4 text-cyan-700" />
                   Caladas de Muestreo (M1 a M14 en %):
                 </label>
 
                 <div className="flex items-center gap-1.5 text-[11px]">
-                  <span className="text-slate-400">Plantillas rápidas:</span>
+                  <span className="text-slate-600">Plantillas rápidas:</span>
                   <button
                     type="button"
                     onClick={() => handleFillUniform(14.2)}
-                    className="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-slate-200"
+                    className="px-2 py-0.5 bg-slate-200 hover:bg-slate-300 rounded text-slate-800"
                   >
                     14.2%
                   </button>
                   <button
                     type="button"
                     onClick={() => handleFillUniform(15.5)}
-                    className="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-slate-200"
+                    className="px-2 py-0.5 bg-slate-200 hover:bg-slate-300 rounded text-slate-800"
                   >
                     15.5%
                   </button>
                   <button
                     type="button"
                     onClick={() => handleFillUniform(16.0)}
-                    className="px-2 py-0.5 bg-slate-700 hover:bg-slate-600 rounded text-slate-200"
+                    className="px-2 py-0.5 bg-slate-200 hover:bg-slate-300 rounded text-slate-800"
                   >
                     16.0%
                   </button>
@@ -300,8 +300,8 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                 {Array.from({ length: 19 }).map((_, i) => {
                   const key = `M${i + 1}`;
                   return (
-                    <div key={key} className="bg-slate-900/90 rounded-lg p-2 border border-slate-750 text-center">
-                      <label className="block text-[10px] font-bold text-slate-400 uppercase">{key}</label>
+                    <div key={key} className="bg-white/95 rounded-lg p-2 border border-slate-200 text-center">
+                      <label className="block text-[10px] font-bold text-slate-600 uppercase">{key}</label>
                       <input
                         id={`input-sample-${key}`}
                         type="number"
@@ -311,7 +311,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                         placeholder="0.0"
                         value={samples[key] || ""}
                         onChange={(e) => handleSampleChange(key, e.target.value)}
-                        className="w-full text-center bg-slate-800 border border-slate-700 rounded px-1.5 py-1 text-xs font-bold text-white focus:outline-none focus:border-cyan-500 mt-1"
+                        className="w-full text-center bg-white border border-slate-300 rounded px-1.5 py-1 text-xs font-bold text-slate-900 focus:outline-none focus:border-cyan-500 mt-1"
                       />
                     </div>
                   );
@@ -321,7 +321,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
 
             {/* Observaciones */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Observaciones del Muestreo
               </label>
               <textarea
@@ -330,14 +330,14 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                 value={observaciones}
                 onChange={(e) => setObservaciones(e.target.value)}
                 placeholder="Condiciones de tolva, calado profundo, homogeneidad..."
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-500"
               />
             </div>
 
             {/* Submit Button */}
             <div className="flex items-center justify-between pt-2">
               {saveSuccess && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold animate-fade-in">
+                <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold animate-fade-in">
                   <CheckCircle2 className="w-4 h-4" />
                   Registro de humedad guardado. Formulario vaciado para nuevo ingreso.
                 </div>
@@ -346,7 +346,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                 <button
                   type="button"
                   onClick={handleResetSamples}
-                  className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-300 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Vaciar
@@ -367,55 +367,55 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
 
         {/* Live Automatic Calculation Card */}
         <div className="space-y-4">
-          <div className="bg-gradient-to-b from-slate-800 to-slate-855 rounded-xl border border-cyan-500/30 p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2 border-b border-slate-700 pb-3">
-              <TrendingUp className="w-4 h-4 text-cyan-400" />
+          <div className="bg-gradient-to-b from-slate-50 to-slate-855 rounded-xl border border-cyan-300 p-5 shadow-sm">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2 border-b border-slate-300 pb-3">
+              <TrendingUp className="w-4 h-4 text-cyan-700" />
               Cálculos Estadísticos en Vivo
             </h3>
 
             <div className="mt-4 space-y-3.5">
               {/* Promedio */}
-              <div className="bg-slate-900/90 rounded-xl p-3.5 border border-cyan-500/20">
-                <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <div className="bg-white/95 rounded-xl p-3.5 border border-cyan-300">
+                <div className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
                   Humedad Promedio (H. PROMEDIO)
                 </div>
-                <div className="text-3xl font-black text-cyan-400 mt-1">
+                <div className="text-3xl font-black text-cyan-700 mt-1">
                   {count > 0 ? `${promedio.toFixed(2)} %` : "--- %"}
                 </div>
-                <div className="text-[11px] text-slate-400 mt-1">
+                <div className="text-[11px] text-slate-600 mt-1">
                   Basado en {count} de 14 caladas registradas
                 </div>
               </div>
 
               {/* Grid Desv / Min / Max / <17% */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
-                <div className="bg-slate-900 rounded-lg p-2.5 border border-slate-700">
-                  <div className="text-[10px] text-slate-400 uppercase">Desviación (DESV.)</div>
-                  <div className="font-bold text-white text-sm mt-1">
+                <div className="bg-white rounded-lg p-2.5 border border-slate-300">
+                  <div className="text-[10px] text-slate-600 uppercase">Desviación (DESV.)</div>
+                  <div className="font-bold text-slate-900 text-sm mt-1">
                     {count > 1 ? `±${desv.toFixed(2)}` : "±0.00"}
                   </div>
                 </div>
 
-                <div className="bg-slate-900 rounded-lg p-2.5 border border-slate-700">
-                  <div className="text-[10px] text-slate-400 uppercase">Mínima (H.MIN)</div>
-                  <div className="font-bold text-emerald-400 text-sm mt-1">
+                <div className="bg-white rounded-lg p-2.5 border border-slate-300">
+                  <div className="text-[10px] text-slate-600 uppercase">Mínima (H.MIN)</div>
+                  <div className="font-bold text-emerald-700 text-sm mt-1">
                     {count > 0 ? `${min.toFixed(1)}%` : "0.0%"}
                   </div>
                 </div>
 
-                <div className="bg-slate-900 rounded-lg p-2.5 border border-slate-700">
-                  <div className="text-[10px] text-slate-400 uppercase">Máxima (H.MAX)</div>
-                  <div className="font-bold text-amber-400 text-sm mt-1">
+                <div className="bg-white rounded-lg p-2.5 border border-slate-300">
+                  <div className="text-[10px] text-slate-600 uppercase">Máxima (H.MAX)</div>
+                  <div className="font-bold text-amber-700 text-sm mt-1">
                     {count > 0 ? `${max.toFixed(1)}%` : "0.0%"}
                   </div>
                 </div>
 
-                <div className="bg-slate-900 rounded-lg p-2.5 border border-amber-500/40 bg-amber-950/20">
-                  <div className="text-[10px] text-amber-300 font-bold uppercase">&lt; 17% (Bajas)</div>
-                  <div className="font-black text-amber-400 text-sm mt-1">
+                <div className="bg-white rounded-lg p-2.5 border border-amber-300 bg-amber-50">
+                  <div className="text-[10px] text-amber-700 font-bold uppercase">&lt; 17% (Bajas)</div>
+                  <div className="font-black text-amber-700 text-sm mt-1">
                     {countMenores17}/{count}
                   </div>
-                  <div className="text-[9px] text-amber-300 font-semibold mt-0.5">
+                  <div className="text-[9px] text-amber-700 font-semibold mt-0.5">
                     {pctMenores17.toFixed(1)}%
                   </div>
                 </div>
@@ -424,9 +424,9 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
               {/* Quality Tolerance Diagnosis */}
               {count > 0 ? (
                 <div className={`p-3 rounded-lg text-xs ${
-                  desv > 0.8 ? "bg-rose-950/40 text-rose-300 border border-rose-800/60" :
-                  promedio > 16 ? "bg-amber-950/40 text-amber-300 border border-amber-800/60" :
-                  "bg-emerald-950/40 text-emerald-300 border border-emerald-800/60"
+                  desv > 0.8 ? "bg-rose-50 text-rose-700 border border-rose-300" :
+                  promedio > 16 ? "bg-amber-50 text-amber-700 border border-amber-300" :
+                  "bg-emerald-50 text-emerald-700 border border-emerald-300"
                 }`}>
                   <div className="font-bold flex items-center gap-1.5">
                     <Info className="w-3.5 h-3.5" />
@@ -434,7 +434,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                      promedio > 16 ? "Humedad Alta - Requiere Presecado" :
                      "Uniformidad Óptima para Vaporizado"}
                   </div>
-                  <div className="text-[11px] mt-1 text-slate-300">
+                  <div className="text-[11px] mt-1 text-slate-700">
                     {desv > 0.8
                       ? "Diferencia >0.8% entre caladas. Se recomienda homogeneizar el lote en tolva antes de entrar al autoclave."
                       : promedio > 16
@@ -443,7 +443,7 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="p-3 rounded-lg text-xs bg-slate-900/60 text-slate-400 border border-slate-750 text-center">
+                <div className="p-3 rounded-lg text-xs bg-white text-slate-600 border border-slate-200 text-center">
                   Ingrese las caladas del higrómetro para calcular estadísticas en tiempo real.
                 </div>
               )}
@@ -451,20 +451,20 @@ export const HumedadView: React.FC<HumedadViewProps> = ({
           </div>
 
           {/* Historical Moisture Log preview */}
-          <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
-            <h4 className="text-xs font-bold text-white mb-2 flex items-center gap-1.5">
-              <FileSpreadsheet className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="bg-slate-100 rounded-xl border border-slate-300 p-4">
+            <h4 className="text-xs font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+              <FileSpreadsheet className="w-3.5 h-3.5 text-cyan-700" />
               Últimos Muestreos Guardados
             </h4>
-            <div className="space-y-2 text-xs divide-y divide-slate-750">
+            <div className="space-y-2 text-xs divide-y divide-slate-200">
               {humedades.slice(0, 3).map((h) => (
                 <div key={h["ID ANALISIS"]} className="pt-2 first:pt-0 flex justify-between items-center">
                   <div>
-                    <span className="font-bold text-white">{h.LOTE_ID}</span>
-                    <span className="text-[10px] text-slate-400 ml-2">({h.FECHA_ANALISIS})</span>
+                    <span className="font-bold text-slate-900">{h.LOTE_ID}</span>
+                    <span className="text-[10px] text-slate-600 ml-2">({h.FECHA_ANALISIS})</span>
                   </div>
-                  <div className="text-cyan-400 font-bold font-mono">
-                    {h["H. PROMEDIO"]}% <span className="text-[10px] text-slate-400 font-normal">±{h["DESV."]}</span>
+                  <div className="text-cyan-700 font-bold font-mono">
+                    {h["H. PROMEDIO"]}% <span className="text-[10px] text-slate-600 font-normal">±{h["DESV."]}</span>
                   </div>
                 </div>
               ))}

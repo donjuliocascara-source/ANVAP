@@ -734,23 +734,23 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-      <div className="relative w-full max-w-5xl bg-slate-900 border border-slate-750 rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-md overflow-y-auto">
+      <div className="relative w-full max-w-5xl bg-white border border-slate-200 rounded-2xl shadow-2xl flex flex-col max-h-[92vh] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Modal Top Header */}
-        <div className="p-4 sm:px-6 bg-slate-850 border-b border-slate-750 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-4 sm:px-6 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <div className="p-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-700">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+              <h2 className="text-base font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 Exportar y Compartir Programación
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-300">
                   {modoExportacion === "batch_individual" ? (batchActual?.batch || "Batch") : "Sábana Completa"}
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Genera imágenes PNG de alta nitidez o documentos PDF oficiales para compartir por WhatsApp o imprimir.
               </p>
             </div>
@@ -758,26 +758,26 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Action Controls & Toggles Bar */}
-        <div className="p-3 sm:px-6 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div className="p-3 sm:px-6 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           {/* Selector de Modo */}
           {/* Selector de Modo */}
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold text-slate-400">Alcance:</span>
-            <div className="flex rounded-lg overflow-hidden border border-slate-700 bg-slate-800 p-0.5">
+            <span className="text-xs font-bold text-slate-600">Alcance:</span>
+            <div className="flex rounded-lg overflow-hidden border border-slate-300 bg-slate-100 p-0.5">
               <button
                 type="button"
                 onClick={() => setModoExportacion("batch_individual")}
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all cursor-pointer ${
                   modoExportacion === "batch_individual"
                     ? "bg-amber-500 text-slate-950 font-black shadow"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-700 hover:text-slate-900"
                 }`}
                 title="Ver resumen y parámetros del supervisor por batch individual"
               >
@@ -789,7 +789,7 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                 className={`px-3 py-1 text-xs font-bold rounded-md transition-all cursor-pointer ${
                   modoExportacion === "sabana_completa"
                     ? "bg-amber-500 text-slate-950 font-black shadow"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-700 hover:text-slate-900"
                 }`}
                 title="Ver la sábana completa con todos los batches programados"
               >
@@ -800,14 +800,14 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
             {/* Selector de Batch disponible para navegación fluida */}
             {listaBatchesDisponibles.length > 0 && (
               <div className="flex items-center gap-1.5 ml-1">
-                <span className="text-[11px] font-bold text-slate-400">Ver Batch:</span>
+                <span className="text-[11px] font-bold text-slate-600">Ver Batch:</span>
                 <select
                   value={batchActual?.id || batchActual?.batch || ""}
                   onChange={(e) => {
                     setSelectedBatchKey(e.target.value);
                     setModoExportacion("batch_individual");
                   }}
-                  className="bg-slate-800 border border-amber-500/40 rounded-lg px-2.5 py-1 text-xs font-bold text-amber-300 focus:outline-none focus:border-amber-400 cursor-pointer max-w-[280px] truncate"
+                  className="bg-white border border-amber-300 rounded-lg px-2.5 py-1 text-xs font-bold text-amber-700 focus:outline-none focus:border-amber-400 cursor-pointer max-w-[280px] truncate"
                   title="Seleccionar Batch para ver su resumen individual y parámetros"
                 >
                   {listaBatchesDisponibles.map((p, idx) => {
@@ -825,15 +825,15 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
 
           {/* Selector de Tema */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-slate-400">Estilo Visual:</span>
-            <div className="flex rounded-lg overflow-hidden border border-slate-700 bg-slate-800 p-0.5">
+            <span className="text-xs font-bold text-slate-600">Estilo Visual:</span>
+            <div className="flex rounded-lg overflow-hidden border border-slate-300 bg-slate-100 p-0.5">
               <button
                 type="button"
                 onClick={() => setTemaExportacion("claro")}
                 className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all ${
                   temaExportacion === "claro"
                     ? "bg-white text-slate-950 shadow font-black"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
                 title="Recomendado para imprimir y compartir por WhatsApp (fondo blanco)"
               >
@@ -845,7 +845,7 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                 className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all ${
                   temaExportacion === "oscuro"
                     ? "bg-slate-950 text-amber-400 border border-slate-700 shadow font-black"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-700 hover:text-slate-900"
                 }`}
               >
                 Dark Planta
@@ -882,7 +882,7 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
               type="button"
               onClick={handleExportarImagen}
               disabled={isGenerating}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold text-xs flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 font-bold text-xs flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
               title="Descargar imagen PNG para enviar"
             >
               <ImageIcon className="w-3.5 h-3.5" />
@@ -893,10 +893,10 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
               type="button"
               onClick={handleCopiarImagenPortapapeles}
               disabled={isGenerating}
-              className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold text-xs flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
+              className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-cyan-700 border border-cyan-300 font-bold text-xs flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer disabled:opacity-50"
               title="Copiar imagen al portapapeles para pegar directo con Ctrl+V en WhatsApp Web"
             >
-              {copiadoExito ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              {copiadoExito ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copiadoExito ? "¡Copiado!" : "Copiar Imagen (Ctrl+V)"}</span>
             </button>
 
@@ -915,14 +915,14 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
 
         {/* Notification message toast if active */}
         {mensajeEstado && (
-          <div className="p-2.5 px-6 bg-slate-800 border-b border-amber-500/40 text-amber-300 text-xs font-semibold flex items-center justify-between">
+          <div className="p-2.5 px-6 bg-slate-100 border-b border-amber-300 text-amber-700 text-xs font-semibold flex items-center justify-between">
             <span>{mensajeEstado}</span>
-            <button onClick={() => setMensajeEstado(null)} className="text-slate-400 hover:text-white">✕</button>
+            <button onClick={() => setMensajeEstado(null)} className="text-slate-600 hover:text-slate-900">✕</button>
           </div>
         )}
 
         {/* PREVIEW CONTAINER (This is what gets captured by html2canvas) */}
-        <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-950">
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 bg-slate-50">
           <div 
             ref={previewRef}
             className={`p-6 rounded-xl border shadow-2xl transition-all mx-auto ${
@@ -933,20 +933,20 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
             style={{ maxWidth: "1050px" }}
           >
             {/* Header Oficial Molino Don Julio S.A.C. */}
-            <div className="flex items-center justify-between border-b pb-4 mb-4 border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between border-b pb-4 mb-4 border-slate-200 dark:border-slate-200">
               <div className="space-y-0.5">
-                <h1 className="text-sm sm:text-base font-black uppercase tracking-wider text-slate-900 dark:text-white">
+                <h1 className="text-sm sm:text-base font-black uppercase tracking-wider text-slate-900 dark:text-slate-900">
                   MOLINO DON JULIO S.A.C.
                 </h1>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-slate-500 dark:text-slate-600">
                   Sistema Oficial de Programación & Control de Vaporizado APIT
                 </p>
               </div>
 
-              <div className="text-right text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+              <div className="text-right text-[10px] text-slate-500 dark:text-slate-600 font-mono">
                 <div>FECHA EMISIÓN: {new Date().toLocaleDateString("es-PE")}</div>
                 <div>HORA: {new Date().toLocaleTimeString("es-PE")}</div>
-                <div className="font-bold text-amber-600 dark:text-amber-400">PLANTA DE VAPORIZADO</div>
+                <div className="font-bold text-amber-600 dark:text-amber-700">PLANTA DE VAPORIZADO</div>
               </div>
             </div>
 
@@ -966,26 +966,26 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                   temaExportacion === "claro" ? "bg-slate-50 border-slate-200" : "bg-slate-850 border-slate-700"
                 }`}>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Batch:</span>
-                    <span className="font-black text-amber-600 dark:text-amber-400 text-base">{batchActual.batch}</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-600 block">Batch:</span>
+                    <span className="font-black text-amber-600 dark:text-amber-700 text-base">{batchActual.batch}</span>
                     <span className="text-[10px] text-slate-500 block">{batchActual.caso || "Caso"}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Fecha & Turno:</span>
-                    <span className="font-bold text-slate-800 dark:text-white">{batchActual.fecha}</span>
-                    <span className="block text-[11px] font-bold text-indigo-600 dark:text-indigo-400">TURNO {batchActual.turno}</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-600 block">Fecha & Turno:</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-900">{batchActual.fecha}</span>
+                    <span className="block text-[11px] font-bold text-indigo-600 dark:text-indigo-600">TURNO {batchActual.turno}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Cliente Principal:</span>
-                    <span className="font-bold text-slate-800 dark:text-white truncate block">{batchActual.clientePrincipal}</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-600 block">Cliente Principal:</span>
+                    <span className="font-bold text-slate-800 dark:text-slate-900 truncate block">{batchActual.clientePrincipal}</span>
                     <span className="text-[10px] text-slate-500">Var: {batchActual.variedadPrincipal}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Carga Programada:</span>
-                    <span className="font-black text-slate-900 dark:text-white text-base">
+                    <span className="text-[10px] uppercase font-bold text-slate-600 block">Carga Programada:</span>
+                    <span className="font-black text-slate-900 dark:text-slate-900 text-base">
                       {batchActual.totalSacosProg} Sacos
                     </span>
-                    <span className="block text-[11px] font-bold text-amber-600 dark:text-amber-400">
+                    <span className="block text-[11px] font-bold text-amber-600 dark:text-amber-700">
                       {((batchActual.pesoTotalKg || 0) / 1000).toFixed(1)} TN
                     </span>
                   </div>
@@ -1002,7 +1002,7 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                         <th className="py-2 px-2">Cliente</th>
                         <th className="py-2 px-2">Variedad</th>
                         <th className="py-2 px-2 text-center">Sacos Ingreso</th>
-                        <th className="py-2 px-2 text-center font-black text-amber-700 dark:text-amber-300">Sacos Prog.</th>
+                        <th className="py-2 px-2 text-center font-black text-amber-700 dark:text-amber-700">Sacos Prog.</th>
                         <th className="py-2 px-2 text-right">Peso Prog. (kg)</th>
                         <th className="py-2 px-1 text-center">P(H)%</th>
                         <th className="py-2 px-1 text-center">Desv</th>
@@ -1013,10 +1013,10 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                         <th className="py-2 px-2 text-center">Condición</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-200">
                       {(batchActual.filasLote || []).map((f: LoteProgramacionFila, i: number) => (
                         <tr key={i} className="font-mono">
-                          <td className="py-2 px-2 font-black text-cyan-600 dark:text-cyan-400">{f.loteId}</td>
+                          <td className="py-2 px-2 font-black text-cyan-600 dark:text-cyan-700">{f.loteId}</td>
                           <td className="py-2 px-2 font-sans">{f.cliente}</td>
                           <td className="py-2 px-2 font-sans">{f.variedad}</td>
                           <td className="py-2 px-2 text-center text-slate-500">{f.sacos}</td>
@@ -1026,14 +1026,14 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                             {f.sacProg}
                           </td>
                           <td className="py-2 px-2 text-right font-bold">{(f.pesoProg || 0).toLocaleString()}</td>
-                          <td className="py-2 px-1 text-center font-bold text-cyan-600 dark:text-cyan-300">{f.ph}%</td>
+                          <td className="py-2 px-1 text-center font-bold text-cyan-600 dark:text-cyan-700">{f.ph}%</td>
                           <td className="py-2 px-1 text-center">{f.desv}</td>
                           <td className="py-2 px-1 text-center">{f.blInt}</td>
                           <td className="py-2 px-1 text-center">{f.qi}%</td>
                           <td className="py-2 px-1 text-center">{f.qb}%</td>
                           <td className="py-2 px-1 text-center">{f.tt}%</td>
                           <td className="py-2 px-2 text-center font-sans font-bold">
-                            <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-100 text-emerald-800 dark:bg-emerald-50 dark:text-emerald-700">
                               {f.condicion}
                             </span>
                           </td>
@@ -1048,13 +1048,13 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                         <td className="py-2 px-2 text-center">
                           {(batchActual.filasLote || []).reduce((sum, f) => sum + (f.sacos || 0), 0)}
                         </td>
-                        <td className="py-2 px-2 text-center font-black text-amber-600 dark:text-amber-400">
+                        <td className="py-2 px-2 text-center font-black text-amber-600 dark:text-amber-700">
                           {batchActual.totalSacosProg}
                         </td>
                         <td className="py-2 px-2 text-right font-black">
                           {(batchActual.pesoTotalKg || 0).toLocaleString()} kg
                         </td>
-                        <td className="py-2 px-1 text-center font-black text-cyan-600 dark:text-cyan-400">
+                        <td className="py-2 px-1 text-center font-black text-cyan-600 dark:text-cyan-700">
                           {batchActual.promedios?.ph || 14.0}%
                         </td>
                         <td className="py-2 px-1 text-center">{batchActual.promedios?.desv || 1.2}</td>
@@ -1074,12 +1074,12 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                 <div className={`p-4 rounded-xl border ${
                   temaExportacion === "claro" ? "bg-amber-50/80 border-amber-300" : "bg-amber-950/20 border-amber-500/40"
                 }`}>
-                  <div className="flex items-center justify-between border-b pb-2 mb-3 border-amber-300/50 dark:border-amber-500/30">
-                    <div className="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-300 flex items-center gap-2">
-                      <Flame className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                  <div className="flex items-center justify-between border-b pb-2 mb-3 border-amber-300/50 dark:border-amber-300">
+                    <div className="text-xs font-black uppercase tracking-wider text-amber-900 dark:text-amber-700 flex items-center gap-2">
+                      <Flame className="w-4 h-4 text-amber-600 dark:text-amber-700" />
                       <span>Parámetros Determinados por el Supervisor</span>
                     </div>
-                    <span className="text-[10px] font-bold text-amber-800 dark:text-amber-400 bg-amber-100 dark:bg-amber-950/70 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-600/40">
+                    <span className="text-[10px] font-bold text-amber-800 dark:text-amber-700 bg-amber-100 dark:bg-amber-50 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-300">
                       Receta de Operación de Planta
                     </span>
                   </div>
@@ -1090,31 +1090,31 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                     <div className={`p-3 rounded-lg border ${
                       temaExportacion === "claro" ? "bg-white border-amber-200 shadow-xs" : "bg-slate-900 border-amber-500/30"
                     }`}>
-                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-500/20">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1.5">
+                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-amber-200 dark:border-amber-300">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-amber-800 dark:text-amber-700 flex items-center gap-1.5">
                           <Flame className="w-3.5 h-3.5 text-amber-500" />
                           1. Etapa de Vaporizado
                         </span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase bg-amber-100 text-amber-800 dark:bg-amber-50 dark:text-amber-700">
                           {batchActual.parametrosDeterminados?.modoVaporizado || "automático"}
                         </span>
                       </div>
                       <div className="space-y-1 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">P (Presión):</span>
-                          <span className="font-mono font-black text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">P (Presión):</span>
+                          <span className="font-mono font-black text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.presionBar ?? 0.3} bar
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Esc (Esclusa):</span>
-                          <span className="font-mono font-black text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Esc (Esclusa):</span>
+                          <span className="font-mono font-black text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.velExclusa ?? 6} RPM
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Reposo:</span>
-                          <span className="font-mono font-black text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Reposo:</span>
+                          <span className="font-mono font-black text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.tiempoReposoMin ?? 60} min
                           </span>
                         </div>
@@ -1125,12 +1125,12 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                     <div className={`p-3 rounded-lg border ${
                       temaExportacion === "claro" ? "bg-white border-cyan-200 shadow-xs" : "bg-slate-900 border-cyan-500/30"
                     }`}>
-                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-cyan-200 dark:border-cyan-500/20">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-cyan-800 dark:text-cyan-400 flex items-center gap-1.5">
+                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-cyan-200 dark:border-cyan-300">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-cyan-800 dark:text-cyan-700 flex items-center gap-1.5">
                           <Wind className="w-3.5 h-3.5 text-cyan-500" />
                           2. Etapa de Enfriamiento
                         </span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase bg-cyan-100 text-cyan-800 dark:bg-cyan-50 dark:text-cyan-700">
                           {batchActual.parametrosDeterminados?.enfriamientoTieneReposo 
                             ? `CON reposo (${batchActual.parametrosDeterminados?.enfriamientoTiempoReposoMin ?? 0}m)` 
                             : "SIN reposo"}
@@ -1138,20 +1138,20 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                       </div>
                       <div className="space-y-1 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Flujo de Aire:</span>
-                          <span className="font-bold text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Flujo de Aire:</span>
+                          <span className="font-bold text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.enfriamientoTipoAire || "Con aire caliente"}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Temperatura Aire:</span>
-                          <span className="font-mono font-black text-cyan-700 dark:text-cyan-300">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Temperatura Aire:</span>
+                          <span className="font-mono font-black text-cyan-700 dark:text-cyan-700">
                             {batchActual.parametrosDeterminados?.enfriamientoTempAireC ?? 75}°C
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Condición:</span>
-                          <span className="font-bold text-slate-800 dark:text-slate-200">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Condición:</span>
+                          <span className="font-bold text-slate-800 dark:text-slate-800">
                             {batchActual.parametrosDeterminados?.enfriamientoTieneReposo ? "Con reposo programado" : "SIN reposo"}
                           </span>
                         </div>
@@ -1162,37 +1162,37 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                     <div className={`p-3 rounded-lg border ${
                       temaExportacion === "claro" ? "bg-white border-orange-200 shadow-xs" : "bg-slate-900 border-orange-500/30"
                     }`}>
-                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-orange-200 dark:border-orange-500/20">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-orange-800 dark:text-orange-400 flex items-center gap-1.5">
+                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-orange-200 dark:border-orange-300">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-orange-800 dark:text-orange-600 flex items-center gap-1.5">
                           <Sun className="w-3.5 h-3.5 text-orange-500" />
                           3. Etapa de Secado
                         </span>
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-50 dark:text-emerald-700">
                           Humedad: {batchActual.parametrosDeterminados?.secadoHumedadDescargaPct ?? 12.5}%
                         </span>
                       </div>
                       <div className="space-y-1 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">T°PROG (Perfil 1):</span>
-                          <span className="font-mono font-black text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">T°PROG (Perfil 1):</span>
+                          <span className="font-mono font-black text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.secadoTempProgPerfil1C ?? batchActual.parametrosDeterminados?.tempSecadoC ?? 75}°C
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Circulación:</span>
-                          <span className="font-mono font-bold text-orange-700 dark:text-orange-300">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Circulación:</span>
+                          <span className="font-mono font-bold text-orange-700 dark:text-orange-700">
                             {batchActual.parametrosDeterminados?.secadoConfigCirculacion || "1.1/12/0.9"}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">T° máx Secado:</span>
-                          <span className="font-mono font-bold text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">T° máx Secado:</span>
+                          <span className="font-mono font-bold text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.secadoTempMaxC ?? 31}°C
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400">Enf. Descarga:</span>
-                          <span className="font-bold text-slate-900 dark:text-white">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-600">Enf. Descarga:</span>
+                          <span className="font-bold text-slate-900 dark:text-slate-900">
                             {batchActual.parametrosDeterminados?.secadoTiempoEnfriamientoDescargaMin ?? 40} min ({batchActual.parametrosDeterminados?.secadoTipoAireDescarga || "con aire frío"})
                           </span>
                         </div>
@@ -1201,32 +1201,32 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                   </div>
 
                   {batchActual.observacion && (
-                    <div className="mt-2.5 pt-2 border-t border-amber-200 dark:border-amber-500/20 text-[11px] text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                      <span className="font-bold uppercase tracking-wider text-amber-900 dark:text-amber-400">Observación del Supervisor:</span>
+                    <div className="mt-2.5 pt-2 border-t border-amber-200 dark:border-amber-300 text-[11px] text-slate-700 dark:text-slate-700 flex items-center justify-between">
+                      <span className="font-bold uppercase tracking-wider text-amber-900 dark:text-amber-700">Observación del Supervisor:</span>
                       <span className="italic">{batchActual.observacion}</span>
                     </div>
                   )}
                 </div>
 
                 {/* Bloque de Firmas de Planta */}
-                <div className="grid grid-cols-3 gap-6 pt-8 pb-2 text-center text-[10px] text-slate-500 dark:text-slate-400">
-                  <div className="border-t border-slate-300 dark:border-slate-700 pt-1">
-                    <span className="font-bold block text-slate-700 dark:text-slate-300">CONTROL DE CALIDAD</span>
+                <div className="grid grid-cols-3 gap-6 pt-8 pb-2 text-center text-[10px] text-slate-500 dark:text-slate-600">
+                  <div className="border-t border-slate-300 dark:border-slate-300 pt-1">
+                    <span className="font-bold block text-slate-700 dark:text-slate-700">CONTROL DE CALIDAD</span>
                     <span>V°B° Parámetros & Desviaciones</span>
                   </div>
-                  <div className="border-t border-slate-300 dark:border-slate-700 pt-1">
-                    <span className="font-bold block text-slate-700 dark:text-slate-300">JEFE DE PLANTA</span>
+                  <div className="border-t border-slate-300 dark:border-slate-300 pt-1">
+                    <span className="font-bold block text-slate-700 dark:text-slate-700">JEFE DE PLANTA</span>
                     <span>Aprobación de Programación</span>
                   </div>
-                  <div className="border-t border-slate-300 dark:border-slate-700 pt-1">
-                    <span className="font-bold block text-slate-700 dark:text-slate-300">OPERADOR APIT</span>
+                  <div className="border-t border-slate-300 dark:border-slate-300 pt-1">
+                    <span className="font-bold block text-slate-700 dark:text-slate-700">OPERADOR APIT</span>
                     <span>Recepción de Orden de Proceso</span>
                   </div>
                 </div>
                 </div>
               ) : (
-                <div className="py-12 text-center text-slate-400">
-                  <p className="font-bold text-sm text-slate-300">No hay ningún batch seleccionado o programado.</p>
+                <div className="py-12 text-center text-slate-600">
+                  <p className="font-bold text-sm text-slate-700">No hay ningún batch seleccionado o programado.</p>
                   <p className="text-xs text-slate-500 mt-1">Crea o selecciona un batch en la programación para ver su resumen individual.</p>
                 </div>
               )
@@ -1235,7 +1235,7 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
             {/* MODO 2: SÁBANA COMPLETA DE PROGRAMACIÓN */}
             {modoExportacion === "sabana_completa" && (
               <div className="space-y-4">
-                <div className="flex items-center justify-between text-xs bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5 text-amber-800 dark:text-amber-300">
+                <div className="flex items-center justify-between text-xs bg-amber-50 border border-amber-300 rounded-lg p-2.5 text-amber-800 dark:text-amber-700">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
                     <span>
@@ -1272,10 +1272,10 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                         <th className="py-2 px-1.5 text-center font-bold">ACCIÓN</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800 font-mono">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-200 font-mono">
                       {listaBatchesDisponibles.length === 0 ? (
                         <tr>
-                          <td colSpan={20} className="py-8 text-center text-slate-400 font-sans font-medium">
+                          <td colSpan={20} className="py-8 text-center text-slate-600 font-sans font-medium">
                             No hay batches programados disponibles para mostrar en la sábana.
                           </td>
                         </tr>
@@ -1306,23 +1306,23 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                         return (
                           <React.Fragment key={pIdx}>
                             {filas.map((f, fIdx) => (
-                              <tr key={`${pIdx}-${fIdx}`} className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                              <tr key={`${pIdx}-${fIdx}`} className="hover:bg-slate-50 dark:hover:bg-slate-100">
                                 {fIdx === 0 && (
                                   <>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-sans border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-sans border-r border-slate-200 dark:border-slate-200">
                                       {prog.fecha}
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-sans font-bold border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-sans font-bold border-r border-slate-200 dark:border-slate-200">
                                       {prog.turno}
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1.5 text-center align-middle font-black border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1.5 text-center align-middle font-black border-r border-slate-200 dark:border-slate-200">
                                       <button
                                         type="button"
                                         onClick={() => {
                                           setSelectedBatchKey(prog.id || prog.batch);
                                           setModoExportacion("batch_individual");
                                         }}
-                                        className="font-black hover:underline cursor-pointer flex items-center justify-center gap-0.5 w-full text-amber-600 dark:text-amber-400"
+                                        className="font-black hover:underline cursor-pointer flex items-center justify-center gap-0.5 w-full text-amber-600 dark:text-amber-700"
                                         title={`Ver resumen completo y parámetros del Batch ${prog.batch}`}
                                       >
                                         <span>{prog.batch}</span>
@@ -1331,54 +1331,54 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                                     </td>
                                   </>
                                 )}
-                                <td className="py-1 px-1.5 font-black text-cyan-600 dark:text-cyan-400 border-r border-slate-200 dark:border-slate-800">
+                                <td className="py-1 px-1.5 font-black text-cyan-600 dark:text-cyan-700 border-r border-slate-200 dark:border-slate-200">
                                   {f.loteId}
                                 </td>
-                                <td className="py-1 px-2 font-sans truncate max-w-[120px] border-r border-slate-200 dark:border-slate-800">
+                                <td className="py-1 px-2 font-sans truncate max-w-[120px] border-r border-slate-200 dark:border-slate-200">
                                   {f.cliente}
                                 </td>
-                                <td className="py-1 px-1.5 font-sans border-r border-slate-200 dark:border-slate-800">
+                                <td className="py-1 px-1.5 font-sans border-r border-slate-200 dark:border-slate-200">
                                   {f.variedad}
                                 </td>
-                                <td className="py-1 px-1 text-center border-r border-slate-200 dark:border-slate-800">
+                                <td className="py-1 px-1 text-center border-r border-slate-200 dark:border-slate-200">
                                   {f.sacProg}
                                 </td>
                                 {fIdx === 0 && (
                                   <>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-black border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-black border-r border-slate-200 dark:border-slate-200">
                                       {prog.totalSacosProg}
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1.5 text-center align-middle font-black text-amber-700 dark:text-amber-300 border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1.5 text-center align-middle font-black text-amber-700 dark:text-amber-700 border-r border-slate-200 dark:border-slate-200">
                                       {(prog.pesoTotalKg || 0).toLocaleString()}
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-black text-cyan-600 dark:text-cyan-400 border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-black text-cyan-600 dark:text-cyan-700 border-r border-slate-200 dark:border-slate-200">
                                       {prog.promedios?.ph || 14}%
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.promedios?.blInt || 21.5}
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.promedios?.qi || 7.5}%
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.promedios?.qb || 15.5}%
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.promedios?.tt || 1.5}%
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-sans font-bold border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle font-sans font-bold border-r border-slate-200 dark:border-slate-200">
                                       {prog.promedios?.condicion || "APTO"}
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.parametrosDeterminados?.presionBar ?? 0.3} bar
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.parametrosDeterminados?.velExclusa ?? 6} RPM
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200">
                                       {prog.parametrosDeterminados?.tiempoReposoMin ?? 60}m
                                     </td>
-                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-800 font-bold">
+                                    <td rowSpan={filas.length} className="py-1 px-1 text-center align-middle border-r border-slate-200 dark:border-slate-200 font-bold">
                                       {prog.parametrosDeterminados?.secadoTempProgPerfil1C ?? prog.parametrosDeterminados?.tempSecadoC ?? 75}°C
                                     </td>
                                     <td rowSpan={filas.length} className="py-1 px-1.5 text-center align-middle">
@@ -1388,7 +1388,7 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                                           setSelectedBatchKey(prog.id || prog.batch);
                                           setModoExportacion("batch_individual");
                                         }}
-                                        className="px-2 py-0.5 text-[10px] bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold rounded border border-amber-500/30 transition-colors cursor-pointer inline-flex items-center gap-1"
+                                        className="px-2 py-0.5 text-[10px] bg-amber-50 hover:bg-amber-100 text-amber-600 dark:text-amber-700 font-bold rounded border border-amber-300 transition-colors cursor-pointer inline-flex items-center gap-1"
                                         title={`Ver ficha técnica y parámetros del Batch ${prog.batch}`}
                                       >
                                         Ver Ficha ↗
@@ -1407,11 +1407,11 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
                 </div>
 
                 {/* Resumen al pie de la sábana */}
-                <div className="flex items-center justify-between pt-3 border-t text-xs border-slate-200 dark:border-slate-800">
-                  <div className="font-bold text-slate-700 dark:text-slate-300">
+                <div className="flex items-center justify-between pt-3 border-t text-xs border-slate-200 dark:border-slate-200">
+                  <div className="font-bold text-slate-700 dark:text-slate-700">
                     Total de Batches Programados: {listaBatchesDisponibles.length}
                   </div>
-                  <div className="font-black text-amber-600 dark:text-amber-400">
+                  <div className="font-black text-amber-600 dark:text-amber-700">
                     Total Sacos: {listaBatchesDisponibles.reduce((sum, p) => sum + (p.totalSacosProg || 0), 0).toLocaleString()} Sacos ({((listaBatchesDisponibles.reduce((sum, p) => sum + (p.pesoTotalKg || 0), 0)) / 1000).toFixed(1)} TN)
                   </div>
                 </div>
@@ -1421,14 +1421,14 @@ export const ExportarProgramacionModal: React.FC<ExportarProgramacionModalProps>
         </div>
 
         {/* Modal Bottom Footer */}
-        <div className="p-3 sm:px-6 bg-slate-850 border-t border-slate-750 flex items-center justify-between text-xs text-slate-400">
+        <div className="p-3 sm:px-6 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
           <span>
             💡 <strong>Consejo:</strong> Haz clic en <em>"Copiar Imagen"</em> para pegarla de inmediato en cualquier chat de WhatsApp Web con Ctrl+V.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold cursor-pointer"
           >
             Cerrar
           </button>

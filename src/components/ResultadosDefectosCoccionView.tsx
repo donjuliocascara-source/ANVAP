@@ -573,23 +573,23 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
       )}
 
       {/* HEADER DE LA PESTAÑA DE RESULTADOS */}
-      <div className="bg-slate-900 border border-slate-750 p-5 rounded-2xl shadow-xl">
+      <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-xl">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs text-amber-400 font-bold uppercase tracking-wider mb-1">
-              <Award className="w-4 h-4 text-emerald-400" />
+            <div className="flex items-center gap-2 text-xs text-amber-700 font-bold uppercase tracking-wider mb-1">
+              <Award className="w-4 h-4 text-emerald-700" />
               <span>Auditoría de Calidad Post-Vaporizado & Cocción</span>
               <span className="text-slate-500">•</span>
-              <span className="text-slate-400">Balance Térmico & Culinario</span>
+              <span className="text-slate-600">Balance Térmico & Culinario</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
               <span>Resultados de Calidad: Incremento de Defectos & Cocción en Olla</span>
-              <span className="px-2.5 py-0.5 rounded-lg text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              <span className="px-2.5 py-0.5 rounded-lg text-xs font-black bg-emerald-100 text-emerald-700 border border-emerald-300">
                 {evaluaciones.length} Batches
               </span>
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
-              Monitoreo analítico del incremento térmico de defectos (<strong className="text-amber-300">Δ Quebrado</strong>, <strong className="text-cyan-300">Δ Tiza/Yeso</strong>, <strong className="text-indigo-300">Δ Trizado</strong>) y correlación directa con el <strong className="text-emerald-300">grano abierto, soltura y envase proyectado</strong> en la prueba culinaria.
+            <p className="text-xs sm:text-sm text-slate-700 mt-1 max-w-3xl">
+              Monitoreo analítico del incremento térmico de defectos (<strong className="text-amber-700">Δ Quebrado</strong>, <strong className="text-cyan-700">Δ Tiza/Yeso</strong>, <strong className="text-indigo-700">Δ Trizado</strong>) y correlación directa con el <strong className="text-emerald-700">grano abierto, soltura y envase proyectado</strong> en la prueba culinaria.
             </p>
           </div>
 
@@ -598,7 +598,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
               <button
                 type="button"
                 onClick={onRefreshData}
-                className="px-3 py-2 bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Actualizar datos de planta"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
@@ -609,7 +609,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
             <button
               type="button"
               onClick={handleExportarExcelCSV}
-              className="px-3.5 py-2 bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+              className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
               title="Descargar matriz completa en formato Excel / CSV"
             >
               <Download className="w-3.5 h-3.5" />
@@ -619,7 +619,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
             <button
               type="button"
               onClick={() => window.print()}
-              className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Imprimir informe oficial"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -629,19 +629,19 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
         </div>
 
         {/* KPI CARDS: INCREMENTOS DE DEFECTOS & COCCIÓN */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5 pt-4 border-t border-slate-750/80">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5 pt-4 border-t border-slate-200">
           {/* Δ Quebrado */}
-          <div className="bg-slate-850/80 p-3 rounded-xl border border-slate-700/80 flex flex-col justify-between">
-            <div className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-300 flex flex-col justify-between">
+            <div className="text-[10px] font-bold text-amber-700 uppercase tracking-wider flex items-center justify-between">
               <span>Δ Quebrado Prom.</span>
-              <span className="text-[10px] font-normal text-slate-400">QI &rarr; QB</span>
+              <span className="text-[10px] font-normal text-slate-600">QI &rarr; QB</span>
             </div>
             <div className="mt-1">
-              <div className="text-xl font-black text-amber-300 font-mono">
+              <div className="text-xl font-black text-amber-700 font-mono">
                 +{kpis.avgDeltaQuebrado}%
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
-                <span className={kpis.avgDeltaQuebrado <= 1.5 ? "text-emerald-400 font-bold" : "text-amber-400 font-bold"}>
+              <div className="text-[10px] text-slate-600 mt-0.5 flex items-center gap-1">
+                <span className={kpis.avgDeltaQuebrado <= 1.5 ? "text-emerald-700 font-bold" : "text-amber-700 font-bold"}>
                   {kpis.cumplenQuebradoPct}% &le; 2.0% meta
                 </span>
               </div>
@@ -649,80 +649,80 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
           </div>
 
           {/* Δ Tiza / Yeso */}
-          <div className="bg-slate-850/80 p-3 rounded-xl border border-slate-700/80 flex flex-col justify-between">
-            <div className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-300 flex flex-col justify-between">
+            <div className="text-[10px] font-bold text-cyan-700 uppercase tracking-wider flex items-center justify-between">
               <span>Δ Tiza / Yeso</span>
-              <span className="text-[10px] font-normal text-slate-400">TT Ing vs Sal</span>
+              <span className="text-[10px] font-normal text-slate-600">TT Ing vs Sal</span>
             </div>
             <div className="mt-1">
-              <div className="text-xl font-black text-cyan-300 font-mono">
+              <div className="text-xl font-black text-cyan-700 font-mono">
                 {kpis.avgDeltaTiza >= 0 ? `+${kpis.avgDeltaTiza}%` : `${kpis.avgDeltaTiza}%`}
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">
+              <div className="text-[10px] text-slate-600 mt-0.5">
                 Gelatinización 98.4%
               </div>
             </div>
           </div>
 
           {/* Δ Trizado */}
-          <div className="bg-slate-850/80 p-3 rounded-xl border border-slate-700/80 flex flex-col justify-between">
-            <div className="text-[10px] font-bold text-indigo-400 uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-300 flex flex-col justify-between">
+            <div className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider flex items-center justify-between">
               <span>Δ Trizado Prom.</span>
-              <span className="text-[10px] font-normal text-slate-400">TZ Ing vs Sal</span>
+              <span className="text-[10px] font-normal text-slate-600">TZ Ing vs Sal</span>
             </div>
             <div className="mt-1">
-              <div className="text-xl font-black text-indigo-300 font-mono">
+              <div className="text-xl font-black text-indigo-700 font-mono">
                 +{kpis.avgDeltaTrizado}%
               </div>
-              <div className="text-[10px] text-emerald-400 mt-0.5">
+              <div className="text-[10px] text-emerald-700 mt-0.5">
                 Reposo TK óptimo
               </div>
             </div>
           </div>
 
           {/* Δ Manchado */}
-          <div className="bg-slate-850/80 p-3 rounded-xl border border-slate-700/80 flex flex-col justify-between">
-            <div className="text-[10px] font-bold text-rose-400 uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-300 flex flex-col justify-between">
+            <div className="text-[10px] font-bold text-rose-600 uppercase tracking-wider flex items-center justify-between">
               <span>Δ Manchado</span>
-              <span className="text-[10px] font-normal text-slate-400">M Ing vs Sal</span>
+              <span className="text-[10px] font-normal text-slate-600">M Ing vs Sal</span>
             </div>
             <div className="mt-1">
-              <div className="text-xl font-black text-rose-300 font-mono">
+              <div className="text-xl font-black text-rose-700 font-mono">
                 +{kpis.avgDeltaManchado}%
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">
+              <div className="text-[10px] text-slate-600 mt-0.5">
                 Estabilidad biológica
               </div>
             </div>
           </div>
 
           {/* Score Cocción */}
-          <div className="bg-emerald-950/20 p-3 rounded-xl border border-emerald-800/40 flex flex-col justify-between">
-            <div className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-300 flex flex-col justify-between">
+            <div className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider flex items-center justify-between">
               <span>Score Cocción</span>
-              <Flame className="w-3.5 h-3.5 text-emerald-400" />
+              <Flame className="w-3.5 h-3.5 text-emerald-700" />
             </div>
             <div className="mt-1">
-              <div className="text-xl font-black text-emerald-300 font-mono">
+              <div className="text-xl font-black text-emerald-700 font-mono">
                 {kpis.avgCoccionScore} pts
               </div>
-              <div className="text-[10px] text-emerald-400 font-bold mt-0.5">
+              <div className="text-[10px] text-emerald-700 font-bold mt-0.5">
                 Grano Al dente / Suelto
               </div>
             </div>
           </div>
 
           {/* Grano Abierto */}
-          <div className="bg-slate-850/80 p-3 rounded-xl border border-slate-700/80 flex flex-col justify-between">
-            <div className="text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-300 flex flex-col justify-between">
+            <div className="text-[10px] font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
               <span>Grano Abierto</span>
-              <span className="text-[10px] font-normal text-emerald-400">&le; 1.5% meta</span>
+              <span className="text-[10px] font-normal text-emerald-700">&le; 1.5% meta</span>
             </div>
             <div className="mt-1">
-              <div className="text-xl font-black text-white font-mono">
+              <div className="text-xl font-black text-slate-900 font-mono">
                 {kpis.avgGranoAbierto}%
               </div>
-              <div className="text-[10px] text-slate-400 mt-0.5">
+              <div className="text-[10px] text-slate-600 mt-0.5">
                 En prueba de olla
               </div>
             </div>
@@ -731,15 +731,15 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
       </div>
 
       {/* SUB-PESTAÑAS DE VISUALIZACIÓN & CONTROLES */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/90 border border-slate-750 p-3 rounded-2xl">
-        <div className="flex items-center gap-1.5 bg-slate-850 p-1 rounded-xl border border-slate-700/80">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white/95 border border-slate-200 p-3 rounded-2xl">
+        <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-300">
           <button
             type="button"
             onClick={() => setSubTab("matriz")}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               subTab === "matriz"
                 ? "bg-amber-500 text-slate-950 font-black shadow-md"
-                : "text-slate-300 hover:text-white"
+                : "text-slate-700 hover:text-slate-900"
             }`}
           >
             <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -752,7 +752,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               subTab === "grafica"
                 ? "bg-amber-500 text-slate-950 font-black shadow-md"
-                : "text-slate-300 hover:text-white"
+                : "text-slate-700 hover:text-slate-900"
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
@@ -765,7 +765,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               subTab === "impacto"
                 ? "bg-amber-500 text-slate-950 font-black shadow-md"
-                : "text-slate-300 hover:text-white"
+                : "text-slate-700 hover:text-slate-900"
             }`}
           >
             <Gauge className="w-3.5 h-3.5" />
@@ -775,22 +775,22 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
 
         {/* Buscador Rápido */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar batch, lote, variedad, cliente..."
-            className="w-full bg-slate-850 border border-slate-700 pl-8 pr-3 py-1.5 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+            className="w-full bg-white border border-slate-300 pl-8 pr-3 py-1.5 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
           />
         </div>
       </div>
 
       {/* BARRA DE FILTROS AVANZADOS */}
-      <div className="bg-slate-850 border border-slate-750 p-3 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-slate-400 font-bold">
-            <Filter className="w-3.5 h-3.5 text-amber-400" />
+          <div className="flex items-center gap-1.5 text-slate-600 font-bold">
+            <Filter className="w-3.5 h-3.5 text-amber-700" />
             <span>Filtros:</span>
           </div>
 
@@ -798,7 +798,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
           <select
             value={filtroVariedad}
             onChange={(e) => setFiltroVariedad(e.target.value)}
-            className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-amber-500"
           >
             <option value="TODAS">Variedad: Todas ({evaluaciones.length})</option>
             {listaVariedades.map(v => (
@@ -810,7 +810,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
           <select
             value={filtroModalidad}
             onChange={(e) => setFiltroModalidad(e.target.value)}
-            className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-amber-500"
           >
             <option value="TODAS">Modalidad: Todas</option>
             <option value="1_PASE">1 Solo Pase (Húmedo)</option>
@@ -821,7 +821,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
           <select
             value={filtroAlertaQuebrado}
             onChange={(e) => setFiltroAlertaQuebrado(e.target.value as any)}
-            className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-amber-500"
           >
             <option value="TODOS">Δ Quebrado: Todos</option>
             <option value="OPTIMO">Óptimo (&le; 1.5%)</option>
@@ -833,7 +833,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
           <select
             value={filtroCoccion}
             onChange={(e) => setFiltroCoccion(e.target.value as any)}
-            className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-xs text-white focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-xs text-slate-900 focus:outline-none focus:border-amber-500"
           >
             <option value="TODOS">Cocción: Todos</option>
             <option value="EVALUADOS">Con Cocción Registrada ({kpis.evaluadosCoccionCount})</option>
@@ -843,11 +843,11 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
 
         {/* Ordenar Por */}
         <div className="flex items-center gap-2">
-          <span className="text-slate-400 font-medium">Ordenar:</span>
+          <span className="text-slate-600 font-medium">Ordenar:</span>
           <select
             value={ordenColumna}
             onChange={(e) => setOrdenColumna(e.target.value as any)}
-            className="bg-slate-900 border border-slate-700 px-2.5 py-1 rounded-lg text-xs text-amber-300 font-bold focus:outline-none focus:border-amber-500"
+            className="bg-white border border-slate-300 px-2.5 py-1 rounded-lg text-xs text-amber-700 font-bold focus:outline-none focus:border-amber-500"
           >
             <option value="batch">Correlativo Batch</option>
             <option value="deltaQuebrado">Δ Quebrado</option>
@@ -857,7 +857,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
           <button
             type="button"
             onClick={() => setOrdenAsc(!ordenAsc)}
-            className="p-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer"
+            className="p-1 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 cursor-pointer"
             title={ordenAsc ? "Ascendente" : "Descendente"}
           >
             <ArrowUpDown className="w-3.5 h-3.5" />
@@ -869,70 +869,70 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
       {/* VISTA 1: MATRIZ DETALLADA BATCH POR BATCH                                */}
       {/* ========================================================================= */}
       {subTab === "matriz" && (
-        <div className="bg-slate-900 rounded-2xl border border-slate-750 shadow-xl overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left border-collapse">
               <thead>
                 {/* Agrupador Superior de Columnas */}
-                <tr className="bg-slate-950 text-slate-400 text-[10px] uppercase font-bold border-b border-slate-800">
-                  <th colSpan={4} className="py-2 px-3 border-r border-slate-800 text-center bg-slate-950 text-slate-300">
+                <tr className="bg-slate-50 text-slate-600 text-[10px] uppercase font-bold border-b border-slate-200">
+                  <th colSpan={4} className="py-2 px-3 border-r border-slate-200 text-center bg-slate-50 text-slate-700">
                     Datos del Batch & Formulación
                   </th>
-                  <th colSpan={4} className="py-2 px-3 border-r border-slate-800 text-center bg-blue-950/40 text-blue-300">
+                  <th colSpan={4} className="py-2 px-3 border-r border-slate-200 text-center bg-blue-50 text-blue-700">
                     Materia Prima (Ingreso / Entrada)
                   </th>
-                  <th colSpan={4} className="py-2 px-3 border-r border-slate-800 text-center bg-cyan-950/40 text-cyan-300">
+                  <th colSpan={4} className="py-2 px-3 border-r border-slate-200 text-center bg-cyan-50 text-cyan-700">
                     Descarga (Vaporizado / Secado)
                   </th>
-                  <th colSpan={4} className="py-2 px-3 border-r border-slate-800 text-center bg-amber-950/40 text-amber-300 font-black">
+                  <th colSpan={4} className="py-2 px-3 border-r border-slate-200 text-center bg-amber-50 text-amber-700 font-black">
                     INCREMENTOS DE DEFECTOS (Δ = Salida - Ingreso)
                   </th>
-                  <th colSpan={5} className="py-2 px-3 text-center bg-emerald-950/40 text-emerald-300 font-black">
+                  <th colSpan={5} className="py-2 px-3 text-center bg-emerald-50 text-emerald-700 font-black">
                     EVALUACIÓN DE COCCIÓN EN OLLA (SENSORIAL)
                   </th>
-                  <th className="py-2 px-3 text-center bg-slate-950 text-slate-400">
+                  <th className="py-2 px-3 text-center bg-slate-50 text-slate-600">
                     Acción
                   </th>
                 </tr>
 
                 {/* Encabezado Específico de Columnas */}
-                <tr className="bg-slate-850 text-slate-300 text-[10px] uppercase font-bold border-b border-slate-750">
+                <tr className="bg-slate-50 text-slate-700 text-[10px] uppercase font-bold border-b border-slate-200">
                   {/* Batch Info */}
-                  <th className="py-2.5 px-3 border-r border-slate-800 whitespace-nowrap">Batch</th>
-                  <th className="py-2.5 px-3 border-r border-slate-800 whitespace-nowrap">Modalidad</th>
-                  <th className="py-2.5 px-3 border-r border-slate-800 whitespace-nowrap">Lotes / Variedad</th>
-                  <th className="py-2.5 px-3 border-r border-slate-800 whitespace-nowrap text-right">Sacos</th>
+                  <th className="py-2.5 px-3 border-r border-slate-200 whitespace-nowrap">Batch</th>
+                  <th className="py-2.5 px-3 border-r border-slate-200 whitespace-nowrap">Modalidad</th>
+                  <th className="py-2.5 px-3 border-r border-slate-200 whitespace-nowrap">Lotes / Variedad</th>
+                  <th className="py-2.5 px-3 border-r border-slate-200 whitespace-nowrap text-right">Sacos</th>
 
                   {/* MP */}
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/20 text-blue-300" title="Humedad Materia Prima">P(H)%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/20 text-blue-300" title="Quebrado Arroz Integral Inicial">QI%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/20 text-blue-300" title="Tiza Total Inicial">TT%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/20 text-blue-300" title="Trizado Inicial">TZ%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-700" title="Humedad Materia Prima">P(H)%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-700" title="Quebrado Arroz Integral Inicial">QI%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-700" title="Tiza Total Inicial">TT%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-700" title="Trizado Inicial">TZ%</th>
 
                   {/* Descarga */}
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/20 text-cyan-300" title="Humedad Final Descarga">H%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/20 text-cyan-300" title="Quebrado Blanco Descarga">QB%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/20 text-cyan-300" title="Tiza Total Descarga">TT Sal%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/20 text-cyan-300" title="Trizado Descarga">TZ Sal%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-700" title="Humedad Final Descarga">H%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-700" title="Quebrado Blanco Descarga">QB%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-700" title="Tiza Total Descarga">TT Sal%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-700" title="Trizado Descarga">TZ Sal%</th>
 
                   {/* Incrementos */}
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/30 text-amber-300 font-black" title="Incremento de Quebrado (QB - QI)">Δ Quebrado</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/30 text-amber-300 font-black" title="Variación de Tiza Total">Δ Tiza</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/30 text-amber-300 font-black" title="Incremento de Trizado">Δ Trizado</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/30 text-amber-300 font-black" title="Pérdida de Humedad">Δ Humedad</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black" title="Incremento de Quebrado (QB - QI)">Δ Quebrado</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black" title="Variación de Tiza Total">Δ Tiza</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black" title="Incremento de Trizado">Δ Trizado</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black" title="Pérdida de Humedad">Δ Humedad</th>
 
                   {/* Cocción */}
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/30 text-emerald-300 font-black">Score</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/30 text-emerald-300">T. Olla</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/30 text-emerald-300">Q. Olla%</th>
-                  <th className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/30 text-emerald-300">G. Abierto%</th>
-                  <th className="py-2.5 px-3 border-r border-slate-800 bg-emerald-950/30 text-emerald-300">Envase Proyectado</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-emerald-700 font-black">Score</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-emerald-700">T. Olla</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-emerald-700">Q. Olla%</th>
+                  <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-emerald-700">G. Abierto%</th>
+                  <th className="py-2.5 px-3 border-r border-slate-200 bg-emerald-50 text-emerald-700">Envase Proyectado</th>
 
                   {/* Acciones */}
                   <th className="py-2.5 px-3 text-center">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 font-mono">
+              <tbody className="divide-y divide-slate-200 font-mono">
                 {evaluacionesFiltradas.length === 0 ? (
                   <tr>
                     <td colSpan={18} className="py-10 text-center text-slate-500 font-sans">
@@ -952,110 +952,110 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     const tieneCoccion = Boolean(e.resultadoCoccion);
 
                     return (
-                      <tr key={`${e.batchId}-${e.correlativo || ''}-${idx}`} className="hover:bg-slate-850/60 transition-colors">
+                      <tr key={`${e.batchId}-${e.correlativo || ''}-${idx}`} className="hover:bg-slate-100 transition-colors">
                         {/* Batch & Fecha */}
-                        <td className="py-2.5 px-3 border-r border-slate-800 whitespace-nowrap">
-                          <div className="font-black text-white text-xs flex items-center gap-1.5">
-                            <span className="text-amber-400 font-mono font-black">{e.correlativo || e.batchId}</span>
+                        <td className="py-2.5 px-3 border-r border-slate-200 whitespace-nowrap">
+                          <div className="font-black text-slate-900 text-xs flex items-center gap-1.5">
+                            <span className="text-amber-700 font-mono font-black">{e.correlativo || e.batchId}</span>
                           </div>
-                          <div className="text-[10px] text-slate-400 font-sans">
+                          <div className="text-[10px] text-slate-600 font-sans">
                             {e.fecha} ({e.turno})
                           </div>
                         </td>
 
                         {/* Modalidad Pases */}
-                        <td className="py-2.5 px-3 border-r border-slate-800 text-center whitespace-nowrap font-sans">
+                        <td className="py-2.5 px-3 border-r border-slate-200 text-center whitespace-nowrap font-sans">
                           {e.modalidadPases.includes("2") ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-950/80 text-amber-300 border border-amber-600/60 inline-block">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-50 text-amber-700 border border-amber-300 inline-block">
                               2 Pases (Seco - Anti - Trizado)
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-cyan-950/80 text-cyan-300 border border-cyan-600/60 inline-block">
+                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-cyan-50 text-cyan-700 border border-cyan-300 inline-block">
                               1 Solo Pase (Húmedo)
                             </span>
                           )}
                         </td>
 
                         {/* Lotes & Variedad */}
-                        <td className="py-2.5 px-3 border-r border-slate-800 font-sans">
-                          <div className="font-bold text-amber-300 text-xs truncate max-w-[160px]" title={e.variedad}>
+                        <td className="py-2.5 px-3 border-r border-slate-200 font-sans">
+                          <div className="font-bold text-amber-700 text-xs truncate max-w-[160px]" title={e.variedad}>
                             {e.variedad}
                           </div>
-                          <div className="text-[10px] text-slate-400 truncate max-w-[160px]" title={e.loteIds.join(", ")}>
+                          <div className="text-[10px] text-slate-600 truncate max-w-[160px]" title={e.loteIds.join(", ")}>
                             {e.loteIds.length} lote(s): {e.loteIds.slice(0, 2).join(", ")}{e.loteIds.length > 2 ? "..." : ""}
                           </div>
                         </td>
 
                         {/* Sacos */}
-                        <td className="py-2.5 px-3 border-r border-slate-800 text-right font-black text-slate-300">
+                        <td className="py-2.5 px-3 border-r border-slate-200 text-right font-black text-slate-700">
                           {e.totalSacos} s.
                         </td>
 
                         {/* MP: P(H)%, QI%, TT%, TZ% */}
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/10 text-blue-200">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-800">
                           {e.humIngreso}%
                         </td>
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/10 text-blue-200 font-bold">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-800 font-bold">
                           {e.qiIngreso}%
                         </td>
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/10 text-blue-200">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-800">
                           {e.tizaIngreso}%
                         </td>
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-blue-950/10 text-blue-200">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-blue-50 text-blue-800">
                           {e.trizadoIngreso}%
                         </td>
 
                         {/* Descarga: H%, QB%, TT%, TZ% */}
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/10 text-cyan-200">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-800">
                           {e.humSalida}%
                         </td>
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/10 text-cyan-200 font-bold">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-800 font-bold">
                           {e.quebradoSalida}%
                         </td>
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/10 text-cyan-200">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-800">
                           {e.tizaSalida}%
                         </td>
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-cyan-950/10 text-cyan-200">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-cyan-50 text-cyan-800">
                           {e.trizadoSalida}%
                         </td>
 
                         {/* INCREMENTOS (Δ): Quebrado, Tiza, Trizado, Humedad */}
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/20">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50">
                           <span
                             className={`px-2 py-0.5 rounded text-xs font-black inline-block ${
                               esOptimoQ
-                                ? "bg-emerald-950 text-emerald-300 border border-emerald-700"
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
                                 : esAlertaQ
-                                ? "bg-amber-950 text-amber-300 border border-amber-700"
-                                : "bg-rose-950 text-rose-300 border border-rose-700 animate-pulse"
+                                ? "bg-amber-50 text-amber-700 border border-amber-300"
+                                : "bg-rose-50 text-rose-700 border border-rose-300 animate-pulse"
                             }`}
                           >
                             +{e.deltaQuebrado}%
                           </span>
                         </td>
 
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/20">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50">
                           <span
                             className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
                               esOptimoT
-                                ? "text-cyan-300"
-                                : "text-amber-300"
+                                ? "text-cyan-700"
+                                : "text-amber-700"
                             }`}
                           >
                             {e.deltaTiza >= 0 ? `+${e.deltaTiza}%` : `${e.deltaTiza}%`}
                           </span>
                         </td>
 
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/20 text-indigo-300 text-xs font-bold">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-indigo-700 text-xs font-bold">
                           +{e.deltaTrizado}%
                         </td>
 
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-amber-950/20 text-slate-400 text-xs">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-slate-600 text-xs">
                           {e.deltaHumedad}%
                         </td>
 
                         {/* COCCIÓN EN OLLA: Score, T. Olla, Q. Olla, G. Abierto, Envase */}
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/20">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50">
                           <span
                             className={`px-2 py-0.5 rounded text-xs font-black inline-flex items-center gap-1 ${
                               e.coccionScore >= 94
@@ -1069,23 +1069,23 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                           </span>
                         </td>
 
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/20 text-slate-300 text-[11px] whitespace-nowrap">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-slate-700 text-[11px] whitespace-nowrap">
                           {e.tiempoCoccionMin ? String(e.tiempoCoccionMin).replace(/\s*min/gi, "") : "30"} m
                         </td>
 
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/20 text-amber-300 text-xs font-bold">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-amber-700 text-xs font-bold">
                           {e.granoQuebradoOllaPct ?? 18.0}%
                         </td>
 
-                        <td className="py-2.5 px-2 text-center border-r border-slate-800 bg-emerald-950/20 text-white text-xs font-bold">
+                        <td className="py-2.5 px-2 text-center border-r border-slate-200 bg-emerald-50 text-slate-900 text-xs font-bold">
                           {e.granoAbiertoPct ?? 1.2}%
                         </td>
 
-                        <td className="py-2.5 px-3 border-r border-slate-800 bg-emerald-950/20 font-sans">
-                          <span className="text-emerald-300 font-bold text-xs truncate block max-w-[180px]" title={e.envaseProyectado}>
+                        <td className="py-2.5 px-3 border-r border-slate-200 bg-emerald-50 font-sans">
+                          <span className="text-emerald-700 font-bold text-xs truncate block max-w-[180px]" title={e.envaseProyectado}>
                             {e.envaseProyectado || "Saco 50 kg Don Julio Extra"}
                           </span>
-                          <span className="text-[10px] text-slate-400 block truncate">
+                          <span className="text-[10px] text-slate-600 block truncate">
                             {e.solturaGrano}
                           </span>
                         </td>
@@ -1095,10 +1095,10 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                           <button
                             type="button"
                             onClick={() => handleOpenEditarCoccion(e)}
-                            className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 border border-slate-700 rounded-lg text-xs font-bold flex items-center gap-1 mx-auto transition-colors cursor-pointer"
+                            className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-amber-700 hover:text-amber-800 border border-slate-300 rounded-lg text-xs font-bold flex items-center gap-1 mx-auto transition-colors cursor-pointer"
                             title={tieneCoccion ? "Editar variables de cocción" : "Registrar prueba de cocción en olla"}
                           >
-                            <Edit3 className="w-3 h-3 text-amber-400" />
+                            <Edit3 className="w-3 h-3 text-amber-700" />
                             <span>{tieneCoccion ? "Editar" : "Cargar"}</span>
                           </button>
                         </td>
@@ -1116,28 +1116,28 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
       {/* VISTA 2: COMPARADOR VISUAL DE INCREMENTOS (Δ QUEBRADO vs Δ TIZA)          */}
       {/* ========================================================================= */}
       {subTab === "grafica" && (
-        <div className="bg-slate-900 rounded-2xl border border-slate-750 p-6 shadow-xl space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xl space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-amber-400" />
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-amber-700" />
                 <span>Perfil Gráfico de Incrementos Térmicos y Mecánicos por Batch</span>
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Comparativa visual de Δ Quebrado vs tolerancia técnica de planta (&le; 1.5% óptimo, &le; 2.0% límite máximo admisible).
               </p>
             </div>
 
             <div className="flex items-center gap-3 text-xs font-mono">
-              <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
+              <span className="flex items-center gap-1.5 text-emerald-700 font-bold">
                 <span className="w-3 h-3 rounded bg-emerald-500 inline-block" />
                 <span>&le; 1.5% (Óptimo)</span>
               </span>
-              <span className="flex items-center gap-1.5 text-amber-400 font-bold">
+              <span className="flex items-center gap-1.5 text-amber-700 font-bold">
                 <span className="w-3 h-3 rounded bg-amber-500 inline-block" />
                 <span>1.6% - 2.2% (Advertencia)</span>
               </span>
-              <span className="flex items-center gap-1.5 text-rose-400 font-bold">
+              <span className="flex items-center gap-1.5 text-rose-600 font-bold">
                 <span className="w-3 h-3 rounded bg-rose-600 inline-block" />
                 <span>&gt; 2.2% (Crítico)</span>
               </span>
@@ -1155,28 +1155,28 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
               const esAlerta = e.deltaQuebrado > 1.5 && e.deltaQuebrado <= 2.2;
 
               return (
-                <div key={`grid-${e.batchId}-${e.correlativo || ''}-${idx}`} className="bg-slate-850/80 p-3 rounded-xl border border-slate-800 space-y-2">
+                <div key={`grid-${e.batchId}-${e.correlativo || ''}-${idx}`} className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between font-sans">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-black text-amber-400 text-sm">{e.correlativo || e.batchId}</span>
-                      <span className="text-xs text-slate-300 font-bold">{e.variedad}</span>
-                      <span className="text-[10px] text-slate-400 font-sans font-bold">({formatearModalidadVaporizado(e.modalidadPases)})</span>
+                      <span className="font-mono font-black text-amber-700 text-sm">{e.correlativo || e.batchId}</span>
+                      <span className="text-xs text-slate-700 font-bold">{e.variedad}</span>
+                      <span className="text-[10px] text-slate-600 font-sans font-bold">({formatearModalidadVaporizado(e.modalidadPases)})</span>
                     </div>
 
                     <div className="flex items-center gap-4 text-xs font-mono">
-                      <span><strong>Δ Quebrado:</strong> <span className={esOptimo ? "text-emerald-400 font-black" : esAlerta ? "text-amber-400 font-black" : "text-rose-400 font-black"}>+{e.deltaQuebrado}%</span></span>
-                      <span><strong>Δ Tiza:</strong> <span className="text-cyan-400 font-bold">{e.deltaTiza >= 0 ? `+${e.deltaTiza}%` : `${e.deltaTiza}%`}</span></span>
-                      <span><strong>Cocción:</strong> <span className="text-emerald-400 font-black">{e.coccionScore} pts</span></span>
+                      <span><strong>Δ Quebrado:</strong> <span className={esOptimo ? "text-emerald-700 font-black" : esAlerta ? "text-amber-700 font-black" : "text-rose-600 font-black"}>+{e.deltaQuebrado}%</span></span>
+                      <span><strong>Δ Tiza:</strong> <span className="text-cyan-700 font-bold">{e.deltaTiza >= 0 ? `+${e.deltaTiza}%` : `${e.deltaTiza}%`}</span></span>
+                      <span><strong>Cocción:</strong> <span className="text-emerald-700 font-black">{e.coccionScore} pts</span></span>
                     </div>
                   </div>
 
                   {/* Barra Quebrado */}
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between text-[10px] text-slate-600">
                       <span>Incremento Quebrado (QI: {e.qiIngreso}% &rarr; QB: {e.quebradoSalida}%)</span>
                       <span>{e.deltaQuebrado}% / 2.0% máx</span>
                     </div>
-                    <div className="w-full h-3 bg-slate-900 rounded-full overflow-hidden relative">
+                    <div className="w-full h-3 bg-white rounded-full overflow-hidden relative">
                       {/* Línea de tolerancia 2.0% */}
                       <div 
                         className="absolute top-0 bottom-0 w-0.5 bg-rose-500/80 z-10" 
@@ -1198,11 +1198,11 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
 
                   {/* Barra Tiza */}
                   <div className="space-y-1">
-                    <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="flex items-center justify-between text-[10px] text-slate-600">
                       <span>Variación Tiza (TT MP: {e.tizaIngreso}% &rarr; TT Sal: {e.tizaSalida}%)</span>
-                      <span className="text-cyan-400 font-bold">{e.deltaTiza}%</span>
+                      <span className="text-cyan-700 font-bold">{e.deltaTiza}%</span>
                     </div>
-                    <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                    <div className="w-full h-2 bg-white rounded-full overflow-hidden">
                       <div
                         className="h-full bg-cyan-500 rounded-full transition-all duration-300"
                         style={{ width: `${pctTiza}%` }}
@@ -1222,87 +1222,87 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
       {subTab === "impacto" && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card Modalidad 2 Pases */}
-          <div className="bg-slate-900 border-2 border-amber-500/40 rounded-2xl p-6 shadow-xl space-y-4">
+          <div className="bg-white border-2 border-amber-300 rounded-2xl p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-700 border border-amber-300">
                 2 Pases (Seco - Anti - Trizado)
               </span>
-              <span className="text-xs font-mono text-slate-400">Lotes Secos (&lt;14% Humedad)</span>
+              <span className="text-xs font-mono text-slate-600">Lotes Secos (&lt;14% Humedad)</span>
             </div>
 
             <div>
-              <h3 className="text-lg font-black text-white">2 Pases (Seco - Anti - Trizado)</h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <h3 className="text-lg font-black text-slate-900">2 Pases (Seco - Anti - Trizado)</h3>
+              <p className="text-xs text-slate-700 mt-1">
                 La materia prima recibe un primer choque térmico controlado, pasa a tanques TK para disipar tensiones internas y homogenizar la humedad del núcleo, y luego recibe el segundo ciclo.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2 font-mono">
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Δ Quebrado Promedio</div>
-                <div className="text-2xl font-black text-emerald-400 mt-0.5">+0.8% - 1.2%</div>
-                <div className="text-[10px] text-emerald-400 mt-0.5">Mínimo daño mecánico</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Δ Quebrado Promedio</div>
+                <div className="text-2xl font-black text-emerald-700 mt-0.5">+0.8% - 1.2%</div>
+                <div className="text-[10px] text-emerald-700 mt-0.5">Mínimo daño mecánico</div>
               </div>
 
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Grano Abierto en Olla</div>
-                <div className="text-2xl font-black text-cyan-400 mt-0.5">&le; 0.9%</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Sellado axial perfecto</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Grano Abierto en Olla</div>
+                <div className="text-2xl font-black text-cyan-700 mt-0.5">&le; 0.9%</div>
+                <div className="text-[10px] text-slate-600 mt-0.5">Sellado axial perfecto</div>
               </div>
 
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Gelatinización</div>
-                <div className="text-2xl font-black text-amber-400 mt-0.5">98.5%</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">100% Vítreo traslúcido</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Gelatinización</div>
+                <div className="text-2xl font-black text-amber-700 mt-0.5">98.5%</div>
+                <div className="text-[10px] text-slate-600 mt-0.5">100% Vítreo traslúcido</div>
               </div>
 
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Puntaje Cocción</div>
-                <div className="text-2xl font-black text-emerald-400 mt-0.5">97 pts</div>
-                <div className="text-[10px] text-emerald-400 mt-0.5">Saco Extra Selección</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Puntaje Cocción</div>
+                <div className="text-2xl font-black text-emerald-700 mt-0.5">97 pts</div>
+                <div className="text-[10px] text-emerald-700 mt-0.5">Saco Extra Selección</div>
               </div>
             </div>
           </div>
 
           {/* Card Modalidad 1 Pase */}
-          <div className="bg-slate-900 border border-cyan-500/40 rounded-2xl p-6 shadow-xl space-y-4">
+          <div className="bg-white border border-cyan-300 rounded-2xl p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+              <span className="px-3 py-1 rounded-full text-xs font-black bg-cyan-100 text-cyan-700 border border-cyan-300">
                 1 Solo Pase (Húmedo)
               </span>
-              <span className="text-xs font-mono text-slate-400">Lotes Húmedos (&ge;14% Humedad)</span>
+              <span className="text-xs font-mono text-slate-600">Lotes Húmedos (&ge;14% Humedad)</span>
             </div>
 
             <div>
-              <h3 className="text-lg font-black text-white">1 Solo Pase (Húmedo)</h3>
-              <p className="text-xs text-slate-300 mt-1">
+              <h3 className="text-lg font-black text-slate-900">1 Solo Pase (Húmedo)</h3>
+              <p className="text-xs text-slate-700 mt-1">
                 La masa ingresa a la autoclave a presiones superiores (&gt;0.50 bar) en un solo ciclo térmico prolongado. Acelera el ciclo pero genera mayores gradientes higrotérmicos en el grano.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 pt-2 font-mono">
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Δ Quebrado Promedio</div>
-                <div className="text-2xl font-black text-amber-400 mt-0.5">+1.8% - 2.5%</div>
-                <div className="text-[10px] text-amber-400 mt-0.5">Mayor estrés en secado</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Δ Quebrado Promedio</div>
+                <div className="text-2xl font-black text-amber-700 mt-0.5">+1.8% - 2.5%</div>
+                <div className="text-[10px] text-amber-700 mt-0.5">Mayor estrés en secado</div>
               </div>
 
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Grano Abierto en Olla</div>
-                <div className="text-2xl font-black text-rose-400 mt-0.5">1.5% - 2.2%</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Fisuras longitudinales</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Grano Abierto en Olla</div>
+                <div className="text-2xl font-black text-rose-600 mt-0.5">1.5% - 2.2%</div>
+                <div className="text-[10px] text-slate-600 mt-0.5">Fisuras longitudinales</div>
               </div>
 
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Gelatinización</div>
-                <div className="text-2xl font-black text-slate-300 mt-0.5">96.0%</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Puntos blancos residuales</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Gelatinización</div>
+                <div className="text-2xl font-black text-slate-700 mt-0.5">96.0%</div>
+                <div className="text-[10px] text-slate-600 mt-0.5">Puntos blancos residuales</div>
               </div>
 
-              <div className="bg-slate-850 p-3 rounded-xl border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold">Puntaje Cocción</div>
-                <div className="text-2xl font-black text-amber-400 mt-0.5">92 - 94 pts</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Envase Estándar</div>
+              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold">Puntaje Cocción</div>
+                <div className="text-2xl font-black text-amber-700 mt-0.5">92 - 94 pts</div>
+                <div className="text-[10px] text-slate-600 mt-0.5">Envase Estándar</div>
               </div>
             </div>
           </div>
@@ -1313,19 +1313,19 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
       {/* MODAL DE CARGA RÁPIDA / EDICIÓN DE RESULTADOS DE COCCIÓN                  */}
       {/* ========================================================================= */}
       {batchParaEditarCoccion && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-300 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Header Modal */}
-            <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950">
+            <div className="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
               <div className="flex items-center gap-3">
-                <div className="p-2 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40">
+                <div className="p-2 rounded-xl bg-amber-100 text-amber-700 border border-amber-300">
                   <Flame className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white">
+                  <h3 className="text-base font-black text-slate-900">
                     Evaluación de Cocción en Olla — Batch {batchParaEditarCoccion.correlativo || batchParaEditarCoccion.batchId}
                   </h3>
-                  <div className="text-xs text-slate-400 font-mono">
+                  <div className="text-xs text-slate-600 font-mono">
                     Variedad: {batchParaEditarCoccion.variedad} • Sacos: {batchParaEditarCoccion.totalSacos} • Δ Quebrado: +{batchParaEditarCoccion.deltaQuebrado}%
                   </div>
                 </div>
@@ -1334,7 +1334,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
               <button
                 type="button"
                 onClick={() => setBatchParaEditarCoccion(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1345,33 +1345,33 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Tiempo Cocción */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Tiempo en Olla (min)
                   </label>
                   <input
                     type="number"
                     value={formDataCoccion.tiempoCoccionMin}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, tiempoCoccionMin: Number(e.target.value) })}
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Dosificación Arroz */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Tazas de Arroz
                   </label>
                   <input
                     type="number"
                     value={formDataCoccion.tazasArroz}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, tazasArroz: Number(e.target.value) })}
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Dosificación Agua */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Tazas de Agua
                   </label>
                   <input
@@ -1379,7 +1379,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.tazasAgua}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, tazasAgua: e.target.value })}
                     placeholder="ej. 3 1/2"
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1387,7 +1387,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Quebrado en Olla */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Grano Quebrado Olla (%)
                   </label>
                   <input
@@ -1396,13 +1396,13 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.granoQuebradoOllaPct ?? ""}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, granoQuebradoOllaPct: e.target.value })}
                     placeholder="0.0"
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Grano Abierto */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Grano Abierto (%) (&le; 1.5%)
                   </label>
                   <input
@@ -1411,13 +1411,13 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.granoAbiertoPct ?? ""}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, granoAbiertoPct: e.target.value })}
                     placeholder="0.0"
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Grano Hinchado */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Grano Hinchado (%)
                   </label>
                   <input
@@ -1426,7 +1426,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.granoHinchadoPct ?? ""}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, granoHinchadoPct: e.target.value })}
                     placeholder="0.0"
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-mono font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-mono font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -1434,7 +1434,7 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Soltura */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Velocidad Desplazamiento (Soltura)
                   </label>
                   <input
@@ -1442,13 +1442,13 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.desplazamientoSeg}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, desplazamientoSeg: e.target.value })}
                     placeholder="Ej: 15 seg"
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Textura */}
                 <div>
-                  <label className="block font-bold text-slate-300 mb-1">
+                  <label className="block font-bold text-slate-700 mb-1">
                     Textura al Frío
                   </label>
                   <input
@@ -1456,13 +1456,13 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.texturaFrio}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, texturaFrio: e.target.value })}
                     placeholder="Ej: Suave / Al dente"
-                    className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-bold focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Puntaje Cocción */}
                 <div>
-                  <label className="block font-bold text-amber-400 mb-1">
+                  <label className="block font-bold text-amber-700 mb-1">
                     Puntaje Global Cocción (0 - 100)
                   </label>
                   <input
@@ -1470,20 +1470,20 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
                     value={formDataCoccion.puntajeCoccion ?? ""}
                     onChange={(e) => setFormDataCoccion({ ...formDataCoccion, puntajeCoccion: e.target.value })}
                     placeholder="Ej: 95"
-                    className="w-full bg-slate-850 border border-amber-500/50 px-3 py-2 rounded-xl text-amber-300 font-mono font-black text-sm focus:outline-none focus:border-amber-400"
+                    className="w-full bg-white border border-amber-300 px-3 py-2 rounded-xl text-amber-700 font-mono font-black text-sm focus:outline-none focus:border-amber-400"
                   />
                 </div>
               </div>
 
               {/* Envase Proyectado */}
               <div>
-                <label className="block font-bold text-emerald-400 mb-1">
+                <label className="block font-bold text-emerald-700 mb-1">
                   Envase Proyectado / Destino Comercial
                 </label>
                 <select
                   value={formDataCoccion.envaseProyectado}
                   onChange={(e) => setFormDataCoccion({ ...formDataCoccion, envaseProyectado: e.target.value })}
-                  className="w-full bg-slate-850 border border-slate-700 px-3 py-2 rounded-xl text-white font-bold focus:outline-none focus:border-amber-500"
+                  className="w-full bg-white border border-slate-300 px-3 py-2 rounded-xl text-slate-900 font-bold focus:outline-none focus:border-amber-500"
                 >
                   <option value="">-- Seleccionar Envase Proyectado --</option>
                   <option value="Saco 50 kg Don Julio Extra Selección">Saco 50 kg Don Julio Extra Selección (Puntaje &ge; 95 pts)</option>
@@ -1495,24 +1495,24 @@ export const ResultadosDefectosCoccionView: React.FC<ResultadosDefectosCoccionVi
 
               {/* Observaciones */}
               <div>
-                <label className="block font-bold text-slate-300 mb-1">
+                <label className="block font-bold text-slate-700 mb-1">
                   Observaciones Técnicas de la Prueba
                 </label>
                 <textarea
                   rows={2}
                   value={formDataCoccion.observaciones}
                   onChange={(e) => setFormDataCoccion({ ...formDataCoccion, observaciones: e.target.value })}
-                  className="w-full bg-slate-850 border border-slate-700 p-2.5 rounded-xl text-white focus:outline-none focus:border-amber-500"
+                  className="w-full bg-white border border-slate-300 p-2.5 rounded-xl text-slate-900 focus:outline-none focus:border-amber-500"
                 />
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-950 border-t border-slate-800 flex items-center justify-end gap-2">
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setBatchParaEditarCoccion(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-700 font-bold rounded-xl transition-colors cursor-pointer"
               >
                 Cancelar
               </button>

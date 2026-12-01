@@ -141,55 +141,55 @@ export const LoginView: React.FC<LoginViewProps> = ({
       case "INGENIERO_PROGRAMADOR":
       case "ADMINISTRADOR":
       case "ADMIN":
-        return <Code2 className="w-4 h-4 text-purple-400" />;
+        return <Code2 className="w-4 h-4 text-purple-600" />;
       case "JEFE_VAPORIZADO":
       case "JEFE_PLANTA":
-        return <Flame className="w-4 h-4 text-amber-400" />;
+        return <Flame className="w-4 h-4 text-amber-700" />;
       case "JEFE_ACOPIO":
-        return <Package className="w-4 h-4 text-teal-400" />;
+        return <Package className="w-4 h-4 text-teal-700" />;
       case "JEFE_CALIDAD":
-        return <ShieldAlert className="w-4 h-4 text-cyan-400" />;
+        return <ShieldAlert className="w-4 h-4 text-cyan-700" />;
       case "SUPERVISOR":
-        return <ShieldCheck className="w-4 h-4 text-blue-400" />;
+        return <ShieldCheck className="w-4 h-4 text-blue-600" />;
       case "ANALISTA_CALIDAD":
       case "CONTROL_CALIDAD":
       case "CALIDAD":
-        return <Microscope className="w-4 h-4 text-emerald-400" />;
+        return <Microscope className="w-4 h-4 text-emerald-700" />;
       case "GERENCIA":
-        return <Briefcase className="w-4 h-4 text-indigo-400" />;
+        return <Briefcase className="w-4 h-4 text-indigo-600" />;
       case "AUDITOR":
-        return <CheckSquare className="w-4 h-4 text-slate-400" />;
+        return <CheckSquare className="w-4 h-4 text-slate-600" />;
       default:
-        return <Gauge className="w-4 h-4 text-yellow-400" />;
+        return <Gauge className="w-4 h-4 text-amber-700" />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-slate-100 flex flex-col justify-between p-4 sm:p-6 lg:p-8 font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-gradient-to-br from-white via-slate-50 to-slate-50 text-slate-900 flex flex-col justify-between p-4 sm:p-6 lg:p-8 font-sans selection:bg-amber-500 selection:text-slate-950">
       {/* Top Header */}
-      <header className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+      <header className="max-w-6xl w-full mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div className="flex items-center gap-3.5">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 p-0.5 shadow-lg shadow-amber-500/20 flex items-center justify-center">
-            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <Flame className="w-6 h-6 text-amber-400" />
+            <div className="w-full h-full bg-slate-50 rounded-[14px] flex items-center justify-center">
+              <Flame className="w-6 h-6 text-amber-700" />
             </div>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-black tracking-widest uppercase bg-amber-500/10 text-amber-400 px-2.5 py-0.5 rounded-full border border-amber-500/20 font-mono">
+              <span className="text-xs font-black tracking-widest uppercase bg-amber-50 text-amber-700 px-2.5 py-0.5 rounded-full border border-amber-300 font-mono">
                 LÍNEA INDUSTRIAL APIT 35 TN
               </span>
               <span className="text-xs font-medium text-slate-500 font-mono">v3.0</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white mt-0.5">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 mt-0.5">
               Control de Vaporizado & Trazabilidad de Planta
             </h1>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-400 bg-slate-900/90 border border-slate-800 px-3.5 py-2 rounded-xl">
-            <Lock className="w-4 h-4 text-emerald-400" />
+          <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-slate-600 bg-white/95 border border-slate-200 px-3.5 py-2 rounded-xl">
+            <Lock className="w-4 h-4 text-emerald-700" />
             <span>Acceso Restringido por Roles & PIN de Seguridad</span>
           </div>
         </div>
@@ -200,14 +200,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
           {/* Left Column: User Selection Grid */}
-          <div className="lg:col-span-7 bg-slate-900/70 border border-slate-800/80 rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-xl">
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-xl">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                  <Building2 className="w-5 h-5 text-amber-400" />
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <Building2 className="w-5 h-5 text-amber-700" />
                   1. Seleccione su Perfil de Planta
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Identifíquese con su usuario asignado para ingresar con sus permisos específicos
                 </p>
               </div>
@@ -218,7 +218,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar por nombre o rol..."
-                className="bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500/60 transition-colors w-full sm:w-52"
+                className="bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-amber-300 transition-colors w-full sm:w-52"
               />
             </div>
 
@@ -234,8 +234,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
                     type="button"
                     className={`text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 relative group ${
                       isSelected
-                        ? "bg-slate-800/90 border-amber-500 shadow-md shadow-amber-500/10 ring-1 ring-amber-500/30"
-                        : "bg-slate-950/40 hover:bg-slate-800/50 border-slate-800/70 hover:border-slate-700"
+                        ? "bg-slate-100 border-amber-500 shadow-md shadow-amber-500/10 ring-1 ring-amber-500/30"
+                        : "bg-slate-50 hover:bg-slate-100 border-slate-200 hover:border-slate-300"
                     }`}
                   >
                     {/* User Avatar Circle */}
@@ -249,11 +249,11 @@ export const LoginView: React.FC<LoginViewProps> = ({
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs sm:text-sm font-bold text-white truncate block">
+                        <span className="text-xs sm:text-sm font-bold text-slate-900 truncate block">
                           {u.nombre}
                         </span>
                         {isSelected && (
-                          <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
                         )}
                       </div>
 
@@ -266,7 +266,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
                         </span>
                       </div>
 
-                      <p className="text-[11px] text-slate-400 truncate mt-1">
+                      <p className="text-[11px] text-slate-600 truncate mt-1">
                         {u.cargo || u.departamento || "Operaciones Planta"}
                       </p>
                     </div>
@@ -276,9 +276,9 @@ export const LoginView: React.FC<LoginViewProps> = ({
             </div>
 
             {/* Note below user selection */}
-            <div className="mt-4 pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
-              <span className="flex items-center gap-1.5 text-slate-400">
-                <Info className="w-4 h-4 text-amber-400" />
+            <div className="mt-4 pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+              <span className="flex items-center gap-1.5 text-slate-600">
+                <Info className="w-4 h-4 text-amber-700" />
                 Los operadores solo ven sus pantallas de control y registro de piso.
               </span>
               <span className="font-mono text-[11px] text-slate-500">
@@ -288,20 +288,20 @@ export const LoginView: React.FC<LoginViewProps> = ({
           </div>
 
           {/* Right Column: PIN Verification & Access */}
-          <div className="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-2xl backdrop-blur-sm flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-white/95 border border-slate-200 rounded-2xl p-6 shadow-2xl backdrop-blur-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-300">
                   <KeyRound className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">2. Ingrese su PIN de Seguridad</h3>
-                  <p className="text-xs text-slate-400">Autenticación requerida para acceder</p>
+                  <h3 className="text-base font-bold text-slate-900">2. Ingrese su PIN de Seguridad</h3>
+                  <p className="text-xs text-slate-600">Autenticación requerida para acceder</p>
                 </div>
               </div>
 
               {/* Selected Profile Banner */}
-              <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-4 mb-6">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-12 h-12 rounded-xl bg-gradient-to-br ${
@@ -311,8 +311,8 @@ export const LoginView: React.FC<LoginViewProps> = ({
                     {selectedUser.iniciales || selectedUser.nombre.substring(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="text-xs text-slate-400 block font-mono">Usuario Seleccionado:</span>
-                    <h4 className="text-sm sm:text-base font-black text-white truncate">
+                    <span className="text-xs text-slate-600 block font-mono">Usuario Seleccionado:</span>
+                    <h4 className="text-sm sm:text-base font-black text-slate-900 truncate">
                       {selectedUser.nombre}
                     </h4>
                     <div className="flex items-center gap-2 mt-1">
@@ -327,12 +327,12 @@ export const LoginView: React.FC<LoginViewProps> = ({
               {/* PIN Input Form */}
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-slate-300 mb-1.5 flex items-center justify-between">
+                  <label className="block text-xs font-mono text-slate-700 mb-1.5 flex items-center justify-between">
                     <span>PIN DE ACCESO (4 DÍGITOS):</span>
                     <button
                       type="button"
                       onClick={() => setShowPin(!showPin)}
-                      className="text-[11px] text-amber-400 hover:text-amber-300 flex items-center gap-1 focus:outline-none"
+                      className="text-[11px] text-amber-700 hover:text-amber-800 flex items-center gap-1 focus:outline-none"
                     >
                       {showPin ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                       {showPin ? "Ocultar" : "Mostrar"}
@@ -351,16 +351,16 @@ export const LoginView: React.FC<LoginViewProps> = ({
                       placeholder="• • • •"
                       maxLength={8}
                       autoFocus
-                      className={`w-full bg-slate-950 border rounded-xl px-4 py-3 text-center text-xl tracking-[0.4em] font-mono font-bold text-white focus:outline-none transition-all ${
+                      className={`w-full bg-white border rounded-xl px-4 py-3 text-center text-xl tracking-[0.4em] font-mono font-bold text-slate-900 focus:outline-none transition-all ${
                         errorMsg
-                          ? "border-red-500 bg-red-950/20 text-red-200 focus:ring-2 focus:ring-red-500/30"
-                          : "border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
+                          ? "border-red-500 bg-red-50 text-red-800 focus:ring-2 focus:ring-red-500/30"
+                          : "border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
                       }`}
                     />
                   </div>
 
                   {errorMsg && (
-                    <div className="mt-2 text-xs text-red-400 flex items-center gap-1.5 animate-bounce">
+                    <div className="mt-2 text-xs text-red-600 flex items-center gap-1.5 animate-bounce">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>{errorMsg}</span>
                     </div>
@@ -368,14 +368,14 @@ export const LoginView: React.FC<LoginViewProps> = ({
                 </div>
 
                 {/* On-screen Numeric Keypad for Touchscreens/Plant Screens */}
-                <div className="bg-slate-950/50 p-3 rounded-xl border border-slate-800/80">
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
                   <div className="grid grid-cols-3 gap-2">
                     {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((num) => (
                       <button
                         key={num}
                         type="button"
                         onClick={() => handleNumClick(num)}
-                        className="py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-amber-600 text-white font-mono text-base font-bold transition-all border border-slate-800/80 hover:border-slate-700 active:scale-95"
+                        className="py-2.5 rounded-lg bg-white hover:bg-slate-100 active:bg-amber-600 text-slate-900 font-mono text-base font-bold transition-all border border-slate-200 hover:border-slate-300 active:scale-95"
                       >
                         {num}
                       </button>
@@ -383,21 +383,21 @@ export const LoginView: React.FC<LoginViewProps> = ({
                     <button
                       type="button"
                       onClick={handleClearPin}
-                      className="py-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-white font-mono text-xs font-semibold transition-all border border-slate-800/80"
+                      className="py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 font-mono text-xs font-semibold transition-all border border-slate-200"
                     >
                       Limpiar
                     </button>
                     <button
                       type="button"
                       onClick={() => handleNumClick("0")}
-                      className="py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:bg-amber-600 text-white font-mono text-base font-bold transition-all border border-slate-800/80 hover:border-slate-700 active:scale-95"
+                      className="py-2.5 rounded-lg bg-white hover:bg-slate-100 active:bg-amber-600 text-slate-900 font-mono text-base font-bold transition-all border border-slate-200 hover:border-slate-300 active:scale-95"
                     >
                       0
                     </button>
                     <button
                       type="button"
                       onClick={handleDeleteDigit}
-                      className="py-2.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-white font-mono text-xs font-semibold transition-all border border-slate-800/80 flex items-center justify-center"
+                      className="py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900 font-mono text-xs font-semibold transition-all border border-slate-200 flex items-center justify-center"
                       title="Borrar último dígito"
                     >
                       <Delete className="w-4 h-4" />
@@ -424,13 +424,13 @@ export const LoginView: React.FC<LoginViewProps> = ({
             </div>
 
             {/* Help Hint Banner */}
-            <div className="mt-6 p-3.5 bg-purple-950/40 border border-purple-500/30 rounded-xl text-[11px] text-slate-300 shadow-lg">
-              <div className="flex items-center gap-1.5 font-bold text-purple-300 mb-1">
-                <Sparkles className="w-4 h-4 text-purple-400" />
+            <div className="mt-6 p-3.5 bg-purple-50 border border-purple-300 rounded-xl text-[11px] text-slate-700 shadow-lg">
+              <div className="flex items-center gap-1.5 font-bold text-purple-700 mb-1">
+                <Sparkles className="w-4 h-4 text-purple-600" />
                 <span>Credencial de Acceso del Programador:</span>
               </div>
-              <p className="text-slate-300 leading-relaxed">
-                • <strong className="text-white">Ing. Fredy Granados Caicedo (Programador / Super Admin):</strong> PIN <code className="text-purple-300 font-mono bg-slate-950 px-2 py-0.5 rounded border border-purple-500/40 font-bold tracking-widest text-xs">2026</code>
+              <p className="text-slate-700 leading-relaxed">
+                • <strong className="text-slate-900">Ing. Fredy Granados Caicedo (Programador / Super Admin):</strong> PIN <code className="text-purple-700 font-mono bg-slate-50 px-2 py-0.5 rounded border border-purple-300 font-bold tracking-widest text-xs">2026</code>
               </p>
             </div>
           </div>
@@ -438,7 +438,7 @@ export const LoginView: React.FC<LoginViewProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="max-w-6xl w-full mx-auto pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 font-mono">
+      <footer className="max-w-6xl w-full mx-auto pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2 font-mono">
         <div>
           © 2026 Planta de Arroz Vaporizado APIT • Sistema de Seguridad y Roles
         </div>

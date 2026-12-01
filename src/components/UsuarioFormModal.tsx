@@ -32,7 +32,7 @@ const PALETAS_AVATAR = [
   { label: "Ámbar / Amarillo", value: "from-amber-700 to-yellow-800" },
   { label: "Naranja / Óxido", value: "from-orange-700 to-amber-800" },
   { label: "Índigo / Marino", value: "from-indigo-600 to-blue-800" },
-  { label: "Pizarra / Acero", value: "from-slate-700 to-slate-800" },
+  { label: "Pizarra / Acero", value: "from-slate-50 to-slate-50" },
   { label: "Rosa / Carmín", value: "from-rose-600 to-pink-700" }
 ];
 
@@ -290,23 +290,23 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
   const totalHabilitados = Object.values(permisosMap).filter(Boolean).length;
 
   return (
-    <div className="fixed inset-0 z-[60] overflow-y-auto p-2 sm:p-4 md:p-6 bg-slate-950/85 backdrop-blur-md flex justify-center items-start sm:items-center">
-      <div className="bg-slate-900 border border-slate-750 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150 flex flex-col my-auto max-h-[96vh] sm:max-h-[92vh]">
+    <div className="fixed inset-0 z-[60] overflow-y-auto p-2 sm:p-4 md:p-6 bg-slate-900/50 backdrop-blur-md flex justify-center items-start sm:items-center">
+      <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in-95 duration-150 flex flex-col my-auto max-h-[96vh] sm:max-h-[92vh]">
         
         {/* Header Modal */}
-        <div className="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between shrink-0">
+        <div className="bg-gradient-to-r from-white via-slate-50 to-slate-50 p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${avatarColor} flex items-center justify-center text-white font-bold text-base shadow-lg shrink-0`}>
               {nombre ? nombre.split(" ").slice(0, 2).map(w => w[0]?.toUpperCase()).join("") : <User className="w-5 h-5" />}
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                 {isEditing ? "Editar Perfil de Usuario" : "Crear Nuevo Usuario del Sistema"}
-                <span className="px-2 py-0.5 rounded text-[10px] font-black bg-purple-500/20 text-purple-300 border border-purple-500/30 uppercase font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-black bg-purple-100 text-purple-700 border border-purple-300 uppercase font-mono">
                   {rol}
                 </span>
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 {isEditing 
                   ? "Modifique los datos operativos, credenciales y permisos asignados." 
                   : "Complete los datos para dar de alta un nuevo miembro de planta y asignar permisos."}
@@ -317,7 +317,7 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
             aria-label="Cerrar modal"
           >
             <X className="w-5 h-5" />
@@ -329,8 +329,8 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
           
           {/* Bloque 1: Identificación y Rol */}
           <div className="space-y-4">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono flex items-center gap-1.5 border-b border-slate-800 pb-2">
-              <User className="w-4 h-4 text-purple-400" />
+            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider font-mono flex items-center gap-1.5 border-b border-slate-200 pb-2">
+              <User className="w-4 h-4 text-purple-600" />
               1. Datos Principales y Asignación de Rol
             </h4>
 
@@ -338,8 +338,8 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
               
               {/* Nombre Completo */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Nombre Completo <span className="text-rose-400">*</span>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  Nombre Completo <span className="text-rose-600">*</span>
                 </label>
                 <input
                   type="text"
@@ -349,10 +349,10 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                     if (errors.nombre) setErrors(prev => ({ ...prev, nombre: "" }));
                   }}
                   placeholder="Ej: Ing. Jorge Ramírez Gómez"
-                  className="w-full bg-slate-950 border border-slate-750 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                  className="w-full bg-white border border-slate-200 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors"
                 />
                 {errors.nombre && (
-                  <p className="text-[11px] text-rose-400 mt-1 flex items-center gap-1">
+                  <p className="text-[11px] text-rose-600 mt-1 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" /> {errors.nombre}
                   </p>
                 )}
@@ -360,7 +360,7 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
 
               {/* Correo Electrónico */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Correo Electrónico <span className="text-slate-500 font-normal">(opcional)</span>
                 </label>
                 <div className="relative">
@@ -373,11 +373,11 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                       if (errors.email) setErrors(prev => ({ ...prev, email: "" }));
                     }}
                     placeholder="jorge.ramirez@arrozvapor.pe"
-                    className="w-full bg-slate-950 border border-slate-750 focus:border-purple-500 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors font-mono text-xs"
+                    className="w-full bg-white border border-slate-200 focus:border-purple-500 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors font-mono text-xs"
                   />
                 </div>
                 {errors.email && (
-                  <p className="text-[11px] text-rose-400 mt-1 flex items-center gap-1">
+                  <p className="text-[11px] text-rose-600 mt-1 flex items-center gap-1">
                     <AlertCircle className="w-3 h-3" /> {errors.email}
                   </p>
                 )}
@@ -385,9 +385,9 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
 
               {/* Selector de Rol */}
               <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5 flex items-center justify-between">
-                  <span>Rol Oficial en Planta <span className="text-rose-400">*</span></span>
-                  <span className="text-[11px] text-purple-300 font-mono">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5 flex items-center justify-between">
+                  <span>Rol Oficial en Planta <span className="text-rose-600">*</span></span>
+                  <span className="text-[11px] text-purple-700 font-mono">
                     Determina la matriz base de permisos
                   </span>
                 </label>
@@ -401,17 +401,17 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                         onClick={() => handleRoleChange(item.rol)}
                         className={`p-2.5 rounded-xl border cursor-pointer transition-all ${
                           isSelected
-                            ? "bg-purple-950/40 border-purple-500 ring-1 ring-purple-500/50 shadow-md"
-                            : "bg-slate-950/60 hover:bg-slate-800/60 border-slate-800"
+                            ? "bg-purple-50 border-purple-500 ring-1 ring-purple-500/50 shadow-md"
+                            : "bg-slate-50 hover:bg-slate-100 border-slate-200"
                         }`}
                       >
                         <div className="flex items-center justify-between">
                           <span className={`px-2 py-0.5 rounded text-[10px] font-black border uppercase font-mono ${badge.badgeClass}`}>
                             {badge.label}
                           </span>
-                          {isSelected && <Check className="w-4 h-4 text-purple-400" />}
+                          {isSelected && <Check className="w-4 h-4 text-purple-600" />}
                         </div>
-                        <p className="text-[11px] text-slate-400 mt-1.5 leading-tight">
+                        <p className="text-[11px] text-slate-600 mt-1.5 leading-tight">
                           {item.desc}
                         </p>
                       </div>
@@ -425,8 +425,8 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
 
           {/* Bloque 2: Información Operativa y Contacto */}
           <div className="space-y-4">
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono flex items-center gap-1.5 border-b border-slate-800 pb-2">
-              <Building2 className="w-4 h-4 text-blue-400" />
+            <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider font-mono flex items-center gap-1.5 border-b border-slate-200 pb-2">
+              <Building2 className="w-4 h-4 text-blue-600" />
               2. Ubicación Operativa, Puesto y Contacto
             </h4>
 
@@ -434,7 +434,7 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
               
               {/* Cargo / Puesto */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Cargo o Puesto Específico
                 </label>
                 <input
@@ -442,13 +442,13 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                   value={cargo}
                   onChange={(e) => setCargo(e.target.value)}
                   placeholder="Ej: Operario de Autoclaves Turno Mañana"
-                  className="w-full bg-slate-950 border border-slate-750 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                  className="w-full bg-white border border-slate-200 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors"
                 />
               </div>
 
               {/* Departamento / Área */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Área / Departamento / Turno
                 </label>
                 <input
@@ -456,13 +456,13 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                   value={departamento}
                   onChange={(e) => setDepartamento(e.target.value)}
                   placeholder="Ej: Planta de Vaporizado - Turno A"
-                  className="w-full bg-slate-950 border border-slate-750 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                  className="w-full bg-white border border-slate-200 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors"
                 />
               </div>
 
               {/* Teléfono / Anexo */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Teléfono / Anexo de Planta
                 </label>
                 <div className="relative">
@@ -472,14 +472,14 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                     value={telefono}
                     onChange={(e) => setTelefono(e.target.value)}
                     placeholder="+51 987 654 321 ó Anexo 204"
-                    className="w-full bg-slate-950 border border-slate-750 focus:border-purple-500 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors font-mono text-xs"
+                    className="w-full bg-white border border-slate-200 focus:border-purple-500 rounded-xl pl-9 pr-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors font-mono text-xs"
                   />
                 </div>
               </div>
 
               {/* Nivel de Acceso */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Nivel de Acceso / Alcance
                 </label>
                 <input
@@ -487,18 +487,18 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                   value={nivelAcceso}
                   onChange={(e) => setNivelAcceso(e.target.value)}
                   placeholder="Ej: Operaciones de Piso / Control Autoclaves"
-                  className="w-full bg-slate-950 border border-slate-750 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                  className="w-full bg-white border border-slate-200 focus:border-purple-500 rounded-xl px-3 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none transition-colors"
                 />
               </div>
 
               {/* PIN de Seguridad de Acceso */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1 flex items-center justify-between">
+                <label className="block text-xs font-semibold text-slate-700 mb-1 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
-                    <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+                    <KeyRound className="w-3.5 h-3.5 text-amber-700" />
                     PIN de Acceso al Sistema
                   </span>
-                  <span className="text-[10px] text-amber-400 font-mono">4-8 dígitos numéricos</span>
+                  <span className="text-[10px] text-amber-700 font-mono">4-8 dígitos numéricos</span>
                 </label>
                 <input
                   type="text"
@@ -506,13 +506,13 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                   onChange={(e) => setPin(e.target.value)}
                   placeholder="1234"
                   maxLength={8}
-                  className="w-full bg-slate-950 border border-slate-750 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-amber-300 placeholder-slate-500 outline-none transition-colors font-mono tracking-widest font-bold"
+                  className="w-full bg-white border border-slate-200 focus:border-amber-500 rounded-xl px-3 py-2 text-sm text-amber-700 placeholder-slate-400 outline-none transition-colors font-mono tracking-widest font-bold"
                 />
               </div>
 
               {/* Paleta de Color de Avatar */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Color del Avatar
                 </label>
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -532,7 +532,7 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
 
               {/* Estado del Usuario */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Estado de la Cuenta
                 </label>
                 <div className="flex items-center gap-3 pt-1">
@@ -543,9 +543,9 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                       onChange={(e) => setActivo(e.target.checked)}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                    <div className="w-11 h-6 bg-slate-100 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
                   </label>
-                  <span className={`text-xs font-bold font-mono ${activo ? "text-emerald-400" : "text-rose-400"}`}>
+                  <span className={`text-xs font-bold font-mono ${activo ? "text-emerald-700" : "text-rose-600"}`}>
                     {activo ? "Habilitado / Activo" : "Deshabilitado / Inactivo"}
                   </span>
                 </div>
@@ -556,22 +556,22 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
 
           {/* Bloque 3: Configuración de Permisos (RBAC con Override) */}
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-              <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono flex items-center gap-1.5">
-                <Shield className="w-4 h-4 text-emerald-400" />
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+              <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider font-mono flex items-center gap-1.5">
+                <Shield className="w-4 h-4 text-emerald-700" />
                 3. Permisos y Atribuciones Operativas ({totalHabilitados} de {LISTA_ACCIONES_CATALOGO.length})
               </h4>
 
               <div className="flex items-center gap-2">
                 {customPermissionsEnabled && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300">
                     Personalizado
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={handleRestablecerPermisosRol}
-                  className="text-[11px] text-purple-400 hover:text-purple-300 font-semibold cursor-pointer underline"
+                  className="text-[11px] text-purple-600 hover:text-purple-800 font-semibold cursor-pointer underline"
                 >
                   Restablecer por Rol
                 </button>
@@ -579,7 +579,7 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleToggleTodosPermisos(true)}
-                  className="text-[11px] text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer"
+                  className="text-[11px] text-emerald-700 hover:text-emerald-800 font-semibold cursor-pointer"
                 >
                   Marcar Todos
                 </button>
@@ -587,18 +587,18 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleToggleTodosPermisos(false)}
-                  className="text-[11px] text-rose-400 hover:text-rose-300 font-semibold cursor-pointer"
+                  className="text-[11px] text-rose-600 hover:text-rose-800 font-semibold cursor-pointer"
                 >
                   Desmarcar
                 </button>
               </div>
             </div>
 
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-600">
               Active o desactive permisos puntuales para este usuario. Si se desvía de la plantilla del rol, se guardará como perfil de permisos personalizado.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto p-1 border border-slate-800 rounded-xl bg-slate-950/40">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto p-1 border border-slate-200 rounded-xl bg-slate-50">
               {LISTA_ACCIONES_CATALOGO.map((accion) => {
                 const isEnabled = Boolean(permisosMap[accion.key]);
                 return (
@@ -607,26 +607,26 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
                     onClick={() => handleTogglePermiso(accion.key)}
                     className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${
                       isEnabled
-                        ? "bg-slate-850/90 border-emerald-500/40 hover:border-emerald-500/70"
-                        : "bg-slate-900/40 border-slate-800/80 hover:border-slate-700 opacity-60 hover:opacity-90"
+                        ? "bg-slate-50 border-emerald-300 hover:border-emerald-300"
+                        : "bg-white border-slate-200 hover:border-slate-300 opacity-60 hover:opacity-90"
                     }`}
                   >
                     <div className={`w-5 h-5 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
-                      isEnabled ? "bg-emerald-600 text-white shadow-sm" : "bg-slate-800 border border-slate-700 text-transparent"
+                      isEnabled ? "bg-emerald-600 text-white shadow-sm" : "bg-slate-100 border border-slate-300 text-transparent"
                     }`}>
                       <Check className="w-3.5 h-3.5" />
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-bold text-white leading-tight truncate">
+                        <span className="text-xs font-bold text-slate-900 leading-tight truncate">
                           {accion.label}
                         </span>
-                        <span className="text-[9px] px-1 py-0.2 rounded font-mono bg-slate-800 text-slate-400 border border-slate-700 shrink-0">
+                        <span className="text-[9px] px-1 py-0.2 rounded font-mono bg-slate-100 text-slate-600 border border-slate-300 shrink-0">
                           {accion.modulo}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 leading-tight mt-0.5">
+                      <p className="text-[11px] text-slate-600 leading-tight mt-0.5">
                         {accion.desc}
                       </p>
                     </div>
@@ -638,24 +638,24 @@ export const UsuarioFormModal: React.FC<UsuarioFormModalProps> = ({
 
           {/* Validation Summary above Footer */}
           {Object.keys(errors).length > 0 && (
-            <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-800 flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{Object.values(errors).filter(Boolean).join(" ")}</span>
             </div>
           )}
 
           {/* Footer Actions */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-end gap-3 shrink-0">
+          <div className="pt-4 border-t border-slate-200 flex items-center justify-end gap-3 shrink-0">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-950/50 transition-all cursor-pointer flex items-center gap-2 active:scale-95"
+              className="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-500/20 transition-all cursor-pointer flex items-center gap-2 active:scale-95"
             >
               <Check className="w-4 h-4" />
               {isEditing ? "Actualizar Usuario" : "Crear y Guardar Usuario"}

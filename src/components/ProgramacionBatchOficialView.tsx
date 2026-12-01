@@ -21,6 +21,8 @@ import {
   calcularPromediosPonderadosBatch, 
   recomendarParametrosOperativos, 
   extraerDatosCalidadLote, 
+  extraerNumeroBatch,
+  esCodigoVaporizado,
   generarSiguienteCorrelativoV,
   generarSiguienteNombreBatch,
   calcularSiguienteNumeroBatch,
@@ -58,7 +60,7 @@ import { ResultadosDefectosCoccionView } from "./ResultadosDefectosCoccionView";
 import { ExportarProgramacionModal } from "./ExportarProgramacionModal";
 import { ModalSustentoExperimentalLote } from "./ModalSustentoExperimentalLote";
 import { obtenerParametrosTrabajoGuardados, guardarParametrosTrabajoLocal } from "../utils/batchEngine";
-import { localDB, addDeletedProgramacionTombstone, removeDeletedProgramacionTombstone, isProgramacionTombstoned } from "../utils/localDB";
+import { localDB, addDeletedProgramacionTombstone, removeDeletedProgramacionTombstone, isProgramacionTombstoned, sameBatchKey, tieneInformacionEnHojaVaporizado } from "../utils/localDB";
 import { cloudSyncService } from "../services/cloudSyncService";
 import { compareLoteCodes, formatLoteCode } from "../utils/formatLoteCode";
 import { 
@@ -125,7 +127,7 @@ interface ProgramacionBatchOficialViewProps {
   onNavigateToVaporizado?: (batchId: string) => void;
   onSelectLoteForFicha?: (loteId: string) => void;
   onSaveBatch?: (batchData: Partial<BatchVaporizado>, assignedLotes: any[]) => Promise<void>;
-  onDeleteBatch?: (batchId: string) => Promise<void>;
+  onDeleteBatch?: (batchId: string, force?: boolean) => Promise<boolean | void>;
   onRefreshData?: () => void;
   onClearInitialLotes?: () => void;
   onNavigate?: (tab: string, filterId?: string) => void;
@@ -580,7 +582,12 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         if (!map.has(k)) {
           map.set(k, l);
         } else {
-          map.set(k, { ...map.get(k)!, ...l });
+          const merged: any = { ...map.get(k)!, ...l };
+          if (!(l as any).BATCH_ID) delete merged.BATCH_ID;
+          if (!(l as any).batchId) delete merged.batchId;
+          if (!(l as any).cerroCompletamente) delete merged.cerroCompletamente;
+          if (!(l as any).cerroPorJefatura) delete merged.cerroPorJefatura;
+          map.set(k, merged);
         }
       }
     });
@@ -609,24 +616,165 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     return Array.from(map.values());
   }, [analisisHumedos, dbSyncTick]);
 
-  // Fetch master schedule from local database (excluyendo lotes/batches CERRADOS y ordenando de arriba hacia abajo)
+  // Fetch master schedule from local database (excluyendo lotes/batches LIQUIDADO, VAPORIZADO o CERRADOS y ordenando de arriba hacia abajo)
   const recargarProgramaciones = useCallback(async () => {
     try {
       const data = localDB.getProgramacionesOficiales();
-      if (Array.isArray(data)) {
-        const sinMock = data.filter(p => {
-          if (isProgramacionTombstoned(p)) return false;
-          const id = (p?.id || "").trim();
-          const est = (p?.estado || "").toString().trim().toUpperCase();
-          return id !== "PROG-BATCH-200" && id !== "PROG-BATCH-201" && est !== "CERRADO";
-        });
-        const ordenadas = ordenarProgramacionesDeArribaHaciaAbajo(sinMock);
-        setProgramaciones(ordenadas);
-      }
+      const list = Array.isArray(data) ? [...data] : [];
+
+      const CLOSED_OR_LIQUIDATED_STATES = new Set([
+        "VAPORIZADO",
+        "LIQUIDADO",
+        "ANALISIS_FINAL",
+        "EVALUADO",
+        "CERRADO",
+        "COMPLETADO",
+        "TERMINADO",
+        "FINALIZADO"
+      ]);
+
+      const allBatches = localDB.getBatches() || batches || [];
+      const allBatchLotes = localDB.getBatchLotes() || batchLotes || [];
+      const allControles = localDB.getControlVaporizado() || [];
+
+      const liquidatedOrClosedKeys = new Set<string>();
+      const registerClosedKey = (code?: string) => {
+        if (!code) return;
+        const clean = code.toString().trim().toUpperCase();
+        if (clean) liquidatedOrClosedKeys.add(clean);
+      };
+
+      allControles.forEach((c: any) => {
+        if (!c || !tieneInformacionEnHojaVaporizado(c)) return;
+        const cEst = (c.ESTADO_PROCESO || "").toString().trim().toUpperCase();
+        if (Boolean(c.liquidado) || Boolean(c.cerroCompletamente) || CLOSED_OR_LIQUIDATED_STATES.has(cEst)) {
+          registerClosedKey(c.BATCH_ID);
+          registerClosedKey(c.CORRELATIVO);
+          registerClosedKey(c.datosIngreso?.codigo);
+        }
+      });
+
+      const isBatchClosedOrLiquidated = (b: any) => {
+        if (!b) return false;
+        const bEst = (b.ESTADO_BATCH || "").toString().trim().toUpperCase();
+        if (Boolean(b.liquidado) || Boolean(b.cerroCompletamente) || CLOSED_OR_LIQUIDATED_STATES.has(bEst)) {
+          return true;
+        }
+        for (const k of liquidatedOrClosedKeys) {
+          if (sameBatchKey(b.BATCH_ID, k) || sameBatchKey(b.CORRELATIVO, k)) return true;
+        }
+        return false;
+      };
+
+      allBatches.forEach(b => {
+        if (isBatchClosedOrLiquidated(b)) {
+          registerClosedKey(b.BATCH_ID);
+          registerClosedKey(b.CORRELATIVO);
+        }
+      });
+
+      allBatches.forEach(b => {
+        if (!b) return;
+        const bCode = (b.BATCH_ID || b.CORRELATIVO || "").toString().trim();
+        if (!bCode) return;
+        const bEst = (b.ESTADO_BATCH || "").toString().trim().toUpperCase();
+        if (isBatchClosedOrLiquidated(b)) return;
+
+        const existsInList = list.some(p => sameBatchKey(p?.batch, bCode) || sameBatchKey(p?.id, bCode));
+        if (!existsInList) {
+          const bls = allBatchLotes.filter(bl => sameBatchKey(bl?.BATCH_ID, bCode));
+          const totalSacos = b.TOTAL_SACOS || bls.reduce((acc, bl) => acc + (Number(bl.SACOS) || 0), 0) || 360;
+          const totalKg = b.TOTAL_PESO_KG || b.PESO_TOTAL_KG || bls.reduce((acc, bl) => acc + (Number(bl.PESO_KG) || 0), 0) || (totalSacos * 50);
+
+          list.push({
+            id: `PROG-BATCH-${bCode.replace(/[\s\-_]/g, "")}`,
+            batch: bCode,
+            caso: b.CORRELATIVO || bCode,
+            fecha: b.FECHA_PROGRAMADA || new Date().toISOString().split("T")[0],
+            turno: (b.TURNO || "").toString().toUpperCase().includes("NOCHE") ? "NOCHE" : "DIA",
+            clientePrincipal: b.CLIENTE || bls[0]?.CLIENTE || "MOLINO DON JULIO S.A.C.",
+            variedadPrincipal: b.VARIEDAD || bls[0]?.VARIEDAD || "TINAJONES",
+            tipoServicio: b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT",
+            totalSacosProg: totalSacos,
+            pesoTotalKg: totalKg,
+            filasLote: bls.length > 0 ? bls.map(bl => ({
+              loteId: bl.LOTE_ID,
+              cliente: bl.CLIENTE || b.CLIENTE || "Cliente",
+              variedad: bl.VARIEDAD || b.VARIEDAD || "TINAJONES",
+              sacos: Number(bl.SACOS || 0),
+              peso: Number(bl.PESO_KG || 0),
+              sacProg: Number(bl.SACOS || 0),
+              pesoProg: Number(bl.PESO_KG || 0),
+              ph: 14.0,
+              desv: 1.2,
+              blInt: 21.5,
+              blBlanco: 39.0,
+              qi: 7.5,
+              qb: 15.5,
+              tt: 1.5,
+              tp: 2.5,
+              tpun: 4.5,
+              m: 0.8,
+              triz: 1.8,
+              condicion: "APTO" as const,
+              tipoServicio: bl.TIPO_SERVICIO || b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+            })) : [{
+              loteId: bCode,
+              cliente: b.CLIENTE || "MOLINO DON JULIO S.A.C.",
+              variedad: b.VARIEDAD || "TINAJONES",
+              sacos: totalSacos,
+              peso: totalKg,
+              sacProg: totalSacos,
+              pesoProg: totalKg,
+              ph: 14.0,
+              desv: 1.2,
+              blInt: 21.5,
+              blBlanco: 39.0,
+              qi: 7.5,
+              qb: 15.5,
+              tt: 1.5,
+              tp: 2.5,
+              tpun: 4.5,
+              m: 0.8,
+              triz: 1.8,
+              condicion: "APTO" as const,
+              tipoServicio: b.TIPO_SERVICIO || "VAPORIZADO Y SECADO EN APIT"
+            }],
+            promedios: b.promedios || {
+              ph: 14.0, desv: 1.2, blInt: 21.5, blBlanco: 39.0, qi: 7.5, qb: 15.5, tt: 1.5, tp: 2.5, tpun: 4.5, m: 0.8, triz: 1.8, condicion: "APTO"
+            },
+            parametrosDeterminados: b.parametrosDeterminados || {
+              presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+            },
+            parametrosRecomendadosIA: b.parametrosRecomendadosIA || {
+              presionBar: 0.35, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80
+            },
+            observacion: b.OBSERVACIONES || "",
+            estado: bEst === "OBSERVADO" ? "OBSERVADO" : "PROGRAMADO",
+            updatedAt: b.updatedAt || new Date().toISOString()
+          });
+        }
+      });
+
+      const sinMock = list.filter(p => {
+        if (isProgramacionTombstoned(p)) return false;
+        const id = (p?.id || "").trim();
+        if (id === "PROG-BATCH-200" || id === "PROG-BATCH-201") return false;
+        const est = (p?.estado || "").toString().trim().toUpperCase();
+        if (Boolean((p as any)?.liquidado) || Boolean((p as any)?.cerroCompletamente) || CLOSED_OR_LIQUIDATED_STATES.has(est)) {
+          return false;
+        }
+        for (const k of liquidatedOrClosedKeys) {
+          if (sameBatchKey(p?.batch, k) || sameBatchKey(p?.id, k)) return false;
+        }
+        return true;
+      });
+      const ordenadas = ordenarProgramacionesDeArribaHaciaAbajo(sinMock);
+      setProgramaciones(ordenadas);
     } catch (err) {
       console.warn("Error cargando programaciones oficiales:", err);
     }
-  }, []);
+  }, [batches, batchLotes]);
 
   useEffect(() => {
     recargarProgramaciones();
@@ -640,11 +788,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     window.addEventListener("programaciones-oficiales-updated", handleRemoteProgUpdate);
     window.addEventListener("cloud_data_updated", handleRemoteProgUpdate);
     window.addEventListener("localdb_change", handleRemoteProgUpdate);
+    window.addEventListener("batch-vaporizado-updated", handleRemoteProgUpdate);
+    window.addEventListener("control_vaporizado_updated", handleRemoteProgUpdate);
     return () => {
       if (debounceTimer) clearTimeout(debounceTimer);
       window.removeEventListener("programaciones-oficiales-updated", handleRemoteProgUpdate);
       window.removeEventListener("cloud_data_updated", handleRemoteProgUpdate);
       window.removeEventListener("localdb_change", handleRemoteProgUpdate);
+      window.removeEventListener("batch-vaporizado-updated", handleRemoteProgUpdate);
+      window.removeEventListener("control_vaporizado_updated", handleRemoteProgUpdate);
     };
   }, [recargarProgramaciones]);
 
@@ -654,8 +806,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       const nextCaso = calcularSiguienteNumeroBatch(programaciones, batches);
       const casoYaExiste = (programaciones || []).some(p => (p.caso || "").trim().toLowerCase() === (casoNombre || "").trim().toLowerCase());
       
-      // Si está vacío, o si estamos armando un nuevo batch desde cero (filasLote vacías) y tiene valor "1" cuando ya existen otros o coincide con uno existente
-      if (!casoNombre || !casoNombre.trim() || (filasLote.length === 0 && ((casoNombre === "1" && nextCaso !== "1") || casoYaExiste))) {
+      // Si está vacío, contiene un código de vaporizado, o si estamos armando un nuevo batch desde cero y tiene valor "1" cuando ya existen otros o coincide con uno existente
+      if (!casoNombre || !casoNombre.trim() || esCodigoVaporizado(casoNombre) || (filasLote.length === 0 && ((casoNombre === "1" && nextCaso !== "1") || casoYaExiste))) {
         setCasoNombre(nextCaso);
       }
     }
@@ -914,9 +1066,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     return { aptos, obs, exp, expAprobados, expPendientes };
   }, [lotesDisponibles, esLoteExperimental, estaSustentoAprobado]);
 
-  // Auto-save master schedule to localStorage
+  // Auto-save master schedule to localStorage (sin disparar bucles ni escrituras masivas en nube)
   useEffect(() => {
-    guardarProgramacionesOficiales(programaciones);
+    guardarProgramacionesOficiales(programaciones, { syncCloud: false, emitEvent: false });
   }, [programaciones]);
 
   // Handle incoming lots from Matriz Completa de Priorizacion or navigation actions
@@ -955,12 +1107,13 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           const lid = defaults.loteId || loteObj.LOTE_ID || loteId;
           const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
             lid,
-            lotes,
+            lotesSincronizados,
             programaciones,
             batches,
             batchLotes,
             editingProgId,
-            batchCorrelativo
+            batchCorrelativo,
+            editingOriginalBatchCode
           );
           const sacosOriginal = saldoInfo.sacosDisponibles;
           const pesoOriginal = saldoInfo.pesoDisponibleKg;
@@ -1070,7 +1223,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             batches,
             batchLotes,
             editingProgId,
-            batchCorrelativo
+            batchCorrelativo,
+            editingOriginalBatchCode
           );
           if (saldoInfo.sacosUsadosEnOtros > 0 && saldoInfo.sacosDisponibles <= 0) continue;
           const sacosOriginal = saldoInfo.sacosDisponibles > 0 ? saldoInfo.sacosDisponibles : (Number(loteObj.SACOS) || 0);
@@ -1442,7 +1596,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     if (filasLote.length === 0 && !editingProgId) {
       const nextProg = calcularSiguienteNumeroBatch(programaciones, batches);
       const casoYaExiste = (programaciones || []).some(p => (p.caso || "").trim().toLowerCase() === (casoNombre || "").trim().toLowerCase());
-      if (!casoNombre || !casoNombre.trim() || casoYaExiste || (casoNombre === "1" && nextProg !== "1")) {
+      if (!casoNombre || !casoNombre.trim() || esCodigoVaporizado(casoNombre) || casoYaExiste || (casoNombre === "1" && nextProg !== "1")) {
         setCasoNombre(nextProg);
       }
     }
@@ -1469,7 +1623,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       batches,
       batchLotes,
       editingProgId,
-      batchCorrelativo
+      batchCorrelativo,
+      editingOriginalBatchCode
     );
     const infoEnOtros = obtenerInfoLoteEnBatches(
       loteId,
@@ -1635,10 +1790,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       batches,
       batchLotes,
       editingProgId,
-      batchCorrelativo
+      batchCorrelativo,
+      editingOriginalBatchCode
     );
-    const sacosDisponibles = saldoInfo.sacosDisponibles > 0 ? saldoInfo.sacosDisponibles : (Number(loteObj?.SACOS) || 0);
-    const pesoDisponibleKg = saldoInfo.pesoDisponibleKg > 0 ? saldoInfo.pesoDisponibleKg : (Number(loteObj?.PESO_KG) || sacosDisponibles * 50);
+    const sacosDisponibles = (saldoInfo.sacosUsadosEnOtros > 0 || saldoInfo.sacosDisponibles > 0)
+      ? saldoInfo.sacosDisponibles
+      : (Number(loteObj?.SACOS) || 0);
+    const pesoDisponibleKg = (saldoInfo.pesoUsadoEnOtros > 0 || saldoInfo.pesoDisponibleKg > 0)
+      ? saldoInfo.pesoDisponibleKg
+      : (Number(loteObj?.PESO_KG) || sacosDisponibles * 50);
 
     const sacosOriginal = sacosDisponibles;
     const pesoOriginal = pesoDisponibleKg;
@@ -1684,7 +1844,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
   // Update lot row values in builder with strict validation: sacProg <= saldoDisponibleSacos, pesoProg <= saldoDisponibleKg
   const handleActualizarFilaLote = (loteId: string, updates: Partial<LoteProgramacionFila>) => {
     setFilasLote(prev => prev.map(f => {
-      if (f.loteId === loteId) {
+      if (f.loteId === loteId || compareLoteCodes(f.loteId, loteId)) {
         const next = { ...f, ...updates };
         const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
           f.loteId,
@@ -1693,11 +1853,17 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           batches,
           batchLotes,
           editingProgId,
-          batchCorrelativo
+          batchCorrelativo,
+          editingOriginalBatchCode
         );
-        const maxSacos = saldoInfo.sacosDisponibles;
-        const maxPeso = saldoInfo.pesoDisponibleKg;
-        const tieneLimiteSacos = maxSacos > 0 || saldoInfo.sacosUsadosEnOtros > 0;
+
+        const maxSacos = (saldoInfo.sacosUsadosEnOtros > 0 || saldoInfo.sacosDisponibles > 0)
+          ? saldoInfo.sacosDisponibles
+          : (saldoInfo.originalSacos || 99999);
+        const maxPeso = (saldoInfo.pesoUsadoEnOtros > 0 || saldoInfo.pesoDisponibleKg > 0)
+          ? saldoInfo.pesoDisponibleKg
+          : (saldoInfo.originalPesoKg || (maxSacos * 50));
+        const tieneLimiteSacos = maxSacos > 0 && (saldoInfo.originalSacos > 0 || saldoInfo.sacosUsadosEnOtros > 0);
 
         if (updates.sacProg !== undefined && updates.pesoProg === undefined) {
           let sVal = Math.max(0, updates.sacProg);
@@ -1711,10 +1877,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           }
           next.sacProg = sVal;
           const ratio = (f.peso > 0 && f.sacos > 0) ? (f.peso / f.sacos) : 50;
-          next.pesoProg = tieneLimiteSacos && maxPeso > 0 ? Math.min(Math.round(sVal * ratio), maxPeso) : Math.round(sVal * ratio);
+          next.pesoProg = Math.round(sVal * ratio);
         } else if (updates.pesoProg !== undefined && updates.sacProg === undefined) {
           let pVal = Math.max(0, updates.pesoProg);
-          if (tieneLimiteSacos && maxPeso > 0 && pVal > maxPeso) {
+          if (tieneLimiteSacos && maxPeso > 0 && pVal > (maxPeso + 1.0)) {
             pVal = maxPeso;
             const detalleStr = saldoInfo.detalleUso.length > 0
               ? ` (ya se registraron ${saldoInfo.detalleUso.map(u => `${u.sacos} en ${u.batch}`).join(", ")})`
@@ -1724,7 +1890,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           }
           next.pesoProg = pVal;
           const ratio = (f.peso > 0 && f.sacos > 0) ? (f.peso / f.sacos) : 50;
-          next.sacProg = tieneLimiteSacos && maxSacos > 0 ? Math.min(Math.round(pVal / ratio), maxSacos) : Math.round(pVal / ratio);
+          next.sacProg = Math.round(pVal / ratio);
         }
         return next;
       }
@@ -1806,8 +1972,25 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       const ps = presecados.find(p => p.LOTE_ID === loteObj.LOTE_ID);
       const defaults = extraerDatosCalidadLote(loteObj, ah, ps);
 
-      const sacosOriginal = loteObj.SACOS || 320;
-      const pesoOriginal = loteObj.PESO_KG || sacosOriginal * 50;
+      const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
+        loteObj.LOTE_ID,
+        lotesSincronizados,
+        programaciones,
+        batches,
+        batchLotes,
+        editingProgId,
+        batchCorrelativo,
+        editingOriginalBatchCode
+      );
+      const sacosOriginal = (saldoInfo.sacosUsadosEnOtros > 0 || saldoInfo.sacosDisponibles > 0)
+        ? saldoInfo.sacosDisponibles
+        : (Number(loteObj.SACOS) || 0);
+      const pesoOriginal = (saldoInfo.pesoUsadoEnOtros > 0 || saldoInfo.pesoDisponibleKg > 0)
+        ? saldoInfo.pesoDisponibleKg
+        : (Number(loteObj.PESO_KG) || sacosOriginal * 50);
+
+      if (sacosOriginal <= 0 || pesoOriginal <= 0) continue;
+
       const espacioDisponible = Math.max(0, capacidadMaximaKg - pesoAcumulado);
 
       // Nunca exceder los sacos o peso de ingreso del lote
@@ -1871,10 +2054,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
   };
 
   // Save batch programming into master list and transition lots to EN PROCESO
-  const handleGuardarProgramacion = async (permitirDesviacionForzadaArg?: boolean | any) => {
+  const handleGuardarProgramacion = async (
+    permitirDesviacionForzadaArg?: boolean | any,
+    filasOverride?: LoteProgramacionFila[]
+  ) => {
     const forzar = typeof permitirDesviacionForzadaArg === "boolean" ? permitirDesviacionForzadaArg : false;
+    const activeFilas = Array.isArray(filasOverride) ? filasOverride : filasLote;
 
-    if (filasLote.length === 0) {
+    if (activeFilas.length === 0) {
       setDialogModal({
         isOpen: true,
         tipo: "warning",
@@ -1900,7 +2087,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
     // 0. REGLA ESTRICTA: LOS LOTES NO SE PUEDEN REPETIR
     // 0.1 Duplicados en este mismo batch
-    const lotesEnBatch = filasLote.map(f => (f.loteId || "").trim().toLowerCase());
+    const lotesEnBatch = activeFilas.map(f => (f.loteId || "").trim().toLowerCase());
     const duplicados = lotesEnBatch.filter((id, idx) => lotesEnBatch.indexOf(id) !== idx);
     if (duplicados.length > 0) {
       setDialogModal({
@@ -1915,9 +2102,20 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     }
 
     // 0.2 Asignados previamente a otros batches
+    const currentMacro = batchCorrelativo ? batchCorrelativo.split("-")[0] : null;
     const lotesEnOtrosBatches: string[] = [];
-    for (const f of filasLote) {
-      const info = obtenerInfoLoteEnBatches(f.loteId, programaciones, batches, editingProgId, batchCorrelativo, null, editingOriginalBatchCode);
+    for (const f of activeFilas) {
+      const info = obtenerInfoLoteEnBatches(
+        f.loteId,
+        programaciones,
+        batches,
+        editingProgId,
+        batchCorrelativo,
+        currentMacro,
+        editingOriginalBatchCode,
+        lotesSincronizados,
+        batchLotes
+      );
       if (info.estaProgramado && !info.esMismoBatch) {
         lotesEnOtrosBatches.push(`• Lote ${f.loteId}: asignado a Batch ${info.batchCodigo} (${info.caso})`);
       }
@@ -1935,9 +2133,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       return;
     }
 
+    // Evaluar mezcla sobre las filas activas (permite filasOverride sin cierres obsoletos)
+    const activeEvaluacion = filasOverride
+      ? evaluarCompatibilidadBatch(filasOverride, criteriosUnion)
+      : evaluacionMezcla;
+
     // 1. Validar regla de Un Solo Cliente
-    if (!evaluacionMezcla.mismoCliente) {
-      const clientesEncontrados = Array.from(new Set(filasLote.map(f => f.cliente)));
+    if (!activeEvaluacion.mismoCliente) {
+      const clientesEncontrados = Array.from(new Set(activeFilas.map(f => f.cliente)));
       setDialogModal({
         isOpen: true,
         tipo: "error",
@@ -1956,8 +2159,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     }
 
     // 2. Validar regla de Misma Variedad (Salvo que esté explícitamente catalogada como MEZCLA)
-    if (!evaluacionMezcla.variedadValida) {
-      const variedades: string[] = Array.from(new Set(filasLote.map(f => (f.variedad || "").trim())));
+    if (!activeEvaluacion.variedadValida) {
+      const variedades: string[] = Array.from(new Set(activeFilas.map(f => (f.variedad || "").trim())));
       setDialogModal({
         isOpen: true,
         tipo: "warning",
@@ -1970,10 +2173,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         textoBotonPrincipal: "Marcar como MEZCLA y Guardar",
         textoBotonSecundario: "Cancelar",
         onConfirmar: () => {
-          setFilasLote(prev => prev.map(f => ({ ...f, variedad: "MEZCLA" })));
+          const updatedMezclaFilas = activeFilas.map(f => ({ ...f, variedad: "MEZCLA" }));
+          setFilasLote(updatedMezclaFilas);
           setDialogModal(null);
-          // Re-trigger save with MEZCLA
-          setTimeout(() => handleGuardarProgramacion(forzar), 100);
+          handleGuardarProgramacion(forzar, updatedMezclaFilas);
         },
         onSecundario: () => setDialogModal(null)
       });
@@ -1981,8 +2184,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     }
 
     // 3. Validar Uniformidad de Parámetros según Desviaciones Permitidas
-    if (!forzar && (evaluacionMezcla.bloqueadoPorDesviaciones || evaluacionMezcla.resumenParametros.some(r => !r.cumple))) {
-      const paramsIncumplidos = evaluacionMezcla.resumenParametros
+    if (!forzar && (activeEvaluacion.bloqueadoPorDesviaciones || activeEvaluacion.resumenParametros.some(r => !r.cumple))) {
+      const paramsIncumplidos = activeEvaluacion.resumenParametros
         .filter(r => !r.cumple)
         .map(r => `${r.label}: Desv. = ${r.maxDesviacion}${r.unidad} (Tolerancia: ±${r.tolerancia}${r.unidad}) - Promedio: ${r.promedio}${r.unidad}`);
 
@@ -1996,7 +2199,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         textoBotonSecundario: "Cancelar y Ajustar",
         onConfirmar: () => {
           setDialogModal(null);
-          handleGuardarProgramacion(true);
+          handleGuardarProgramacion(true, filasOverride);
         },
         onSecundario: () => setDialogModal(null)
       });
@@ -2005,21 +2208,37 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
     // REGLA CRÍTICA DE PLANTA: Los sacos programados no pueden exceder los sacos disponibles (saldo restante)
     const validacionSacos = validarSacosYPesoLotesProgramacion(
-      filasLote,
-      lotes,
+      activeFilas,
+      lotesSincronizados,
       programaciones,
       batches,
       batchLotes,
       editingProgId,
-      batchCorrelativo
+      batchCorrelativo,
+      editingOriginalBatchCode
     );
     if (!validacionSacos.valido) {
       setNotifMensaje(`🚫 ${validacionSacos.errores[0].mensaje}`);
       setTimeout(() => setNotifMensaje(null), 6000);
+      setDialogModal({
+        isOpen: true,
+        tipo: "error",
+        titulo: "🚫 Exceso de Sacos o Peso Programado",
+        mensaje: validacionSacos.errores[0].mensaje,
+        detalles: validacionSacos.errores.map(e => `• ${e.mensaje}`),
+        textoBotonPrincipal: "Entendido",
+        onConfirmar: () => setDialogModal(null)
+      });
       return;
     }
 
-    const { totalSacosProg, pesoTotalKg, promedios } = liveCalculos;
+    const activeCalculos = filasOverride
+      ? calcularPromediosPonderadosBatch(filasOverride)
+      : liveCalculos;
+    const { totalSacosProg, pesoTotalKg, promedios } = activeCalculos;
+    const activeVariedadPrincipal = filasOverride
+      ? "MEZCLA"
+      : variedadPrincipal;
 
     if (!forzar && pesoTotalKg > capacidadExcepcionalKg) {
       setDialogModal({
@@ -2031,7 +2250,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         textoBotonSecundario: "Cancelar y Ajustar",
         onConfirmar: () => {
           setDialogModal(null);
-          handleGuardarProgramacion(true);
+          handleGuardarProgramacion(true, filasOverride);
         },
         onSecundario: () => setDialogModal(null)
       });
@@ -2048,7 +2267,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         textoBotonSecundario: "Cancelar y Ajustar",
         onConfirmar: () => {
           setDialogModal(null);
-          handleGuardarProgramacion(true);
+          handleGuardarProgramacion(true, filasOverride);
         },
         onSecundario: () => setDialogModal(null)
       });
@@ -2056,19 +2275,28 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     }
 
     setIsSaving(true);
+    const nowIso = new Date().toISOString();
 
     const progObj: ProgramacionBatchOficial = {
       id: editingProgId || `PROG-BATCH-${Date.now()}`,
       originalBatch: editingOriginalBatchCode || undefined,
       originalId: editingProgId || undefined,
-      caso: casoNombre.replace(/\(?PARTE\s*\d+\)?/gi, "").trim() || calcularSiguienteNumeroBatch(programaciones, batches) || "1",
+      caso: (() => {
+        const num = extraerNumeroBatch(casoNombre);
+        if (num !== null) return String(num);
+        if (casoNombre && !esCodigoVaporizado(casoNombre)) {
+          const clean = casoNombre.replace(/\(?PARTE\s*\d+\)?/gi, "").trim();
+          if (clean) return clean;
+        }
+        return calcularSiguienteNumeroBatch(programaciones, batches);
+      })(),
       fecha: fechaProg,
       turno: turnoProg,
-      batch: batchCorrelativo,
+      batch: batchCorrelativo.trim().toUpperCase(),
       tipoServicio: tipoServicioProg,
-      filasLote: filasLote.map(f => ({ ...f, tipoServicio: f.tipoServicio || tipoServicioProg })),
+      filasLote: activeFilas.map(f => ({ ...f, tipoServicio: f.tipoServicio || tipoServicioProg })),
       clientePrincipal,
-      variedadPrincipal,
+      variedadPrincipal: activeVariedadPrincipal,
       totalSacosProg,
       pesoTotalKg,
       promedios,
@@ -2104,46 +2332,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         velExclusaPase1: velExclPase1Det,
         velExclusaPase2: velExclPase2Det
       },
-      observacion: observacionProg || (promedios.ph < 14.5 ? "LOTE CN HUMEDAD BAJA" : ""),
+      observacion: editingProgId ? observacionProg : (observacionProg || (promedios.ph < 14.5 ? "LOTE CN HUMEDAD BAJA" : "")),
       estado: forzar ? "OBSERVADO" : "PROGRAMADO",
-      updatedAt: new Date().toISOString()
+      updatedAt: nowIso
     };
 
-    setProgramaciones(prev => {
-      let idx = -1;
-      if (editingProgId) {
-        idx = prev.findIndex(p => p.id === editingProgId);
-      }
-      if (idx < 0 && editingOriginalBatchCode) {
-        idx = prev.findIndex(p => p.batch === editingOriginalBatchCode);
-      }
-      if (idx < 0) {
-        idx = prev.findIndex(p => p.id === progObj.id || p.batch === progObj.batch);
-      }
-
-      let next: ProgramacionBatchOficial[];
-      if (idx >= 0) {
-        next = [...prev];
-        next[idx] = progObj;
-      } else {
-        next = [...prev, progObj];
-      }
-      guardarProgramacionesOficiales(next);
-      return next;
-    });
-
-    const loteIdsProg = filasLote.map(f => f.loteId);
+    const loteIdsProg = activeFilas.map(f => f.loteId);
 
     try {
-      // 1. Guardar en BD Local de Programaciones Oficiales
-      localDB.saveProgramacionOficial(progObj);
-
-      // Sincronizar con Firestore
-      cloudSyncService.syncProgramacion(progObj).catch(err => {
-        console.warn("Aviso sincronizando programación en Firestore:", err);
-      });
-
-      // Si se editó el código correlativo de un batch existente, limpiar el registro previo en batches
+      // Si se editó el código correlativo de un batch existente, limpiar el registro previo antes de guardar el nuevo
       if (editingOriginalBatchCode && editingOriginalBatchCode !== progObj.batch) {
         try {
           addDeletedProgramacionTombstone(editingOriginalBatchCode);
@@ -2155,86 +2352,77 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         }
       }
 
-      // 2. Guardar o actualizar en el backend de Batches
+      // 1. Guardar en BD Local de Programaciones Oficiales
+      localDB.saveProgramacionOficial(progObj, currentUser?.nombre || "Operador");
+
+      // 2. Guardar o actualizar en el backend de Batches (pasando CASO y updatedAt para no sobrescribir)
       const equipoCalculado = tipoServicioProg.includes("GINSAC") ? "GINSAC" : "APIT";
       const esPampa = tipoServicioProg.includes("PAMPA");
 
+      const batchSavePayload: any = {
+        BATCH_ID: progObj.batch,
+        CORRELATIVO: progObj.batch,
+        CASO: progObj.caso,
+        FECHA_PROGRAMADA: progObj.fecha,
+        EQUIPO: equipoCalculado,
+        EQUIPO_ASIGNADO: equipoCalculado,
+        ES_EXCEPCIONAL_PAMPA: esPampa,
+        TIPO_SERVICIO: tipoServicioProg,
+        TURNO: progObj.turno === "DIA" ? "Turno Día" : "Turno Noche",
+        CLIENTE: progObj.clientePrincipal,
+        VARIEDAD: progObj.variedadPrincipal,
+        TOTAL_SACOS: progObj.totalSacosProg,
+        TOTAL_PESO_KG: progObj.pesoTotalKg,
+        PESO_TOTAL_KG: progObj.pesoTotalKg,
+        TON_PROGRAMADAS: Number((progObj.pesoTotalKg / 1000).toFixed(2)),
+        HUMEDAD_PROMEDIO: promedios.ph,
+        ESTADO_BATCH: progObj.estado,
+        OPERADOR: currentUser?.nombre || "Pedro Huamán",
+        OBSERVACIONES: progObj.observacion,
+        promedios: progObj.promedios,
+        filasLote: progObj.filasLote,
+        parametrosDeterminados: progObj.parametrosDeterminados,
+        parametrosRecomendadosIA: progObj.parametrosRecomendadosIA,
+        permitirDesviacion: forzar || progObj.estado === "OBSERVADO",
+        forzarGuardado: forzar,
+        updatedAt: nowIso
+      };
+
+      const assignedLotesPayload = activeFilas.map(f => ({
+        LOTE_ID: f.loteId,
+        SACOS: f.sacProg,
+        PESO_KG: f.pesoProg,
+        CLIENTE: f.cliente || progObj.clientePrincipal,
+        VARIEDAD: f.variedad || progObj.variedadPrincipal,
+        ESTADO: "PROGRAMADO",
+        TIPO_SERVICIO: f.tipoServicio || tipoServicioProg
+      }));
+
       if (onSaveBatch) {
-        await onSaveBatch(
-          {
-            BATCH_ID: progObj.batch,
-            CORRELATIVO: progObj.batch,
-            FECHA_PROGRAMADA: progObj.fecha,
-            EQUIPO: equipoCalculado,
-            EQUIPO_ASIGNADO: equipoCalculado,
-            ES_EXCEPCIONAL_PAMPA: esPampa,
-            TIPO_SERVICIO: tipoServicioProg,
-            TURNO: progObj.turno === "DIA" ? "Turno Día" : "Turno Noche",
-            CLIENTE: progObj.clientePrincipal,
-            VARIEDAD: progObj.variedadPrincipal,
-            TOTAL_SACOS: progObj.totalSacosProg,
-            TOTAL_PESO_KG: progObj.pesoTotalKg,
-            PESO_TOTAL_KG: progObj.pesoTotalKg,
-            TON_PROGRAMADAS: Number((progObj.pesoTotalKg / 1000).toFixed(2)),
-            HUMEDAD_PROMEDIO: promedios.ph,
-            ESTADO_BATCH: progObj.estado,
-            OPERADOR: currentUser?.nombre || "Pedro Huamán",
-            OBSERVACIONES: progObj.observacion,
-            parametrosDeterminados: progObj.parametrosDeterminados,
-            parametrosRecomendadosIA: progObj.parametrosRecomendadosIA,
-            permitirDesviacion: forzar || progObj.estado === "OBSERVADO",
-            forzarGuardado: forzar
-          } as any,
-          filasLote.map(f => ({
-            LOTE_ID: f.loteId,
-            SACOS: f.sacProg,
-            PESO_KG: f.pesoProg,
-            CLIENTE: f.cliente || progObj.clientePrincipal,
-            VARIEDAD: f.variedad || progObj.variedadPrincipal,
-            ESTADO: "PROGRAMADO",
-            TIPO_SERVICIO: f.tipoServicio || tipoServicioProg
-          }))
-        );
+        await onSaveBatch(batchSavePayload, assignedLotesPayload);
       } else {
-        localDB.saveBatch(
-          {
-            BATCH_ID: progObj.batch,
-            CORRELATIVO: progObj.batch,
-            FECHA_PROGRAMADA: progObj.fecha,
-            EQUIPO: equipoCalculado,
-            EQUIPO_ASIGNADO: equipoCalculado,
-            ES_EXCEPCIONAL_PAMPA: esPampa,
-            TIPO_SERVICIO: tipoServicioProg,
-            TURNO: progObj.turno === "DIA" ? "Turno Día" : "Turno Noche",
-            CLIENTE: progObj.clientePrincipal,
-            VARIEDAD: progObj.variedadPrincipal,
-            TOTAL_SACOS: progObj.totalSacosProg,
-            TOTAL_PESO_KG: progObj.pesoTotalKg,
-            PESO_TOTAL_KG: progObj.pesoTotalKg,
-            TON_PROGRAMADAS: Number((progObj.pesoTotalKg / 1000).toFixed(2)),
-            HUMEDAD_PROMEDIO: promedios.ph,
-            ESTADO_BATCH: progObj.estado,
-            OPERADOR: currentUser?.nombre || "Pedro Huamán",
-            OBSERVACIONES: progObj.observacion,
-            parametrosDeterminados: progObj.parametrosDeterminados,
-            parametrosRecomendadosIA: progObj.parametrosRecomendadosIA
-          },
-          filasLote.map(f => ({
-            LOTE_ID: f.loteId,
-            SACOS: f.sacProg,
-            PESO_KG: f.pesoProg,
-            CLIENTE: f.cliente || progObj.clientePrincipal,
-            VARIEDAD: f.variedad || progObj.variedadPrincipal,
-            ESTADO: "PROGRAMADO",
-            TIPO_SERVICIO: f.tipoServicio || tipoServicioProg
-          })),
-          forzar,
-          currentUser?.nombre || "Operador"
-        );
+        localDB.saveBatch(batchSavePayload, assignedLotesPayload, forzar, currentUser?.nombre || "Operador");
       }
 
-      // 3. Asegurar que todos los lotes asignados pasen progresivamente a estado "PROGRAMADO"
+      // 3. Asegurar que todos los lotes asignados pasen a estado "PROGRAMADO"
       localDB.bulkUpdateLotesStatus(loteIdsProg, "PROGRAMADO");
+
+      // 4. Sincronizar programación oficial consolidada en Firestore (sin duplicados)
+      cloudSyncService.syncProgramacion(progObj, { cleanupDuplicates: true }).catch(err => {
+        console.warn("Aviso sincronizando programación en Firestore:", err);
+      });
+
+      // Actualizar estado React fuera del updater sin side effects
+      const currentProgs = [...programaciones];
+      let idx = -1;
+      if (editingProgId) idx = currentProgs.findIndex(p => p.id === editingProgId);
+      if (idx < 0 && editingOriginalBatchCode) idx = currentProgs.findIndex(p => p.batch === editingOriginalBatchCode);
+      if (idx < 0) idx = currentProgs.findIndex(p => p.id === progObj.id || sameBatchKey(p.batch, progObj.batch));
+      const nextProgs = idx >= 0
+        ? currentProgs.map((p, i) => (i === idx ? progObj : p))
+        : [...currentProgs, progObj];
+      setProgramaciones(ordenarProgramacionesDeArribaHaciaAbajo(nextProgs));
+      guardarProgramacionesOficiales(nextProgs, { syncCloud: false, emitEvent: false });
 
       await recargarProgramaciones();
 
@@ -2305,7 +2493,12 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
     const batchArmado: ProgramacionBatchOficial = {
       id: editingProgId || `TEMP-${Date.now()}`,
-      caso: casoNombre.trim() || batchCorrelativo || "Batch",
+      caso: (() => {
+        const num = extraerNumeroBatch(casoNombre);
+        if (num !== null) return String(num);
+        if (casoNombre && !esCodigoVaporizado(casoNombre)) return casoNombre.trim();
+        return calcularSiguienteNumeroBatch(programaciones, batches);
+      })(),
       fecha: fechaProg,
       turno: turnoProg,
       batch: batchCorrelativo,
@@ -2365,9 +2558,17 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
   // Edit existing batch
   const handleEditarBatch = (prog: ProgramacionBatchOficial) => {
-    setEditingProgId(prog.id);
+    const resolvedId = prog.id || (prog as any).PROGRAMACION_ID || prog.batch || `PROG-BATCH-${Date.now()}`;
+    setEditingProgId(resolvedId);
     setEditingOriginalBatchCode(prog.batch);
-    setCasoNombre((prog.caso || "").replace(/^(BATCH|BACTH|Batch|bacth|B)[\s\-_:]*/i, "").trim());
+    const numCaso = extraerNumeroBatch(prog.caso);
+    const cleanCaso = numCaso !== null 
+      ? String(numCaso) 
+      : (() => {
+          const idx = programaciones.findIndex(p => p.id === prog.id || p.batch === prog.batch);
+          return idx >= 0 ? String(idx + 1) : "1";
+        })();
+    setCasoNombre(cleanCaso);
     setFechaProg(prog.fecha);
     setTurnoProg(prog.turno);
     setBatchCorrelativo(prog.batch);
@@ -2431,8 +2632,29 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     setFechaProg(prog.fecha);
     setTurnoProg(nextTurno);
     setBatchCorrelativo(nextBatch);
-    setTipoServicioProg(prog.tipoServicio || "VAPORIZADO Y SECADO EN APIT");
-    setFilasLote(prog.filasLote.map(f => ({ ...f, tipoServicio: f.tipoServicio || prog.tipoServicio || "VAPORIZADO Y SECADO EN APIT" })));
+    const nextFilas = (prog.filasLote || []).map(f => {
+      const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
+        f.loteId,
+        lotesSincronizados,
+        programaciones,
+        batches,
+        batchLotes,
+        null,
+        nextBatch,
+        null
+      );
+      const sacosDisp = saldoInfo.sacosDisponibles;
+      const pesoDisp = saldoInfo.pesoDisponibleKg;
+      return {
+        ...f,
+        tipoServicio: f.tipoServicio || prog.tipoServicio || "VAPORIZADO Y SECADO EN APIT",
+        sacos: sacosDisp > 0 ? sacosDisp : (Number(f.sacos) || 0),
+        peso: pesoDisp > 0 ? pesoDisp : (Number(f.peso) || (sacosDisp * 50)),
+        sacProg: sacosDisp > 0 ? sacosDisp : 0,
+        pesoProg: pesoDisp > 0 ? pesoDisp : 0,
+      };
+    });
+    setFilasLote(nextFilas);
     setObservacionProg(`Continuación Turno ${nextTurno}`);
 
     const pDet = prog.parametrosDeterminados;
@@ -2519,10 +2741,13 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       : (batchToQuickEdit.filasLote || []);
 
     const { totalSacosProg, pesoTotalKg, promedios } = calcularPromediosPonderadosBatch(filasParaGuardar);
+    const resolvedTempSecado = quickEditData.modalidadPases === "2_PASES"
+      ? (quickEditData.tempSecadoC || quickEditData.secadoTempProgPerfil1C)
+      : (quickEditData.secadoTempProgPerfil1C ?? quickEditData.tempSecadoC);
 
     const progActualizado: ProgramacionBatchOficial = {
       ...batchToQuickEdit,
-      id: batchToQuickEdit.id,
+      id: batchToQuickEdit.id || `PROG-BATCH-${newBatch.replace(/[\s\-_]/g, "")}`,
       batch: newBatch,
       originalBatch: originalBatch,
       originalId: batchToQuickEdit.id,
@@ -2549,14 +2774,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         enfriamientoTiempoReposoMin: quickEditData.enfriamientoTieneReposo ? (quickEditData.enfriamientoTiempoReposoMin ?? 0) : 0,
 
         // 3. ETAPA DE SECADO
-        secadoTempProgPerfil1C: quickEditData.secadoTempProgPerfil1C ?? quickEditData.tempSecadoC,
+        secadoTempProgPerfil1C: resolvedTempSecado,
         secadoConfigCirculacion: quickEditData.secadoConfigCirculacion || "1.1/12/0.9",
         secadoTempMaxC: quickEditData.secadoTempMaxC ?? 31,
         secadoTiempoEnfriamientoDescargaMin: quickEditData.secadoTiempoEnfriamientoDescargaMin ?? 40,
         secadoTipoAireDescarga: quickEditData.secadoTipoAireDescarga || "Con aire frío",
         secadoHumedadDescargaPct: quickEditData.secadoHumedadDescargaPct ?? 12.5,
 
-        tempSecadoC: quickEditData.secadoTempProgPerfil1C ?? quickEditData.tempSecadoC,
+        tempSecadoC: resolvedTempSecado,
         modalidadPases: quickEditData.modalidadPases,
         presionPase1: quickEditData.presionPase1,
         presionPase2: quickEditData.presionPase2,
@@ -2569,24 +2794,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       updatedAt: nowIso
     };
 
-    setProgramaciones(prev => {
-      const idx = prev.findIndex(p => p.id === progActualizado.id || p.batch === originalBatch || p.batch === newBatch);
-      let next: ProgramacionBatchOficial[];
-      if (idx >= 0) {
-        next = [...prev];
-        next[idx] = progActualizado;
-      } else {
-        next = [...prev, progActualizado];
-      }
-      guardarProgramacionesOficiales(next);
-      return next;
-    });
-
     try {
-      localDB.saveProgramacionOficial(progActualizado, currentUser?.nombre || "Operador");
-      cloudSyncService.syncProgramacion(progActualizado).catch(err => {
-        console.warn("Aviso sincronizando programación rápida:", err);
-      });
       if (originalBatch !== newBatch) {
         try {
           addDeletedProgramacionTombstone(originalBatch);
@@ -2597,7 +2805,11 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           // ignore
         }
       }
+
+      localDB.saveProgramacionOficial(progActualizado, currentUser?.nombre || "Operador");
+
       localDB.updateBatch(progActualizado.batch, {
+        CASO: progActualizado.caso,
         FECHA_PROGRAMADA: progActualizado.fecha,
         TURNO: progActualizado.turno === "DIA" ? "Turno Día" : "Turno Noche",
         OBSERVACIONES: progActualizado.observacion,
@@ -2606,19 +2818,82 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
         TOTAL_SACOS: progActualizado.totalSacosProg,
         TOTAL_PESO_KG: progActualizado.pesoTotalKg,
         PESO_TOTAL_KG: progActualizado.pesoTotalKg,
-        TON_PROGRAMADAS: Number(((progActualizado.pesoTotalKg || 0) / 1000).toFixed(2))
-      }, currentUser?.nombre);
+        TON_PROGRAMADAS: Number(((progActualizado.pesoTotalKg || 0) / 1000).toFixed(2)),
+        filasLote: progActualizado.filasLote,
+        promedios: progActualizado.promedios,
+        parametrosDeterminados: progActualizado.parametrosDeterminados,
+        updatedAt: nowIso
+      } as any, currentUser?.nombre);
+
+      const quickBatchPayload: any = {
+        BATCH_ID: progActualizado.batch,
+        CORRELATIVO: progActualizado.batch,
+        CASO: progActualizado.caso,
+        FECHA_PROGRAMADA: progActualizado.fecha,
+        TURNO: progActualizado.turno === "DIA" ? "Turno Día" : "Turno Noche",
+        CLIENTE: progActualizado.clientePrincipal,
+        VARIEDAD: progActualizado.variedadPrincipal,
+        TIPO_SERVICIO: progActualizado.tipoServicio,
+        TOTAL_SACOS: progActualizado.totalSacosProg,
+        TOTAL_PESO_KG: progActualizado.pesoTotalKg,
+        PESO_TOTAL_KG: progActualizado.pesoTotalKg,
+        TON_PROGRAMADAS: Number(((progActualizado.pesoTotalKg || 0) / 1000).toFixed(2)),
+        ESTADO_BATCH: progActualizado.estado,
+        OBSERVACIONES: progActualizado.observacion,
+        promedios: progActualizado.promedios,
+        filasLote: progActualizado.filasLote,
+        parametrosDeterminados: progActualizado.parametrosDeterminados,
+        parametrosRecomendadosIA: progActualizado.parametrosRecomendadosIA,
+        updatedAt: nowIso
+      };
+
+      const quickLotesPayload = filasParaGuardar.map(f => ({
+        LOTE_ID: f.loteId,
+        SACOS: f.sacProg,
+        PESO_KG: f.pesoProg,
+        CLIENTE: f.cliente || progActualizado.clientePrincipal,
+        VARIEDAD: f.variedad || progActualizado.variedadPrincipal,
+        ESTADO: "PROGRAMADO",
+        TIPO_SERVICIO: f.tipoServicio || progActualizado.tipoServicio
+      }));
+
+      if (onSaveBatch) {
+        await onSaveBatch(quickBatchPayload, quickLotesPayload);
+      } else {
+        localDB.saveBatch(quickBatchPayload, quickLotesPayload, progActualizado.estado === "OBSERVADO", currentUser?.nombre || "Operador");
+      }
+
+      cloudSyncService.syncProgramacion(progActualizado, { cleanupDuplicates: true }).catch(err => {
+        console.warn("Aviso sincronizando programación rápida:", err);
+      });
+
+      const currentProgs = [...programaciones];
+      const idx = currentProgs.findIndex(p => p.id === progActualizado.id || sameBatchKey(p.batch, originalBatch) || sameBatchKey(p.batch, newBatch));
+      const nextProgs = idx >= 0
+        ? currentProgs.map((p, i) => (i === idx ? progActualizado : p))
+        : [...currentProgs, progActualizado];
+      setProgramaciones(ordenarProgramacionesDeArribaHaciaAbajo(nextProgs));
+      guardarProgramacionesOficiales(nextProgs, { syncCloud: false, emitEvent: false });
+
       await recargarProgramaciones();
       if (onRefreshData) {
         onRefreshData();
       }
-    } catch (e) {
-      console.warn("Error actualizando batch en localDB:", e);
-    }
 
-    setBatchToQuickEdit(null);
-    setNotifMensaje(`✅ Batch ${progActualizado.batch} (${progActualizado.caso}) actualizado y guardado correctamente.`);
-    setTimeout(() => setNotifMensaje(null), 4000);
+      setBatchToQuickEdit(null);
+      setNotifMensaje(`✅ Batch ${progActualizado.batch} (${progActualizado.caso}) actualizado y guardado correctamente.`);
+      setTimeout(() => setNotifMensaje(null), 4000);
+    } catch (e: any) {
+      console.error("Error actualizando batch en edición rápida:", e);
+      setDialogModal({
+        isOpen: true,
+        tipo: "error",
+        titulo: "Error al Guardar Cambios",
+        mensaje: `No se pudieron guardar los cambios del Batch ${newBatch}: ${e?.message || String(e)}`,
+        textoBotonPrincipal: "Cerrar",
+        onConfirmar: () => setDialogModal(null)
+      });
+    }
   };
 
   // Delete batch (Modal trigger)
@@ -2633,42 +2908,54 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     const batchCode = batchToDelete.batch;
     const casoName = batchToDelete.caso || "Registro";
     const progId = (batchToDelete as any)?.PROGRAMACION_ID;
-    const lotesInBatch = batchToDelete.filasLote?.map(f => f.loteId) || [];
+    const lotesInBatch = (batchToDelete.filasLote || [])
+      .map(f => f?.loteId)
+      .filter((lid): lid is string =>
+        Boolean(lid) &&
+        !sameBatchKey(lid, batchCode) &&
+        !/^V\s*\d+(?:-\d+)?$/i.test(String(lid).trim())
+      );
 
     setIsDeleting(true);
 
     try {
-      // 1. Inmediatamente marcar tombstones para todos los identificadores del batch
-      const keysToPurge = [id, batchCode, casoName, progId].filter(Boolean) as string[];
-      addDeletedProgramacionTombstone(keysToPurge);
+      // 1. Solo incluir identificadores únicos del batch (nunca casoName numérico)
+      const keysToPurge = [id, batchCode, progId].filter(Boolean) as string[];
 
       if (onDeleteBatch) {
-        await onDeleteBatch(batchCode);
-        if (id && id !== batchCode) {
-          await onDeleteBatch(id);
+        const deleted = await onDeleteBatch(batchCode);
+        if (deleted === false) {
+          // App abrió el diálogo de confirmación en cascada por controles asociados
+          setBatchToDelete(null);
+          return;
+        }
+        if (id && id !== batchCode && !sameBatchKey(id, batchCode)) {
+          await onDeleteBatch(id, true);
         }
       } else {
         localDB.deleteBatch(batchCode, currentUser?.nombre || "Operador", true);
-        if (id && id !== batchCode) {
+        if (id && id !== batchCode && !sameBatchKey(id, batchCode)) {
           localDB.deleteBatch(id, currentUser?.nombre || "Operador", true);
         }
       }
 
-      // 2. Remove from local state & all localStorage copies
-      setProgramaciones(prev => {
-        const next = prev.filter(p => !isProgramacionTombstoned(p) && p.id !== id && p.batch !== id && p.batch !== batchCode);
-        guardarProgramacionesOficiales(next);
-        return next;
-      });
+      addDeletedProgramacionTombstone(keysToPurge);
 
-      // 3. Purge from cloud for all identifiers
+      // 2. Remove from local state & all localStorage copies
+      const filteredProgs = programaciones.filter(
+        p => !isProgramacionTombstoned(p) && p.id !== id && p.batch !== id && !sameBatchKey(p.batch, batchCode)
+      );
+      setProgramaciones(filteredProgs);
+      guardarProgramacionesOficiales(filteredProgs, { syncCloud: false, emitEvent: false });
+
+      // 3. Purge from cloud for unique identifiers
       keysToPurge.forEach(k => {
         cloudSyncService.deleteProgramacionFromCloud(k).catch(() => {});
         cloudSyncService.deleteBatchFromCloud(k).catch(() => {});
       });
 
       if (lotesInBatch.length > 0) {
-        localDB.bulkUpdateLotesStatus(lotesInBatch, "ANALIZADO");
+        localDB.bulkUpdateLotesStatus(lotesInBatch, "ANALIZADO", currentUser?.nombre || "Operador");
       }
 
       await recargarProgramaciones();
@@ -2750,34 +3037,56 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     document.body.removeChild(link);
   };
 
-  // Filtered & top-to-bottom ordered master schedule (excluyendo lotes y batches CERRADOS)
+  // Filtered & top-to-bottom ordered master schedule (excluyendo lotes y batches LIQUIDADOS, VAPORIZADOS o CERRADOS)
   const programacionesFiltradas = useMemo(() => {
-    const closedBatchSet = new Set<string>();
-    (batches || []).forEach(b => {
-      const st = (b?.ESTADO_BATCH || "").toString().trim().toUpperCase();
-      if (st === "CERRADO" || Boolean((b as any)?.cerroCompletamente)) {
-        if (b.BATCH_ID) closedBatchSet.add(b.BATCH_ID.trim().toUpperCase());
-        if (b.CORRELATIVO) closedBatchSet.add(b.CORRELATIVO.trim().toUpperCase());
+    const NON_PROGRAMMED_STATES = new Set([
+      "VAPORIZADO",
+      "LIQUIDADO",
+      "ANALISIS_FINAL",
+      "EVALUADO",
+      "CERRADO",
+      "COMPLETADO",
+      "TERMINADO",
+      "FINALIZADO"
+    ]);
+    const closedOrLiquidatedKeys = new Set<string>();
+    const addClosedKey = (code?: string) => {
+      if (!code) return;
+      const clean = code.toString().trim().toUpperCase();
+      if (clean) closedOrLiquidatedKeys.add(clean);
+    };
+
+    const allBatchesList = [...(localDB.getBatches() || []), ...(batches || [])];
+    allBatchesList.forEach(b => {
+      if (!b) return;
+      const st = (b.ESTADO_BATCH || "").toString().trim().toUpperCase();
+      if (Boolean((b as any)?.liquidado) || Boolean((b as any)?.cerroCompletamente) || NON_PROGRAMMED_STATES.has(st)) {
+        addClosedKey(b.BATCH_ID);
+        addClosedKey(b.CORRELATIVO);
       }
     });
 
-    const closedLoteSet = new Set<string>();
-    (lotes || []).forEach(l => {
-      const st = (l?.ESTADO_LOTE || "").toString().trim().toUpperCase();
-      if (st === "CERRADO" || Boolean((l as any)?.cerroCompletamente)) {
-        if (l.LOTE_ID) closedLoteSet.add(l.LOTE_ID.trim().toUpperCase());
+    (localDB.getControlVaporizado() || []).forEach((c: any) => {
+      if (!c || !tieneInformacionEnHojaVaporizado(c)) return;
+      const st = (c.ESTADO_PROCESO || "").toString().trim().toUpperCase();
+      if (Boolean(c.liquidado) || Boolean(c.cerroCompletamente) || NON_PROGRAMMED_STATES.has(st)) {
+        addClosedKey(c.BATCH_ID);
+        addClosedKey(c.CORRELATIVO);
+        addClosedKey(c.datosIngreso?.codigo);
       }
     });
 
-    const activas = programaciones
-      .filter(p => {
-        if (!p) return false;
-        if ((p.estado || "").toString().trim().toUpperCase() === "CERRADO") return false;
-        const bKey = (p.batch || "").trim().toUpperCase();
-        const idKey = (p.id || "").trim().toUpperCase();
-        if ((bKey && closedBatchSet.has(bKey)) || (idKey && closedBatchSet.has(idKey))) return false;
-        return true;
-      });
+    const activas = programaciones.filter(p => {
+      if (!p) return false;
+      const pEst = (p.estado || "").toString().trim().toUpperCase();
+      if (Boolean((p as any)?.liquidado) || Boolean((p as any)?.cerroCompletamente) || NON_PROGRAMMED_STATES.has(pEst)) {
+        return false;
+      }
+      for (const k of closedOrLiquidatedKeys) {
+        if (sameBatchKey(p.batch, k) || sameBatchKey(p.id, k)) return false;
+      }
+      return true;
+    });
 
     const filtradas = activas.filter(p => {
       if (filtroTurno !== "TODOS" && p.turno !== filtroTurno) return false;
@@ -2793,7 +3102,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     });
 
     return ordenarProgramacionesDeArribaHaciaAbajo(filtradas, prioridadMap);
-  }, [programaciones, batches, lotes, filtroTurno, filtroFecha, busquedaLote, prioridadMap]);
+  }, [programaciones, batches, lotes, dbSyncTick, filtroTurno, filtroFecha, busquedaLote, prioridadMap]);
 
   // Statistics for IA vs Real accuracy
   const metricasAcierto = useMemo(() => {
@@ -2832,24 +3141,24 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
     <div className="space-y-6">
       {/* Toast Notification */}
       {notifMensaje && (
-        <div className="p-3 bg-emerald-950/90 border border-emerald-500/50 rounded-xl text-emerald-200 text-xs font-semibold flex items-center justify-between shadow-lg animate-in fade-in">
+        <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-lg animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-700" />
             <span>{notifMensaje}</span>
           </div>
-          <button onClick={() => setNotifMensaje(null)} className="text-emerald-400 hover:text-white text-sm">×</button>
+          <button onClick={() => setNotifMensaje(null)} className="text-emerald-700 hover:text-slate-900 text-sm">×</button>
         </div>
       )}
 
       {/* Mode Navigation Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-750 p-4 rounded-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 p-4 rounded-2xl">
         <div className="flex items-center gap-2">
           <button
             onClick={() => setViewMode("resumen")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               viewMode === "resumen"
                 ? "bg-amber-500 text-slate-950 shadow-md font-black"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-750 hover:text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-900"
             }`}
           >
             <FileSpreadsheet className="w-4 h-4" />
@@ -2868,10 +3177,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               viewMode === "armador"
                 ? "bg-amber-500 text-slate-950 shadow-md font-black ring-2 ring-amber-300"
-                : "bg-slate-800 text-slate-200 hover:bg-slate-750 hover:text-white"
+                : "bg-slate-100 text-slate-800 hover:bg-slate-200/70 hover:text-slate-900"
             }`}
           >
-            <Plus className="w-4 h-4 text-amber-400" />
+            <Plus className="w-4 h-4 text-amber-700" />
             <span>{editingProgId ? "Editar Batch en Curso" : "➕ Armar Nuevo Batch"}</span>
           </button>
 
@@ -2880,10 +3189,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               viewMode === "comparativa"
                 ? "bg-amber-500 text-slate-950 shadow-md font-black"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-750 hover:text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-900"
             }`}
           >
-            <Sparkles className="w-4 h-4 text-purple-400" />
+            <Sparkles className="w-4 h-4 text-purple-600" />
             <span>Calibración & Acierto IA vs Real ({metricasAcierto.pctGlobal}%)</span>
           </button>
 
@@ -2893,10 +3202,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               viewMode === "resultados"
                 ? "bg-amber-500 text-slate-950 shadow-md font-black ring-2 ring-amber-300"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-750 hover:text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-900"
             }`}
           >
-            <Award className="w-4 h-4 text-emerald-400" />
+            <Award className="w-4 h-4 text-emerald-700" />
             <span>Resultados: Incrementos de Defectos & Cocción</span>
           </button>
         </div>
@@ -2905,10 +3214,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           <button
             type="button"
             onClick={() => setIsParametrosModalOpen(true)}
-            className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-750 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+            className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-amber-700 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
             title={`Parámetros de Planta: Capacidad Máxima Nominal: ${(capacidadMaximaKg / 1000).toFixed(0)} TN. Haga clic para ajustar.`}
           >
-            <Settings className="w-3.5 h-3.5 text-amber-400" />
+            <Settings className="w-3.5 h-3.5 text-amber-700" />
             <span>Parámetros Planta ({(capacidadMaximaKg / 1000).toFixed(0)} TN)</span>
           </button>
 
@@ -2917,7 +3226,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               <button
                 type="button"
                 onClick={handleExportarExcelCSV}
-                className="px-3 py-1.5 bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
+                className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Exportar Excel</span>
@@ -2943,16 +3252,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       {viewMode === "resumen" && (
         <div className="space-y-4">
           {/* Header & Filter Controls */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-slate-850 p-4 rounded-xl border border-slate-750">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Filtros:</span>
-              <div className="flex rounded-lg overflow-hidden border border-slate-700">
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Filtros:</span>
+              <div className="flex rounded-lg overflow-hidden border border-slate-300">
                 {(["TODOS", "DIA", "NOCHE"] as const).map(t => (
                   <button
                     key={t}
                     onClick={() => setFiltroTurno(t)}
                     className={`px-3 py-1 text-xs font-bold ${
-                      filtroTurno === t ? "bg-amber-500 text-slate-950" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                      filtroTurno === t ? "bg-amber-500 text-slate-950" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                     }`}
                   >
                     {t === "TODOS" ? "Todos los Turnos" : `Turno ${t}`}
@@ -2967,33 +3276,33 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 placeholder="Buscar por lote, batch o cliente..."
                 value={busquedaLote}
                 onChange={e => setBusquedaLote(e.target.value)}
-                className="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 w-64 focus:outline-none focus:border-amber-500"
+                className="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder-slate-400 w-64 focus:outline-none focus:border-amber-500"
               />
             </div>
           </div>
 
           {/* Master Table Container */}
-          <div className="bg-slate-900 rounded-2xl border border-slate-750 overflow-hidden shadow-2xl">
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xl">
             {/* Sheet Title Bar matching User's Image 2 */}
             <div className="bg-yellow-400 text-slate-950 py-2 px-4 font-black text-sm uppercase tracking-widest text-center shadow-inner">
               RESUMEN DE PROGRAMACION DE BATCH - VAPORIZADO APIT
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-[11px] border-collapse text-slate-200">
+              <table className="w-full text-[11px] border-collapse text-slate-800">
                 <thead>
                   {/* Super Header for Quality Averages */}
-                  <tr className="bg-slate-800 border-b border-slate-700 text-slate-400 font-bold">
-                    <th colSpan={6} className="py-1 px-2 text-left border-r border-slate-700 uppercase tracking-wider text-[10px]">
+                  <tr className="bg-slate-100 border-b border-slate-300 text-slate-600 font-bold">
+                    <th colSpan={6} className="py-1 px-2 text-left border-r border-slate-300 uppercase tracking-wider text-[10px]">
                       Identificación & Programación de Carga
                     </th>
-                    <th colSpan={3} className="py-1 px-2 text-center border-r border-slate-700 uppercase tracking-wider text-[10px] bg-slate-850">
+                    <th colSpan={3} className="py-1 px-2 text-center border-r border-slate-300 uppercase tracking-wider text-[10px] bg-slate-50">
                       Cubicaje (Cap. Máx {capacidadMaximaTn} TN)
                     </th>
-                    <th colSpan={12} className="py-1 px-2 text-center border-r border-slate-700 uppercase tracking-wider text-[10px] bg-cyan-950/40 text-cyan-300">
+                    <th colSpan={12} className="py-1 px-2 text-center border-r border-slate-300 uppercase tracking-wider text-[10px] bg-cyan-50 text-cyan-700">
                       PROMEDIO PONDERADO DE LOTES
                     </th>
-                    <th colSpan={4} className="py-1 px-2 text-center border-r border-slate-700 uppercase tracking-wider text-[10px] bg-amber-950/40 text-amber-300">
+                    <th colSpan={4} className="py-1 px-2 text-center border-r border-slate-300 uppercase tracking-wider text-[10px] bg-amber-50 text-amber-700">
                       PARÁMETROS OPERATIVOS DE PLANTA
                     </th>
                     <th colSpan={2} className="py-1 px-2 text-center uppercase tracking-wider text-[10px]">
@@ -3002,47 +3311,47 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   </tr>
 
                   {/* Individual Column Headers matching Image 2 */}
-                  <tr className="bg-slate-850 border-b border-slate-700 text-slate-300 font-bold uppercase text-[10px]">
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 whitespace-nowrap">FECHA</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 whitespace-nowrap">TURNO</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 whitespace-nowrap bg-amber-500/10 text-amber-400">BACHT</th>
-                    <th className="py-2.5 px-2 text-left border-r border-slate-750 whitespace-nowrap">LOTES</th>
-                    <th className="py-2.5 px-2 text-left border-r border-slate-750 min-w-[130px]">CLIENTE</th>
-                    <th className="py-2.5 px-2 text-left border-r border-slate-750 min-w-[100px]">VARIEDAD</th>
+                  <tr className="bg-slate-50 border-b border-slate-300 text-slate-700 font-bold uppercase text-[10px]">
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 whitespace-nowrap">FECHA</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 whitespace-nowrap">TURNO</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 whitespace-nowrap bg-amber-50 text-amber-700">BATCH</th>
+                    <th className="py-2.5 px-2 text-left border-r border-slate-200 whitespace-nowrap">LOTES</th>
+                    <th className="py-2.5 px-2 text-left border-r border-slate-200 min-w-[130px]">CLIENTE</th>
+                    <th className="py-2.5 px-2 text-left border-r border-slate-200 min-w-[100px]">VARIEDAD</th>
                     
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 whitespace-nowrap bg-slate-800">SAC. PROG</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 whitespace-nowrap bg-slate-800 font-black text-white">T.S. PROG</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 whitespace-nowrap bg-slate-800 font-black text-amber-300">PESO TOTAL</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 whitespace-nowrap bg-slate-100">SAC. PROG</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 whitespace-nowrap bg-slate-100 font-black text-slate-900">T.S. PROG</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 whitespace-nowrap bg-slate-100 font-black text-amber-700">PESO TOTAL</th>
 
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 font-black text-cyan-300 whitespace-nowrap">P(H)</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">DESV. PROM</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">BL. INT</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">BL. PULIDO</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">Q.I</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">Q.B</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">T.T</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">T.P</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">T.PUN</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">M</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">TRIZ</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 whitespace-nowrap">CONDICION</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 font-black text-cyan-700 whitespace-nowrap">P(H)</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">DESV. PROM</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">BL. INT</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">BL. PULIDO</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">Q.I</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">Q.B</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">T.T</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">T.P</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">T.PUN</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">M</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">TRIZ</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 whitespace-nowrap">CONDICION</th>
 
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 bg-amber-950/30 text-amber-300 font-black whitespace-nowrap">DE. (BAR)</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 bg-amber-950/30 text-amber-300 font-black whitespace-nowrap">V. EXCL.</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 bg-amber-950/30 text-amber-300 font-black whitespace-nowrap">T. REPOSO</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 bg-amber-950/30 text-amber-300 font-black whitespace-nowrap">TEMP. SEC</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black whitespace-nowrap">DE. (BAR)</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black whitespace-nowrap">V. EXCL.</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black whitespace-nowrap">T. REPOSO</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700 font-black whitespace-nowrap">TEMP. SEC</th>
 
-                    <th className="py-2.5 px-2 text-left min-w-[120px] border-r border-slate-750">OBSERVACION</th>
+                    <th className="py-2.5 px-2 text-left min-w-[120px] border-r border-slate-200">OBSERVACION</th>
                     <th className="py-2.5 px-2 text-center whitespace-nowrap">GESTIÓN</th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {programacionesFiltradas.length === 0 ? (
                     <tr>
-                      <td colSpan={26} className="py-10 text-center text-slate-400">
+                      <td colSpan={26} className="py-10 text-center text-slate-600">
                         <div className="flex flex-col items-center justify-center gap-3">
-                          <span className="text-slate-300 font-semibold">
+                          <span className="text-slate-700 font-semibold">
                             No hay batches programados registrados con los filtros seleccionados.
                           </span>
                           {lotesDisponibles.length > 0 && (
@@ -3098,125 +3407,127 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           {filas.map((fila, fIdx) => (
                             <tr 
                               key={`${prog.id}-${fila.loteId}-${fIdx}`}
-                              className={`hover:bg-slate-800/60 transition-colors font-mono ${
-                                fIdx === 0 ? "border-t-2 border-slate-700" : "bg-slate-900/40"
+                              className={`hover:bg-slate-100 transition-colors font-mono ${
+                                fIdx === 0 ? "border-t-2 border-slate-300" : "bg-white"
                               }`}
                             >
                               {/* Common fields (only rendered on first sub-row with rowSpan) */}
                               {fIdx === 0 && (
                                 <>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-sans font-medium text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-sans font-medium text-slate-700 align-middle">
                                     {prog.fecha}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-sans font-bold align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-sans font-bold align-middle">
                                     <span className={`px-2 py-0.5 rounded text-[10px] ${
-                                      prog.turno === "DIA" ? "bg-amber-500/20 text-amber-300 border border-amber-500/40" : "bg-indigo-950 text-indigo-300 border border-indigo-700"
+                                      prog.turno === "DIA" ? "bg-amber-100 text-amber-700 border border-amber-300" : "bg-indigo-50 text-indigo-700 border border-indigo-300"
                                     }`}>
                                       {prog.turno}
                                     </span>
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-amber-400 bg-amber-500/5 align-middle text-xs">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-amber-700 bg-amber-50 align-middle text-xs">
                                     <div className="flex flex-col items-center justify-center gap-0.5">
-                                      <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-black tracking-tight">
+                                      <span className="px-1.5 py-0.2 rounded bg-amber-100 text-amber-700 border border-amber-300 text-[9px] font-black tracking-tight">
                                         {idx + 1}° EN COLA
                                       </span>
-                                      <span>{prog.batch}</span>
+                                      <span className="font-mono font-black text-amber-700 text-sm tracking-wide">
+                                        {prog.batch}
+                                      </span>
                                     </div>
                                   </td>
                                 </>
                               )}
 
                               {/* Lote sub-row details */}
-                              <td className="py-2 px-2 text-left border-r border-slate-800 font-black text-cyan-400">
+                              <td className="py-2 px-2 text-left border-r border-slate-200 font-black text-cyan-700">
                                 <div className="flex items-center gap-1.5">
                                   {numFilas > 1 && (
-                                    <span className="text-[9px] px-1 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold">
+                                    <span className="text-[9px] px-1 rounded bg-slate-100 text-slate-700 border border-slate-300 font-bold">
                                       {fIdx + 1}°
                                     </span>
                                   )}
                                   <span>{fila.loteId}</span>
                                 </div>
                               </td>
-                              <td className="py-2 px-2 text-left border-r border-slate-800 font-sans text-slate-300 truncate max-w-[140px]">
+                              <td className="py-2 px-2 text-left border-r border-slate-200 font-sans text-slate-700 truncate max-w-[140px]">
                                 {fila.cliente || prog.clientePrincipal}
                               </td>
-                              <td className="py-2 px-2 text-left border-r border-slate-800 font-sans text-slate-300">
+                              <td className="py-2 px-2 text-left border-r border-slate-200 font-sans text-slate-700">
                                 {fila.variedad || prog.variedadPrincipal}
                               </td>
-                              <td className="py-2 px-2 text-center border-r border-slate-800 text-slate-300 font-bold bg-slate-850/50">
+                              <td className="py-2 px-2 text-center border-r border-slate-200 text-slate-700 font-bold bg-slate-50">
                                 {fila.sacProg}
                               </td>
 
                               {/* Common Cubicaje Sums (rendered on first sub-row with rowSpan) */}
                               {fIdx === 0 && (
                                 <>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-white bg-slate-850 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-slate-900 bg-slate-50 align-middle">
                                     {prog.totalSacosProg}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-amber-300 bg-slate-850 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-amber-700 bg-slate-50 align-middle">
                                     {(prog.pesoTotalKg || 0).toLocaleString()}
                                   </td>
 
                                   {/* Weighted Averages */}
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 font-black text-cyan-300 bg-cyan-950/20 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 font-black text-cyan-700 bg-cyan-50 align-middle">
                                     {promedios.ph}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.desv}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.blInt}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.blBlanco > 0 ? promedios.blBlanco : "-"}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.qi}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.qb}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.tt}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.tp}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.tpun}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.m}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 text-slate-300 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 text-slate-700 align-middle">
                                     {promedios.triz}%
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-800 font-bold align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-1.5 text-center border-r border-slate-200 font-bold align-middle">
                                     <span className={`px-1.5 py-0.5 rounded text-[9px] ${
                                       promedios.condicion === "APTO"
-                                        ? "bg-emerald-950 text-emerald-300 border border-emerald-700"
-                                        : "bg-rose-950 text-rose-300 border border-rose-700"
+                                        ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
+                                        : "bg-rose-50 text-rose-700 border border-rose-300"
                                     }`}>
                                       {promedios.condicion}
                                     </span>
                                   </td>
 
                                   {/* Parámetros Operativos de Planta */}
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-amber-300 bg-amber-950/20 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-amber-700 bg-amber-50 align-middle">
                                     {paramsDet.presionBar}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-amber-300 bg-amber-950/20 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-amber-700 bg-amber-50 align-middle">
                                     {paramsDet.velExclusa}
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-amber-300 bg-amber-950/20 align-middle whitespace-nowrap">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-amber-700 bg-amber-50 align-middle whitespace-nowrap">
                                     {paramsDet.tiempoReposoMin} MIN
                                   </td>
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-800 font-black text-amber-300 bg-amber-950/20 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-center border-r border-slate-200 font-black text-amber-700 bg-amber-50 align-middle">
                                     {paramsDet.tempSecadoC}°
                                   </td>
 
                                   {/* Observaciones */}
-                                  <td rowSpan={numFilas} className="py-2 px-2 text-left font-sans text-[10px] text-slate-300 border-r border-slate-800 align-middle">
+                                  <td rowSpan={numFilas} className="py-2 px-2 text-left font-sans text-[10px] text-slate-700 border-r border-slate-200 align-middle">
                                     {prog.observacion || "-"}
                                   </td>
 
@@ -3236,7 +3547,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleEditarBatch(prog)}
                                         title="Editar Batch Completo (Cargar en Armador Oficial)"
-                                        className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 hover:border-amber-400 font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer"
+                                        className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 hover:border-amber-400 font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer"
                                       >
                                         <Edit3 className="w-3.5 h-3.5" />
                                         <span>Editar</span>
@@ -3245,7 +3556,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleAbrirExportacion(prog)}
                                         title="Exportar Ficha Oficial del Batch (Imagen PNG o PDF para Compartir por WhatsApp)"
-                                        className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-300 border border-amber-500/40 font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer shadow-sm"
+                                        className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-amber-700 border border-amber-300 font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer shadow-sm"
                                       >
                                         <Share2 className="w-3.5 h-3.5" />
                                         <span>Exportar</span>
@@ -3254,7 +3565,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleAbrirEdicionRapida(prog)}
                                         title="Editar Parámetros, Datos y Lotes del Batch"
-                                        className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-950 text-cyan-400 hover:text-cyan-300 border border-cyan-800/60 font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer"
+                                        className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-cyan-100 text-cyan-700 hover:text-cyan-800 border border-cyan-300 font-bold text-[10px] flex items-center gap-1 transition-all cursor-pointer"
                                       >
                                         <Sliders className="w-3.5 h-3.5" />
                                         <span>Ajustar</span>
@@ -3263,7 +3574,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleDuplicarParaSiguienteTurno(prog)}
                                         title="Duplicar para Turno Siguiente (ej. V202-2)"
-                                        className="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-400 border border-slate-700 transition-colors cursor-pointer"
+                                        className="p-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-blue-600 border border-slate-300 transition-colors cursor-pointer"
                                       >
                                         <Layers className="w-3.5 h-3.5" />
                                       </button>
@@ -3271,7 +3582,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleSolicitarEliminarBatch(prog)}
                                         title="Eliminar Batch y liberar lotes"
-                                        className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-950 text-rose-400 hover:text-rose-300 border border-rose-800/60 font-bold text-[10px] flex items-center gap-1 transition-colors cursor-pointer"
+                                        className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-rose-600 hover:text-rose-800 border border-rose-300 font-bold text-[10px] flex items-center gap-1 transition-colors cursor-pointer"
                                       >
                                         <Trash2 className="w-3.5 h-3.5" />
                                         <span>Eliminar</span>
@@ -3294,27 +3605,27 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           {/* ========================================================================= */}
           {/* BANDEJA DIRECTA DE LOTES SUBIDOS DISPONIBLES PARA PROGRAMAR               */}
           {/* ========================================================================= */}
-          <div className="bg-slate-900 rounded-2xl border border-slate-750 overflow-hidden shadow-2xl">
-            <div className="bg-slate-850 px-4 py-3 border-b border-slate-750 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xl">
+            <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-black text-xs">
+                <span className="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-300 font-black text-xs">
                   {lotesDisponibles.length} DISPONIBLE(S)
                 </span>
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                  <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                     <span>LOTES SUBIDOS PENDIENTES DE PROGRAMAR</span>
                     {conteoCalidadBandeja.obs > 0 && (
-                      <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold">
+                      <span className="px-2 py-0.5 rounded text-[10px] bg-amber-100 text-amber-700 border border-amber-300 font-bold">
                         {conteoCalidadBandeja.obs} en Observación
                       </span>
                     )}
                     {lotesDesaprobadosExcluidos.length > 0 && (
-                      <span className="px-2 py-0.5 rounded text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/40 font-bold">
+                      <span className="px-2 py-0.5 rounded text-[10px] bg-rose-100 text-rose-700 border border-rose-300 font-bold">
                         {lotesDesaprobadosExcluidos.length} Desaprobados Excluidos
                       </span>
                     )}
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600">
                     Solo aparecen lotes Aprobados, Observados y Experimentales según la <strong>Escala Oficial de Aprobación</strong> activa.
                   </p>
                 </div>
@@ -3332,22 +3643,22 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             </div>
 
             {/* PANEL OFICIAL: CRITERIO DE EVALUACIÓN Y ESCALA OFICIAL DE APROBACIÓN ACTIVA */}
-            <div className="bg-slate-925 px-4 py-2.5 border-b border-slate-750 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div className="bg-slate-925 px-4 py-2.5 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
               <div className="flex items-start md:items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 shrink-0">
+                <div className="p-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-700 shrink-0">
                   <Sliders className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-slate-400 text-[11px] font-semibold">Criterio Activo:</span>
-                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black text-xs">
+                    <span className="text-slate-600 text-[11px] font-semibold">Criterio Activo:</span>
+                    <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300 font-black text-xs">
                       {activeEvalConfig.nombre || "Estándar Oficial Molino / APIT"}
                     </span>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-slate-600">
                       • Escala: Aprobado &gt;{activeEvalConfig.umbrales?.umbralAprobado ?? 96}% | Observado ≥{activeEvalConfig.umbrales?.umbralObservacion ?? 91}% | Experimental ≥{activeEvalConfig.umbrales?.umbralExperimental ?? activeEvalConfig.umbrales?.umbralRiesgo ?? 86}% | Desaprobado &lt;{activeEvalConfig.umbrales?.umbralExperimental ?? activeEvalConfig.umbrales?.umbralRiesgo ?? 86}%
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <div className="text-[11px] text-slate-600 mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                     <span>
                       Vetos críticos: GV &gt;{activeEvalConfig.reglasVeto?.maxGranoVerde ?? 10}%, GI &gt;{activeEvalConfig.reglasVeto?.maxGranoInmaduro ?? 5}%, RI &lt;{activeEvalConfig.reglasVeto?.minRendimientoIntegral ?? 75}%
                     </span>
@@ -3355,14 +3666,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       <button
                         type="button"
                         onClick={() => setModalVerDesaprobadosExcluidos(true)}
-                        className="inline-flex items-center gap-1 font-bold text-rose-400 hover:text-rose-300 underline cursor-pointer"
+                        className="inline-flex items-center gap-1 font-bold text-rose-600 hover:text-rose-800 underline cursor-pointer"
                         title="Ver detalles de lotes desaprobados excluidos"
                       >
                         <ShieldAlert className="w-3.5 h-3.5" />
                         <span>{lotesDesaprobadosExcluidos.length} lote(s) desaprobado(s) excluidos según este criterio (Ver detalles)</span>
                       </button>
                     ) : (
-                      <span className="text-emerald-400 font-semibold inline-flex items-center gap-1">
+                      <span className="text-emerald-700 font-semibold inline-flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>0 lotes desaprobados</span>
                       </span>
@@ -3373,7 +3684,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
               {/* Botones de Cambio Rápido entre los 3 Criterios Oficiales */}
               <div className="flex flex-wrap items-center gap-1.5 self-start md:self-auto shrink-0">
-                <span className="text-[10px] text-slate-400 uppercase font-bold mr-1">Criterios:</span>
+                <span className="text-[10px] text-slate-600 uppercase font-bold mr-1">Criterios:</span>
                 {presetsEvaluacionList.map((preset) => {
                   const isCurrent = activeEvalConfig.id === preset.id || activeEvalConfig.nombre === preset.nombre;
                   return (
@@ -3384,7 +3695,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                         isCurrent
                           ? "bg-amber-500 text-slate-950 font-black shadow-sm ring-1 ring-amber-400"
-                          : "bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-300"
                       }`}
                       title={preset.descripcion}
                     >
@@ -3400,7 +3711,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     else setIsInternalConfigEvaluacionOpen(true);
                   }}
                   title="Ajustar pesos de 24 parámetros y umbrales detallados en Ajustes"
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700 cursor-pointer transition-colors"
+                  className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-300 cursor-pointer transition-colors"
                 >
                   <Settings className="w-3.5 h-3.5" />
                 </button>
@@ -3408,16 +3719,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             </div>
 
             {/* BARRA DE FILTRO Y BÚSQUEDA RÁPIDA EN BANDEJA */}
-            <div className="bg-slate-875 px-4 py-2.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div className="bg-slate-875 px-4 py-2.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-slate-400 font-semibold text-[11px] mr-1">Filtrar:</span>
+                <span className="text-slate-600 font-semibold text-[11px] mr-1">Filtrar:</span>
                 <button
                   type="button"
                   onClick={() => setFiltroCalidadBandeja("TODOS")}
                   className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-colors cursor-pointer ${
                     filtroCalidadBandeja === "TODOS"
                       ? "bg-amber-500 text-slate-950"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-750"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Todos ({lotesDisponibles.length})
@@ -3428,7 +3739,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-colors cursor-pointer ${
                     filtroCalidadBandeja === "APROBADO"
                       ? "bg-emerald-500 text-slate-950"
-                      : "bg-slate-800 text-emerald-400 hover:bg-slate-750"
+                      : "bg-slate-100 text-emerald-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Aptos ({conteoCalidadBandeja.aptos})
@@ -3439,7 +3750,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-colors cursor-pointer ${
                     filtroCalidadBandeja === "OBSERVADO"
                       ? "bg-amber-500 text-slate-950"
-                      : "bg-slate-800 text-amber-400 hover:bg-slate-750"
+                      : "bg-slate-100 text-amber-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Observados ({conteoCalidadBandeja.obs})
@@ -3451,15 +3762,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     className={`px-2.5 py-1 rounded-lg font-bold text-[11px] transition-colors cursor-pointer flex items-center gap-1.5 ${
                       filtroCalidadBandeja === "EXPERIMENTAL"
                         ? "bg-orange-500 text-slate-950 font-black"
-                        : "bg-slate-800 text-orange-400 hover:bg-slate-750"
+                        : "bg-slate-100 text-orange-600 hover:bg-slate-200/70"
                     }`}
                   >
                     <span>Experimental ({conteoCalidadBandeja.exp})</span>
                     {conteoCalidadBandeja.expPendientes > 0 && (
                       <span className={`px-1.5 py-0.5 rounded text-[10px] font-black ${
                         filtroCalidadBandeja === "EXPERIMENTAL"
-                          ? "bg-slate-950 text-amber-300"
-                          : "bg-amber-500/20 text-amber-300 border border-amber-500/40"
+                          ? "bg-slate-50 text-amber-700"
+                          : "bg-amber-100 text-amber-700 border border-amber-300"
                       }`}>
                         {conteoCalidadBandeja.expPendientes} por aprobar
                       </span>
@@ -3470,33 +3781,33 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   <button
                     type="button"
                     onClick={() => setModalVerDesaprobadosExcluidos(true)}
-                    className="px-2.5 py-1 rounded-lg font-bold text-[11px] bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-600/50 transition-colors cursor-pointer flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg font-bold text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 transition-colors cursor-pointer flex items-center gap-1"
                     title="Ver los lotes que resultan desaprobados bajo este criterio"
                   >
-                    <ShieldAlert className="w-3 h-3 text-rose-400" />
+                    <ShieldAlert className="w-3 h-3 text-rose-600" />
                     <span>Desaprobados ({lotesDesaprobadosExcluidos.length})</span>
                   </button>
                 )}
               </div>
 
               <div className="relative min-w-[200px] max-w-xs">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={busquedaBandejaLotes}
                   onChange={(e) => setBusquedaBandejaLotes(e.target.value)}
                   placeholder="Buscar lote, cliente, variedad..."
-                  className="w-full pl-8 pr-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                  className="w-full pl-8 pr-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"
                 />
               </div>
             </div>
 
             {lotesDisponibles.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 text-xs">
+              <div className="p-8 text-center text-slate-600 text-xs">
                 No hay lotes pendientes por programar en este momento. Suba o registre lotes en la pestaña <strong>Recepción</strong>.
               </div>
             ) : lotesBandejaFiltrados.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 text-xs flex flex-col items-center justify-center gap-2">
+              <div className="p-8 text-center text-slate-600 text-xs flex flex-col items-center justify-center gap-2">
                 <span>No se encontraron lotes pendientes con los filtros aplicados.</span>
                 <button
                   type="button"
@@ -3504,16 +3815,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     setFiltroCalidadBandeja("TODOS");
                     setBusquedaBandejaLotes("");
                   }}
-                  className="px-3 py-1 rounded bg-slate-800 text-amber-400 hover:bg-slate-750 font-bold text-[11px] cursor-pointer"
+                  className="px-3 py-1 rounded bg-slate-100 text-amber-700 hover:bg-slate-200/70 font-bold text-[11px] cursor-pointer"
                 >
                   Ver todos los {lotesDisponibles.length} lotes
                 </button>
               </div>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-xs border-collapse text-slate-200">
+                <table className="w-full text-xs border-collapse text-slate-800">
                   <thead>
-                    <tr className="bg-slate-800/90 border-b border-slate-700 text-[10px] uppercase font-bold text-slate-300">
+                    <tr className="bg-slate-100 border-b border-slate-300 text-[10px] uppercase font-bold text-slate-700">
                       <th className="py-2.5 px-3 text-center"># PRIO</th>
                       <th className="py-2.5 px-3 text-left">CÓDIGO LOTE</th>
                       <th className="py-2.5 px-3 text-center">F. INGRESO</th>
@@ -3529,7 +3840,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       <th className="py-2.5 px-3 text-center">ACCIÓN DIRECTA</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80">
+                  <tbody className="divide-y divide-slate-200">
                     {lotesBandejaFiltrados.map((l, idx) => {
                       const pInfo = (l as any).prioridadInfo || prioridadMap.get((l.LOTE_ID || "").trim().toLowerCase());
                       const apt = (l as any).aptitudInfo || verificarAptitudProgramacionLote(l, (analisisSincronizados || []).find(a => compareLoteCodes(a.LOTE_ID, l.LOTE_ID)), undefined, activeEvalConfig);
@@ -3556,45 +3867,45 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       const esApto = apt?.esProgramable && (apt?.estadoMacro === "APROBADO" || apt?.estadoMacro === "OBSERVADO" || apt?.estadoMacro === "EXPERIMENTAL");
 
                       return (
-                        <tr key={l.LOTE_ID || idx} className="hover:bg-slate-800/50 transition-colors">
-                          <td className="py-2.5 px-3 text-center font-mono font-black text-amber-400">
+                        <tr key={l.LOTE_ID || idx} className="hover:bg-slate-100 transition-colors">
+                          <td className="py-2.5 px-3 text-center font-mono font-black text-amber-700">
                             #{pInfo?.posicion ?? idx + 1}
                           </td>
-                          <td className="py-2.5 px-3 font-mono font-black text-cyan-400">
+                          <td className="py-2.5 px-3 font-mono font-black text-cyan-700">
                             {l.LOTE_ID}
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono text-slate-300">
+                          <td className="py-2.5 px-3 text-center font-mono text-slate-700">
                             {l.FECHA_INGRESO || "-"}
                           </td>
                           <td className="py-2.5 px-3 text-center">
                             <span className={`px-2 py-0.5 rounded font-mono font-bold text-[11px] ${
                               resMetrics.esCritico
-                                ? "bg-rose-950/80 text-rose-300 border border-rose-700/60"
+                                ? "bg-rose-50 text-rose-700 border border-rose-300"
                                 : resMetrics.esAlerta
-                                ? "bg-amber-950/80 text-amber-300 border border-amber-700/60"
-                                : "bg-slate-800 text-slate-200 border border-slate-700"
+                                ? "bg-amber-50 text-amber-700 border border-amber-300"
+                                : "bg-slate-100 text-slate-800 border border-slate-300"
                             }`}>
                               {resMetrics.diasEnEspera}d
                             </span>
                           </td>
                           <td className="py-2.5 px-3 text-center">
-                            <span className="px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-800/60 font-mono font-bold text-[11px]">
+                            <span className="px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-300 font-mono font-bold text-[11px]">
                               {resMetrics.diasResistencia}d máx
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 font-semibold text-white">
+                          <td className="py-2.5 px-3 font-semibold text-slate-900">
                             {l.CLIENTE || "SIN CLIENTE"}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-300">
+                          <td className="py-2.5 px-3 text-slate-700">
                             {l.VARIEDAD || "-"}
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono font-bold text-cyan-300">
+                          <td className="py-2.5 px-3 text-center font-mono font-bold text-cyan-700">
                             {Number(humVal).toFixed(1)}%
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono font-bold text-white">
+                          <td className="py-2.5 px-3 text-center font-mono font-bold text-slate-900">
                             {sacosDisp.toLocaleString()}
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono text-amber-300 font-bold">
+                          <td className="py-2.5 px-3 text-center font-mono text-amber-700 font-bold">
                             {pesoDisp.toLocaleString()} kg
                           </td>
                           <td className="py-2.5 px-3 text-center">
@@ -3602,10 +3913,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                               pInfo?.nivelRiesgo === "EMERGENCIA"
                                 ? "bg-rose-600 text-white"
                                 : pInfo?.nivelRiesgo === "ALTO"
-                                ? "bg-orange-500/20 text-orange-300 border border-orange-500/40"
+                                ? "bg-orange-100 text-orange-700 border border-orange-300"
                                 : pInfo?.nivelRiesgo === "MEDIO"
-                                ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                                : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                                ? "bg-amber-100 text-amber-700 border border-amber-300"
+                                : "bg-emerald-100 text-emerald-700 border border-emerald-300"
                             }`}>
                               {pInfo?.nivelRiesgo || "BAJO"}
                             </span>
@@ -3620,12 +3931,12 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                 <div className="flex flex-col items-center gap-1">
                                   <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                     apt?.estadoMacro === "APROBADO"
-                                      ? "bg-emerald-950/80 text-emerald-300 border border-emerald-600/60"
+                                      ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
                                       : apt?.estadoMacro === "OBSERVADO"
-                                      ? "bg-amber-950/80 text-amber-300 border border-amber-600/60"
+                                      ? "bg-amber-50 text-amber-700 border border-amber-300"
                                       : esExp
-                                      ? "bg-orange-950/80 text-orange-300 border border-orange-600/60"
-                                      : "bg-rose-950/80 text-rose-300 border border-rose-600/60"
+                                      ? "bg-orange-50 text-orange-700 border border-orange-300"
+                                      : "bg-rose-50 text-rose-700 border border-rose-300"
                                   }`}>
                                     {apt?.estadoMacro === "APROBADO"
                                       ? `APROBADO (${apt?.porcentajeAprobacion ?? 100}%)`
@@ -3644,9 +3955,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                           type="button"
                                           onClick={() => handleAbrirModalSustento(l, "ver")}
                                           title="Sustento técnico validado y aprobado. Clic para ver detalles."
-                                          className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-950/90 text-emerald-300 border border-emerald-600/60 hover:border-emerald-400 flex items-center gap-1 cursor-pointer transition-colors"
+                                          className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-300 hover:border-emerald-400 flex items-center gap-1 cursor-pointer transition-colors"
                                         >
-                                          <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                                          <CheckCircle2 className="w-3 h-3 text-emerald-700 shrink-0" />
                                           <span>Sustento Aprobado</span>
                                         </button>
                                       ) : (
@@ -3654,9 +3965,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                           type="button"
                                           onClick={() => handleAbrirModalSustento(l, "aprobar")}
                                           title="Sustento técnico pendiente de validación. Clic para revisar y aprobar."
-                                          className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-950/90 text-amber-300 border border-amber-600/60 hover:border-amber-400 flex items-center gap-1 cursor-pointer transition-colors animate-pulse"
+                                          className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-300 hover:border-amber-400 flex items-center gap-1 cursor-pointer transition-colors animate-pulse"
                                         >
-                                          <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+                                          <AlertTriangle className="w-3 h-3 text-amber-700 shrink-0" />
                                           <span>Sustento Pendiente</span>
                                         </button>
                                       )}
@@ -3664,7 +3975,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         <span
                                           onClick={() => handleAbrirModalSustento(l, "ver")}
                                           title={`Sustento técnico: "${sustentoTexto}"`}
-                                          className="text-[10px] text-slate-400 italic line-clamp-1 max-w-[150px] mt-0.5 cursor-pointer hover:text-white"
+                                          className="text-[10px] text-slate-600 italic line-clamp-1 max-w-[150px] mt-0.5 cursor-pointer hover:text-slate-900"
                                         >
                                           "{sustentoTexto}"
                                         </span>
@@ -3694,7 +4005,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                 const nextV = generarSiguienteCorrelativoV(existentes);
                                 const nextCasoProg = calcularSiguienteNumeroBatch(programaciones, batches);
                                 if (!batchCorrelativo) setBatchCorrelativo(nextV);
-                                if (!casoNombre || (filasLote.length === 0 && (casoNombre === "1" && nextCasoProg !== "1"))) {
+                                if (!casoNombre || esCodigoVaporizado(casoNombre) || (filasLote.length === 0 && (casoNombre === "1" && nextCasoProg !== "1"))) {
                                   setCasoNombre(nextCasoProg);
                                 }
                                 setViewMode("armador");
@@ -3705,7 +4016,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                 return (
                                   <div className="flex flex-col items-center gap-1.5 py-0.5 min-w-[200px]">
                                     {/* ACCIONES DE SUSTENTO OBLIGATORIAS: APROBAR, EDITAR O RECHAZAR */}
-                                    <div className="flex items-center justify-center gap-1 bg-slate-950/90 p-1 rounded-lg border border-slate-750 shadow-inner w-full">
+                                    <div className="flex items-center justify-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200 shadow-inner w-full">
                                       {/* APROBAR SUSTENTO */}
                                       <button
                                         type="button"
@@ -3714,10 +4025,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         className={`px-2 py-1 rounded text-[10px] font-black flex items-center justify-center gap-1 transition-all cursor-pointer ${
                                           sustentoOk
                                             ? "bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-400"
-                                            : "bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-600/60 active:scale-95"
+                                            : "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 active:scale-95"
                                         }`}
                                       >
-                                        <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                                        <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                                         <span>{sustentoOk ? "Aprobado" : "Aprobar"}</span>
                                       </button>
 
@@ -3726,9 +4037,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleAbrirModalSustento(l, "editar")}
                                         title="Editar el sustento técnico o condición de uso para corregir inconsistencias"
-                                        className="px-2 py-1 rounded text-[10px] font-black bg-slate-800 hover:bg-amber-950/70 hover:text-amber-300 text-slate-300 border border-slate-700 flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95"
+                                        className="px-2 py-1 rounded text-[10px] font-black bg-slate-100 hover:bg-amber-100 hover:text-amber-800 text-slate-700 border border-slate-300 flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95"
                                       >
-                                        <Edit3 className="w-3 h-3 text-amber-400" />
+                                        <Edit3 className="w-3 h-3 text-amber-700" />
                                         <span>Editar</span>
                                       </button>
 
@@ -3737,9 +4048,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleAbrirModalSustento(l, "rechazar")}
                                         title="Rechazar sustento: revoca la condición experimental y desaprueba el lote para evitar programarlo con sustento erróneo"
-                                        className="px-2 py-1 rounded text-[10px] font-black bg-rose-950/80 hover:bg-rose-900 text-rose-300 border border-rose-700/60 flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95"
+                                        className="px-2 py-1 rounded text-[10px] font-black bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 flex items-center justify-center gap-1 transition-all cursor-pointer active:scale-95"
                                       >
-                                        <XCircle className="w-3 h-3 text-rose-400" />
+                                        <XCircle className="w-3 h-3 text-rose-600" />
                                         <span>Rechazar</span>
                                       </button>
                                     </div>
@@ -3759,9 +4070,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                         type="button"
                                         onClick={() => handleAbrirModalSustento(l, "aprobar")}
                                         title="Debe aprobar o corregir el sustento técnico antes de programar este lote experimental para evitar errores en planta"
-                                        className="w-full px-2.5 py-1 rounded-lg font-bold text-[10px] inline-flex items-center justify-center gap-1 shadow bg-slate-800 text-amber-300 border border-amber-600/50 hover:bg-amber-950/40 cursor-pointer transition-all"
+                                        className="w-full px-2.5 py-1 rounded-lg font-bold text-[10px] inline-flex items-center justify-center gap-1 shadow bg-slate-100 text-amber-700 border border-amber-300 hover:bg-amber-100 cursor-pointer transition-all"
                                       >
-                                        <Lock className="w-3 h-3 text-amber-400" />
+                                        <Lock className="w-3 h-3 text-amber-700" />
                                         <span>Aprobar Sustento 1°</span>
                                       </button>
                                     )}
@@ -3802,21 +4113,21 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       {viewMode === "armador" && (
         <div className="space-y-6">
           {/* Top Actions & Navigation Bar */}
-          <div className="bg-slate-900 p-4 rounded-2xl border border-slate-750 shadow-xl flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xl flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 font-bold">
+              <div className="p-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-700 font-bold">
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
                   <span>PROGRAMACIÓN Y FORMULACIÓN DE BATCH</span>
                   {editingProgId && (
-                    <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold font-mono">
+                    <span className="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-700 border border-amber-300 text-xs font-bold font-mono">
                       Editando {batchCorrelativo} ({casoNombre})
                     </span>
                   )}
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600">
                   Seleccione primero los lotes pendientes en orden de prioridad y formule el balance de autoclave de {capacidadMaximaTn} TN.
                 </p>
               </div>
@@ -3826,10 +4137,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               <button
                 type="button"
                 onClick={() => setIsModalCriteriosOpen(true)}
-                className="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow cursor-pointer"
+                className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow cursor-pointer"
                 title="Configurar tolerancias máximas permitidas de desviación y reglas de unión"
               >
-                <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                <Sliders className="w-3.5 h-3.5 text-amber-700" />
                 Criterios de Tolerancia
               </button>
               <button
@@ -3838,7 +4149,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   setEditingProgId(null);
                   setViewMode("resumen");
                 }}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold cursor-pointer transition-colors"
+                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold cursor-pointer transition-colors"
               >
                 {editingProgId ? "Cancelar / Volver" : "Volver al Resumen"}
               </button>
@@ -3856,20 +4167,20 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           {/* ========================================================================= */}
           {/* SECCIÓN 1 (PRIMERA PARTE): MATRIZ COMPLETA DE PRIORIZACIÓN DE LOTES PENDIENTES */}
           {/* ========================================================================= */}
-          <div className="bg-slate-900 p-5 rounded-2xl border border-slate-750 space-y-4 shadow-xl">
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-4 shadow-xl">
             {/* Header & Description */}
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider">
                     PARTE 1
                   </span>
-                  <span className="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-amber-400" />
+                  <span className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-amber-700" />
                     MATRIZ COMPLETA DE PRIORIZACIÓN (LOTES PENDIENTES)
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   Revise los lotes pendientes en orden estricto de prelación oficial (<strong>#1 a #{lotesDisponibles.length}</strong>). Seleccione con checkbox o agregue directamente para armar la mezcla de 35 TN.
                 </p>
               </div>
@@ -3877,7 +4188,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               {/* View Switcher & Quick Suggestions */}
               <div className="flex flex-wrap items-center gap-2">
                 {filasLote.length > 0 && clientePrincipal !== "Sin Cliente" && (
-                  <label className="flex items-center gap-1.5 text-xs text-cyan-300 bg-cyan-950/70 px-2.5 py-1.5 rounded-lg border border-cyan-800/80 cursor-pointer shadow-sm hover:bg-cyan-900/50 transition-colors">
+                  <label className="flex items-center gap-1.5 text-xs text-cyan-700 bg-cyan-50 px-2.5 py-1.5 rounded-lg border border-cyan-300 cursor-pointer shadow-sm hover:bg-cyan-100 transition-colors">
                     <input
                       type="checkbox"
                       checked={soloMismoClienteFiltro}
@@ -3892,22 +4203,22 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   <button
                     type="button"
                     onClick={() => setIsModalSugerenciasOpen(!isModalSugerenciasOpen)}
-                    className="px-2.5 py-1.5 bg-purple-950/80 hover:bg-purple-900 text-purple-300 border border-purple-700/60 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                    className="px-2.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-purple-600" />
                     {sugerenciasLotesSemejantes.length} Semejantes
                   </button>
                 )}
 
                 {/* View Switcher: Tabla vs Tarjetas vs Chips */}
-                <div className="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                <div className="inline-flex bg-slate-50 p-0.5 rounded-lg border border-slate-200">
                   <button
                     type="button"
                     onClick={() => setVistaSelectorModo("TABLA")}
                     className={`px-2.5 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       vistaSelectorModo === "TABLA"
                         ? "bg-amber-500 text-slate-950 shadow-sm"
-                        : "text-slate-400 hover:text-slate-200"
+                        : "text-slate-600 hover:text-slate-800"
                     }`}
                     title="Vista de Tabla Analítica Completa (Recomendada)"
                   >
@@ -3920,7 +4231,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     className={`px-2.5 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       vistaSelectorModo === "TARJETAS"
                         ? "bg-amber-500 text-slate-950 shadow-sm"
-                        : "text-slate-400 hover:text-slate-200"
+                        : "text-slate-600 hover:text-slate-800"
                     }`}
                     title="Vista de Tarjetas con datos analíticos"
                   >
@@ -3933,7 +4244,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     className={`px-2.5 py-1 rounded-md text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       vistaSelectorModo === "COMPACTO"
                         ? "bg-amber-500 text-slate-950 shadow-sm"
-                        : "text-slate-400 hover:text-slate-200"
+                        : "text-slate-600 hover:text-slate-800"
                     }`}
                     title="Vista de Chips Compactos"
                   >
@@ -3954,13 +4265,13 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   value={busquedaSelectorLotes}
                   onChange={e => setBusquedaSelectorLotes(e.target.value)}
                   placeholder="Buscar lote, cliente, silo..."
-                  className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-8 pr-7 py-1.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-7 py-1.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-amber-500 transition-colors"
                 />
                 {busquedaSelectorLotes && (
                   <button
                     type="button"
                     onClick={() => setBusquedaSelectorLotes("")}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -3968,76 +4279,76 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               </div>
 
               {/* Nivel de Riesgo Filter */}
-              <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
-                <span className="text-slate-400 text-[11px] font-bold shrink-0">Riesgo:</span>
+              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                <span className="text-slate-600 text-[11px] font-bold shrink-0">Riesgo:</span>
                 <select
                   value={filtroRiesgoSelector}
                   onChange={e => setFiltroRiesgoSelector(e.target.value)}
-                  className="bg-transparent text-slate-200 text-xs focus:outline-none w-full cursor-pointer font-medium"
+                  className="bg-transparent text-slate-800 text-xs focus:outline-none w-full cursor-pointer font-medium"
                 >
-                  <option value="TODOS" className="bg-slate-900 text-white">Todos los Riesgos</option>
-                  <option value="EMERGENCIA" className="bg-slate-900 text-rose-400 font-bold">🚨 Emergencia</option>
-                  <option value="ALTO" className="bg-slate-900 text-red-400">🔴 Alto Riesgo</option>
-                  <option value="MEDIO" className="bg-slate-900 text-amber-400">🟡 Medio Riesgo</option>
-                  <option value="BAJO" className="bg-slate-900 text-emerald-400">🟢 Bajo Riesgo</option>
+                  <option value="TODOS" className="bg-white text-slate-900">Todos los Riesgos</option>
+                  <option value="EMERGENCIA" className="bg-white text-rose-600 font-bold">🚨 Emergencia</option>
+                  <option value="ALTO" className="bg-white text-red-600">🔴 Alto Riesgo</option>
+                  <option value="MEDIO" className="bg-white text-amber-700">🟡 Medio Riesgo</option>
+                  <option value="BAJO" className="bg-white text-emerald-700">🟢 Bajo Riesgo</option>
                 </select>
               </div>
 
               {/* Calidad / Aptitud Filter */}
-              <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
-                <span className="text-slate-400 text-[11px] font-bold shrink-0">Aptitud:</span>
+              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                <span className="text-slate-600 text-[11px] font-bold shrink-0">Aptitud:</span>
                 <select
                   value={filtroCalidadSelector}
                   onChange={e => setFiltroCalidadSelector(e.target.value)}
-                  className="bg-transparent text-slate-200 text-xs focus:outline-none w-full cursor-pointer font-medium"
+                  className="bg-transparent text-slate-800 text-xs focus:outline-none w-full cursor-pointer font-medium"
                 >
-                  <option value="TODOS" className="bg-slate-900 text-white">Todas las Aptitudes</option>
-                  <option value="APROBADO" className="bg-slate-900 text-emerald-400">✓ Aprobados</option>
-                  <option value="OBSERVADO" className="bg-slate-900 text-amber-400">⚠️ Observados</option>
-                  <option value="EXPERIMENTAL" className="bg-slate-900 text-cyan-400">🧪 Experimentales</option>
-                  <option value="REQUIERE_AUTORIZACION" className="bg-slate-900 text-rose-400">⚡ Con Observación / Autorización</option>
+                  <option value="TODOS" className="bg-white text-slate-900">Todas las Aptitudes</option>
+                  <option value="APROBADO" className="bg-white text-emerald-700">✓ Aprobados</option>
+                  <option value="OBSERVADO" className="bg-white text-amber-700">⚠️ Observados</option>
+                  <option value="EXPERIMENTAL" className="bg-white text-cyan-700">🧪 Experimentales</option>
+                  <option value="REQUIERE_AUTORIZACION" className="bg-white text-rose-600">⚡ Con Observación / Autorización</option>
                 </select>
               </div>
 
               {/* Variety Filter */}
-              <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
-                <span className="text-slate-400 text-[11px] font-bold shrink-0">Variedad:</span>
+              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                <span className="text-slate-600 text-[11px] font-bold shrink-0">Variedad:</span>
                 <select
                   value={filtroVariedadSelector}
                   onChange={e => setFiltroVariedadSelector(e.target.value)}
-                  className="bg-transparent text-slate-200 text-xs focus:outline-none w-full cursor-pointer font-medium"
+                  className="bg-transparent text-slate-800 text-xs focus:outline-none w-full cursor-pointer font-medium"
                 >
-                  <option value="TODAS" className="bg-slate-900 text-white">Todas las Variedades</option>
+                  <option value="TODAS" className="bg-white text-slate-900">Todas las Variedades</option>
                   {variedadesDisponiblesSelector.map(v => (
-                    <option key={v} value={v} className="bg-slate-900 text-white">{v}</option>
+                    <option key={v} value={v} className="bg-white text-slate-900">{v}</option>
                   ))}
                 </select>
               </div>
 
               {/* Sort Filter */}
-              <div className="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5">
-                <SlidersHorizontal className="w-3 h-3 text-slate-400 shrink-0" />
+              <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                <SlidersHorizontal className="w-3 h-3 text-slate-600 shrink-0" />
                 <select
                   value={ordenSelectorLotes}
                   onChange={e => setOrdenSelectorLotes(e.target.value as any)}
-                  className="bg-transparent text-slate-200 text-xs focus:outline-none w-full cursor-pointer font-medium"
+                  className="bg-transparent text-slate-800 text-xs focus:outline-none w-full cursor-pointer font-medium"
                 >
-                  <option value="PRIORIDAD" className="bg-slate-900 text-white">⚡ Orden: Prioridad Oficial</option>
-                  <option value="HUMEDAD_ASC" className="bg-slate-900 text-white">💧 Humedad: Menor a Mayor</option>
-                  <option value="HUMEDAD_DESC" className="bg-slate-900 text-white">💧 Humedad: Mayor a Menor</option>
-                  <option value="ENTERO_DESC" className="bg-slate-900 text-white">🌾 % Entero: Mayor a Menor</option>
-                  <option value="SACOS_DESC" className="bg-slate-900 text-white">📦 Mayor Volumen (Sacos)</option>
+                  <option value="PRIORIDAD" className="bg-white text-slate-900">⚡ Orden: Prioridad Oficial</option>
+                  <option value="HUMEDAD_ASC" className="bg-white text-slate-900">💧 Humedad: Menor a Mayor</option>
+                  <option value="HUMEDAD_DESC" className="bg-white text-slate-900">💧 Humedad: Mayor a Menor</option>
+                  <option value="ENTERO_DESC" className="bg-white text-slate-900">🌾 % Entero: Mayor a Menor</option>
+                  <option value="SACOS_DESC" className="bg-white text-slate-900">📦 Mayor Volumen (Sacos)</option>
                 </select>
               </div>
             </div>
 
             {/* Selection & Autoclave Load Summary Bar */}
-            <div className="p-3 bg-slate-950/80 rounded-xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
               <div className="flex items-center gap-3 flex-wrap">
                 <button
                   type="button"
                   onClick={handleToggleSelectAllArmador}
-                  className="px-2.5 py-1 bg-slate-850 hover:bg-slate-800 text-slate-200 rounded-lg border border-slate-700 font-bold text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-800 rounded-lg border border-slate-300 font-bold text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <input
                     type="checkbox"
@@ -4053,7 +4364,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 </button>
 
                 {statsSeleccionArmador ? (
-                  <div className="flex items-center gap-2 font-mono text-[11px] bg-amber-500/10 text-amber-300 px-3 py-1 rounded-lg border border-amber-500/30">
+                  <div className="flex items-center gap-2 font-mono text-[11px] bg-amber-50 text-amber-700 px-3 py-1 rounded-lg border border-amber-300">
                     <span className="font-black">{statsSeleccionArmador.count} lote(s) seleccionados:</span>
                     <span>{statsSeleccionArmador.totalSacos.toLocaleString()} sacos</span>
                     <span>•</span>
@@ -4062,7 +4373,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     <span>P(H) est: {statsSeleccionArmador.humProm}%</span>
                   </div>
                 ) : (
-                  <span className="text-slate-400 text-[11px]">
+                  <span className="text-slate-600 text-[11px]">
                     Mostrando <strong>{lotesSelectorFiltrados.length}</strong> de <strong>{lotesDisponibles.length}</strong> lotes pendientes. Marque los checkboxes para carga masiva.
                   </span>
                 )}
@@ -4075,7 +4386,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     <button
                       type="button"
                       onClick={() => setSelectedLoteIdsInArmador([])}
-                      className="px-2.5 py-1.5 bg-slate-850 hover:bg-slate-800 text-slate-400 hover:text-slate-200 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                      className="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-800 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                     >
                       Limpiar Selección ({selectedLoteIdsInArmador.length})
                     </button>
@@ -4092,10 +4403,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   <button
                     type="button"
                     onClick={handleAutoLlenar35TN}
-                    className="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95"
+                    className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95"
                     title="Seleccionar y calcular automáticamente lotes en orden de prioridad hasta completar 35,000 kg"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                     <span>⚡ Auto-Llenar Batch (35 TN)</span>
                   </button>
                 )}
@@ -4104,15 +4415,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
             {/* Matrix Data Views */}
             {lotesSelectorFiltrados.length === 0 ? (
-              <div className="p-8 text-center bg-slate-950/50 rounded-xl border border-dashed border-slate-800 text-slate-500 space-y-1">
-                <p className="text-sm font-bold text-slate-400">No se encontraron lotes pendientes con los filtros aplicados.</p>
+              <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-slate-500 space-y-1">
+                <p className="text-sm font-bold text-slate-600">No se encontraron lotes pendientes con los filtros aplicados.</p>
                 <p className="text-xs">Pruebe cambiando la búsqueda o restableciendo los filtros de riesgo y variedad.</p>
               </div>
             ) : vistaSelectorModo === "TABLA" ? (
               /* ================= MODE 1: FULL ANALYTICAL TABLE VIEW ================= */
-              <div className="overflow-x-auto max-h-[480px] overflow-y-auto rounded-xl border border-slate-800 bg-slate-950/70">
+              <div className="overflow-x-auto max-h-[480px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50">
                 <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-slate-850 text-slate-300 font-bold sticky top-0 z-10 border-b border-slate-750 text-[11px]">
+                  <thead className="bg-slate-50 text-slate-700 font-bold sticky top-0 z-10 border-b border-slate-200 text-[11px]">
                     <tr>
                       <th className="p-2 text-center w-8">
                         <input
@@ -4126,10 +4437,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       <th className="p-2 text-center w-14">Score</th>
                       <th className="p-2">Lote ID</th>
                       <th className="p-2">Fecha Ingreso</th>
-                      <th className="p-2 text-center bg-amber-950/20 text-amber-300 border-x border-slate-800" title="Días transcurridos en espera desde la fecha de ingreso">
+                      <th className="p-2 text-center bg-amber-50 text-amber-700 border-x border-slate-200" title="Días transcurridos en espera desde la fecha de ingreso">
                         Días en Espera
                       </th>
-                      <th className="p-2 text-center bg-cyan-950/20 text-cyan-300 border-r border-slate-800" title="Días de resistencia máxima según humedad (Configuración Maestra)">
+                      <th className="p-2 text-center bg-cyan-50 text-cyan-700 border-r border-slate-200" title="Días de resistencia máxima según humedad (Configuración Maestra)">
                         Días Resistencia
                       </th>
                       <th className="p-2">Cliente / Molino</th>
@@ -4145,7 +4456,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       <th className="p-2 text-center">Acción</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60 font-medium text-slate-200">
+                  <tbody className="divide-y divide-slate-200 font-medium text-slate-800">
                     {lotesSelectorFiltrados.map((l, index) => {
                       const yaAgregadoEnEste = filasLote.some(f => f.loteId.trim().toLowerCase() === l.LOTE_ID.trim().toLowerCase());
                       const infoBatch = obtenerInfoLoteEnBatches(l.LOTE_ID, programaciones, batches, editingProgId, batchCorrelativo, null, editingOriginalBatchCode);
@@ -4182,15 +4493,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       return (
                         <tr
                           key={l.LOTE_ID}
-                          className={`hover:bg-slate-850/60 transition-colors ${
+                          className={`hover:bg-slate-100 transition-colors ${
                             isSelected
-                              ? "bg-amber-500/15 text-amber-100"
+                              ? "bg-amber-50 text-amber-900"
                               : yaAgregadoEnEste
-                              ? "bg-cyan-950/25 text-cyan-200"
+                              ? "bg-cyan-50 text-cyan-800"
                               : yaEnOtroBatch
-                              ? "opacity-50 line-through bg-slate-950/30"
+                              ? "opacity-50 line-through bg-slate-50"
                               : esEmerg
-                              ? "bg-rose-950/25"
+                              ? "bg-rose-50"
                               : ""
                           }`}
                         >
@@ -4208,18 +4519,18 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                               esEmerg
                                 ? "bg-rose-600 text-white animate-pulse"
                                 : pInfo?.nivelRiesgo === "ALTO"
-                                ? "bg-red-500/20 text-red-300 border border-red-500/40"
+                                ? "bg-red-100 text-red-700 border border-red-300"
                                 : pInfo?.nivelRiesgo === "MEDIO"
-                                ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                                : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                ? "bg-amber-100 text-amber-700 border border-amber-300"
+                                : "bg-emerald-100 text-emerald-700 border border-emerald-300"
                             }`}>
                               #{posPrio}
                             </span>
                           </td>
-                          <td className="p-2 text-center font-mono text-[11px] text-slate-400">
+                          <td className="p-2 text-center font-mono text-[11px] text-slate-600">
                             {typeof scorePrio === "number" && !isNaN(scorePrio) && scorePrio > 0 ? `${scorePrio.toFixed(0)}p` : "-"}
                           </td>
-                          <td className="p-2 font-mono font-bold text-cyan-300">
+                          <td className="p-2 font-mono font-bold text-cyan-700">
                             <button
                               type="button"
                               onClick={() => onSelectLoteForFicha && onSelectLoteForFicha(l.LOTE_ID)}
@@ -4230,33 +4541,33 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                               <FileSpreadsheet className="w-3 h-3 text-cyan-500 opacity-60 hover:opacity-100" />
                             </button>
                           </td>
-                          <td className="p-2 font-mono text-[11px] text-slate-300 whitespace-nowrap">
+                          <td className="p-2 font-mono text-[11px] text-slate-700 whitespace-nowrap">
                             {l.FECHA_INGRESO || pInfo?.fechaIngreso || "-"}
                           </td>
-                          <td className="p-2 text-center font-mono border-x border-slate-800/60 bg-slate-900/30">
+                          <td className="p-2 text-center font-mono border-x border-slate-200 bg-white">
                             <span className={`px-1.5 py-0.5 rounded text-[11px] font-black border whitespace-nowrap ${
                               diasRest <= 0
-                                ? "bg-rose-950 text-rose-300 border-rose-600 animate-pulse"
+                                ? "bg-rose-50 text-rose-700 border-rose-600 animate-pulse"
                                 : diasRest <= 2
-                                ? "bg-amber-950 text-amber-300 border-amber-600"
-                                : "bg-slate-900 text-amber-300 border-amber-700/50"
+                                ? "bg-amber-50 text-amber-700 border-amber-600"
+                                : "bg-white text-amber-700 border-amber-300"
                             }`}>
                               {diasEspera} {diasEspera === 1 ? "día" : "días"}
                             </span>
                           </td>
-                          <td className="p-2 text-center font-mono border-r border-slate-800/60 bg-slate-900/30">
+                          <td className="p-2 text-center font-mono border-r border-slate-200 bg-white">
                             <div className="inline-flex flex-col items-center">
                               <span className={`px-1.5 py-0.5 rounded text-[11px] font-black border whitespace-nowrap ${
                                 diasRest <= 0
-                                  ? "bg-rose-950 text-rose-300 border-rose-600"
+                                  ? "bg-rose-50 text-rose-700 border-rose-600"
                                   : diasRest <= 2
-                                  ? "bg-amber-950 text-amber-300 border-amber-600"
-                                  : "bg-cyan-950/70 text-cyan-300 border-cyan-700/60"
+                                  ? "bg-amber-50 text-amber-700 border-amber-600"
+                                  : "bg-cyan-50 text-cyan-700 border-cyan-300"
                               }`}>
                                 {diasResist} {diasResist === 1 ? "día" : "días"}
                               </span>
                               <span className={`text-[9px] font-bold mt-0.5 leading-none whitespace-nowrap ${
-                                diasRest <= 0 ? "text-rose-400" : diasRest <= 2 ? "text-amber-400" : "text-emerald-400"
+                                diasRest <= 0 ? "text-rose-600" : diasRest <= 2 ? "text-amber-700" : "text-emerald-700"
                               }`}>
                                 {diasRest > 0 ? `Quedan ${diasRest}d` : diasRest === 0 ? "🚨 Límite hoy" : `🚨 Vencido (${Math.abs(diasRest)}d)`}
                               </span>
@@ -4265,52 +4576,52 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           <td className="p-2 max-w-[150px] truncate" title={cli}>
                             {cli}
                           </td>
-                          <td className="p-2 text-amber-300 font-medium">
+                          <td className="p-2 text-amber-700 font-medium">
                             {l.VARIEDAD || "TINAJONES"}
                           </td>
-                          <td className="p-2 font-mono text-slate-300">
+                          <td className="p-2 font-mono text-slate-700">
                             {l.UBICACION || "PLANTA"}
                           </td>
-                          <td className="p-2 text-right font-mono font-bold text-amber-400">
+                          <td className="p-2 text-right font-mono font-bold text-amber-700">
                             {sacos.toLocaleString()}
                           </td>
-                          <td className="p-2 text-right font-mono text-slate-300">
+                          <td className="p-2 text-right font-mono text-slate-700">
                             {(Number(pesoTn) || 0).toFixed(1)}
                           </td>
-                          <td className="p-2 text-right font-mono font-bold text-cyan-300">
+                          <td className="p-2 text-right font-mono font-bold text-cyan-700">
                             {(Number(humLote) || 14.0).toFixed(1)}%
                           </td>
-                          <td className="p-2 text-right font-mono font-bold text-emerald-400">
+                          <td className="p-2 text-right font-mono font-bold text-emerald-700">
                             {typeof pctEntero === "number" && !isNaN(pctEntero) ? `${pctEntero.toFixed(1)}%` : "-"}
                           </td>
-                          <td className="p-2 text-right font-mono text-slate-300">
+                          <td className="p-2 text-right font-mono text-slate-700">
                             {typeof pctTiza === "number" && !isNaN(pctTiza) ? `${pctTiza.toFixed(1)}%` : "-"}
                           </td>
-                          <td className="p-2 text-right font-mono text-slate-300">
+                          <td className="p-2 text-right font-mono text-slate-700">
                             {typeof pctMancha === "number" && !isNaN(pctMancha) ? `${pctMancha.toFixed(1)}%` : "-"}
                           </td>
                           <td className="p-2 text-center">
                             {aptitud.esProgramable ? (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300">
                                 {aptitud.label}
                               </span>
                             ) : (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-700">
+                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-300">
                                 No Apto
                               </span>
                             )}
                           </td>
                           <td className="p-2 text-center">
                             {yaAgregadoEnEste ? (
-                              <span className="text-[11px] text-cyan-400 font-bold flex items-center justify-center gap-1">
+                              <span className="text-[11px] text-cyan-700 font-bold flex items-center justify-center gap-1">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> En Batch
                               </span>
                             ) : yaEnOtroBatch ? (
-                              <span className="text-[10px] font-mono text-amber-400 bg-amber-950/60 px-1.5 py-0.5 rounded border border-amber-800/50">
+                              <span className="text-[10px] font-mono text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-300">
                                 {infoBatch.batchCodigo}
                               </span>
                             ) : !aptitud.esProgramable ? (
-                              <span className="text-[10px] text-rose-400 font-bold">Bloqueado</span>
+                              <span className="text-[10px] text-rose-600 font-bold">Bloqueado</span>
                             ) : (
                               <button
                                 type="button"
@@ -4383,18 +4694,18 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       key={l.LOTE_ID}
                       className={`p-3 rounded-xl border transition-all flex flex-col justify-between space-y-2.5 ${
                         isSelected
-                          ? "bg-amber-500/15 border-amber-400 ring-1 ring-amber-400"
+                          ? "bg-amber-50 border-amber-400 ring-1 ring-amber-400"
                           : yaAgregadoEnEste
-                          ? "bg-slate-900/90 border-cyan-700/60 shadow-lg shadow-cyan-950/30"
+                          ? "bg-white/95 border-cyan-300 shadow-lg shadow-cyan-500/20"
                           : yaEnOtroBatch
-                          ? "bg-slate-950/70 border-slate-800 opacity-60"
+                          ? "bg-slate-50 border-slate-200 opacity-60"
                           : !aptitud.esProgramable
-                          ? "bg-rose-950/20 border-rose-900/50 opacity-75"
+                          ? "bg-rose-50 border-rose-300 opacity-75"
                           : esEmerg
-                          ? "bg-gradient-to-b from-rose-950/40 to-slate-900 border-rose-600/80 shadow-md ring-1 ring-rose-500/40"
+                          ? "bg-gradient-to-b from-rose-50 to-slate-50 border-rose-300 shadow-md ring-1 ring-rose-500/40"
                           : pInfo?.nivelRiesgo === "ALTO"
-                          ? "bg-gradient-to-b from-red-950/30 to-slate-900 border-red-700/60"
-                          : "bg-slate-850 hover:bg-slate-800/90 border-slate-750 hover:border-cyan-500/40 shadow-sm"
+                          ? "bg-gradient-to-b from-red-50 to-slate-50 border-red-300"
+                          : "bg-slate-50 hover:bg-slate-100 border-slate-200 hover:border-cyan-300 shadow-sm"
                       }`}
                     >
                       {/* Top Bar: Checkbox + Priority Badge + Score + Ubicación */}
@@ -4411,24 +4722,24 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                             esEmerg
                               ? "bg-rose-600 text-white animate-pulse shadow-sm"
                               : pInfo?.nivelRiesgo === "ALTO"
-                              ? "bg-red-600/30 text-red-300 border border-red-500/50"
+                              ? "bg-red-100 text-red-700 border border-red-300"
                               : pInfo?.nivelRiesgo === "MEDIO"
-                              ? "bg-amber-500/30 text-amber-300 border border-amber-500/50"
-                              : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                              ? "bg-amber-100 text-amber-700 border border-amber-300"
+                              : "bg-emerald-100 text-emerald-700 border border-emerald-300"
                           }`}>
                             <span>#{posPrio}</span>
                             <span>{esEmerg ? "🚨 EMERG" : pInfo?.nivelRiesgo || "NORMAL"}</span>
                           </span>
                           {typeof scorePrio === "number" && !isNaN(scorePrio) && scorePrio > 0 && (
-                            <span className="text-[10px] text-slate-400 font-mono" title="Puntuación de Priorización">
+                            <span className="text-[10px] text-slate-600 font-mono" title="Puntuación de Priorización">
                               {scorePrio.toFixed(0)}p
                             </span>
                           )}
                         </div>
 
                         {/* Ubicación en Planta */}
-                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-755 flex items-center gap-1 font-mono font-medium">
-                          <Warehouse className="w-2.5 h-2.5 text-cyan-400" />
+                        <span className="text-[10px] px-1.5 py-0.5 rounded bg-white text-slate-700 border border-slate-755 flex items-center gap-1 font-mono font-medium">
+                          <Warehouse className="w-2.5 h-2.5 text-cyan-700" />
                           <span className="truncate max-w-[80px]">{ubicacion}</span>
                         </span>
                       </div>
@@ -4439,33 +4750,33 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           <button
                             type="button"
                             onClick={() => onSelectLoteForFicha && onSelectLoteForFicha(l.LOTE_ID)}
-                            className="font-mono font-black text-sm text-cyan-300 tracking-wide hover:underline cursor-pointer flex items-center gap-1"
+                            className="font-mono font-black text-sm text-cyan-700 tracking-wide hover:underline cursor-pointer flex items-center gap-1"
                           >
                             <span>{l.LOTE_ID}</span>
                           </button>
-                          <span className="text-[10px] font-semibold px-1.5 py-0.5 bg-slate-900/80 text-amber-300 rounded border border-amber-500/30">
+                          <span className="text-[10px] font-semibold px-1.5 py-0.5 bg-white text-amber-700 rounded border border-amber-300">
                             {variedadLote}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-300 font-medium truncate mt-0.5" title={cli}>
+                        <p className="text-xs text-slate-700 font-medium truncate mt-0.5" title={cli}>
                           {cli}
                         </p>
                       </div>
 
                       {/* Technical Parameters Matrix Grid (Humedad, % Entero, % Tiza, % Mancha) */}
-                      <div className="grid grid-cols-2 gap-1.5 bg-slate-950/80 p-2 rounded-lg border border-slate-800 text-[11px]">
+                      <div className="grid grid-cols-2 gap-1.5 bg-slate-50 p-2 rounded-lg border border-slate-200 text-[11px]">
                         {/* Humedad */}
                         <div className="flex flex-col">
-                          <span className="text-[9px] font-bold text-slate-400 uppercase flex items-center gap-0.5">
-                            <Droplets className="w-2.5 h-2.5 text-cyan-400" /> Humedad
+                          <span className="text-[9px] font-bold text-slate-600 uppercase flex items-center gap-0.5">
+                            <Droplets className="w-2.5 h-2.5 text-cyan-700" /> Humedad
                           </span>
-                          <div className="flex items-baseline gap-1 font-mono font-bold text-slate-100">
-                            <span className={humLote > 15 ? "text-amber-400" : "text-cyan-300"}>
+                          <div className="flex items-baseline gap-1 font-mono font-bold text-slate-900">
+                            <span className={humLote > 15 ? "text-amber-700" : "text-cyan-700"}>
                               {(Number(humLote) || 14.0).toFixed(1)}%
                             </span>
                             {typeof diffHum === "number" && !isNaN(diffHum) && (
                               <span className={`text-[9px] font-medium ${
-                                Math.abs(diffHum) > 1.5 ? "text-amber-400 font-bold" : "text-slate-400"
+                                Math.abs(diffHum) > 1.5 ? "text-amber-700 font-bold" : "text-slate-600"
                               }`} title="Diferencia con el promedio de humedad del batch actual">
                                 ({diffHum >= 0 ? `+${diffHum.toFixed(1)}` : diffHum.toFixed(1)})
                               </span>
@@ -4475,15 +4786,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                         {/* % Entero */}
                         <div className="flex flex-col">
-                          <span className="text-[9px] font-bold text-slate-400 uppercase flex items-center gap-0.5">
+                          <span className="text-[9px] font-bold text-slate-600 uppercase flex items-center gap-0.5">
                             🌾 % Entero
                           </span>
                           <span className={`font-mono font-bold ${
                             typeof pctEntero !== "number" || isNaN(pctEntero)
                               ? "text-slate-500"
                               : pctEntero >= 55
-                              ? "text-emerald-400"
-                              : "text-amber-400"
+                              ? "text-emerald-700"
+                              : "text-amber-700"
                           }`}>
                             {typeof pctEntero === "number" && !isNaN(pctEntero) ? `${pctEntero.toFixed(1)}%` : "N/D"}
                           </span>
@@ -4491,15 +4802,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                         {/* % Tiza */}
                         <div className="flex flex-col">
-                          <span className="text-[9px] font-bold text-slate-400 uppercase">
+                          <span className="text-[9px] font-bold text-slate-600 uppercase">
                             ⚪ % Tiza (TT)
                           </span>
                           <span className={`font-mono font-bold ${
                             typeof pctTiza !== "number" || isNaN(pctTiza)
                               ? "text-slate-500"
                               : pctTiza > 4
-                              ? "text-rose-400"
-                              : "text-slate-200"
+                              ? "text-rose-600"
+                              : "text-slate-800"
                           }`}>
                             {typeof pctTiza === "number" && !isNaN(pctTiza) ? `${pctTiza.toFixed(1)}%` : "N/D"}
                           </span>
@@ -4507,15 +4818,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                         {/* % Mancha / Impurezas */}
                         <div className="flex flex-col">
-                          <span className="text-[9px] font-bold text-slate-400 uppercase">
+                          <span className="text-[9px] font-bold text-slate-600 uppercase">
                             🔴 % Mancha
                           </span>
                           <span className={`font-mono font-bold ${
                             typeof pctMancha !== "number" || isNaN(pctMancha)
                               ? "text-slate-500"
                               : pctMancha > 2
-                              ? "text-rose-400"
-                              : "text-slate-200"
+                              ? "text-rose-600"
+                              : "text-slate-800"
                           }`}>
                             {typeof pctMancha === "number" && !isNaN(pctMancha) 
                               ? `${pctMancha.toFixed(1)}%` 
@@ -4525,15 +4836,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       </div>
 
                       {/* Footer: Volume (Sacos / TN) & Action Button */}
-                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
-                        <div className="text-[11px] font-mono font-bold text-slate-300 flex flex-wrap items-center gap-1">
-                          <span className="text-amber-400">{sacos.toLocaleString()}s</span>
+                      <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-200">
+                        <div className="text-[11px] font-mono font-bold text-slate-700 flex flex-wrap items-center gap-1">
+                          <span className="text-amber-700">{sacos.toLocaleString()}s</span>
                           <span className="text-slate-500 text-[10px]">({(Number(pesoTn) || 0).toFixed(1)} TN)</span>
-                          <span className="text-[10px] text-amber-300 bg-slate-900 px-1.5 py-0.5 rounded border border-slate-700">
+                          <span className="text-[10px] text-amber-700 bg-white px-1.5 py-0.5 rounded border border-slate-300">
                             ⏳ {diasEspera}d esp.
                           </span>
                           <span className={`text-[10px] px-1.5 py-0.5 rounded border ${
-                            diasRest <= 0 ? "bg-rose-950 text-rose-300 border-rose-600" : "bg-cyan-950/60 text-cyan-300 border-cyan-800/60"
+                            diasRest <= 0 ? "bg-rose-50 text-rose-700 border-rose-600" : "bg-cyan-50 text-cyan-700 border-cyan-300"
                           }`}>
                             🛡️ {diasResist}d máx.
                           </span>
@@ -4541,17 +4852,17 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                         {/* Action Control */}
                         {yaAgregadoEnEste ? (
-                          <span className="px-2.5 py-1 bg-cyan-950 text-cyan-300 border border-cyan-800 rounded-lg text-xs font-bold flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
+                          <span className="px-2.5 py-1 bg-cyan-50 text-cyan-700 border border-cyan-300 rounded-lg text-xs font-bold flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-cyan-700" />
                             En Batch
                           </span>
                         ) : yaEnOtroBatch ? (
-                          <span className="px-2 py-1 bg-slate-900 text-amber-400 border border-amber-800/60 rounded-lg text-[11px] font-bold flex items-center gap-1 font-mono" title={`Asignado al Batch ${infoBatch.batchCodigo}`}>
+                          <span className="px-2 py-1 bg-white text-amber-700 border border-amber-300 rounded-lg text-[11px] font-bold flex items-center gap-1 font-mono" title={`Asignado al Batch ${infoBatch.batchCodigo}`}>
                             <Lock className="w-3 h-3" />
                             {infoBatch.batchCodigo}
                           </span>
                         ) : !aptitud.esProgramable ? (
-                          <span className="px-2 py-1 bg-rose-950/50 text-rose-400 border border-rose-800/80 rounded-lg text-[11px] font-bold flex items-center gap-1" title={aptitud.label}>
+                          <span className="px-2 py-1 bg-rose-50 text-rose-600 border border-rose-300 rounded-lg text-[11px] font-bold flex items-center gap-1" title={aptitud.label}>
                             <AlertOctagon className="w-3 h-3" />
                             No Apto
                           </span>
@@ -4595,14 +4906,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       disabled={estaDeshabilitado}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
                         yaAgregadoEnEste
-                          ? "bg-slate-800/60 text-cyan-400 border border-cyan-800/40 cursor-not-allowed opacity-80"
+                          ? "bg-slate-100 text-cyan-700 border border-cyan-300 cursor-not-allowed opacity-80"
                           : yaEnOtroBatch
-                          ? "bg-slate-900 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60 line-through"
+                          ? "bg-white text-slate-500 border border-slate-200 cursor-not-allowed opacity-60 line-through"
                           : !aptitud.esProgramable
-                          ? "bg-rose-950/40 text-rose-400 border border-rose-800/80 cursor-not-allowed opacity-70"
+                          ? "bg-rose-50 text-rose-600 border border-rose-300 cursor-not-allowed opacity-70"
                           : esEmerg
-                          ? "bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-600/80 cursor-pointer shadow-md ring-1 ring-rose-500/50"
-                          : "bg-slate-850 hover:bg-slate-750 text-cyan-300 border border-slate-700 hover:border-cyan-500/50 cursor-pointer shadow"
+                          ? "bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 cursor-pointer shadow-md ring-1 ring-rose-500/50"
+                          : "bg-slate-50 hover:bg-slate-200/70 text-cyan-700 border border-slate-300 hover:border-cyan-300 cursor-pointer shadow"
                       }`}
                       title={`Prioridad #${posPrio} | ${l.LOTE_ID} - ${cli} | Hum: ${humLote}% | % Entero: ${pctEntero ?? '-'}% | Sacos: ${l.SACOS || 0}s | Ubic: ${l.UBICACION || 'N/A'}`}
                     >
@@ -4610,10 +4921,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         esEmerg
                           ? "bg-rose-600 text-white animate-pulse"
                           : pInfo?.nivelRiesgo === "ALTO"
-                          ? "bg-red-500/20 text-red-300 border border-red-500/40"
+                          ? "bg-red-100 text-red-700 border border-red-300"
                           : pInfo?.nivelRiesgo === "MEDIO"
-                          ? "bg-amber-500/20 text-amber-300 border border-amber-500/40"
-                          : "bg-cyan-500/20 text-cyan-300 border border-cyan-500/30"
+                          ? "bg-amber-100 text-amber-700 border border-amber-300"
+                          : "bg-cyan-100 text-cyan-700 border border-cyan-300"
                       }`}>
                         #{posPrio}
                       </span>
@@ -4622,29 +4933,29 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         {yaEnOtroBatch ? (
                           <span className="text-[10px] text-amber-500 font-bold">🔒</span>
                         ) : !aptitud.esProgramable ? (
-                          <span className="text-[10px] text-rose-400 font-bold">🚫</span>
+                          <span className="text-[10px] text-rose-600 font-bold">🚫</span>
                         ) : esEmerg ? (
-                          <span className="text-[10px] text-rose-400 font-bold">🚨</span>
+                          <span className="text-[10px] text-rose-600 font-bold">🚨</span>
                         ) : (
-                          <span className="text-[10px] text-emerald-400 font-bold">✓</span>
+                          <span className="text-[10px] text-emerald-700 font-bold">✓</span>
                         )}
                         <span>{l.LOTE_ID}</span>
                       </span>
 
                       {yaEnOtroBatch ? (
-                        <span className="text-[9px] px-1 py-0.2 bg-amber-950/80 text-amber-300 rounded border border-amber-800/60">
+                        <span className="text-[9px] px-1 py-0.2 bg-amber-50 text-amber-700 rounded border border-amber-300">
                           {infoBatch.batchCodigo}
                         </span>
                       ) : (
                         <>
-                          <span className="text-[10px] text-slate-400">({cli.length > 8 ? cli.substring(0, 8) + ".." : cli})</span>
-                          <span className="text-[10px] text-cyan-300 font-sans">{(Number(humLote) || 14.0).toFixed(1)}%H</span>
-                          <span className="text-[10px] text-amber-400 font-sans">{l.SACOS || 100}s</span>
+                          <span className="text-[10px] text-slate-600">({cli.length > 8 ? cli.substring(0, 8) + ".." : cli})</span>
+                          <span className="text-[10px] text-cyan-700 font-sans">{(Number(humLote) || 14.0).toFixed(1)}%H</span>
+                          <span className="text-[10px] text-amber-700 font-sans">{l.SACOS || 100}s</span>
                         </>
                       )}
 
                       {yaAgregadoEnEste ? (
-                        <CheckCircle2 className="w-3 h-3 text-cyan-400" />
+                        <CheckCircle2 className="w-3 h-3 text-cyan-700" />
                       ) : yaEnOtroBatch ? (
                         <Lock className="w-3 h-3 text-slate-500" />
                       ) : (
@@ -4658,15 +4969,15 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
             {/* Panel Desplegable de Lotes Semejantes */}
             {isModalSugerenciasOpen && sugerenciasLotesSemejantes.length > 0 && (
-              <div className="mt-3 p-3 bg-purple-950/30 rounded-xl border border-purple-800/50 space-y-2">
-                <div className="flex items-center justify-between text-xs text-purple-300 font-bold">
+              <div className="mt-3 p-3 bg-purple-50 rounded-xl border border-purple-300 space-y-2">
+                <div className="flex items-center justify-between text-xs text-purple-700 font-bold">
                   <span className="flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-purple-400" />
+                    <Sparkles className="w-4 h-4 text-purple-600" />
                     Lotes recomendados con menor desviación respecto a la mezcla ({clientePrincipal}):
                   </span>
                   <button
                     onClick={() => setIsModalSugerenciasOpen(false)}
-                    className="text-[11px] text-purple-400 hover:text-purple-200"
+                    className="text-[11px] text-purple-600 hover:text-purple-800"
                   >
                     Cerrar
                   </button>
@@ -4680,16 +4991,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     return (
                       <div
                         key={`${s.lote.LOTE_ID}-${sIdx}`}
-                        className="p-2 bg-slate-900/90 rounded-lg border border-purple-700/40 text-xs flex items-center justify-between"
+                        className="p-2 bg-white/95 rounded-lg border border-purple-300 text-xs flex items-center justify-between"
                       >
                         <div>
-                          <div className="font-mono font-bold text-white flex items-center gap-1.5">
+                          <div className="font-mono font-bold text-slate-900 flex items-center gap-1.5">
                             <span>{s.lote.LOTE_ID}</span>
-                            <span className="text-[10px] px-1.5 py-0.2 bg-emerald-950 text-emerald-300 rounded border border-emerald-700">
+                            <span className="text-[10px] px-1.5 py-0.2 bg-emerald-50 text-emerald-700 rounded border border-emerald-300">
                               {sSim}% similar
                             </span>
                           </div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-[10px] text-slate-600">
                             Hum: {sHum.toFixed(1)}% (Δ {sDifHum.toFixed(1)}%) | TT: {sTT.toFixed(1)}% | Ubic: {s.lote.UBICACION || "PLANTA"}
                           </div>
                         </div>
@@ -4712,14 +5023,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           {/* ========================================================================= */}
           {/* SECCIÓN 2: FORMULACIÓN & PROGRAMACIÓN DE BATCH OFICIAL (35 TN) */}
           {/* ========================================================================= */}
-          <div className="bg-slate-900 p-5 rounded-2xl border border-slate-750 shadow-xl space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xl space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2">
                 <span className="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider">
                   PARTE 2
                 </span>
-                <span className="text-sm font-black text-slate-100 uppercase tracking-wider flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-amber-400" />
+                <span className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                  <FileSpreadsheet className="w-4 h-4 text-amber-700" />
                   FORMULACIÓN & BALANCE PONDERADO DEL BATCH
                 </span>
               </div>
@@ -4729,10 +5040,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 <button
                   type="button"
                   onClick={handleAutoLlenar35TN}
-                  className="px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer active:scale-95"
+                  className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded-lg text-xs font-bold transition-colors flex items-center gap-1 cursor-pointer active:scale-95"
                   title="Seleccionar y calcular automáticamente lotes del cliente hasta completar 35,000 kg"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                   <span>⚡ Auto-Llenar (35 TN)</span>
                 </button>
                 {filasLote.length > 0 && (
@@ -4744,7 +5055,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         setCasoNombre(calcularSiguienteNumeroBatch(programaciones, batches));
                       }
                     }}
-                    className="px-2.5 py-1 bg-slate-800 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-700 hover:border-rose-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                    className="px-2.5 py-1 bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-800 border border-slate-300 hover:border-rose-300 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                   >
                     Vaciar Formulario
                   </button>
@@ -4752,7 +5063,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 <button
                   type="button"
                   onClick={handleResetLotesPruebas}
-                  className="px-2.5 py-1 bg-slate-850 hover:bg-slate-800 text-cyan-400 border border-slate-700 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-cyan-700 border border-slate-300 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 cursor-pointer"
                   title="Restablecer todos los lotes a estado ANALIZADO para continuar creando pruebas"
                 >
                   <RefreshCw className="w-3 h-3" />
@@ -4762,26 +5073,26 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             </div>
 
             {/* Client & Rules Info Banner */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-slate-950/60 rounded-xl border border-slate-800 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <div className="p-1.5 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-300">
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block font-bold uppercase">Cliente Exclusivo del Batch</span>
-                  <span className="font-mono font-black text-cyan-300 text-sm">
+                  <span className="text-[10px] text-slate-600 block font-bold uppercase">Cliente Exclusivo del Batch</span>
+                  <span className="font-mono font-black text-cyan-700 text-sm">
                     {clientePrincipal}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <div className="p-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-300">
                   <Lock className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block font-bold uppercase">Regla de Mezcla</span>
-                  <span className="text-slate-200 font-semibold">
+                  <span className="text-[10px] text-slate-600 block font-bold uppercase">Regla de Mezcla</span>
+                  <span className="text-slate-800 font-semibold">
                     {criteriosUnion.exigirMismoCliente ? "Un solo cliente por Batch (Estricto)" : "Multicliente permitido"}
                   </span>
                 </div>
@@ -4790,17 +5101,17 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               <div className="flex items-center justify-end gap-2">
                 <span className={`px-2.5 py-1 rounded-lg text-xs font-bold border flex items-center gap-1.5 ${
                   evaluacionMezcla.esCompatible && evaluacionMezcla.mismoCliente
-                    ? "bg-emerald-950/80 text-emerald-300 border-emerald-700/60"
-                    : "bg-rose-950/80 text-rose-300 border-rose-700/60"
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                    : "bg-rose-50 text-rose-700 border-rose-300"
                 }`}>
                   {evaluacionMezcla.esCompatible && evaluacionMezcla.mismoCliente ? (
                     <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                       Homogeneidad Conforme (±{criteriosUnion.toleranciaHumedad}% Hum / ±{criteriosUnion.toleranciaTotalTrizado}% TT)
                     </>
                   ) : (
                     <>
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                      <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                       Desviaciones Excedidas en la Mezcla
                     </>
                   )}
@@ -4811,19 +5122,19 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             {/* Header Inputs Form */}
             <div className="space-y-3">
               {/* Selector Visual de Tipo de Servicio de Programación (Exclusivo Armador de Batch) */}
-              <div className="bg-slate-950/80 p-3.5 rounded-xl border border-slate-750 shadow-inner space-y-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 shadow-inner space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-black uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300 text-[10px] font-black uppercase tracking-wider">
                       DESTINO DE PROCESO
                     </span>
-                    <span className="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
-                      <Zap className="w-4 h-4 text-amber-400" />
+                    <span className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                      <Zap className="w-4 h-4 text-amber-700" />
                       ESPECIFICAR TIPO DE SERVICIO PARA LOS LOTES DEL BATCH:
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">
-                    Servicio seleccionado: <strong className="text-amber-300 font-bold">{tipoServicioProg}</strong>
+                  <div className="text-[11px] text-slate-600">
+                    Servicio seleccionado: <strong className="text-amber-700 font-bold">{tipoServicioProg}</strong>
                   </div>
                 </div>
 
@@ -4838,16 +5149,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
                           isSelected
                             ? `${serv.badgeClass} ring-2 ring-amber-400 shadow-lg scale-[1.01]`
-                            : "bg-slate-900 border-slate-750 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                            : "bg-white border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-1.5">
                           <span className="text-xs font-black flex items-center gap-1.5">
                             <span>{serv.iconTag}</span>
-                            <span className={isSelected ? "text-white font-black" : "font-bold"}>{serv.label}</span>
+                            <span className={isSelected ? "text-slate-900 font-black" : "font-bold"}>{serv.label}</span>
                           </span>
                           {isSelected && (
-                            <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-amber-700 shrink-0" />
                           )}
                         </div>
                         <p className="text-[10px] leading-tight opacity-80 mt-1">
@@ -4862,38 +5173,36 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               {/* Grid de Campos del Formulario */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-12 gap-3 text-xs pt-1">
                 <div className="col-span-2 sm:col-span-1 lg:col-span-3">
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">BATCH</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">BATCH</label>
                   <input
                     type="text"
                     value={casoNombre}
                     onChange={e => {
-                      const raw = e.target.value
-                        .replace(/^(BATCH|BACTH|Batch|bacth|B)[\s\-_:]*/i, "")
-                        .replace(/\(?PARTE\s*\d+\)?/gi, "")
-                        .trim();
-                      setCasoNombre(raw);
+                      const val = e.target.value;
+                      const digits = val.replace(/[^\d]/g, "");
+                      setCasoNombre(digits || val.replace(/^(BATCH|BACTH|Batch|bacth|B)[\s\-_:]*/i, "").replace(/\(?PARTE\s*\d+\)?/gi, "").trim());
                     }}
                     placeholder="ej. 1"
-                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 font-bold text-amber-300 focus:outline-none focus:border-amber-500 font-mono"
+                    className="w-full bg-white border border-slate-300 rounded-lg p-2 font-bold text-amber-700 focus:outline-none focus:border-amber-500 font-mono"
                   />
                 </div>
 
                 <div className="col-span-1 sm:col-span-1 lg:col-span-2">
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">FECHA</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">FECHA</label>
                   <input
                     type="date"
                     value={fechaProg}
                     onChange={e => setFechaProg(e.target.value)}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-amber-500 font-mono"
+                    className="w-full bg-white border border-slate-300 rounded-lg p-2 text-slate-800 focus:outline-none focus:border-amber-500 font-mono"
                   />
                 </div>
 
                 <div className="col-span-1 sm:col-span-1 lg:col-span-2">
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">TURNO</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">TURNO</label>
                   <select
                     value={turnoProg}
                     onChange={e => setTurnoProg(e.target.value as "DIA" | "NOCHE")}
-                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 font-bold text-slate-200 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg p-2 font-bold text-slate-800 focus:outline-none focus:border-amber-500"
                   >
                     <option value="DIA">DÍA</option>
                     <option value="NOCHE">NOCHE</option>
@@ -4901,28 +5210,28 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 </div>
 
                 <div className="col-span-1 sm:col-span-1 lg:col-span-2">
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">CÓDIGO DE VAPORIZADO</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">CÓDIGO DE VAPORIZADO</label>
                   <input
                     type="text"
                     value={batchCorrelativo}
                     onChange={e => setBatchCorrelativo(e.target.value.toUpperCase())}
                     placeholder="Ingrese código de vaporizado"
-                    className="w-full bg-amber-500/10 border border-amber-500/40 rounded-lg p-2 font-mono font-black text-amber-400 focus:outline-none focus:border-amber-500 text-sm"
+                    className="w-full bg-amber-50 border border-amber-300 rounded-lg p-2 font-mono font-black text-amber-700 focus:outline-none focus:border-amber-500 text-sm"
                   />
                 </div>
 
                 <div className="col-span-1 sm:col-span-2 lg:col-span-3">
-                  <label className="block text-[11px] font-black text-amber-400 mb-1 flex items-center gap-1">
-                    <Tag className="w-3.5 h-3.5 text-amber-400" />
+                  <label className="block text-[11px] font-black text-amber-700 mb-1 flex items-center gap-1">
+                    <Tag className="w-3.5 h-3.5 text-amber-700" />
                     <span>TIPO DE SERVICIO</span>
                   </label>
                   <select
                     value={tipoServicioProg}
                     onChange={e => handleCambiarTipoServicio(e.target.value as TipoServicioProgramacion)}
-                    className="w-full bg-slate-800 border-2 border-amber-500/60 rounded-lg p-2 font-black text-amber-300 focus:outline-none focus:border-amber-400 cursor-pointer text-xs"
+                    className="w-full bg-white border-2 border-amber-300 rounded-lg p-2 font-black text-amber-700 focus:outline-none focus:border-amber-400 cursor-pointer text-xs"
                   >
                     {TIPOS_SERVICIO_PROGRAMACION.map(serv => (
-                      <option key={serv.id} value={serv.id} className="bg-slate-900 text-slate-100 py-1">
+                      <option key={serv.id} value={serv.id} className="bg-white text-slate-900 py-1">
                         {serv.iconTag} {serv.label}
                       </option>
                     ))}
@@ -4930,13 +5239,13 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 </div>
 
                 <div className="col-span-2 sm:col-span-3 lg:col-span-12">
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">OBSERVACIÓN DE PLANTA</label>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">OBSERVACIÓN DE PLANTA</label>
                   <input
                     type="text"
                     value={observacionProg}
                     onChange={e => setObservacionProg(e.target.value)}
                     placeholder="ej. LOTE CN HUMEDAD BAJA"
-                    className="w-full bg-slate-800 border border-slate-700 rounded-lg p-2 text-slate-200 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg p-2 text-slate-800 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
@@ -4944,19 +5253,19 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           </div>
 
           {/* Detailed Batch Matrix Table (Exact Replica of User's Image 1) */}
-          <div className="bg-slate-900 rounded-2xl border border-slate-750 overflow-hidden shadow-xl">
-            <div className="p-3 bg-slate-850 border-b border-slate-750 flex items-center justify-between">
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xl">
+            <div className="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 bg-yellow-400 text-slate-950 font-black text-xs rounded">
                   {casoNombre}
                 </span>
-                <span className="text-xs font-bold text-white">
+                <span className="text-xs font-bold text-slate-900">
                   Matriz Analítica & Balance Ponderado de Lotes
                 </span>
               </div>
               <div className="text-xs font-mono font-bold">
-                <span className="text-slate-400">Capacidad Autoclave: </span>
-                <span className={`font-black ${(liveCalculos?.pesoTotalKg || 0) > capacidadMaximaKg ? "text-amber-400" : "text-emerald-400"}`}>
+                <span className="text-slate-600">Capacidad Autoclave: </span>
+                <span className={`font-black ${(liveCalculos?.pesoTotalKg || 0) > capacidadMaximaKg ? "text-amber-700" : "text-emerald-700"}`}>
                   {(liveCalculos?.pesoTotalKg || 0).toLocaleString()} / {capacidadMaximaKg.toLocaleString()} kg ({((((liveCalculos?.pesoTotalKg || 0) / capacidadMaximaKg) * 100) || 0).toFixed(1)}%)
                 </span>
               </div>
@@ -4965,242 +5274,245 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             <div className="overflow-x-auto">
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-800 text-slate-300 text-[11px] font-bold border-b border-slate-700 uppercase">
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750">LOTES</th>
-                    <th className="py-2.5 px-2 text-left border-r border-slate-750 min-w-[130px]">CLIENTE</th>
-                    <th className="py-2.5 px-2 text-left border-r border-slate-750 min-w-[100px]">VARIEDAD</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750">N° SACOS</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750">PESO (KG)</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 bg-amber-500/10 text-amber-300">SAC. PROG</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750 bg-amber-500/10 text-amber-300">PESO PROG</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750 text-cyan-300">P(H)</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">DESV. (HUM.)</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">BL. INT</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">B. PULIDO</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">Q.I</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">Q.B</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">T.T</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">T.P</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">T.PUN</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">M</th>
-                    <th className="py-2.5 px-1.5 text-center border-r border-slate-750">TRIZ</th>
-                    <th className="py-2.5 px-2 text-center border-r border-slate-750">CONDICION</th>
+                  <tr className="bg-slate-100 text-slate-700 text-[11px] font-bold border-b border-slate-300 uppercase">
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200">LOTES</th>
+                    <th className="py-2.5 px-2 text-left border-r border-slate-200 min-w-[130px]">CLIENTE</th>
+                    <th className="py-2.5 px-2 text-left border-r border-slate-200 min-w-[100px]">VARIEDAD</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200">N° SACOS</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200">PESO (KG)</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700">SAC. PROG</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200 bg-amber-50 text-amber-700">PESO PROG</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200 text-cyan-700">P(H)</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">DESV. (HUM.)</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">BL. INT</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">B. PULIDO</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">Q.I</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">Q.B</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">T.T</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">T.P</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">T.PUN</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">M</th>
+                    <th className="py-2.5 px-1.5 text-center border-r border-slate-200">TRIZ</th>
+                    <th className="py-2.5 px-2 text-center border-r border-slate-200">CONDICION</th>
                     <th className="py-2.5 px-2 text-center">ACCIÓN</th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-800 font-mono text-[11px]">
+                <tbody className="divide-y divide-slate-200 font-mono text-[11px]">
                   {filasLote.length === 0 ? (
                     <tr>
-                      <td colSpan={20} className="py-12 px-4 text-center text-slate-400 bg-slate-900/60">
+                      <td colSpan={20} className="py-12 px-4 text-center text-slate-600 bg-white">
                         <div className="flex flex-col items-center justify-center gap-2.5 max-w-md mx-auto">
-                          <div className="p-3 rounded-2xl bg-slate-800 border border-slate-700 text-amber-400 shadow-inner">
+                          <div className="p-3 rounded-2xl bg-slate-100 border border-slate-300 text-amber-700 shadow-inner">
                             <Layers className="w-6 h-6" />
                           </div>
-                          <div className="text-sm font-bold text-white">
+                          <div className="text-sm font-bold text-slate-900">
                             Espacios vacíos listos para nuevo Batch {batchCorrelativo ? `${batchCorrelativo} (${casoNombre})` : casoNombre}
                           </div>
-                          <p className="text-xs text-slate-400 leading-relaxed">
-                            No hay lotes precargados. Seleccione los lotes de la <strong className="text-amber-300 font-semibold">Matriz de Priorización de Lotes Pendientes</strong> arriba o use el botón <span className="text-cyan-400 font-semibold">"Unir"</span> para cargarlos a este Batch.
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            No hay lotes precargados. Seleccione los lotes de la <strong className="text-amber-700 font-semibold">Matriz de Priorización de Lotes Pendientes</strong> arriba o use el botón <span className="text-cyan-700 font-semibold">"Unir"</span> para cargarlos a este Batch.
                           </p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     filasLote.map((fila, idx) => (
-                      <tr key={`${fila.loteId}-${idx}`} className="hover:bg-slate-800/50 transition-colors">
-                        <td className="py-2 px-2 text-center font-black text-cyan-400 border-r border-slate-800">
+                      <tr key={`${fila.loteId}-${idx}`} className="hover:bg-slate-100 transition-colors">
+                        <td className="py-2 px-2 text-center font-black text-cyan-700 border-r border-slate-200">
                           {fila.loteId}
                         </td>
-                        <td className="py-2 px-2 text-left font-sans text-slate-300 border-r border-slate-800">
+                        <td className="py-2 px-2 text-left font-sans text-slate-700 border-r border-slate-200">
                           {fila.cliente}
                         </td>
-                        <td className="py-2 px-2 text-left font-sans text-slate-300 border-r border-slate-800">
+                        <td className="py-2 px-2 text-left font-sans text-slate-700 border-r border-slate-200">
                           {fila.variedad}
                         </td>
-                        <td className="py-2 px-2 text-center text-slate-400 border-r border-slate-800">
-                          {fila.sacos}
-                        </td>
-                        <td className="py-2 px-2 text-center text-slate-400 border-r border-slate-800">
-                          {fila.peso.toLocaleString()}
-                        </td>
+                        {(() => {
+                          const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
+                            fila.loteId,
+                            lotesSincronizados,
+                            programaciones,
+                            batches,
+                            batchLotes,
+                            editingProgId,
+                            batchCorrelativo,
+                            editingOriginalBatchCode
+                          );
+                          const maxSacosDisp = (saldoInfo.sacosUsadosEnOtros > 0 || saldoInfo.sacosDisponibles > 0)
+                            ? saldoInfo.sacosDisponibles
+                            : (saldoInfo.originalSacos || fila.sacos || 0);
+                          const maxPesoDisp = (saldoInfo.pesoUsadoEnOtros > 0 || saldoInfo.pesoDisponibleKg > 0)
+                            ? saldoInfo.pesoDisponibleKg
+                            : (saldoInfo.originalPesoKg || (maxSacosDisp * 50));
+                          const tieneExceso = maxSacosDisp > 0 && fila.sacProg > maxSacosDisp;
+                          const tieneExcesoPeso = maxPesoDisp > 0 && fila.pesoProg > (maxPesoDisp + 1.0);
+                          const detalleStr = saldoInfo.detalleUso.length > 0
+                            ? ` (ya asignados: ${saldoInfo.detalleUso.map(u => `${u.sacos} en ${u.batch}`).join(", ")})`
+                            : "";
 
-                        {/* Editable Sacos Programados */}
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800 bg-amber-500/5">
-                          {(() => {
-                            const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
-                              fila.loteId,
-                              lotes,
-                              programaciones,
-                              batches,
-                              batchLotes,
-                              editingProgId,
-                              batchCorrelativo
-                            );
-                            const maxSacosDisp = saldoInfo.sacosDisponibles;
-                            const tieneExceso = fila.sacProg > maxSacosDisp;
-                            const detalleStr = saldoInfo.detalleUso.length > 0
-                              ? ` (ya asignados: ${saldoInfo.detalleUso.map(u => `${u.sacos} en ${u.batch}`).join(", ")})`
-                              : "";
+                          return (
+                            <>
+                              <td className="py-2 px-2 text-center text-slate-700 border-r border-slate-200" title={saldoInfo.sacosUsadosEnOtros > 0 ? `Total lote: ${saldoInfo.originalSacos} (${saldoInfo.sacosUsadosEnOtros} en otros batches)` : undefined}>
+                                <span className="font-bold">{maxSacosDisp}</span>
+                                {saldoInfo.sacosUsadosEnOtros > 0 && (
+                                  <span className="block text-[9px] text-slate-500 font-mono">
+                                    de {saldoInfo.originalSacos}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2 px-2 text-center text-slate-700 border-r border-slate-200" title={saldoInfo.pesoUsadoEnOtros > 0 ? `Total lote: ${saldoInfo.originalPesoKg.toLocaleString()} kg (${saldoInfo.pesoUsadoEnOtros.toLocaleString()} kg en otros batches)` : undefined}>
+                                <span className="font-bold">{maxPesoDisp.toLocaleString()}</span>
+                                {saldoInfo.pesoUsadoEnOtros > 0 && (
+                                  <span className="block text-[9px] text-slate-500 font-mono">
+                                    de {saldoInfo.originalPesoKg.toLocaleString()}
+                                  </span>
+                                )}
+                              </td>
 
-                            return (
-                              <div className="flex flex-col items-center">
-                                <input
-                                  type="number"
-                                  min={0}
-                                  max={maxSacosDisp}
-                                  value={fila.sacProg}
-                                  onChange={e => handleActualizarFilaLote(fila.loteId, { sacProg: Number(e.target.value) || 0 })}
-                                  className={`w-16 bg-slate-800 border ${tieneExceso ? "border-red-500 text-red-400 bg-red-950/30" : "border-slate-700 text-amber-300"} rounded text-center p-1 font-bold focus:outline-none focus:border-amber-500`}
-                                  title={`Saldo disponible: ${maxSacosDisp} sacos${detalleStr}. Total lote: ${saldoInfo.originalSacos} sacos.`}
-                                />
-                                <span className={`text-[9px] mt-0.5 font-mono ${tieneExceso ? "text-red-400 font-bold" : "text-emerald-400 font-semibold"}`}>
-                                  Máx: {maxSacosDisp}
-                                </span>
-                              </div>
-                            );
-                          })()}
-                        </td>
+                              {/* Editable Sacos Programados */}
+                              <td className="py-1.5 px-1 text-center border-r border-slate-200 bg-amber-50">
+                                <div className="flex flex-col items-center">
+                                  <input
+                                    type="number"
+                                    min={0}
+                                    max={maxSacosDisp}
+                                    value={fila.sacProg}
+                                    onChange={e => handleActualizarFilaLote(fila.loteId, { sacProg: Number(e.target.value) || 0 })}
+                                    className={`w-16 bg-white border ${tieneExceso ? "border-red-500 text-red-600 bg-red-50" : "border-slate-300 text-amber-700"} rounded text-center p-1 font-bold focus:outline-none focus:border-amber-500`}
+                                    title={`Saldo disponible: ${maxSacosDisp} sacos${detalleStr}. Total lote: ${saldoInfo.originalSacos} sacos.`}
+                                  />
+                                  <span className={`text-[9px] mt-0.5 font-mono ${tieneExceso ? "text-red-600 font-bold" : "text-emerald-700 font-semibold"}`}>
+                                    Máx: {maxSacosDisp}
+                                  </span>
+                                </div>
+                              </td>
 
-                        {/* Editable Peso Programado */}
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800 bg-amber-500/5">
-                          {(() => {
-                            const saldoInfo = calcularSaldoDisponibleLoteParaBatch(
-                              fila.loteId,
-                              lotes,
-                              programaciones,
-                              batches,
-                              batchLotes,
-                              editingProgId,
-                              batchCorrelativo
-                            );
-                            const maxPesoDisp = saldoInfo.pesoDisponibleKg;
-                            const tieneExceso = fila.pesoProg > maxPesoDisp + 0.1;
-
-                            return (
-                              <div className="flex flex-col items-center">
-                                <input
-                                  type="number"
-                                  min={0}
-                                  max={maxPesoDisp}
-                                  value={fila.pesoProg}
-                                  onChange={e => handleActualizarFilaLote(fila.loteId, { pesoProg: Number(e.target.value) || 0 })}
-                                  className={`w-20 bg-slate-800 border ${tieneExceso ? "border-red-500 text-red-400 bg-red-950/30" : "border-slate-700 text-amber-300"} rounded text-center p-1 font-bold focus:outline-none focus:border-amber-500`}
-                                  title={`Peso disponible: ${maxPesoDisp.toLocaleString()} kg. Total lote: ${saldoInfo.originalPesoKg.toLocaleString()} kg.`}
-                                />
-                                <span className={`text-[9px] mt-0.5 font-mono ${tieneExceso ? "text-red-400 font-bold" : "text-emerald-400 font-semibold"}`}>
-                                  Máx: {(maxPesoDisp / 1000).toFixed(1)} TN
-                                </span>
-                              </div>
-                            );
-                          })()}
-                        </td>
+                              {/* Editable Peso Programado */}
+                              <td className="py-1.5 px-1 text-center border-r border-slate-200 bg-amber-50">
+                                <div className="flex flex-col items-center">
+                                  <input
+                                    type="number"
+                                    min={0}
+                                    max={maxPesoDisp}
+                                    value={fila.pesoProg}
+                                    onChange={e => handleActualizarFilaLote(fila.loteId, { pesoProg: Number(e.target.value) || 0 })}
+                                    className={`w-20 bg-white border ${tieneExcesoPeso ? "border-red-500 text-red-600 bg-red-50" : "border-slate-300 text-amber-700"} rounded text-center p-1 font-bold focus:outline-none focus:border-amber-500`}
+                                    title={`Peso disponible: ${maxPesoDisp.toLocaleString()} kg. Total lote: ${saldoInfo.originalPesoKg.toLocaleString()} kg.`}
+                                  />
+                                  <span className={`text-[9px] mt-0.5 font-mono ${tieneExcesoPeso ? "text-red-600 font-bold" : "text-emerald-700 font-semibold"}`}>
+                                    Máx: {(maxPesoDisp / 1000).toFixed(1)} TN
+                                  </span>
+                                </div>
+                              </td>
+                            </>
+                          );
+                        })()}
 
                         {/* Quality Variables Inputs / Readouts */}
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.ph}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { ph: Number(e.target.value) || 0 })}
-                            className="w-14 bg-slate-800 border border-slate-700 rounded text-center p-1 font-black text-cyan-300"
+                            className="w-14 bg-white border border-slate-300 rounded text-center p-1 font-black text-cyan-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.desv}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { desv: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.blInt}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { blInt: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.blBlanco}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { blBlanco: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.qi}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { qi: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.qb}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { qb: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.tt}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { tt: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.tp}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { tp: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.tpun}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { tpun: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.m}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { m: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <input
                             type="number"
                             step="0.1"
                             value={fila.triz}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { triz: Number(e.target.value) || 0 })}
-                            className="w-12 bg-slate-800 border border-slate-700 rounded text-center p-1 text-slate-300"
+                            className="w-12 bg-white border border-slate-300 rounded text-center p-1 text-slate-700"
                           />
                         </td>
-                        <td className="py-1.5 px-1 text-center border-r border-slate-800">
+                        <td className="py-1.5 px-1 text-center border-r border-slate-200">
                           <select
                             value={fila.condicion}
                             onChange={e => handleActualizarFilaLote(fila.loteId, { condicion: e.target.value as any })}
-                            className="bg-slate-800 border border-slate-700 rounded text-[10px] p-1 font-bold text-slate-200"
+                            className="bg-white border border-slate-300 rounded text-[10px] p-1 font-bold text-slate-800"
                           >
                             <option value="APTO">APTO</option>
                             <option value="OBSERVADO">OBSERVADO</option>
@@ -5211,7 +5523,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         <td className="py-1.5 px-2 text-center">
                           <button
                             onClick={() => handleQuitarFilaLote(fila.loteId)}
-                            className="p-1 rounded bg-slate-800 hover:bg-rose-950 text-rose-400 border border-slate-700"
+                            className="p-1 rounded bg-slate-100 hover:bg-rose-100 text-rose-600 border border-slate-300"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -5222,17 +5534,17 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                   {/* FILA DE SUMA EXACTA (Como en la Imagen 1) */}
                   {filasLote.length > 0 && (
-                    <tr className="bg-slate-850/90 font-mono font-bold text-white border-t-2 border-slate-700">
-                      <td colSpan={5} className="py-2.5 px-4 text-right uppercase tracking-wider text-slate-300">
+                    <tr className="bg-slate-50 font-mono font-bold text-slate-900 border-t-2 border-slate-300">
+                      <td colSpan={5} className="py-2.5 px-4 text-right uppercase tracking-wider text-slate-700">
                         SUMA:
                       </td>
-                      <td className="py-2.5 px-2 text-center text-amber-300 font-black">
+                      <td className="py-2.5 px-2 text-center text-amber-700 font-black">
                         {liveCalculos.totalSacosProg}
                       </td>
-                      <td className="py-2.5 px-2 text-center text-amber-300 font-black">
+                      <td className="py-2.5 px-2 text-center text-amber-700 font-black">
                         {liveCalculos.pesoTotalKg.toLocaleString()}
                       </td>
-                      <td colSpan={13} className="py-2.5 px-2 text-slate-400 text-right text-[10px] font-sans">
+                      <td colSpan={13} className="py-2.5 px-2 text-slate-600 text-right text-[10px] font-sans">
                         Ponderación ponderada automática por peso programado
                       </td>
                     </tr>
@@ -5240,56 +5552,56 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                   {/* FILA DE PROMEDIO EXACTA (Como en la Imagen 1 con fondo amarillo) */}
                   {filasLote.length > 0 && (
-                    <tr className="bg-amber-500/15 border-t border-amber-500/40 font-mono font-black text-amber-300 text-xs">
+                    <tr className="bg-amber-50 border-t border-amber-300 font-mono font-black text-amber-700 text-xs">
                       <td colSpan={5} className="py-2.5 px-4 text-right uppercase tracking-widest">
                         <span className="bg-yellow-400 text-slate-950 px-2 py-0.5 rounded font-black">
                           PROMEDIO:
                         </span>
                       </td>
-                      <td className="py-2.5 px-2 text-center text-white font-black">
+                      <td className="py-2.5 px-2 text-center text-slate-900 font-black">
                         {liveCalculos.totalSacosProg} sacos
                       </td>
-                      <td className="py-2.5 px-2 text-center text-white font-black">
+                      <td className="py-2.5 px-2 text-center text-slate-900 font-black">
                         {liveCalculos.pesoTotalKg.toLocaleString()} kg
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-cyan-300 font-black text-sm bg-cyan-950/40">
+                      <td className="py-2.5 px-1.5 text-center text-cyan-700 font-black text-sm bg-cyan-50">
                         {liveCalculos.promedios.ph}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.desv}
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.blInt}
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.blBlanco > 0 ? liveCalculos.promedios.blBlanco : "-"}
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.qi}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.qb}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.tt}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.tp}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.tpun}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.m}%
                       </td>
-                      <td className="py-2.5 px-1.5 text-center text-slate-200">
+                      <td className="py-2.5 px-1.5 text-center text-slate-800">
                         {liveCalculos.promedios.triz}%
                       </td>
                       <td className="py-2.5 px-2 text-center font-black">
                         <span className={`px-2 py-0.5 rounded text-[10px] ${
                           liveCalculos.promedios.condicion === "APTO"
-                            ? "bg-emerald-950 text-emerald-300 border border-emerald-700"
-                            : "bg-rose-950 text-rose-300 border border-rose-700"
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
+                            : "bg-rose-50 text-rose-700 border border-rose-300"
                         }`}>
                           {liveCalculos.promedios.condicion}
                         </span>
@@ -5303,24 +5615,24 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           </div>
 
           {/* PANEL DE HOMOGENEIDAD & DESVIACIONES DEL BATCH (CONTROL DE TOLERANCIAS Y CALIDAD) */}
-          <div className="bg-slate-900 rounded-2xl border border-slate-750 p-5 space-y-4 shadow-xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-bold">
+                <div className="p-2 rounded-xl bg-cyan-50 border border-cyan-300 text-cyan-700 font-bold">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
                     Control de Homogeneidad & Desviaciones del Batch
                     <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase ${
                       evaluacionMezcla.esCompatible && evaluacionMezcla.mismoCliente
-                        ? "bg-emerald-950 text-emerald-300 border border-emerald-700"
-                        : "bg-rose-950 text-rose-300 border border-rose-700"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-300"
+                        : "bg-rose-50 text-rose-700 border border-rose-300"
                     }`}>
                       {evaluacionMezcla.esCompatible && evaluacionMezcla.mismoCliente ? "Mezcla Homogénea Conforme" : "Desviaciones Críticas Detectadas"}
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600">
                     Comprobación de desviación máxima de cada lote respecto al promedio ponderado del batch (Tolerancia Humedad: ±{criteriosUnion.toleranciaHumedad}%, T.T: ±{criteriosUnion.toleranciaTotalTrizado}%, Q.I: ±{criteriosUnion.toleranciaQuebradoInt}%, Q.B: ±{criteriosUnion.toleranciaQuebradoBlanco}%).
                   </p>
                 </div>
@@ -5328,9 +5640,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
               <button
                 onClick={() => setIsModalCriteriosOpen(true)}
-                className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 hover:border-amber-500/50 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-amber-700 border border-slate-300 hover:border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
               >
-                <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                <Sliders className="w-3.5 h-3.5 text-amber-700" />
                 Ajustar Tolerancias de Planta
               </button>
             </div>
@@ -5346,14 +5658,14 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     key={p.parametro}
                     className={`p-3 rounded-xl border text-xs transition-all ${
                       isExceeded
-                        ? "bg-rose-950/30 border-rose-700/60 text-rose-200"
-                        : "bg-slate-800/80 border-slate-700 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-800"
+                        : "bg-slate-100 border-slate-300 text-slate-700"
                     }`}
                   >
                     <div className="flex items-center justify-between text-[11px] font-bold">
-                      <span className="text-slate-200">{p.nombre}</span>
+                      <span className="text-slate-800">{p.nombre}</span>
                       <span className={`text-[9px] px-1.5 py-0.2 rounded font-mono font-bold ${
-                        isExceeded ? "bg-rose-900 text-rose-200" : "bg-emerald-950 text-emerald-300"
+                        isExceeded ? "bg-rose-100 text-rose-800" : "bg-emerald-50 text-emerald-700"
                       }`}>
                         Max: ±{tol}
                       </span>
@@ -5361,19 +5673,19 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                     <div className="mt-2 flex items-baseline justify-between font-mono">
                       <div>
-                        <span className="text-[10px] text-slate-400 block">Promedio:</span>
-                        <span className="font-bold text-white text-sm">{(Number(p.promedioBatch) || 0).toFixed(1)}</span>
+                        <span className="text-[10px] text-slate-600 block">Promedio:</span>
+                        <span className="font-bold text-slate-900 text-sm">{(Number(p.promedioBatch) || 0).toFixed(1)}</span>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-400 block">Desv. Máx:</span>
-                        <span className={`font-black text-sm ${isExceeded ? "text-rose-400" : "text-emerald-400"}`}>
+                        <span className="text-[10px] text-slate-600 block">Desv. Máx:</span>
+                        <span className={`font-black text-sm ${isExceeded ? "text-rose-600" : "text-emerald-700"}`}>
                           ±{(Number(desvMax) || 0).toFixed(2)}
                         </span>
                       </div>
                     </div>
 
                     {isExceeded && (
-                      <div className="mt-1.5 pt-1.5 border-t border-rose-850 text-[10px] text-rose-300 font-medium">
+                      <div className="mt-1.5 pt-1.5 border-t border-rose-850 text-[10px] text-rose-700 font-medium">
                         ⚠️ Excede por +{Math.max(0, (Number(desvMax) || 0) - (Number(tol) || 0)).toFixed(2)}
                       </div>
                     )}
@@ -5384,12 +5696,12 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
             {/* Detailed Warnings Box if any */}
             {(evaluacionMezcla?.alertas || []).length > 0 && (
-              <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-200 space-y-1">
-                <div className="font-bold flex items-center gap-1.5 text-amber-400 uppercase text-[11px]">
+              <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-xs text-amber-900 space-y-1">
+                <div className="font-bold flex items-center gap-1.5 text-amber-700 uppercase text-[11px]">
                   <AlertTriangle className="w-4 h-4" />
                   Alertas de Calidad & Homogeneidad en la Mezcla:
                 </div>
-                <ul className="list-disc list-inside space-y-0.5 text-[11px] text-slate-300">
+                <ul className="list-disc list-inside space-y-0.5 text-[11px] text-slate-700">
                   {(evaluacionMezcla?.alertas || []).map((a, idx) => (
                     <li key={idx}>{a}</li>
                   ))}
@@ -5401,26 +5713,26 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
           {/* Technical Operating Parameters Determination Card (Matches Image 1 Text Rules) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Left: System & AI Technical Recommendation based on Image 1 rules */}
-            <div className="bg-slate-900 rounded-2xl border border-slate-750 p-5 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3 flex-wrap gap-2">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+                  <div className="p-2 rounded-xl bg-purple-50 border border-purple-300 text-purple-600">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                      <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
                         Recomendación Técnica del Sistema (IA & Matriz)
                       </h3>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-black border ${
                         parametrosRecomendados.modalidadPases === "2_PASES"
-                          ? "bg-cyan-950 text-cyan-300 border-cyan-700"
-                          : "bg-amber-950 text-amber-300 border-amber-700"
+                          ? "bg-cyan-50 text-cyan-700 border-cyan-300"
+                          : "bg-amber-50 text-amber-700 border-amber-300"
                       }`}>
                         {parametrosRecomendados.modalidadPases === "2_PASES" ? "2 PASES (ANTI-TRIZADO)" : "1 PASE (DIRECTO)"}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-600">
                       Cálculo en base a los promedios de los lotes según reglas oficiales de planta
                     </p>
                   </div>
@@ -5428,9 +5740,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                 <button
                   onClick={aplicarRecomendacionIA}
-                  className="px-3 py-1.5 bg-purple-950 hover:bg-purple-900 text-purple-300 border border-purple-700 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer transition-colors active:scale-95"
+                  className="px-3 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-300 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer transition-colors active:scale-95"
                 >
-                  <Zap className="w-3.5 h-3.5 text-purple-400" />
+                  <Zap className="w-3.5 h-3.5 text-purple-600" />
                   Aplicar al Trabajo
                 </button>
               </div>
@@ -5440,121 +5752,121 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* Tarjeta 1° Pase IA */}
-                    <div className="p-3 rounded-xl bg-slate-850 border border-amber-500/40 relative">
+                    <div className="p-3 rounded-xl bg-slate-50 border border-amber-300 relative">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-black text-amber-400 uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[11px] font-black text-amber-700 uppercase tracking-wider flex items-center gap-1">
                           <Flame className="w-3.5 h-3.5" /> 1° Pase (Acondicionamiento)
                         </span>
-                        <span className="text-[9px] font-bold text-amber-300/80 bg-amber-500/10 px-1.5 py-0.5 rounded">Pre-calentamiento</span>
+                        <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Pre-calentamiento</span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="bg-slate-900/80 p-2 rounded-lg border border-slate-750">
-                          <div className="text-[9px] text-slate-400 font-bold uppercase">Presión</div>
-                          <div className="text-base font-black text-amber-300 font-mono mt-0.5">{parametrosRecomendados.presionPase1} <span className="text-[10px] font-normal">bar</span></div>
+                        <div className="bg-white p-2 rounded-lg border border-slate-200">
+                          <div className="text-[9px] text-slate-600 font-bold uppercase">Presión</div>
+                          <div className="text-base font-black text-amber-700 font-mono mt-0.5">{parametrosRecomendados.presionPase1} <span className="text-[10px] font-normal">bar</span></div>
                         </div>
-                        <div className="bg-slate-900/80 p-2 rounded-lg border border-slate-750">
-                          <div className="text-[9px] text-slate-400 font-bold uppercase">Reposo</div>
-                          <div className="text-base font-black text-amber-300 font-mono mt-0.5">{parametrosRecomendados.tiempoReposoPase1} <span className="text-[10px] font-normal">min</span></div>
+                        <div className="bg-white p-2 rounded-lg border border-slate-200">
+                          <div className="text-[9px] text-slate-600 font-bold uppercase">Reposo</div>
+                          <div className="text-base font-black text-amber-700 font-mono mt-0.5">{parametrosRecomendados.tiempoReposoPase1} <span className="text-[10px] font-normal">min</span></div>
                         </div>
-                        <div className="bg-slate-900/80 p-2 rounded-lg border border-slate-750">
-                          <div className="text-[9px] text-slate-400 font-bold uppercase">Esclusa</div>
-                          <div className="text-base font-black text-amber-300 font-mono mt-0.5">V.{parametrosRecomendados.velExclusaPase1}</div>
+                        <div className="bg-white p-2 rounded-lg border border-slate-200">
+                          <div className="text-[9px] text-slate-600 font-bold uppercase">Esclusa</div>
+                          <div className="text-base font-black text-amber-700 font-mono mt-0.5">V.{parametrosRecomendados.velExclusaPase1}</div>
                         </div>
                       </div>
                     </div>
 
                     {/* Tarjeta 2° Pase IA */}
-                    <div className="p-3 rounded-xl bg-slate-850 border border-cyan-500/40 relative">
+                    <div className="p-3 rounded-xl bg-slate-50 border border-cyan-300 relative">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-black text-cyan-400 uppercase tracking-wider flex items-center gap-1">
+                        <span className="text-[11px] font-black text-cyan-700 uppercase tracking-wider flex items-center gap-1">
                           <Flame className="w-3.5 h-3.5" /> 2° Pase (Gelatinización)
                         </span>
-                        <span className="text-[9px] font-bold text-cyan-300/80 bg-cyan-500/10 px-1.5 py-0.5 rounded">Cocción Principal</span>
+                        <span className="text-[9px] font-bold text-cyan-700 bg-cyan-50 px-1.5 py-0.5 rounded">Cocción Principal</span>
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center">
-                        <div className="bg-slate-900/80 p-2 rounded-lg border border-slate-750">
-                          <div className="text-[9px] text-slate-400 font-bold uppercase">Presión</div>
-                          <div className="text-base font-black text-cyan-300 font-mono mt-0.5">{parametrosRecomendados.presionPase2} <span className="text-[10px] font-normal">bar</span></div>
+                        <div className="bg-white p-2 rounded-lg border border-slate-200">
+                          <div className="text-[9px] text-slate-600 font-bold uppercase">Presión</div>
+                          <div className="text-base font-black text-cyan-700 font-mono mt-0.5">{parametrosRecomendados.presionPase2} <span className="text-[10px] font-normal">bar</span></div>
                         </div>
-                        <div className="bg-slate-900/80 p-2 rounded-lg border border-slate-750">
-                          <div className="text-[9px] text-slate-400 font-bold uppercase">Reposo</div>
-                          <div className="text-base font-black text-cyan-300 font-mono mt-0.5">{parametrosRecomendados.tiempoReposoPase2} <span className="text-[10px] font-normal">min</span></div>
+                        <div className="bg-white p-2 rounded-lg border border-slate-200">
+                          <div className="text-[9px] text-slate-600 font-bold uppercase">Reposo</div>
+                          <div className="text-base font-black text-cyan-700 font-mono mt-0.5">{parametrosRecomendados.tiempoReposoPase2} <span className="text-[10px] font-normal">min</span></div>
                         </div>
-                        <div className="bg-slate-900/80 p-2 rounded-lg border border-slate-750">
-                          <div className="text-[9px] text-slate-400 font-bold uppercase">Esclusa</div>
-                          <div className="text-base font-black text-cyan-300 font-mono mt-0.5">V.{parametrosRecomendados.velExclusaPase2}</div>
+                        <div className="bg-white p-2 rounded-lg border border-slate-200">
+                          <div className="text-[9px] text-slate-600 font-bold uppercase">Esclusa</div>
+                          <div className="text-base font-black text-cyan-700 font-mono mt-0.5">V.{parametrosRecomendados.velExclusaPase2}</div>
                         </div>
                       </div>
                     </div>
                   </div>
 
                   {/* Temp Secado IA */}
-                  <div className="p-2.5 rounded-xl bg-slate-800/70 border border-slate-700 flex items-center justify-between px-4">
-                    <div className="text-xs text-slate-300 font-bold flex items-center gap-1.5">
-                      <Clock className="w-4 h-4 text-amber-400" />
+                  <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-between px-4">
+                    <div className="text-xs text-slate-700 font-bold flex items-center gap-1.5">
+                      <Clock className="w-4 h-4 text-amber-700" />
                       <span>Temperatura del Cilindro de Secado Recomendada:</span>
                     </div>
-                    <div className="text-base font-black text-amber-400 font-mono">{parametrosRecomendados.tempSecadoC} °C</div>
+                    <div className="text-base font-black text-amber-700 font-mono">{parametrosRecomendados.tempSecadoC} °C</div>
                   </div>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                  <div className="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Presión (DE.)</div>
-                    <div className="text-xl font-black text-amber-400 mt-1 font-mono">{parametrosRecomendados.presionBar} bar</div>
-                    <div className="text-[9px] text-slate-400 mt-0.5">Por Variedad y Humedad</div>
+                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-300">
+                    <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Presión (DE.)</div>
+                    <div className="text-xl font-black text-amber-700 mt-1 font-mono">{parametrosRecomendados.presionBar} bar</div>
+                    <div className="text-[9px] text-slate-600 mt-0.5">Por Variedad y Humedad</div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Vel. Esclusa</div>
-                    <div className="text-xl font-black text-amber-400 mt-1 font-mono">{parametrosRecomendados.velExclusa}</div>
-                    <div className="text-[9px] text-slate-400 mt-0.5">A mayor presión, mayor vel.</div>
+                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-300">
+                    <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Vel. Esclusa</div>
+                    <div className="text-xl font-black text-amber-700 mt-1 font-mono">{parametrosRecomendados.velExclusa}</div>
+                    <div className="text-[9px] text-slate-600 mt-0.5">A mayor presión, mayor vel.</div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">T. Reposo</div>
-                    <div className="text-xl font-black text-amber-400 mt-1 font-mono">{parametrosRecomendados.tiempoReposoMin} MIN</div>
-                    <div className="text-[9px] text-slate-400 mt-0.5">Por Blancura y Silos</div>
+                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-300">
+                    <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">T. Reposo</div>
+                    <div className="text-xl font-black text-amber-700 mt-1 font-mono">{parametrosRecomendados.tiempoReposoMin} MIN</div>
+                    <div className="text-[9px] text-slate-600 mt-0.5">Por Blancura y Silos</div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-slate-800 border border-slate-700">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Temp. Secado</div>
-                    <div className="text-xl font-black text-amber-400 mt-1 font-mono">{parametrosRecomendados.tempSecadoC} °C</div>
-                    <div className="text-[9px] text-slate-400 mt-0.5">Cilindro de Secado</div>
+                  <div className="p-3 rounded-xl bg-slate-100 border border-slate-300">
+                    <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Temp. Secado</div>
+                    <div className="text-xl font-black text-amber-700 mt-1 font-mono">{parametrosRecomendados.tempSecadoC} °C</div>
+                    <div className="text-[9px] text-slate-600 mt-0.5">Cilindro de Secado</div>
                   </div>
                 </div>
               )}
 
               {/* Plant Technical Rules Text Box (Quoting Image 1) */}
-              <div className="p-3.5 rounded-xl bg-slate-850 border border-slate-750 text-xs space-y-2 text-slate-300">
-                <div className="font-bold text-amber-400 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-slate-700">
+                <div className="font-bold text-amber-700 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
                   <Info className="w-3.5 h-3.5" />
                   Reglas Técnicas Oficiales de la Planta:
                 </div>
-                <ul className="space-y-1 text-[11px] text-slate-400 list-disc list-inside">
+                <ul className="space-y-1 text-[11px] text-slate-600 list-disc list-inside">
                   <li><strong>Presión:</strong> Se toma en cuenta la variedad y la humedad promedio P(H).</li>
                   <li><strong>Velocidad de Esclusa:</strong> Se toma en cuenta la presión (a mayor presión, mayor velocidad de esclusa).</li>
                   <li><strong>Tiempo en Reposo:</strong> Se toma en cuenta Blancura Integral, Blancura de Pulido, Humedad, Temp. inicial y Añejamiento de Silos.</li>
                   <li><strong>Modalidad 2 Pases:</strong> Recomendada automáticamente para lotes con humedad crítica (&lt;14.5%) o trizado elevado (&gt;1.5%) para salvaguardar el grano entero.</li>
                 </ul>
-                <div className="pt-2 border-t border-slate-750 text-[11px] text-purple-300 font-medium italic">
+                <div className="pt-2 border-t border-slate-200 text-[11px] text-purple-700 font-medium italic">
                   💡 {parametrosRecomendados.justificacion}
                 </div>
               </div>
             </div>
 
             {/* Right: Supervisor Final Determination - 3 Industrial Stages */}
-            <div className="bg-slate-900 rounded-2xl border border-slate-750 p-5 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3 flex-wrap gap-2">
+            <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-xl">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+                  <div className="p-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-700">
                     <Gauge className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
                       <span>PARÁMETROS DE OPERACIÓN - RECETA DEL SUPERVISOR</span>
                     </h3>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-600">
                       Valores oficiales de planta para Vaporizado, Enfriamiento y Secado
                     </p>
                   </div>
@@ -5565,22 +5877,22 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   <button
                     type="button"
                     onClick={aplicarRecetaSupervisorEjemplo}
-                    className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 flex items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-sm"
+                    className="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-100 text-amber-700 border border-amber-300 flex items-center gap-1 transition-all active:scale-95 cursor-pointer shadow-sm"
                     title="Cargar automáticamente los parámetros del ejemplo de supervisor (V-364)"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                     <span>Cargar Ejemplo Supervisor (V-364)</span>
                   </button>
 
                   {/* Selector de Modalidad: 1 Pase vs 2 Pases */}
-                  <div className="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
+                  <div className="flex items-center bg-slate-50 p-1 rounded-xl border border-slate-200">
                     <button
                       type="button"
                       onClick={() => setModalidadPasesDet("1_PASE")}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         modalidadPasesDet === "1_PASE"
                           ? "bg-amber-500 text-slate-950 font-black shadow-md"
-                          : "text-slate-400 hover:text-white"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       1 Pase
@@ -5591,7 +5903,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1 ${
                         modalidadPasesDet === "2_PASES"
                           ? "bg-cyan-500 text-slate-950 font-black shadow-md"
-                          : "text-slate-400 hover:text-white"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       <span>2 Pases</span>
@@ -5603,13 +5915,13 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               {/* ======================================================== */}
               {/* ETAPA 1: ETAPA DE VAPORIZADO                            */}
               {/* ======================================================== */}
-              <div className="p-3.5 rounded-xl bg-slate-850/90 border border-amber-500/40 space-y-3">
-                <div className="flex items-center justify-between border-b border-amber-500/20 pb-1.5">
-                  <span className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Flame className="w-4 h-4 text-amber-400" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-amber-300 space-y-3">
+                <div className="flex items-center justify-between border-b border-amber-300 pb-1.5">
+                  <span className="text-xs font-black text-amber-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <Flame className="w-4 h-4 text-amber-700" />
                     ETAPA DE VAPORIZADO
                   </span>
-                  <span className="text-[10px] font-bold text-amber-300 bg-amber-950 px-2 py-0.5 rounded border border-amber-800">
+                  <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-300">
                     {modalidadPasesDet === "2_PASES" ? "2 Pases de Inyección" : "Inyección Directa"}
                   </span>
                 </div>
@@ -5617,78 +5929,78 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 {modalidadPasesDet === "2_PASES" ? (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {/* 1° Pase */}
-                    <div className="p-2.5 rounded-lg bg-slate-900 border border-amber-500/30 space-y-2">
-                      <div className="text-[10px] font-black text-amber-400 uppercase tracking-wide">
+                    <div className="p-2.5 rounded-lg bg-white border border-amber-300 space-y-2">
+                      <div className="text-[10px] font-black text-amber-700 uppercase tracking-wide">
                         1° Pase (Acondicionamiento)
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         <div>
-                          <label className="block text-[10px] text-slate-400 font-bold mb-0.5">P (bar)</label>
+                          <label className="block text-[10px] text-slate-600 font-bold mb-0.5">P (bar)</label>
                           <input
                             type="number"
                             step="0.05"
                             value={presionPase1Det}
                             onChange={e => setPresionPase1Det(Number(e.target.value) || 0)}
-                            className="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 font-mono font-bold text-amber-300 text-xs focus:outline-none focus:border-amber-500"
+                            className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-amber-700 text-xs focus:outline-none focus:border-amber-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-400 font-bold mb-0.5">Esc (RPM)</label>
+                          <label className="block text-[10px] text-slate-600 font-bold mb-0.5">Esc (RPM)</label>
                           <input
                             type="number"
                             step="1"
                             value={velExclPase1Det}
                             onChange={e => setVelExclPase1Det(Number(e.target.value) || 0)}
-                            className="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 font-mono font-bold text-amber-300 text-xs focus:outline-none focus:border-amber-500"
+                            className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-amber-700 text-xs focus:outline-none focus:border-amber-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-400 font-bold mb-0.5">Reposo (min)</label>
+                          <label className="block text-[10px] text-slate-600 font-bold mb-0.5">Reposo (min)</label>
                           <input
                             type="number"
                             step="1"
                             value={tiempoReposoPase1Det}
                             onChange={e => setTiempoReposoPase1Det(Number(e.target.value) || 0)}
-                            className="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 font-mono font-bold text-amber-300 text-xs focus:outline-none focus:border-amber-500"
+                            className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-amber-700 text-xs focus:outline-none focus:border-amber-500"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* 2° Pase */}
-                    <div className="p-2.5 rounded-lg bg-slate-900 border border-cyan-500/30 space-y-2">
-                      <div className="text-[10px] font-black text-cyan-400 uppercase tracking-wide">
+                    <div className="p-2.5 rounded-lg bg-white border border-cyan-300 space-y-2">
+                      <div className="text-[10px] font-black text-cyan-700 uppercase tracking-wide">
                         2° Pase (Cocción Principal)
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         <div>
-                          <label className="block text-[10px] text-slate-400 font-bold mb-0.5">P (bar)</label>
+                          <label className="block text-[10px] text-slate-600 font-bold mb-0.5">P (bar)</label>
                           <input
                             type="number"
                             step="0.05"
                             value={presionPase2Det}
                             onChange={e => setPresionPase2Det(Number(e.target.value) || 0)}
-                            className="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 font-mono font-bold text-cyan-300 text-xs focus:outline-none focus:border-cyan-500"
+                            className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-cyan-700 text-xs focus:outline-none focus:border-cyan-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-400 font-bold mb-0.5">Esc (RPM)</label>
+                          <label className="block text-[10px] text-slate-600 font-bold mb-0.5">Esc (RPM)</label>
                           <input
                             type="number"
                             step="1"
                             value={velExclPase2Det}
                             onChange={e => setVelExclPase2Det(Number(e.target.value) || 0)}
-                            className="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 font-mono font-bold text-cyan-300 text-xs focus:outline-none focus:border-cyan-500"
+                            className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-cyan-700 text-xs focus:outline-none focus:border-cyan-500"
                           />
                         </div>
                         <div>
-                          <label className="block text-[10px] text-slate-400 font-bold mb-0.5">Reposo (min)</label>
+                          <label className="block text-[10px] text-slate-600 font-bold mb-0.5">Reposo (min)</label>
                           <input
                             type="number"
                             step="1"
                             value={tiempoReposoPase2Det}
                             onChange={e => setTiempoReposoPase2Det(Number(e.target.value) || 0)}
-                            className="w-full bg-slate-950 border border-slate-700 rounded-lg p-1.5 font-mono font-bold text-cyan-300 text-xs focus:outline-none focus:border-cyan-500"
+                            className="w-full bg-white border border-slate-300 rounded-lg p-1.5 font-mono font-bold text-cyan-700 text-xs focus:outline-none focus:border-cyan-500"
                           />
                         </div>
                       </div>
@@ -5697,7 +6009,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 ) : (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
                         P: Presión (bar)
                       </label>
                       <div className="relative">
@@ -5706,16 +6018,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           step="0.05"
                           value={presionDet}
                           onChange={e => setPresionDet(Number(e.target.value) || 0)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-amber-400 text-sm focus:outline-none focus:border-amber-500"
+                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-amber-700 text-sm focus:outline-none focus:border-amber-500"
                           placeholder="0.3"
                         />
                         <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">bar</span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Ej: 0.3</div>
+                      <div className="text-[10px] text-slate-600 mt-0.5">Ej: 0.3</div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
                         Esc: Esclusa (RPM)
                       </label>
                       <div className="relative">
@@ -5724,16 +6036,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           step="1"
                           value={velExclDet}
                           onChange={e => setVelExclDet(Number(e.target.value) || 0)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-amber-400 text-sm focus:outline-none focus:border-amber-500"
+                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-amber-700 text-sm focus:outline-none focus:border-amber-500"
                           placeholder="6"
                         />
                         <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">RPM</span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Ej: 6RPM</div>
+                      <div className="text-[10px] text-slate-600 mt-0.5">Ej: 6RPM</div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
                         Reposo: Silos (min)
                       </label>
                       <div className="relative">
@@ -5742,27 +6054,27 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           step="5"
                           value={tiempoReposoDet}
                           onChange={e => setTiempoReposoDet(Number(e.target.value) || 0)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-amber-400 text-sm focus:outline-none focus:border-amber-500"
+                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-amber-700 text-sm focus:outline-none focus:border-amber-500"
                           placeholder="60"
                         />
                         <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">MIN</span>
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Ej: 60 min</div>
+                      <div className="text-[10px] text-slate-600 mt-0.5">Ej: 60 min</div>
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 mb-1">
                         Modo de Operación
                       </label>
                       <select
                         value={modoVaporizadoDet}
                         onChange={e => setModoVaporizadoDet(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-bold text-amber-300 text-xs focus:outline-none focus:border-amber-500 cursor-pointer"
+                        className="w-full bg-white border border-slate-300 rounded-xl p-2 font-bold text-amber-700 text-xs focus:outline-none focus:border-amber-500 cursor-pointer"
                       >
                         <option value="automático">automático</option>
                         <option value="manual">manual</option>
                       </select>
-                      <div className="text-[10px] text-slate-400 mt-0.5">Ej: automático</div>
+                      <div className="text-[10px] text-slate-600 mt-0.5">Ej: automático</div>
                     </div>
                   </div>
                 )}
@@ -5771,36 +6083,36 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               {/* ======================================================== */}
               {/* ETAPA 2: ETAPA DE ENFRIAMIENTO                          */}
               {/* ======================================================== */}
-              <div className="p-3.5 rounded-xl bg-slate-850/90 border border-cyan-500/40 space-y-3">
-                <div className="flex items-center justify-between border-b border-cyan-500/20 pb-1.5">
-                  <span className="text-xs font-black text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Wind className="w-4 h-4 text-cyan-400" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-cyan-300 space-y-3">
+                <div className="flex items-center justify-between border-b border-cyan-300 pb-1.5">
+                  <span className="text-xs font-black text-cyan-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <Wind className="w-4 h-4 text-cyan-700" />
                     ETAPA DE ENFRIAMIENTO
                   </span>
-                  <span className="text-[10px] font-bold text-cyan-300 bg-cyan-950 px-2 py-0.5 rounded border border-cyan-800">
+                  <span className="text-[10px] font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-300">
                     {enfriamientoTieneReposoDet ? `${enfriamientoTiempoReposoDet} min reposo` : "SIN reposo"}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       Tipo de Aire de Enfriamiento
                     </label>
                     <select
                       value={enfriamientoTipoAireDet}
                       onChange={e => setEnfriamientoTipoAireDet(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-bold text-cyan-300 text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
+                      className="w-full bg-white border border-slate-300 rounded-xl p-2 font-bold text-cyan-700 text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
                     >
                       <option value="Con aire caliente">Con aire caliente</option>
                       <option value="Con aire frío">Con aire frío</option>
                       <option value="Ambiente">Aire Ambiente</option>
                     </select>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: Con aire caliente</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: Con aire caliente</div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       Temperatura de Aire (°C)
                     </label>
                     <div className="relative">
@@ -5809,19 +6121,19 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         step="1"
                         value={enfriamientoTempAireDet}
                         onChange={e => setEnfriamientoTempAireDet(Number(e.target.value) || 0)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-cyan-300 text-sm focus:outline-none focus:border-cyan-500"
+                        className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-cyan-700 text-sm focus:outline-none focus:border-cyan-500"
                         placeholder="75"
                       />
                       <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">°C</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: 75°C</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: 75°C</div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       Condición de Reposo
                     </label>
-                    <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
+                    <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-300">
                       <button
                         type="button"
                         onClick={() => {
@@ -5831,7 +6143,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         className={`flex-1 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${
                           !enfriamientoTieneReposoDet
                             ? "bg-cyan-500 text-slate-950 shadow-md"
-                            : "text-slate-400 hover:text-white"
+                            : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
                         SIN reposo
@@ -5845,7 +6157,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         className={`flex-1 py-1.5 rounded-lg text-[11px] font-black transition-all cursor-pointer ${
                           enfriamientoTieneReposoDet
                             ? "bg-amber-500 text-slate-950 shadow-md"
-                            : "text-slate-400 hover:text-white"
+                            : "text-slate-600 hover:text-slate-900"
                         }`}
                       >
                         CON reposo
@@ -5859,12 +6171,12 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           value={enfriamientoTiempoReposoDet}
                           onChange={e => setEnfriamientoTiempoReposoDet(Number(e.target.value) || 0)}
                           placeholder="Minutos de reposo"
-                          className="w-full bg-slate-950 border border-amber-500/50 rounded-lg p-1 text-xs font-mono font-bold text-amber-300 text-center"
+                          className="w-full bg-white border border-amber-300 rounded-lg p-1 text-xs font-mono font-bold text-amber-700 text-center"
                         />
-                        <span className="absolute right-2 top-1 text-[10px] text-slate-400">min</span>
+                        <span className="absolute right-2 top-1 text-[10px] text-slate-600">min</span>
                       </div>
                     )}
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: SIN reposo</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: SIN reposo</div>
                   </div>
                 </div>
               </div>
@@ -5872,20 +6184,20 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               {/* ======================================================== */}
               {/* ETAPA 3: ETAPA DE SECADO                                */}
               {/* ======================================================== */}
-              <div className="p-3.5 rounded-xl bg-slate-850/90 border border-emerald-500/40 space-y-3">
-                <div className="flex items-center justify-between border-b border-emerald-500/20 pb-1.5">
-                  <span className="text-xs font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <Sun className="w-4 h-4 text-emerald-400" />
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-emerald-300 space-y-3">
+                <div className="flex items-center justify-between border-b border-emerald-300 pb-1.5">
+                  <span className="text-xs font-black text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <Sun className="w-4 h-4 text-emerald-700" />
                     ETAPA DE SECADO
                   </span>
-                  <span className="text-[10px] font-bold text-emerald-300 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
+                  <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300">
                     T°PROG: {secadoTempProgPerfil1Det}°C (PERFIL 1)
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       T°PROG: Perfil 1 (°C)
                     </label>
                     <div className="relative">
@@ -5898,30 +6210,30 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           setSecadoTempProgPerfil1Det(v);
                           setTempSecadoDet(v);
                         }}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-emerald-300 text-sm focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-emerald-700 text-sm focus:outline-none focus:border-emerald-500"
                         placeholder="75"
                       />
                       <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">°C</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: 75°C (PERFIL 1)</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: 75°C (PERFIL 1)</div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       Configuración de Circulación
                     </label>
                     <input
                       type="text"
                       value={secadoConfigCirculacionDet}
                       onChange={e => setSecadoConfigCirculacionDet(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-emerald-300 text-sm focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-emerald-700 text-sm focus:outline-none focus:border-emerald-500"
                       placeholder="1.1/12/0.9"
                     />
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: 1.1/12/0.9</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: 1.1/12/0.9</div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       T° máx de Secado (°C)
                     </label>
                     <div className="relative">
@@ -5930,18 +6242,18 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         step="1"
                         value={secadoTempMaxDet}
                         onChange={e => setSecadoTempMaxDet(Number(e.target.value) || 0)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-emerald-300 text-sm focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-emerald-700 text-sm focus:outline-none focus:border-emerald-500"
                         placeholder="31"
                       />
                       <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">°C</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: 31°C</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: 31°C</div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-slate-200">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       Enfriamiento para Descarga
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -5951,26 +6263,26 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           step="5"
                           value={secadoTiempoEnfriamientoDescargaDet}
                           onChange={e => setSecadoTiempoEnfriamientoDescargaDet(Number(e.target.value) || 0)}
-                          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-cyan-300 text-sm focus:outline-none focus:border-cyan-500"
+                          className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-cyan-700 text-sm focus:outline-none focus:border-cyan-500"
                           placeholder="40"
                         />
-                        <span className="absolute right-2 top-2 text-[10px] text-slate-400 font-bold">min</span>
+                        <span className="absolute right-2 top-2 text-[10px] text-slate-600 font-bold">min</span>
                       </div>
                       <select
                         value={secadoTipoAireDescargaDet}
                         onChange={e => setSecadoTipoAireDescargaDet(e.target.value)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-bold text-cyan-300 text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
+                        className="w-full bg-white border border-slate-300 rounded-xl p-2 font-bold text-cyan-700 text-xs focus:outline-none focus:border-cyan-500 cursor-pointer"
                       >
                         <option value="Con aire frío">Con aire frío</option>
                         <option value="Con aire caliente">Con aire caliente</option>
                         <option value="Ambiente">Ambiente</option>
                       </select>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: 40 min con aire frío</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: 40 min con aire frío</div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-300 mb-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">
                       Humedad de Descarga Objetivo (%)
                     </label>
                     <div className="relative">
@@ -5979,57 +6291,57 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         step="0.1"
                         value={secadoHumedadDescargaDet}
                         onChange={e => setSecadoHumedadDescargaDet(Number(e.target.value) || 0)}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 font-mono font-bold text-emerald-400 text-sm focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-white border border-slate-300 rounded-xl p-2 font-mono font-bold text-emerald-700 text-sm focus:outline-none focus:border-emerald-500"
                         placeholder="12.5"
                       />
                       <span className="absolute right-3 top-2 text-xs text-slate-500 font-bold">%</span>
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">Ej: 12.5%</div>
+                    <div className="text-[10px] text-slate-600 mt-0.5">Ej: 12.5%</div>
                   </div>
                 </div>
               </div>
 
               {/* Ficha Resumen de Receta Oficial (Texto idéntico al solicitado por supervisor) */}
-              <div className="p-3 rounded-xl bg-slate-950 border border-amber-500/30 text-[11px] space-y-1.5 font-mono">
-                <div className="text-amber-400 font-black text-xs uppercase flex items-center justify-between">
-                  <span>V - {casoNombre || "364"} • PARÁMETROS DE OPERACIÓN</span>
-                  <span className="text-[9px] text-slate-400 font-normal">Supervisión Oficial Planta</span>
+              <div className="p-3 rounded-xl bg-slate-50 border border-amber-300 text-[11px] space-y-1.5 font-mono">
+                <div className="text-amber-700 font-black text-xs uppercase flex items-center justify-between">
+                  <span>{batchCorrelativo ? batchCorrelativo : (casoNombre ? `BATCH ${casoNombre}` : "PARÁMETROS DE OPERACIÓN")} • PARÁMETROS DE OPERACIÓN</span>
+                  <span className="text-[9px] text-slate-600 font-normal">Supervisión Oficial Planta</span>
                 </div>
-                <div className="text-slate-300">
-                  <span className="text-amber-300 font-bold">ETAPA DE VAPORIZADO:</span> P: {modalidadPasesDet === "2_PASES" ? `${presionPase2Det} (Pase 2)` : presionDet} bar | Esc: {modalidadPasesDet === "2_PASES" ? `${velExclPase2Det}` : velExclDet}RPM | Reposo: {modalidadPasesDet === "2_PASES" ? `${tiempoReposoPase2Det}` : tiempoReposoDet} min | Modo: {modoVaporizadoDet}
+                <div className="text-slate-700">
+                  <span className="text-amber-700 font-bold">ETAPA DE VAPORIZADO:</span> P: {modalidadPasesDet === "2_PASES" ? `${presionPase2Det} (Pase 2)` : presionDet} bar | Esc: {modalidadPasesDet === "2_PASES" ? `${velExclPase2Det}` : velExclDet}RPM | Reposo: {modalidadPasesDet === "2_PASES" ? `${tiempoReposoPase2Det}` : tiempoReposoDet} min | Modo: {modoVaporizadoDet}
                 </div>
-                <div className="text-slate-300">
-                  <span className="text-cyan-300 font-bold">ETAPA DE ENFRIAMIENTO:</span> {enfriamientoTipoAireDet} de {enfriamientoTempAireDet}°C | {enfriamientoTieneReposoDet ? `CON reposo (${enfriamientoTiempoReposoDet} min)` : "SIN reposo"}
+                <div className="text-slate-700">
+                  <span className="text-cyan-700 font-bold">ETAPA DE ENFRIAMIENTO:</span> {enfriamientoTipoAireDet} de {enfriamientoTempAireDet}°C | {enfriamientoTieneReposoDet ? `CON reposo (${enfriamientoTiempoReposoDet} min)` : "SIN reposo"}
                 </div>
-                <div className="text-slate-300">
-                  <span className="text-emerald-300 font-bold">ETAPA DE SECADO:</span> T°PROG: {secadoTempProgPerfil1Det}°C (PERFIL 1) | Circulación: {secadoConfigCirculacionDet} | T° máx secado: {secadoTempMaxDet}°C | Descarga: {secadoTiempoEnfriamientoDescargaDet} min {secadoTipoAireDescargaDet} | Humedad: {secadoHumedadDescargaDet}%
+                <div className="text-slate-700">
+                  <span className="text-emerald-700 font-bold">ETAPA DE SECADO:</span> T°PROG: {secadoTempProgPerfil1Det}°C (PERFIL 1) | Circulación: {secadoConfigCirculacionDet} | T° máx secado: {secadoTempMaxDet}°C | Descarga: {secadoTiempoEnfriamientoDescargaDet} min {secadoTipoAireDescargaDet} | Humedad: {secadoHumedadDescargaDet}%
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-xs">
                   {!evaluacionMezcla.mismoCliente ? (
-                    <span className="px-3 py-1 bg-rose-950/80 border border-rose-600 text-rose-300 font-bold rounded-lg flex items-center gap-1.5 shadow">
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                    <span className="px-3 py-1 bg-rose-50 border border-rose-600 text-rose-700 font-bold rounded-lg flex items-center gap-1.5 shadow">
+                      <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                       Bloqueado: Clientes distintos en el batch
                     </span>
                   ) : !evaluacionMezcla.variedadValida ? (
-                    <span className="px-3 py-1 bg-rose-950/80 border border-rose-600 text-rose-300 font-bold rounded-lg flex items-center gap-1.5 shadow">
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                    <span className="px-3 py-1 bg-rose-50 border border-rose-600 text-rose-700 font-bold rounded-lg flex items-center gap-1.5 shadow">
+                      <AlertTriangle className="w-3.5 h-3.5 text-rose-600" />
                       Bloqueado: Variedades distintas (requiere MEZCLA)
                     </span>
                   ) : evaluacionMezcla.bloqueadoPorDesviaciones || evaluacionMezcla.resumenParametros.some(r => !r.cumple) ? (
-                    <span className="px-3 py-1 bg-amber-950/80 border border-amber-600 text-amber-300 font-bold rounded-lg flex items-center gap-1.5 shadow">
-                      <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="px-3 py-1 bg-amber-50 border border-amber-600 text-amber-700 font-bold rounded-lg flex items-center gap-1.5 shadow">
+                      <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
                       Bloqueado: Desviación de parámetros fuera de tolerancia
                     </span>
                   ) : filasLote.length > 0 ? (
-                    <span className="px-3 py-1 bg-emerald-950/80 border border-emerald-600 text-emerald-300 font-bold rounded-lg flex items-center gap-1.5 shadow">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="px-3 py-1 bg-emerald-50 border border-emerald-600 text-emerald-700 font-bold rounded-lg flex items-center gap-1.5 shadow">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                       Validación de Homogeneidad y Variedad Conforme
                     </span>
                   ) : (
-                    <span className="text-slate-400">
+                    <span className="text-slate-600">
                       Seleccione lotes para validar compatibilidad
                     </span>
                   )}
@@ -6040,16 +6352,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     type="button"
                     onClick={handleExportarDesdeArmador}
                     disabled={filasLote.length === 0}
-                    className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                    className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                     title="Exportar como Imagen PNG o Documento PDF para compartir por WhatsApp"
                   >
-                    <Share2 className="w-4 h-4 text-amber-400" />
+                    <Share2 className="w-4 h-4 text-amber-700" />
                     <span>Exportar / Compartir Ficha</span>
                   </button>
 
                   <button
                     onClick={() => setViewMode("resumen")}
-                    className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                    className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -6076,16 +6388,16 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
       {/* ========================================================================= */}
       {viewMode === "comparativa" && (
         <div className="space-y-6">
-          <div className="bg-slate-900 p-6 rounded-2xl border border-slate-750 shadow-xl space-y-6">
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xl space-y-6">
             <div className="flex items-center gap-3">
-              <div className="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-400">
+              <div className="p-3 rounded-2xl bg-purple-50 border border-purple-300 text-purple-600">
                 <TrendingUp className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-white">
+                <h2 className="text-lg font-bold text-slate-900">
                   Comparativa de Acierto: Recomendaciones del Sistema vs Parámetros Determinados
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-600">
                   Evaluación estadística de concordancia para calibrar la precisión de las fórmulas de planta y la IA.
                 </p>
               </div>
@@ -6093,41 +6405,41 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
             {/* KPI Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-              <div className="bg-slate-850 p-4 rounded-xl border border-slate-700 text-center">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Acierto Global</div>
-                <div className="text-3xl font-black text-amber-400 mt-1 font-mono">{metricasAcierto.pctGlobal}%</div>
-                <div className="text-[10px] text-emerald-400 mt-1">Concordancia Alta</div>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-300 text-center">
+                <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Acierto Global</div>
+                <div className="text-3xl font-black text-amber-700 mt-1 font-mono">{metricasAcierto.pctGlobal}%</div>
+                <div className="text-[10px] text-emerald-700 mt-1">Concordancia Alta</div>
               </div>
 
-              <div className="bg-slate-850 p-4 rounded-xl border border-slate-700 text-center">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Presión (DE.)</div>
-                <div className="text-2xl font-black text-cyan-400 mt-1 font-mono">{metricasAcierto.pctPresion}%</div>
-                <div className="text-[10px] text-slate-400 mt-1">Margen $\pm$0.05 bar</div>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-300 text-center">
+                <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Presión (DE.)</div>
+                <div className="text-2xl font-black text-cyan-700 mt-1 font-mono">{metricasAcierto.pctPresion}%</div>
+                <div className="text-[10px] text-slate-600 mt-1">Margen $\pm$0.05 bar</div>
               </div>
 
-              <div className="bg-slate-850 p-4 rounded-xl border border-slate-700 text-center">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Vel. Esclusa</div>
-                <div className="text-2xl font-black text-cyan-400 mt-1 font-mono">{metricasAcierto.pctEsclusa}%</div>
-                <div className="text-[10px] text-slate-400 mt-1">Concordancia Exacta</div>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-300 text-center">
+                <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Vel. Esclusa</div>
+                <div className="text-2xl font-black text-cyan-700 mt-1 font-mono">{metricasAcierto.pctEsclusa}%</div>
+                <div className="text-[10px] text-slate-600 mt-1">Concordancia Exacta</div>
               </div>
 
-              <div className="bg-slate-850 p-4 rounded-xl border border-slate-700 text-center">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">T. Reposo</div>
-                <div className="text-2xl font-black text-cyan-400 mt-1 font-mono">{metricasAcierto.pctReposo}%</div>
-                <div className="text-[10px] text-slate-400 mt-1">Margen $\pm$5 min</div>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-300 text-center">
+                <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">T. Reposo</div>
+                <div className="text-2xl font-black text-cyan-700 mt-1 font-mono">{metricasAcierto.pctReposo}%</div>
+                <div className="text-[10px] text-slate-600 mt-1">Margen $\pm$5 min</div>
               </div>
 
-              <div className="bg-slate-850 p-4 rounded-xl border border-slate-700 text-center">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Temp. Secado</div>
-                <div className="text-2xl font-black text-cyan-400 mt-1 font-mono">{metricasAcierto.pctTemp}%</div>
-                <div className="text-[10px] text-slate-400 mt-1">Margen $\pm$2 °C</div>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-300 text-center">
+                <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Temp. Secado</div>
+                <div className="text-2xl font-black text-cyan-700 mt-1 font-mono">{metricasAcierto.pctTemp}%</div>
+                <div className="text-[10px] text-slate-600 mt-1">Margen $\pm$2 °C</div>
               </div>
             </div>
 
             {/* Detailed Batch Comparison List */}
-            <div className="overflow-x-auto rounded-xl border border-slate-800">
-              <table className="w-full text-xs text-left text-slate-200">
-                <thead className="bg-slate-850 text-slate-400 text-[10px] uppercase font-bold">
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-xs text-left text-slate-800">
+                <thead className="bg-slate-50 text-slate-600 text-[10px] uppercase font-bold">
                   <tr>
                     <th className="py-2.5 px-3">Batch</th>
                     <th className="py-2.5 px-3">Fecha & Turno</th>
@@ -6139,7 +6451,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     <th className="py-2.5 px-3 text-center">Estado</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 font-mono">
+                <tbody className="divide-y divide-slate-200 font-mono">
                   {(programaciones || []).map(prog => {
                     const ia = prog.parametrosRecomendadosIA || { presionBar: 0.40, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80 };
                     const det = prog.parametrosDeterminados || { presionBar: 0.40, velExclusa: 6, tiempoReposoMin: 40, tempSecadoC: 80 };
@@ -6151,32 +6463,32 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     const lotesStr = filas.map(f => f.loteId).join(", ") || prog.batch || "";
 
                     return (
-                      <tr key={prog.id} className="hover:bg-slate-850/50">
-                        <td className="py-2.5 px-3 font-black text-amber-400">{prog.batch}</td>
-                        <td className="py-2.5 px-3 font-sans text-slate-300">{prog.fecha} ({prog.turno})</td>
-                        <td className="py-2.5 px-3 text-cyan-400">{lotesStr}</td>
+                      <tr key={prog.id} className="hover:bg-slate-100">
+                        <td className="py-2.5 px-3 font-black text-amber-700">{prog.batch}</td>
+                        <td className="py-2.5 px-3 font-sans text-slate-700">{prog.fecha} ({prog.turno})</td>
+                        <td className="py-2.5 px-3 text-cyan-700">{lotesStr}</td>
                         <td className="py-2.5 px-3 text-center">
-                          <span className={pSame ? "text-emerald-400" : "text-amber-400 font-bold"}>
+                          <span className={pSame ? "text-emerald-700" : "text-amber-700 font-bold"}>
                             {ia.presionBar} / {det.presionBar} bar
                           </span>
                         </td>
                         <td className="py-2.5 px-3 text-center">
-                          <span className={vSame ? "text-emerald-400" : "text-amber-400 font-bold"}>
+                          <span className={vSame ? "text-emerald-700" : "text-amber-700 font-bold"}>
                             {ia.velExclusa} / {det.velExclusa}
                           </span>
                         </td>
                         <td className="py-2.5 px-3 text-center">
-                          <span className={rSame ? "text-emerald-400" : "text-amber-400 font-bold"}>
+                          <span className={rSame ? "text-emerald-700" : "text-amber-700 font-bold"}>
                             {ia.tiempoReposoMin}m / {det.tiempoReposoMin}m
                           </span>
                         </td>
                         <td className="py-2.5 px-3 text-center">
-                          <span className={tSame ? "text-emerald-400" : "text-amber-400 font-bold"}>
+                          <span className={tSame ? "text-emerald-700" : "text-amber-700 font-bold"}>
                             {ia.tempSecadoC}° / {det.tempSecadoC}°
                           </span>
                         </td>
                         <td className="py-2.5 px-3 text-center font-sans font-bold">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-700">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-300">
                             CALIBRADO
                           </span>
                         </td>
@@ -6219,28 +6531,28 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
       {/* MODAL PROMPT POST-CREACIÓN: PROCESAR BATCH INMEDIATAMENTE */}
       {batchCreadoPrompt && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-5 text-center">
-            <div className="w-14 h-14 bg-emerald-500/20 border border-emerald-500/40 rounded-full flex items-center justify-center mx-auto text-emerald-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white border-2 border-emerald-300 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-5 text-center">
+            <div className="w-14 h-14 bg-emerald-100 border border-emerald-300 rounded-full flex items-center justify-center mx-auto text-emerald-700">
               <CheckCircle2 className="w-8 h-8" />
             </div>
 
             <div className="space-y-1">
-              <h3 className="text-lg font-black text-white">
+              <h3 className="text-lg font-black text-slate-900">
                 ¡Batch {batchCreadoPrompt.batch} Programado con Éxito!
               </h3>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-700">
                 Se programó {batchCreadoPrompt.caso} con {batchCreadoPrompt.kg.toLocaleString()} kg ({batchCreadoPrompt.sacos} sacos) distribuidos en {batchCreadoPrompt.lotesCount} lote(s).
               </p>
             </div>
 
-            <div className="p-3.5 bg-slate-800/80 rounded-xl border border-slate-750 text-left space-y-1.5 text-xs">
-              <div className="flex items-center gap-2 text-emerald-300 font-bold">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <div className="p-3.5 bg-slate-100 rounded-xl border border-slate-200 text-left space-y-1.5 text-xs">
+              <div className="flex items-center gap-2 text-emerald-700 font-bold">
+                <ShieldCheck className="w-4 h-4 text-emerald-700" />
                 <span>Salida Automática de Programación</span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Los lotes asignados han pasado a estado <span className="font-bold text-amber-300">"EN PROCESO"</span> y han salido automáticamente de la lista de lotes pendientes por programar.
+              <p className="text-[11px] text-slate-600 leading-relaxed">
+                Los lotes asignados han pasado a estado <span className="font-bold text-amber-700">"EN PROCESO"</span> y han salido automáticamente de la lista de lotes pendientes por programar.
               </p>
             </div>
 
@@ -6287,7 +6599,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               <button
                 id="btn-modal-ver-resumen"
                 onClick={() => setBatchCreadoPrompt(null)}
-                className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 transition-colors cursor-pointer"
+                className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition-colors cursor-pointer"
               >
                 Ver Sábana de Programación
               </button>
@@ -6298,65 +6610,65 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
       {/* MODAL DE CONFIRMACIÓN DE ELIMINACIÓN DE BATCH */}
       {batchToDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border-2 border-rose-500/60 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-3 text-rose-400">
-                <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30">
-                  <Trash2 className="w-6 h-6 text-rose-400" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border-2 border-rose-300 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div className="flex items-center gap-3 text-rose-600">
+                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300">
+                  <Trash2 className="w-6 h-6 text-rose-600" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">¿Confirmar Eliminación del Batch?</h3>
-                  <p className="text-xs text-slate-400">Esta acción liberará los lotes asignados</p>
+                  <h3 className="text-base font-bold text-slate-900">¿Confirmar Eliminación del Batch?</h3>
+                  <p className="text-xs text-slate-600">Esta acción liberará los lotes asignados</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setBatchToDelete(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="bg-slate-950/70 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-xs">
               <div className="flex justify-between items-center font-mono">
-                <span className="text-slate-400">Código de Vaporizado:</span>
-                <span className="font-black text-amber-300 text-sm">{batchToDelete.batch} ({batchToDelete.caso})</span>
+                <span className="text-slate-600">Código de Vaporizado:</span>
+                <span className="font-black text-amber-700 text-sm">{batchToDelete.batch} ({batchToDelete.caso})</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Fecha & Turno:</span>
-                <span className="font-semibold text-slate-200">{batchToDelete.fecha} ({batchToDelete.turno})</span>
+                <span className="text-slate-600">Fecha & Turno:</span>
+                <span className="font-semibold text-slate-800">{batchToDelete.fecha} ({batchToDelete.turno})</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Cliente:</span>
-                <span className="font-semibold text-cyan-300">{batchToDelete.clientePrincipal || "Cliente"}</span>
+                <span className="text-slate-600">Cliente:</span>
+                <span className="font-semibold text-cyan-700">{batchToDelete.clientePrincipal || "Cliente"}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-400">Variedad:</span>
-                <span className="font-semibold text-slate-200">{batchToDelete.variedadPrincipal || "Variedad"}</span>
+                <span className="text-slate-600">Variedad:</span>
+                <span className="font-semibold text-slate-800">{batchToDelete.variedadPrincipal || "Variedad"}</span>
               </div>
               <div className="flex justify-between items-center font-mono">
-                <span className="text-slate-400">Carga Total:</span>
-                <span className="font-bold text-emerald-400">{batchToDelete.pesoTotalKg?.toLocaleString()} kg ({batchToDelete.totalSacosProg} sacos)</span>
+                <span className="text-slate-600">Carga Total:</span>
+                <span className="font-bold text-emerald-700">{batchToDelete.pesoTotalKg?.toLocaleString()} kg ({batchToDelete.totalSacosProg} sacos)</span>
               </div>
-              <div className="pt-2 border-t border-slate-800/80">
-                <span className="text-slate-400 block mb-1.5 font-bold text-amber-300">
+              <div className="pt-2 border-t border-slate-200">
+                <span className="text-slate-600 block mb-1.5 font-bold text-amber-700">
                   Lotes que volverán a estar Disponibles / Pendientes ({batchToDelete.filasLote?.length || 0}):
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {batchToDelete.filasLote?.map((f, i) => (
-                    <span key={i} className="px-2.5 py-1 rounded-lg bg-blue-950/90 text-blue-200 border border-blue-700/60 text-[11px] font-mono font-bold flex items-center gap-1">
+                    <span key={i} className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-800 border border-blue-300 text-[11px] font-mono font-bold flex items-center gap-1">
                       <span>{f.loteId}</span>
-                      <span className="text-blue-400 font-normal">({f.pesoProg?.toLocaleString()} kg)</span>
+                      <span className="text-blue-600 font-normal">({f.pesoProg?.toLocaleString()} kg)</span>
                     </span>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="p-3 bg-rose-950/30 border border-rose-900/50 rounded-xl text-[11px] text-rose-300 flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-[11px] text-rose-700 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
               <span>Al confirmar, el registro saldrá de la Sábana Oficial y los lotes volverán inmediatamente al estado ANALIZADO para ser incluidos en una nueva programación.</span>
             </div>
 
@@ -6365,7 +6677,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setBatchToDelete(null)}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
@@ -6385,22 +6697,22 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
       {/* MODAL DE EDICIÓN DE BATCH PROGRAMADO (DATOS, PARÁMETROS Y OBSERVACIONES) */}
       {batchToQuickEdit && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border-2 border-cyan-500/50 rounded-2xl p-6 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div className="flex items-center gap-3 text-cyan-400">
-                <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30">
-                  <Sliders className="w-6 h-6 text-cyan-400" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border-2 border-cyan-300 rounded-2xl p-6 max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div className="flex items-center gap-3 text-cyan-700">
+                <div className="p-2.5 rounded-xl bg-cyan-50 border border-cyan-300">
+                  <Sliders className="w-6 h-6 text-cyan-700" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">Editar Batch Programado</h3>
-                  <p className="text-xs text-slate-400">Modificar datos, parámetros y asignación del Batch {batchToQuickEdit.batch} ({batchToQuickEdit.caso})</p>
+                  <h3 className="text-base font-bold text-slate-900">Editar Batch Programado</h3>
+                  <p className="text-xs text-slate-600">Modificar datos, parámetros y asignación del Batch {batchToQuickEdit.batch} ({batchToQuickEdit.caso})</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setBatchToQuickEdit(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -6408,72 +6720,72 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
             <div className="space-y-4 text-xs">
               {/* Identificación del Batch */}
-              <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 space-y-3">
-                <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
+                <div className="text-[11px] font-bold text-amber-700 uppercase tracking-wider">
                   Identificación & Programación de Turno
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="text-slate-400 block mb-1 font-semibold">Código Vaporizado (Batch)</label>
+                    <label className="text-slate-600 block mb-1 font-semibold">Código Vaporizado (Batch)</label>
                     <input
                       type="text"
                       value={quickEditData.batch}
                       onChange={(e) => setQuickEditData(prev => ({ ...prev, batch: e.target.value.toUpperCase() }))}
                       placeholder="ej. V350"
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-amber-400 font-mono font-black text-sm"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-amber-700 font-mono font-black text-sm"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1 font-semibold">Caso / Nombre Batch</label>
+                    <label className="text-slate-600 block mb-1 font-semibold">Caso / Nombre Batch</label>
                     <input
                       type="text"
                       value={quickEditData.caso}
                       onChange={(e) => setQuickEditData(prev => ({ ...prev, caso: e.target.value }))}
                       placeholder="ej. 1 o BATCH 1"
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1 font-semibold">Fecha Programada</label>
+                    <label className="text-slate-600 block mb-1 font-semibold">Fecha Programada</label>
                     <input
                       type="date"
                       value={quickEditData.fecha}
                       onChange={(e) => setQuickEditData(prev => ({ ...prev, fecha: e.target.value }))}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <div>
-                    <label className="text-slate-400 block mb-1 font-semibold">Turno</label>
+                    <label className="text-slate-600 block mb-1 font-semibold">Turno</label>
                     <select
                       value={quickEditData.turno}
                       onChange={(e) => setQuickEditData(prev => ({ ...prev, turno: e.target.value as "DIA" | "NOCHE" }))}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white font-bold cursor-pointer"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 font-bold cursor-pointer"
                     >
                       <option value="DIA">Turno Día</option>
                       <option value="NOCHE">Turno Noche</option>
                     </select>
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1 font-semibold">Cliente Principal</label>
+                    <label className="text-slate-600 block mb-1 font-semibold">Cliente Principal</label>
                     <input
                       type="text"
                       value={quickEditData.clientePrincipal}
                       onChange={(e) => setQuickEditData(prev => ({ ...prev, clientePrincipal: e.target.value }))}
                       placeholder="Cliente"
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800"
                     />
                   </div>
                   <div>
-                    <label className="text-slate-400 block mb-1 font-semibold">Variedad Principal</label>
+                    <label className="text-slate-600 block mb-1 font-semibold">Variedad Principal</label>
                     <input
                       type="text"
                       value={quickEditData.variedadPrincipal}
                       onChange={(e) => setQuickEditData(prev => ({ ...prev, variedadPrincipal: e.target.value }))}
                       placeholder="Variedad"
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-200"
+                      className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800"
                     />
                   </div>
                 </div>
@@ -6481,20 +6793,20 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
               {/* Lotes Asignados al Batch (si existen) */}
               {quickEditData.filasLote && quickEditData.filasLote.length > 0 && (
-                <div className="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800 space-y-2">
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
                   <div className="flex items-center justify-between">
-                    <div className="text-[11px] font-bold text-cyan-400 uppercase tracking-wider">
+                    <div className="text-[11px] font-bold text-cyan-700 uppercase tracking-wider">
                       Lotes Programados ({quickEditData.filasLote.length})
                     </div>
-                    <div className="text-[11px] font-mono text-slate-300">
-                      Total Sacos: <span className="font-bold text-amber-300">{quickEditData.filasLote.reduce((acc, f) => acc + (f.sacProg || 0), 0)}</span> | 
-                      Total Peso: <span className="font-bold text-amber-300">{(quickEditData.filasLote.reduce((acc, f) => acc + (f.pesoProg || 0), 0) / 1000).toFixed(1)} TN</span>
+                    <div className="text-[11px] font-mono text-slate-700">
+                      Total Sacos: <span className="font-bold text-amber-700">{quickEditData.filasLote.reduce((acc, f) => acc + (f.sacProg || 0), 0)}</span> | 
+                      Total Peso: <span className="font-bold text-amber-700">{(quickEditData.filasLote.reduce((acc, f) => acc + (f.pesoProg || 0), 0) / 1000).toFixed(1)} TN</span>
                     </div>
                   </div>
 
-                  <div className="overflow-x-auto rounded-lg border border-slate-800">
-                    <table className="w-full text-left text-[11px] text-slate-200">
-                      <thead className="bg-slate-900 text-slate-400 font-bold uppercase text-[9px]">
+                  <div className="overflow-x-auto rounded-lg border border-slate-200">
+                    <table className="w-full text-left text-[11px] text-slate-800">
+                      <thead className="bg-white text-slate-600 font-bold uppercase text-[9px]">
                         <tr>
                           <th className="py-1.5 px-2">Lote</th>
                           <th className="py-1.5 px-2">Cliente</th>
@@ -6504,13 +6816,29 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                           <th className="py-1.5 px-2 text-center">Peso Prog. (kg)</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800 font-mono">
+                      <tbody className="divide-y divide-slate-200 font-mono">
                         {quickEditData.filasLote.map((f, fIdx) => (
-                          <tr key={`${f.loteId || 'lote'}-${fIdx}`} className="hover:bg-slate-900/50">
-                            <td className="py-1.5 px-2 font-bold text-cyan-400">{f.loteId}</td>
-                            <td className="py-1.5 px-2 font-sans truncate max-w-[120px] text-slate-300">{f.cliente || quickEditData.clientePrincipal}</td>
-                            <td className="py-1.5 px-2 font-sans text-slate-300">{f.variedad || quickEditData.variedadPrincipal}</td>
-                            <td className="py-1.5 px-2 text-center text-cyan-300">{f.ph}%</td>
+                          <tr key={`${f.loteId || 'lote'}-${fIdx}`} className="hover:bg-slate-100">
+                            <td className="py-1.5 px-2 font-bold text-cyan-700">{f.loteId}</td>
+                            <td className="py-1.5 px-2 font-sans truncate max-w-[120px] text-slate-700">{f.cliente || quickEditData.clientePrincipal}</td>
+                            <td className="py-1.5 px-2 font-sans text-slate-700">{f.variedad || quickEditData.variedadPrincipal}</td>
+                            <td className="py-1 px-1.5 text-center">
+                              <input
+                                type="number"
+                                step="0.1"
+                                value={f.ph !== undefined && f.ph !== null ? f.ph : ""}
+                                onChange={(e) => {
+                                  const val = parseFloat(e.target.value) || 0;
+                                  setQuickEditData(prev => {
+                                    const nextFilas = [...prev.filasLote];
+                                    nextFilas[fIdx] = { ...f, ph: val };
+                                    return { ...prev, filasLote: nextFilas };
+                                  });
+                                }}
+                                className="w-16 bg-white border border-slate-300 rounded px-1 py-1 text-center font-bold text-cyan-700 text-xs"
+                                title="Editar % Humedad P(H) del lote"
+                              />
+                            </td>
                             <td className="py-1 px-2 text-center">
                               <input
                                 type="number"
@@ -6529,10 +6857,10 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                                     return { ...prev, filasLote: nextFilas };
                                   });
                                 }}
-                                className="w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-center font-bold text-amber-300"
+                                className="w-20 bg-white border border-slate-300 rounded px-2 py-1 text-center font-bold text-amber-700"
                               />
                             </td>
-                            <td className="py-1.5 px-2 text-center text-slate-300 font-bold">
+                            <td className="py-1.5 px-2 text-center text-slate-700 font-bold">
                               {(f.pesoProg || 0).toLocaleString()}
                             </td>
                           </tr>
@@ -6544,19 +6872,19 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               )}
 
               {/* Parámetros Operativos */}
-              <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-3">
+              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="text-[11px] font-bold text-amber-400 uppercase tracking-wider">
+                  <div className="text-[11px] font-bold text-amber-700 uppercase tracking-wider">
                     Parámetros Operativos de Planta
                   </div>
-                  <div className="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700">
+                  <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-300">
                     <button
                       type="button"
                       onClick={() => setQuickEditData(prev => ({ ...prev, modalidadPases: "1_PASE" }))}
                       className={`px-2 py-1 rounded text-[10px] font-bold cursor-pointer ${
                         quickEditData.modalidadPases === "1_PASE"
                           ? "bg-amber-500 text-slate-950 font-black"
-                          : "text-slate-400 hover:text-white"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       1 Pase
@@ -6567,7 +6895,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       className={`px-2 py-1 rounded text-[10px] font-bold cursor-pointer ${
                         quickEditData.modalidadPases === "2_PASES"
                           ? "bg-cyan-500 text-slate-950 font-black"
-                          : "text-slate-400 hover:text-white"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
                       2 Pases
@@ -6578,78 +6906,78 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 {quickEditData.modalidadPases === "2_PASES" ? (
                   <div className="space-y-3">
                     {/* 1° Pase */}
-                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/40">
-                      <div className="text-[10px] font-black text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                    <div className="p-2.5 rounded-lg bg-white/95 border border-amber-300">
+                      <div className="text-[10px] font-black text-amber-700 uppercase tracking-wider mb-2 flex items-center gap-1">
                         <Flame className="w-3 h-3" /> 1° Pase (Acondicionamiento)
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5">Presión (bar)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5">Presión (bar)</label>
                           <input
                             type="number"
                             step="0.01"
                             value={quickEditData.presionPase1}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, presionPase1: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5">Reposo (min)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5">Reposo (min)</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.tiempoReposoPase1}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, tiempoReposoPase1: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5">Vel. Esclusa</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5">Vel. Esclusa</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.velExclusaPase1}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, velExclusaPase1: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                       </div>
                     </div>
 
                     {/* 2° Pase */}
-                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-cyan-500/40">
-                      <div className="text-[10px] font-black text-cyan-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+                    <div className="p-2.5 rounded-lg bg-white/95 border border-cyan-300">
+                      <div className="text-[10px] font-black text-cyan-700 uppercase tracking-wider mb-2 flex items-center gap-1">
                         <Flame className="w-3 h-3" /> 2° Pase (Cocción Principal)
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5">Presión (bar)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5">Presión (bar)</label>
                           <input
                             type="number"
                             step="0.01"
                             value={quickEditData.presionPase2}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, presionPase2: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5">Reposo (min)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5">Reposo (min)</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.tiempoReposoPase2}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, tiempoReposoPase2: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5">Vel. Esclusa</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5">Vel. Esclusa</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.velExclusaPase2}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, velExclusaPase2: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                       </div>
@@ -6657,64 +6985,67 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
                     {/* Temp Secado */}
                     <div>
-                      <label className="text-[10px] text-slate-400 block mb-1">Temperatura de Secado (°C)</label>
+                      <label className="text-[10px] text-slate-600 block mb-1">Temperatura de Secado (°C)</label>
                       <input
                         type="number"
                         step="1"
                         value={quickEditData.tempSecadoC}
-                        onChange={(e) => setQuickEditData(prev => ({ ...prev, tempSecadoC: parseInt(e.target.value) || 0 }))}
-                        className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-amber-300 font-mono font-bold text-center"
+                        onChange={(e) => {
+                          const val = parseInt(e.target.value, 10) || 0;
+                          setQuickEditData(prev => ({ ...prev, tempSecadoC: val, secadoTempProgPerfil1C: val }));
+                        }}
+                        className="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-amber-700 font-mono font-bold text-center"
                       />
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     {/* ETAPA DE VAPORIZADO */}
-                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-amber-500/30">
-                      <div className="text-[10px] font-black text-amber-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-white/95 border border-amber-300">
+                      <div className="text-[10px] font-black text-amber-700 uppercase tracking-wider mb-2 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
-                          <Flame className="w-3.5 h-3.5 text-amber-400" />
+                          <Flame className="w-3.5 h-3.5 text-amber-700" />
                           ETAPA DE VAPORIZADO
                         </span>
                         <span className="text-[9px] text-amber-500/80 font-mono">P: 0.3 | Esc: 6RPM | Reposo: 60m</span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">P (Presión bar)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">P (Presión bar)</label>
                           <input
                             type="number"
                             step="0.01"
                             value={quickEditData.presionBar}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, presionBar: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Esc (RPM)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Esc (RPM)</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.velExclusa}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, velExclusa: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Reposo (min)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Reposo (min)</label>
                           <input
                             type="number"
                             step="5"
                             value={quickEditData.tiempoReposoMin}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, tiempoReposoMin: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Modo</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Modo</label>
                           <select
                             value={quickEditData.modoVaporizado || "automático"}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, modoVaporizado: e.target.value }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-bold text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-bold text-xs"
                           >
                             <option value="automático">automático</option>
                             <option value="manual">manual</option>
@@ -6724,40 +7055,40 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     </div>
 
                     {/* ETAPA DE ENFRIAMIENTO */}
-                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-cyan-500/30">
-                      <div className="text-[10px] font-black text-cyan-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-white/95 border border-cyan-300">
+                      <div className="text-[10px] font-black text-cyan-700 uppercase tracking-wider mb-2 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
-                          <Wind className="w-3.5 h-3.5 text-cyan-400" />
+                          <Wind className="w-3.5 h-3.5 text-cyan-700" />
                           ETAPA DE ENFRIAMIENTO
                         </span>
                         <span className="text-[9px] text-cyan-500/80 font-mono">Aire caliente 75°C | SIN reposo</span>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Tipo de Aire</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Tipo de Aire</label>
                           <input
                             type="text"
                             value={quickEditData.enfriamientoTipoAire || "Con aire caliente"}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, enfriamientoTipoAire: e.target.value }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-bold text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-bold text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">T° Aire (°C)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">T° Aire (°C)</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.enfriamientoTempAireC}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, enfriamientoTempAireC: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Condición Reposo</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Condición Reposo</label>
                           <select
                             value={quickEditData.enfriamientoTieneReposo ? "CON_REPOSO" : "SIN_REPOSO"}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, enfriamientoTieneReposo: e.target.value === "CON_REPOSO" }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-bold text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-bold text-xs"
                           >
                             <option value="SIN_REPOSO">SIN reposo</option>
                             <option value="CON_REPOSO">CON reposo</option>
@@ -6767,71 +7098,71 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     </div>
 
                     {/* ETAPA DE SECADO */}
-                    <div className="p-2.5 rounded-lg bg-slate-900/90 border border-orange-500/30">
-                      <div className="text-[10px] font-black text-orange-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+                    <div className="p-2.5 rounded-lg bg-white/95 border border-orange-300">
+                      <div className="text-[10px] font-black text-orange-600 uppercase tracking-wider mb-2 flex items-center justify-between">
                         <span className="flex items-center gap-1.5">
-                          <Sun className="w-3.5 h-3.5 text-orange-400" />
+                          <Sun className="w-3.5 h-3.5 text-orange-600" />
                           ETAPA DE SECADO
                         </span>
                         <span className="text-[9px] text-orange-500/80 font-mono">T°: 75°C | Circ: 1.1/12/0.9 | Descarga: 12.5%</span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">T°PROG Perfil 1 (°C)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">T°PROG Perfil 1 (°C)</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.secadoTempProgPerfil1C}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, secadoTempProgPerfil1C: parseFloat(e.target.value) || 0, tempSecadoC: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-orange-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-orange-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Config. Circulación</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Config. Circulación</label>
                           <input
                             type="text"
                             value={quickEditData.secadoConfigCirculacion || "1.1/12/0.9"}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, secadoConfigCirculacion: e.target.value }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-orange-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-orange-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">T° máx Secado (°C)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">T° máx Secado (°C)</label>
                           <input
                             type="number"
                             step="1"
                             value={quickEditData.secadoTempMaxC}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, secadoTempMaxC: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-orange-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-orange-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Enfriamiento Descarga (min)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Enfriamiento Descarga (min)</label>
                           <input
                             type="number"
                             step="5"
                             value={quickEditData.secadoTiempoEnfriamientoDescargaMin}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, secadoTiempoEnfriamientoDescargaMin: parseInt(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-orange-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-orange-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Tipo Aire Descarga</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Tipo Aire Descarga</label>
                           <input
                             type="text"
                             value={quickEditData.secadoTipoAireDescarga || "con aire frío"}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, secadoTipoAireDescarga: e.target.value }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-orange-300 font-bold text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-orange-700 font-bold text-xs"
                           />
                         </div>
                         <div>
-                          <label className="text-[9px] text-slate-400 block mb-0.5 font-medium">Humedad Descarga (%)</label>
+                          <label className="text-[9px] text-slate-600 block mb-0.5 font-medium">Humedad Descarga (%)</label>
                           <input
                             type="number"
                             step="0.1"
                             value={quickEditData.secadoHumedadDescargaPct}
                             onChange={(e) => setQuickEditData(prev => ({ ...prev, secadoHumedadDescargaPct: parseFloat(e.target.value) || 0 }))}
-                            className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-orange-300 font-mono font-bold text-center text-xs"
+                            className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-orange-700 font-mono font-bold text-center text-xs"
                           />
                         </div>
                       </div>
@@ -6841,18 +7172,18 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               </div>
 
               <div>
-                <label className="text-slate-400 block mb-1 font-semibold">Observaciones / Notas de Turno</label>
+                <label className="text-slate-600 block mb-1 font-semibold">Observaciones / Notas de Turno</label>
                 <textarea
                   rows={2}
                   value={quickEditData.observacion}
                   onChange={(e) => setQuickEditData(prev => ({ ...prev, observacion: e.target.value }))}
                   placeholder="Observaciones de calidad, acondicionamiento o contingencia..."
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-slate-200 text-xs"
+                  className="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-800 text-xs"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-200">
               <button
                 type="button"
                 onClick={() => {
@@ -6860,7 +7191,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   setBatchToQuickEdit(null);
                   handleEditarBatch(p);
                 }}
-                className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>Ir al Armador Completo (Modificar Lotes)</span>
@@ -6870,7 +7201,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                 <button
                   type="button"
                   onClick={() => setBatchToQuickEdit(null)}
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -6890,22 +7221,22 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
       {/* MODAL INTERACTIVO DE VALIDACIÓN & APROBACIÓN TÉCNICA (Evita alert/confirm nativo) */}
       {dialogModal && dialogModal.isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className={`bg-slate-900 border-2 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4 ${
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className={`bg-white border-2 rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4 ${
             dialogModal.tipo === "error" 
-              ? "border-rose-500/60 shadow-rose-950/40" 
+              ? "border-rose-300 shadow-rose-500/20" 
               : dialogModal.tipo === "confirm-deviation" || dialogModal.tipo === "confirm-weight" || dialogModal.tipo === "warning"
-              ? "border-amber-500/60 shadow-amber-950/40"
-              : "border-cyan-500/60 shadow-cyan-950/40"
+              ? "border-amber-300 shadow-amber-500/20"
+              : "border-cyan-300 shadow-cyan-500/20"
           }`}>
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div className="flex items-center gap-3">
                 <div className={`p-2.5 rounded-xl border ${
                   dialogModal.tipo === "error"
-                    ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
+                    ? "bg-rose-50 text-rose-600 border-rose-300"
                     : dialogModal.tipo === "confirm-deviation" || dialogModal.tipo === "confirm-weight" || dialogModal.tipo === "warning"
-                    ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                    : "bg-cyan-500/10 text-cyan-400 border-cyan-500/30"
+                    ? "bg-amber-50 text-amber-700 border-amber-300"
+                    : "bg-cyan-50 text-cyan-700 border-cyan-300"
                 }`}>
                   {dialogModal.tipo === "error" ? (
                     <AlertOctagon className="w-6 h-6" />
@@ -6916,8 +7247,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   )}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">{dialogModal.titulo}</h3>
-                  <p className="text-xs text-slate-400">Validación de Reglas de Programación y Calidad</p>
+                  <h3 className="text-base font-bold text-slate-900">{dialogModal.titulo}</h3>
+                  <p className="text-xs text-slate-600">Validación de Reglas de Programación y Calidad</p>
                 </div>
               </div>
               <button
@@ -6926,21 +7257,21 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                   if (dialogModal.onSecundario) dialogModal.onSecundario();
                   setDialogModal(null);
                 }}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                className="p-1 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <p className="text-slate-200 leading-relaxed font-medium">
+              <p className="text-slate-800 leading-relaxed font-medium">
                 {dialogModal.mensaje}
               </p>
 
               {dialogModal.detalles && dialogModal.detalles.length > 0 && (
-                <div className="bg-slate-950/70 p-3.5 rounded-xl border border-slate-800 space-y-1.5 font-mono text-[11px]">
+                <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 font-mono text-[11px]">
                   {dialogModal.detalles.map((det, i) => (
-                    <div key={i} className="text-amber-300/90 flex items-start gap-1.5">
+                    <div key={i} className="text-amber-700 flex items-start gap-1.5">
                       <span className="text-amber-500">•</span>
                       <span>{det}</span>
                     </div>
@@ -6949,8 +7280,8 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               )}
 
               {dialogModal.tipo === "confirm-deviation" && (
-                <div className="p-3 bg-amber-950/30 border border-amber-900/50 rounded-xl text-[11px] text-amber-200/90 flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-[11px] text-amber-900 flex items-start gap-2">
+                  <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                   <span>
                     Al confirmar la <strong>Aprobación Técnica</strong>, el Batch se guardará registrado en estado <strong>OBSERVADO</strong> permitiendo su avance sin bloquear la operación de planta.
                   </span>
@@ -6958,7 +7289,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200">
               {dialogModal.textoBotonSecundario && (
                 <button
                   type="button"
@@ -6966,7 +7297,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     if (dialogModal.onSecundario) dialogModal.onSecundario();
                     setDialogModal(null);
                   }}
-                  className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                 >
                   {dialogModal.textoBotonSecundario}
                 </button>
@@ -7032,30 +7363,30 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
       {/* MODAL OFICIAL: LOTES DESAPROBADOS EXCLUIDOS SEGÚN LA ESCALA ACTIVA */}
       {modalVerDesaprobadosExcluidos && (
-        <div className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+        <div className="fixed inset-0 z-[120] bg-slate-900/50 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-300 rounded-2xl w-full max-w-4xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
             {/* Modal Header */}
-            <div className="bg-slate-850 px-5 py-3.5 border-b border-slate-750 flex items-center justify-between">
+            <div className="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-rose-100 border border-rose-300 flex items-center justify-center text-rose-600 shrink-0">
                   <ShieldAlert className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white flex items-center gap-2">
+                  <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
                     <span>Lotes Desaprobados Excluidos de Programación</span>
-                    <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-300 text-xs font-bold">
                       {lotesDesaprobadosExcluidos.length} Lote(s)
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-400">
-                    Evaluados bajo la escala oficial de: <strong className="text-amber-400">{activeEvalConfig.nombre || "Estándar Oficial Molino / APIT"}</strong>
+                  <p className="text-xs text-slate-600">
+                    Evaluados bajo la escala oficial de: <strong className="text-amber-700">{activeEvalConfig.nombre || "Estándar Oficial Molino / APIT"}</strong>
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setModalVerDesaprobadosExcluidos(false)}
-                className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -7063,27 +7394,27 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
 
             {/* Modal Content */}
             <div className="p-5 overflow-y-auto space-y-4 text-xs">
-              <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-600/40 text-rose-200 space-y-1.5 leading-relaxed">
-                <div className="font-bold flex items-center gap-1.5 text-rose-300">
-                  <Info className="w-4 h-4 text-rose-400" />
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 space-y-1.5 leading-relaxed">
+                <div className="font-bold flex items-center gap-1.5 text-rose-700">
+                  <Info className="w-4 h-4 text-rose-600" />
                   <span>Criterio de Exclusión Automático:</span>
                 </div>
-                <p className="text-[11px] text-slate-300">
-                  Los lotes ingresados en Recepción que resultan <strong className="text-rose-400">DESAPROBADOS</strong> según la Escala Oficial activa (puntaje inferior al umbral o vetos críticos como Grano Verde, Grano Inmaduro o Rendimiento Integral) quedan automáticamente omitidos de la bandeja de programación regular.
+                <p className="text-[11px] text-slate-700">
+                  Los lotes ingresados en Recepción que resultan <strong className="text-rose-600">DESAPROBADOS</strong> según la Escala Oficial activa (puntaje inferior al umbral o vetos críticos como Grano Verde, Grano Inmaduro o Rendimiento Integral) quedan automáticamente omitidos de la bandeja de programación regular.
                 </p>
-                <p className="text-[11px] text-amber-300">
+                <p className="text-[11px] text-amber-700">
                   💡 Si cambia el criterio de evaluación (por ejemplo, a <strong>Criterio Flexible / Campaña Alta</strong>), los lotes que cumplan la escala ampliada pasarán a estar disponibles de inmediato.
                 </p>
               </div>
 
               {lotesDesaprobadosExcluidos.length === 0 ? (
-                <div className="py-8 text-center text-slate-400">
+                <div className="py-8 text-center text-slate-600">
                   No hay lotes desaprobados excluidos bajo el criterio actual.
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950">
+                <div className="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50">
                   <table className="w-full text-left text-xs border-collapse">
-                    <thead className="bg-slate-850 text-slate-300 border-b border-slate-750 text-[10px] uppercase font-bold">
+                    <thead className="bg-slate-50 text-slate-700 border-b border-slate-200 text-[10px] uppercase font-bold">
                       <tr>
                         <th className="py-2 px-3 text-center">#</th>
                         <th className="py-2 px-3">Código Lote</th>
@@ -7095,7 +7426,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         <th className="py-2 px-3 text-center">Estado en Criterio Flexible</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/80">
+                    <tbody className="divide-y divide-slate-200">
                       {lotesDesaprobadosExcluidos.map((loteExcluido, idx) => {
                         const rawKey = (loteExcluido.LOTE_ID || "").trim().toLowerCase();
                         const normKey = (formatLoteCode(loteExcluido.LOTE_ID) || "").trim().toLowerCase();
@@ -7115,24 +7446,24 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                         const pesoTn = (Number(loteExcluido.PESO_KG) || sacos * 50) / 1000;
 
                         return (
-                          <tr key={loteExcluido.LOTE_ID || idx} className="hover:bg-slate-800/40 transition-colors">
+                          <tr key={loteExcluido.LOTE_ID || idx} className="hover:bg-slate-100 transition-colors">
                             <td className="py-2.5 px-3 text-center text-slate-500 font-mono">{idx + 1}</td>
-                            <td className="py-2.5 px-3 font-mono font-bold text-white">{loteExcluido.LOTE_ID}</td>
-                            <td className="py-2.5 px-3 text-slate-300">{loteExcluido.CLIENTE || "-"}</td>
-                            <td className="py-2.5 px-3 text-slate-400">{loteExcluido.VARIEDAD || "-"}</td>
-                            <td className="py-2.5 px-3 text-center text-slate-300">
+                            <td className="py-2.5 px-3 font-mono font-bold text-slate-900">{loteExcluido.LOTE_ID}</td>
+                            <td className="py-2.5 px-3 text-slate-700">{loteExcluido.CLIENTE || "-"}</td>
+                            <td className="py-2.5 px-3 text-slate-600">{loteExcluido.VARIEDAD || "-"}</td>
+                            <td className="py-2.5 px-3 text-center text-slate-700">
                               {sacos.toLocaleString()} sacos ({pesoTn.toFixed(1)} TN)
                             </td>
-                            <td className="py-2.5 px-3 text-center font-bold text-rose-400">
+                            <td className="py-2.5 px-3 text-center font-bold text-rose-600">
                               {aptActual.porcentajeAprobacion > 0 ? `${aptActual.porcentajeAprobacion}%` : "S/D"}
                             </td>
-                            <td className="py-2.5 px-3 text-slate-300">
+                            <td className="py-2.5 px-3 text-slate-700">
                               <div className="space-y-0.5">
-                                <span className="text-[11px] font-semibold text-rose-300">
+                                <span className="text-[11px] font-semibold text-rose-700">
                                   {aptActual.motivoBloqueo || "Puntaje inferior a la escala de aprobación"}
                                 </span>
                                 {aptActual.motivosVeto.length > 0 && (
-                                  <div className="text-[10px] text-slate-400">
+                                  <div className="text-[10px] text-slate-600">
                                     Vetos: {aptActual.motivosVeto.join(", ")}
                                   </div>
                                 )}
@@ -7140,12 +7471,12 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                             </td>
                             <td className="py-2.5 px-3 text-center">
                               {pasaEnFlexible ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold">
-                                  <Check className="w-3 h-3 text-emerald-400" />
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
+                                  <Check className="w-3 h-3 text-emerald-700" />
                                   <span>{aptFlexible?.estadoMacro}</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px]">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px]">
                                   Desaprobado
                                 </span>
                               )}
@@ -7160,9 +7491,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
             </div>
 
             {/* Modal Footer */}
-            <div className="bg-slate-850 px-5 py-3 border-t border-slate-750 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-slate-50 px-5 py-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-400">Conmutar escala:</span>
+                <span className="text-xs text-slate-600">Conmutar escala:</span>
                 {presetsEvaluacionList.map((preset) => {
                   const isCurrent = activeEvalConfig.id === preset.id || activeEvalConfig.nombre === preset.nombre;
                   return (
@@ -7175,7 +7506,7 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         isCurrent
                           ? "bg-amber-500 text-slate-950 font-black shadow-sm"
-                          : "bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border border-slate-300"
                       }`}
                     >
                       {preset.id === "CONFIG-EVAL-DEFAULT" ? "Estándar Molino/APIT" : preset.id === "CONFIG-EVAL-EXPORTACION" ? "Exigente Exportación" : "Flexible Campaña Alta"}
@@ -7192,9 +7523,9 @@ export const ProgramacionBatchOficialView: React.FC<ProgramacionBatchOficialView
                     if (onOpenConfigEvaluacion) onOpenConfigEvaluacion();
                     else setIsInternalConfigEvaluacionOpen(true);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-750 text-xs font-bold cursor-pointer transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-200 text-xs font-bold cursor-pointer transition-colors flex items-center gap-1.5"
                 >
-                  <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                  <Sliders className="w-3.5 h-3.5 text-amber-700" />
                   <span>Ajustes de Criterios (24 Parámetros)</span>
                 </button>
                 <button

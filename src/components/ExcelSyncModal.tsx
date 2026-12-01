@@ -586,43 +586,43 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[94vh] overflow-hidden shadow-2xl flex flex-col justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="bg-white border border-slate-300 rounded-2xl max-w-4xl w-full max-h-[94vh] overflow-hidden shadow-2xl flex flex-col justify-between">
         
         {/* Modal Top Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
+        <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-600/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-white font-black text-base flex items-center gap-2">
+              <div className="text-slate-900 font-black text-base flex items-center gap-2">
                 <span>Centro de Sincronización Excel</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-300 font-bold">
                   Con Mapeo de Columnas
                 </span>
               </div>
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-slate-600">
                 Importa, mapea o exporta datos de la planta con archivos Excel (.xlsx, .xls) o CSV.
               </div>
             </div>
           </div>
           <button 
             onClick={onClose} 
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="px-4 sm:px-5 pt-3 pb-1 border-b border-slate-800 bg-slate-900 flex gap-2">
+        <div className="px-4 sm:px-5 pt-3 pb-1 border-b border-slate-200 bg-white flex gap-2">
           <button
             onClick={() => setActiveTab("sheets")}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "sheets" 
                 ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-400/40" 
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
             }`}
           >
             <Database className="w-4 h-4" />
@@ -634,7 +634,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "import" 
                 ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-400/40" 
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
             }`}
           >
             <FileUp className="w-4 h-4" />
@@ -646,7 +646,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "export" 
                 ? "bg-emerald-600 text-white shadow-md ring-2 ring-emerald-400/40" 
-                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
             }`}
           >
             <Download className="w-4 h-4" />
@@ -660,13 +660,13 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
           {/* TAB 1: 12 HOJAS MAESTRAS OVERVIEW */}
           {activeTab === "sheets" && (
             <div className="space-y-4 text-xs">
-              <div className="bg-emerald-950/25 border border-emerald-500/40 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div className="font-bold text-white flex items-center gap-2 text-sm">
-                    <Database className="w-4 h-4 text-emerald-400" />
+                  <div className="font-bold text-slate-900 flex items-center gap-2 text-sm">
+                    <Database className="w-4 h-4 text-emerald-700" />
                     Estructura 100% Homologada con el Excel Maestro
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
+                  <div className="text-[11px] text-slate-600 mt-0.5">
                     Todas las tablas respetan exactamente las columnas, fórmulas y nombres de las 12 hojas maestras de vaporizado.
                   </div>
                 </div>
@@ -685,30 +685,30 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                     id="btn-trigger-cloud-sync"
                     onClick={handleGoogleSheetsSync}
                     disabled={isSyncing}
-                    className="px-3 py-2 bg-slate-800 hover:bg-slate-750 text-slate-200 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-700 shadow transition-all cursor-pointer disabled:opacity-50"
+                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-800 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-300 shadow transition-all cursor-pointer disabled:opacity-50"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-emerald-400" : ""}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin text-emerald-700" : ""}`} />
                     <span>{isSyncing ? "Sincronizando..." : "Sincronizar Cloud"}</span>
                   </button>
                 </div>
               </div>
 
               {syncSuccess && (
-                <div className="p-3 bg-emerald-950/60 border border-emerald-700 rounded-xl text-emerald-300 font-bold flex items-center gap-2 animate-in fade-in">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-700 font-bold flex items-center gap-2 animate-in fade-in">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                   Base de datos local sincronizada exitosamente con la nube.
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {sheets.map((s) => (
-                  <div key={s.name} className="p-3 bg-slate-850 rounded-xl border border-slate-750 flex items-center justify-between">
+                  <div key={s.name} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between">
                     <div>
-                      <div className="font-bold text-white font-mono">{s.name}</div>
-                      <div className="text-[10px] text-slate-400">{s.label}</div>
+                      <div className="font-bold text-slate-900 font-mono">{s.name}</div>
+                      <div className="text-[10px] text-slate-600">{s.label}</div>
                     </div>
                     <div className="text-right">
-                      <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-slate-900 text-emerald-400 border border-slate-750">
+                      <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-white text-emerald-700 border border-slate-200">
                         {s.count} registros
                       </span>
                     </div>
@@ -722,15 +722,15 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
           {activeTab === "import" && (
             <div className="space-y-4 text-xs">
               {/* Box de carga de archivo */}
-              <div className="bg-slate-850 border border-slate-750 rounded-xl p-4 space-y-3">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="font-bold text-white flex items-center gap-2">
-                    <FileUp className="w-4 h-4 text-emerald-400" />
+                  <div className="font-bold text-slate-900 flex items-center gap-2">
+                    <FileUp className="w-4 h-4 text-emerald-700" />
                     <span>Cargar Archivo Excel (.xlsx, .xls) o CSV</span>
                   </div>
                   <button
                     onClick={handleDownloadSampleLotesCSV}
-                    className="text-emerald-400 hover:text-emerald-300 underline text-[11px] flex items-center gap-1 cursor-pointer"
+                    className="text-emerald-700 hover:text-emerald-800 underline text-[11px] flex items-center gap-1 cursor-pointer"
                   >
                     <Download className="w-3 h-3" />
                     Descargar Plantilla de Ejemplo
@@ -738,10 +738,10 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                 </div>
 
                 {/* Banner explicativo con soporte Drive y Mapeo */}
-                <div className="bg-amber-950/25 border border-amber-500/40 rounded-xl p-3 flex items-start gap-2.5">
-                  <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <div className="text-[11px] text-slate-300 leading-relaxed">
-                    <span className="font-bold text-amber-300">Compatibilidad Total con tus Archivos de Excel o Drive: </span>
+                <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-start gap-2.5">
+                  <Sparkles className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                  <div className="text-[11px] text-slate-700 leading-relaxed">
+                    <span className="font-bold text-amber-700">Compatibilidad Total con tus Archivos de Excel o Drive: </span>
                     Puedes cargar tu archivo aunque tenga columnas con nombres diferentes a los estándar. Utiliza la sección de <strong>Mapeo de Columnas</strong> para asociar libremente tus columnas (ej. <em>CODIGO, CLIENTE, SACO, PROM. H, RI, RB</em>) a los campos del sistema.
                   </div>
                 </div>
@@ -749,7 +749,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                 {/* Dropzone & Picker */}
                 <div 
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-slate-700 hover:border-emerald-500/60 rounded-xl p-5 text-center cursor-pointer bg-slate-900/50 hover:bg-slate-900 transition-colors"
+                  className="border-2 border-dashed border-slate-300 hover:border-emerald-300 rounded-xl p-5 text-center cursor-pointer bg-white hover:bg-slate-100 transition-colors"
                 >
                   <input 
                     ref={fileInputRef}
@@ -758,10 +758,10 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                     onChange={handleFileSelect}
                     className="hidden" 
                   />
-                  <div className="w-10 h-10 rounded-full bg-emerald-600/20 text-emerald-400 flex items-center justify-center mx-auto mb-2">
+                  <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2">
                     <Upload className="w-5 h-5" />
                   </div>
-                  <div className="font-semibold text-slate-200">
+                  <div className="font-semibold text-slate-800">
                     {importFile ? importFile.name : "Haz clic o arrastra tu archivo Excel (.xlsx, .csv) aquí"}
                   </div>
                   <div className="text-[11px] text-slate-500 mt-1">
@@ -772,16 +772,16 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
 
               {/* Error Notification */}
               {importError && (
-                <div className="p-3 bg-rose-950/60 border border-rose-700 rounded-xl text-rose-200 font-semibold flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+                <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-800 font-semibold flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                   <span>{importError}</span>
                 </div>
               )}
 
               {/* Success Notification */}
               {importResultMessage && (
-                <div className="p-3.5 bg-emerald-950/60 border border-emerald-700 rounded-xl text-emerald-300 font-bold flex items-center gap-2.5 animate-in fade-in">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+                <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-700 font-bold flex items-center gap-2.5 animate-in fade-in">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
                   <span>{importResultMessage}</span>
                 </div>
               )}
@@ -792,16 +792,16 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                   
                   {/* Selector de Hoja si el libro tiene más de una pestaña */}
                   {parsedSheets.length > 1 && (
-                    <div className="bg-slate-850 border border-slate-750 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2">
-                        <Layers className="w-4 h-4 text-emerald-400" />
-                        <span className="font-bold text-white text-xs">Pestaña / Hoja del archivo a procesar:</span>
+                        <Layers className="w-4 h-4 text-emerald-700" />
+                        <span className="font-bold text-slate-900 text-xs">Pestaña / Hoja del archivo a procesar:</span>
                       </div>
 
                       <select
                         value={selectedSheetIndex}
                         onChange={(e) => handleSheetSelect(Number(e.target.value))}
-                        className="bg-slate-900 border border-slate-700 text-white font-mono text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500 font-semibold cursor-pointer"
+                        className="bg-white border border-slate-300 text-slate-900 font-mono text-xs rounded-lg px-3 py-1.5 focus:outline-none focus:border-emerald-500 font-semibold cursor-pointer"
                       >
                         {parsedSheets.map((s, idx) => (
                           <option key={s.name} value={idx}>
@@ -813,7 +813,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                   )}
 
                   {/* Sub-navegación entre Mapeo y Vista Previa */}
-                  <div className="flex items-center justify-between gap-2 bg-slate-950/60 p-2 rounded-xl border border-slate-800">
+                  <div className="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -821,12 +821,12 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                           activeMappingSubTab === "mapping"
                             ? "bg-emerald-600 text-white shadow"
-                            : "text-slate-400 hover:text-white hover:bg-slate-800"
+                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                         }`}
                       >
                         <Settings2 className="w-3.5 h-3.5" />
                         <span>1. Mapeo Manual de Columnas</span>
-                        <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-900/60 text-emerald-300 font-mono">
+                        <span className="px-1.5 py-0.2 rounded text-[10px] bg-white text-emerald-700 font-mono">
                           {Object.keys(columnMapping).filter((k) => !!columnMapping[k]).length} asociadas
                         </span>
                       </button>
@@ -837,19 +837,19 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                         className={`px-3.5 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                           activeMappingSubTab === "preview"
                             ? "bg-emerald-600 text-white shadow"
-                            : "text-slate-400 hover:text-white hover:bg-slate-800"
+                            : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                         }`}
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>2. Vista Previa de Datos Transformados</span>
-                        <span className="px-1.5 py-0.2 rounded text-[10px] bg-slate-900/60 text-emerald-300 font-mono">
+                        <span className="px-1.5 py-0.2 rounded text-[10px] bg-white text-emerald-700 font-mono">
                           {transformedRows.length} filas
                         </span>
                       </button>
                     </div>
 
-                    <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-400">
-                      <span>Hoja activa: <strong className="text-white font-mono">{activeSheet.name}</strong></span>
+                    <div className="hidden sm:flex items-center gap-2 text-[11px] text-slate-600">
+                      <span>Hoja activa: <strong className="text-slate-900 font-mono">{activeSheet.name}</strong></span>
                     </div>
                   </div>
 
@@ -868,24 +868,24 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
 
                   {/* VISTA 2: VISTA PREVIA DE FILAS TRANSFORMADAS Y VALIDACIÓN */}
                   {activeMappingSubTab === "preview" && (
-                    <div className="bg-slate-850 border border-slate-750 rounded-xl p-4 space-y-3.5">
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
                       
                       {/* BANNER DE LA CAPA DE VALIDACIÓN */}
                       {validationReport && (
                         <div>
                           {validationReport.totalErrors > 0 ? (
-                            <div className="bg-rose-950/40 border border-rose-500/60 rounded-xl p-3.5 space-y-2 text-rose-200">
+                            <div className="bg-rose-50 border border-rose-300 rounded-xl p-3.5 space-y-2 text-rose-800">
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div className="flex items-center gap-2">
-                                  <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0" />
+                                  <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0" />
                                   <div>
-                                    <h5 className="font-black text-sm text-white flex items-center gap-2">
+                                    <h5 className="font-black text-sm text-slate-900 flex items-center gap-2">
                                       <span>Capa de Validación: Formatos Inválidos Detectados</span>
-                                      <span className="px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-300 font-mono text-[11px] font-bold border border-rose-500/40">
+                                      <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-mono text-[11px] font-bold border border-rose-300">
                                         {validationReport.totalErrors} celdas en {validationReport.invalidRowsCount} fila(s)
                                       </span>
                                     </h5>
-                                    <p className="text-[11px] text-rose-300/90 mt-0.5">
+                                    <p className="text-[11px] text-rose-700 mt-0.5">
                                       Se detectaron celdas que no cumplen con los tipos de datos esperados (fechas, números o código obligatorio). Las celdas afectadas están resaltadas en rojo.
                                     </p>
                                   </div>
@@ -898,7 +898,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer ${
                                     previewFilter === "errors"
                                       ? "bg-rose-600 text-white shadow"
-                                      : "bg-rose-900/50 hover:bg-rose-900/80 text-rose-200 border border-rose-600/50"
+                                      : "bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300"
                                   }`}
                                 >
                                   <Filter className="w-3.5 h-3.5" />
@@ -909,63 +909,63 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                               {/* Píldoras de desglose de tipos de error */}
                               <div className="flex items-center gap-2 flex-wrap pt-1 text-[11px]">
                                 {validationReport.dateErrorsCount > 0 && (
-                                  <span className="px-2 py-0.5 rounded-lg bg-rose-900/60 text-rose-200 border border-rose-700/50 font-mono flex items-center gap-1">
-                                    <Calendar className="w-3 h-3 text-rose-400" />
+                                  <span className="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-mono flex items-center gap-1">
+                                    <Calendar className="w-3 h-3 text-rose-600" />
                                     {validationReport.dateErrorsCount} fecha(s) no válida(s)
                                   </span>
                                 )}
                                 {validationReport.numberErrorsCount > 0 && (
-                                  <span className="px-2 py-0.5 rounded-lg bg-rose-900/60 text-rose-200 border border-rose-700/50 font-mono flex items-center gap-1">
-                                    <Hash className="w-3 h-3 text-rose-400" />
+                                  <span className="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-mono flex items-center gap-1">
+                                    <Hash className="w-3 h-3 text-rose-600" />
                                     {validationReport.numberErrorsCount} número(s) / porcentaje(s) inválido(s)
                                   </span>
                                 )}
                                 {validationReport.requiredErrorsCount > 0 && (
-                                  <span className="px-2 py-0.5 rounded-lg bg-rose-900/60 text-rose-200 border border-rose-700/50 font-mono flex items-center gap-1">
-                                    <AlertCircle className="w-3 h-3 text-rose-400" />
+                                  <span className="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 border border-rose-300 font-mono flex items-center gap-1">
+                                    <AlertCircle className="w-3 h-3 text-rose-600" />
                                     {validationReport.requiredErrorsCount} código(s) de lote faltante(s)
                                   </span>
                                 )}
                                 {validationReport.totalWarnings > 0 && (
-                                  <span className="px-2 py-0.5 rounded-lg bg-amber-950/60 text-amber-300 border border-amber-500/40 font-mono flex items-center gap-1">
-                                    <AlertTriangle className="w-3 h-3 text-amber-400" />
+                                  <span className="px-2 py-0.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-300 font-mono flex items-center gap-1">
+                                    <AlertTriangle className="w-3 h-3 text-amber-700" />
                                     {validationReport.totalWarnings} advertencia(s) de rango
                                   </span>
                                 )}
                               </div>
                             </div>
                           ) : (
-                            <div className="bg-emerald-950/30 border border-emerald-500/40 rounded-xl p-3 flex items-center justify-between gap-3 text-emerald-300">
+                            <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-3 flex items-center justify-between gap-3 text-emerald-700">
                               <div className="flex items-center gap-2">
-                                <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
+                                <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0" />
                                 <div>
-                                  <div className="font-bold text-xs text-white flex items-center gap-2">
+                                  <div className="font-bold text-xs text-slate-900 flex items-center gap-2">
                                     <span>Capa de Validación Aprobada (100% Conforme)</span>
-                                    <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                    <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-emerald-100 text-emerald-700 border border-emerald-300">
                                       {validationReport.validRowsCount} filas listas
                                     </span>
                                   </div>
-                                  <p className="text-[11px] text-emerald-400/80 mt-0.5">
+                                  <p className="text-[11px] text-emerald-700 mt-0.5">
                                     Todas las fechas, números y códigos de lote cumplen estrictamente con los formatos requeridos por el sistema.
                                   </p>
                                 </div>
                               </div>
-                              <CheckCheck className="w-5 h-5 text-emerald-400 shrink-0 hidden sm:block" />
+                              <CheckCheck className="w-5 h-5 text-emerald-700 shrink-0 hidden sm:block" />
                             </div>
                           )}
                         </div>
                       )}
 
                       {/* BARRA DE HERRAMIENTAS Y FILTROS DE TABLA */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 border-t border-slate-800">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 border-t border-slate-200">
                         <div className="flex items-center gap-1.5 overflow-x-auto">
                           <button
                             type="button"
                             onClick={() => setPreviewFilter("all")}
                             className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                               previewFilter === "all"
-                                ? "bg-slate-700 text-white shadow-sm"
-                                : "text-slate-400 hover:text-slate-200 hover:bg-slate-800"
+                                ? "bg-slate-200 text-slate-900 shadow-sm"
+                                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100"
                             }`}
                           >
                             Todas las filas ({validationReport?.totalRows || transformedRows.length})
@@ -978,10 +978,10 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                               className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
                                 previewFilter === "errors"
                                   ? "bg-rose-600 text-white shadow-sm"
-                                  : "text-rose-400 hover:bg-rose-950/40 border border-rose-700/50"
+                                  : "text-rose-600 hover:bg-rose-100 border border-rose-300"
                               }`}
                             >
-                              <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
+                              <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
                               <span>Con Errores ({validationReport.invalidRowsCount})</span>
                             </button>
                           )}
@@ -993,50 +993,50 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                               className={`px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
                                 previewFilter === "warnings"
                                   ? "bg-amber-600 text-white shadow-sm"
-                                  : "text-amber-300 hover:bg-amber-950/40 border border-amber-600/50"
+                                  : "text-amber-700 hover:bg-amber-100 border border-amber-300"
                               }`}
                             >
-                              <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                              <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
                               <span>Con Advertencias ({validationReport.totalWarnings})</span>
                             </button>
                           )}
                         </div>
 
                         {/* Toggle de auto-sanitización */}
-                        <label className="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+                        <label className="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer select-none">
                           <input
                             type="checkbox"
                             checked={autoSanitizeOnImport}
                             onChange={(e) => setAutoSanitizeOnImport(e.target.checked)}
-                            className="rounded border-slate-700 text-emerald-600 focus:ring-emerald-500 bg-slate-900 w-3.5 h-3.5 cursor-pointer"
+                            className="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 bg-white w-3.5 h-3.5 cursor-pointer"
                           />
                           <span>Sanitizar automáticamente datos compatibles (comas decimales, signos %, seriales de Excel)</span>
                         </label>
                       </div>
 
                       {/* TABLA CON RESALTADO DE CELDAS INVÁLIDAS */}
-                      <div className="overflow-x-auto border border-slate-750 rounded-lg max-h-72">
+                      <div className="overflow-x-auto border border-slate-200 rounded-lg max-h-72">
                         <table className="w-full text-left border-collapse text-[11px]">
                           <thead>
-                            <tr className="bg-slate-900 text-slate-300 font-mono border-b border-slate-700">
+                            <tr className="bg-white text-slate-700 font-mono border-b border-slate-300">
                               <th className="p-2 whitespace-nowrap">#</th>
-                              <th className="p-2 whitespace-nowrap text-amber-300">LOTE_ID (Código) *</th>
-                              <th className="p-2 whitespace-nowrap text-sky-300">FECHA</th>
+                              <th className="p-2 whitespace-nowrap text-amber-700">LOTE_ID (Código) *</th>
+                              <th className="p-2 whitespace-nowrap text-sky-700">FECHA</th>
                               <th className="p-2 whitespace-nowrap">CLIENTE</th>
                               <th className="p-2 whitespace-nowrap">VARIEDAD</th>
-                              <th className="p-2 whitespace-nowrap text-indigo-300">SACOS</th>
-                              <th className="p-2 whitespace-nowrap text-indigo-300">PESO KG</th>
-                              <th className="p-2 whitespace-nowrap text-purple-300">HUMEDAD %</th>
+                              <th className="p-2 whitespace-nowrap text-indigo-700">SACOS</th>
+                              <th className="p-2 whitespace-nowrap text-indigo-700">PESO KG</th>
+                              <th className="p-2 whitespace-nowrap text-purple-700">HUMEDAD %</th>
                               <th className="p-2 whitespace-nowrap">DESV (D.)</th>
-                              <th className="p-2 whitespace-nowrap text-purple-300">RI / RB / ENTERO</th>
+                              <th className="p-2 whitespace-nowrap text-purple-700">RI / RB / ENTERO</th>
                               <th className="p-2 whitespace-nowrap">OBSERVACIONES</th>
                               <th className="p-2 whitespace-nowrap text-center">ESTADO</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-800 font-sans">
+                          <tbody className="divide-y divide-slate-200 font-sans">
                             {filteredPreviewValidations.length === 0 ? (
                               <tr>
-                                <td colSpan={12} className="p-6 text-center text-slate-400 text-xs">
+                                <td colSpan={12} className="p-6 text-center text-slate-600 text-xs">
                                   No hay filas que coincidan con el filtro seleccionado.
                                 </td>
                               </tr>
@@ -1063,10 +1063,10 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                     key={rowIdx} 
                                     className={`transition-colors ${
                                       rowVal.hasErrors 
-                                        ? "bg-rose-950/20 hover:bg-rose-950/35" 
+                                        ? "bg-rose-50 hover:bg-rose-100" 
                                         : rowVal.hasWarnings 
-                                          ? "bg-amber-950/15 hover:bg-amber-950/25" 
-                                          : "hover:bg-slate-800/50"
+                                          ? "bg-amber-50 hover:bg-amber-100" 
+                                          : "hover:bg-slate-100"
                                     }`}
                                   >
                                     <td className="p-2 font-mono text-slate-500 text-[10px]">
@@ -1076,67 +1076,67 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                     {/* Celda: LOTE_ID */}
                                     <td className="p-2 font-mono whitespace-nowrap">
                                       {cellErrors["LOTE_ID"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>{String(loteCode || "Sin código")}</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["LOTE_ID"].error}
                                           </div>
                                         </div>
                                       ) : loteCode ? (
-                                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
+                                        <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 border border-amber-300 font-bold">
                                           {String(loteCode)}
                                         </span>
                                       ) : (
-                                        <span className="text-rose-400 text-[10px] italic">Sin código</span>
+                                        <span className="text-rose-600 text-[10px] italic">Sin código</span>
                                       )}
                                     </td>
 
                                     {/* Celda: FECHA */}
                                     <td className="p-2 whitespace-nowrap font-mono text-[11px]">
                                       {cellErrors["FECHA"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>"{String(cellErrors["FECHA"].rawValue)}"</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["FECHA"].error}
                                           </div>
                                         </div>
                                       ) : (
-                                        <span className={fechaVal ? "text-sky-300" : "text-slate-500"}>
+                                        <span className={fechaVal ? "text-sky-700" : "text-slate-500"}>
                                           {String(fechaVal || "-")}
                                         </span>
                                       )}
                                     </td>
 
                                     {/* Celda: CLIENTE */}
-                                    <td className="p-2 text-slate-200 whitespace-nowrap font-medium">
+                                    <td className="p-2 text-slate-800 whitespace-nowrap font-medium">
                                       {String(cleaned.CLIENTE || r.CLIENTE || "-")}
                                     </td>
 
                                     {/* Celda: VARIEDAD */}
-                                    <td className="p-2 text-slate-300 whitespace-nowrap">
+                                    <td className="p-2 text-slate-700 whitespace-nowrap">
                                       {String(cleaned.VARIEDAD || r.VARIEDAD || "-")}
                                     </td>
 
                                     {/* Celda: SACOS (Numérico entero) */}
                                     <td className="p-2 whitespace-nowrap font-mono">
                                       {cellErrors["SACOS"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>"{String(cellErrors["SACOS"].rawValue)}"</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["SACOS"].error}
                                           </div>
                                         </div>
                                       ) : sacosVal !== "" ? (
-                                        <span className="text-slate-200 font-semibold">{sacosVal} sacos</span>
+                                        <span className="text-slate-800 font-semibold">{sacosVal} sacos</span>
                                       ) : (
                                         <span className="text-slate-500">-</span>
                                       )}
@@ -1145,17 +1145,17 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                     {/* Celda: PESO_KG (Numérico) */}
                                     <td className="p-2 whitespace-nowrap font-mono">
                                       {cellErrors["PESO_KG"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>"{String(cellErrors["PESO_KG"].rawValue)}"</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["PESO_KG"].error}
                                           </div>
                                         </div>
                                       ) : pesoVal !== "" ? (
-                                        <span className="text-slate-200">{pesoVal} kg</span>
+                                        <span className="text-slate-800">{pesoVal} kg</span>
                                       ) : (
                                         <span className="text-slate-500">-</span>
                                       )}
@@ -1164,41 +1164,41 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                     {/* Celda: HUMEDAD % (Porcentaje numérico 0-100) */}
                                     <td className="p-2 whitespace-nowrap font-mono">
                                       {cellErrors["HUM"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>"{String(cellErrors["HUM"].rawValue)}"</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["HUM"].error}
                                           </div>
                                         </div>
                                       ) : cellWarnings["HUM"] ? (
-                                        <div className="bg-amber-950/50 border border-amber-500 text-amber-200 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-amber-300">
-                                            <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+                                        <div className="bg-amber-50 border border-amber-500 text-amber-900 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-amber-700">
+                                            <AlertTriangle className="w-3 h-3 text-amber-700 shrink-0" />
                                             <span>{humVal}%</span>
                                           </div>
-                                          <div className="text-[9px] text-amber-300 mt-0.5">
+                                          <div className="text-[9px] text-amber-700 mt-0.5">
                                             {cellWarnings["HUM"].warning}
                                           </div>
                                         </div>
                                       ) : humVal !== "" ? (
-                                        <span className="font-bold text-sky-300">{humVal}%</span>
+                                        <span className="font-bold text-sky-700">{humVal}%</span>
                                       ) : (
                                         <span className="text-slate-500">-</span>
                                       )}
                                     </td>
 
                                     {/* Celda: DESVIACION */}
-                                    <td className="p-2 text-slate-400 whitespace-nowrap font-mono">
+                                    <td className="p-2 text-slate-600 whitespace-nowrap font-mono">
                                       {cellErrors["DESVIACION"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>"{String(cellErrors["DESVIACION"].rawValue)}"</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["DESVIACION"].error}
                                           </div>
                                         </div>
@@ -1210,14 +1210,14 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                     </td>
 
                                     {/* Celda: RI / RB / ENTERO */}
-                                    <td className="p-2 text-purple-300 whitespace-nowrap font-mono">
+                                    <td className="p-2 text-purple-700 whitespace-nowrap font-mono">
                                       {cellErrors["RI"] || cellErrors["RB"] || cellErrors["ENTERO"] ? (
-                                        <div className="bg-rose-950/70 border border-rose-500 text-rose-200 ring-1 ring-rose-500/50 rounded-lg p-1.5">
-                                          <div className="flex items-center gap-1 font-bold text-rose-300">
-                                            <AlertCircle className="w-3 h-3 text-rose-400 shrink-0" />
+                                        <div className="bg-rose-50 border border-rose-500 text-rose-800 ring-1 ring-rose-500/50 rounded-lg p-1.5">
+                                          <div className="flex items-center gap-1 font-bold text-rose-700">
+                                            <AlertCircle className="w-3 h-3 text-rose-600 shrink-0" />
                                             <span>Error en rendimiento</span>
                                           </div>
-                                          <div className="text-[9px] text-rose-400 mt-0.5">
+                                          <div className="text-[9px] text-rose-600 mt-0.5">
                                             {cellErrors["RI"]?.error || cellErrors["RB"]?.error || cellErrors["ENTERO"]?.error}
                                           </div>
                                         </div>
@@ -1229,22 +1229,22 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                                     </td>
 
                                     {/* Celda: OBSERVACIONES */}
-                                    <td className="p-2 text-slate-400 truncate max-w-xs text-[10px]">
+                                    <td className="p-2 text-slate-600 truncate max-w-xs text-[10px]">
                                       {String(cleaned.OBSERVACIONES || r.OBSERVACIONES || "-")}
                                     </td>
 
                                     {/* Estado General de Fila */}
                                     <td className="p-2 whitespace-nowrap text-center font-mono">
                                       {rowVal.hasErrors ? (
-                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-100 text-rose-700 border border-rose-300">
                                           {Object.keys(cellErrors).length} Error(es)
                                         </span>
                                       ) : rowVal.hasWarnings ? (
-                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-700 border border-amber-300">
                                           Advertencia
                                         </span>
                                       ) : (
-                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-700 border border-emerald-300">
                                           Conforme
                                         </span>
                                       )}
@@ -1261,37 +1261,37 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
 
                   {/* MODAL DE CONFIRMACIÓN DE VALIDACIÓN (Si hay celdas con errores) */}
                   {showValidationConfirmModal && validationReport && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
-                      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-5 sm:p-6 max-w-lg w-full shadow-2xl space-y-4">
+                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in">
+                      <div className="bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 max-w-lg w-full shadow-2xl space-y-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center shrink-0">
+                          <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 border border-amber-300 flex items-center justify-center shrink-0">
                             <ShieldAlert className="w-5 h-5" />
                           </div>
                           <div>
-                            <h4 className="font-black text-base text-white">
+                            <h4 className="font-black text-base text-slate-900">
                               Células con Formato Inválido Detectadas
                             </h4>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-slate-600">
                               Revisión previa a la confirmación de importación
                             </p>
                           </div>
                         </div>
 
-                        <div className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2 text-xs text-slate-300">
+                        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs text-slate-700">
                           <p>
                             Se han identificado <strong>{validationReport.totalErrors} celdas</strong> con formato no válido (fechas no reconocidas, texto en campos numéricos o código faltante) en <strong>{validationReport.invalidRowsCount} fila(s)</strong>.
                           </p>
                           <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-[11px]">
-                            <div className="p-2 bg-emerald-950/30 border border-emerald-500/30 rounded-lg text-emerald-300">
+                            <div className="p-2 bg-emerald-50 border border-emerald-300 rounded-lg text-emerald-700">
                               ✓ Filas Conformes: <strong>{validationReport.validRowsCount}</strong>
                             </div>
-                            <div className="p-2 bg-rose-950/30 border border-rose-500/30 rounded-lg text-rose-300">
+                            <div className="p-2 bg-rose-50 border border-rose-300 rounded-lg text-rose-700">
                               ⚠️ Filas con Errores: <strong>{validationReport.invalidRowsCount}</strong>
                             </div>
                           </div>
                         </div>
 
-                        <p className="text-xs text-slate-400 leading-relaxed">
+                        <p className="text-xs text-slate-600 leading-relaxed">
                           ¿Cómo deseas proceder con la importación a la base de datos de la planta?
                         </p>
 
@@ -1320,18 +1320,18 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleConfirmImport("all_sanitized")}
-                            className="w-full p-3 bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 hover:border-slate-600 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer"
+                            className="w-full p-3 bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-300 hover:border-slate-300 rounded-xl text-xs font-bold flex items-center justify-between transition-all cursor-pointer"
                           >
                             <div className="text-left">
                               <div className="flex items-center gap-1.5">
-                                <Wand2 className="w-4 h-4 text-amber-400" />
+                                <Wand2 className="w-4 h-4 text-amber-700" />
                                 <span>Sanitizar e Importar Todo el Archivo</span>
                               </div>
-                              <div className="text-[10px] text-slate-400 font-normal pl-5 mt-0.5">
+                              <div className="text-[10px] text-slate-600 font-normal pl-5 mt-0.5">
                                 Aplica correcciones automáticas; celdas irreconocibles se guardarán vacías
                               </div>
                             </div>
-                            <span className="font-mono text-[11px] bg-slate-700/60 px-2 py-1 rounded-lg">
+                            <span className="font-mono text-[11px] bg-slate-200 px-2 py-1 rounded-lg">
                               {validationReport.totalRows} Lotes
                             </span>
                           </button>
@@ -1340,7 +1340,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setShowValidationConfirmModal(false)}
-                            className="w-full py-2.5 text-center text-xs text-slate-400 hover:text-white font-medium cursor-pointer transition-colors"
+                            className="w-full py-2.5 text-center text-xs text-slate-600 hover:text-slate-900 font-medium cursor-pointer transition-colors"
                           >
                             Cancelar y regresar a revisar las celdas resaltadas
                           </button>
@@ -1350,23 +1350,23 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                   )}
 
                   {/* Botones de acción finales */}
-                  <div className="bg-slate-900 border border-slate-750 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="text-xs">
                       {!columnMapping["LOTE_ID"] ? (
-                        <div className="text-amber-400 font-semibold flex items-center gap-1.5">
+                        <div className="text-amber-700 font-semibold flex items-center gap-1.5">
                           <AlertTriangle className="w-4 h-4 shrink-0" />
                           <span>Asocia una columna al Código de Lote para activar la importación.</span>
                         </div>
                       ) : validationReport && validationReport.invalidRowsCount > 0 ? (
-                        <div className="text-amber-300 font-medium flex items-center gap-1.5">
-                          <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0" />
+                        <div className="text-amber-700 font-medium flex items-center gap-1.5">
+                          <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0" />
                           <span>
-                            {validationReport.validRowsCount} filas listas • <strong className="text-rose-400">{validationReport.invalidRowsCount} filas con formato inválido</strong>
+                            {validationReport.validRowsCount} filas listas • <strong className="text-rose-600">{validationReport.invalidRowsCount} filas con formato inválido</strong>
                           </span>
                         </div>
                       ) : (
-                        <div className="text-emerald-300 font-medium flex items-center gap-1.5">
-                          <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <div className="text-emerald-700 font-medium flex items-center gap-1.5">
+                          <Check className="w-4 h-4 text-emerald-700 shrink-0" />
                           <span>
                             Listo para importar <strong>{transformedRows.length} registros válidos</strong> a la base de datos de la planta.
                           </span>
@@ -1383,7 +1383,7 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                           setParsedSheets([]);
                           setColumnMapping({});
                         }}
-                        className="px-3 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer"
+                        className="px-3 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs font-semibold rounded-xl cursor-pointer"
                       >
                         Cancelar
                       </button>
@@ -1417,10 +1417,10 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
           {/* TAB 3: EXPORT */}
           {activeTab === "export" && (
             <div className="space-y-4 text-xs">
-              <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-3 flex items-center justify-between">
+              <div className="bg-emerald-50 border border-emerald-300 rounded-xl p-3 flex items-center justify-between">
                 <div>
-                  <div className="font-bold text-white">Libro Completo de Excel (.xlsx)</div>
-                  <div className="text-[11px] text-slate-400">Descarga un solo archivo con todas las 12 hojas en pestañas separadas.</div>
+                  <div className="font-bold text-slate-900">Libro Completo de Excel (.xlsx)</div>
+                  <div className="text-[11px] text-slate-600">Descarga un solo archivo con todas las 12 hojas en pestañas separadas.</div>
                 </div>
                 <button
                   onClick={handleExportFullExcel}
@@ -1431,46 +1431,46 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
                 </button>
               </div>
 
-              <p className="text-slate-400 pt-2">
+              <p className="text-slate-600 pt-2">
                 O descargue copias de seguridad de tablas individuales en formato CSV estándar:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <button
                   onClick={() => handleExportCSV("LOTES", lotes)}
-                  className="p-3 bg-slate-850 hover:bg-slate-800 border border-slate-750 rounded-xl flex items-center justify-between text-left cursor-pointer"
+                  className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="font-bold text-white font-mono">LOTES.csv</span>
-                  <Download className="w-4 h-4 text-emerald-400" />
+                  <span className="font-bold text-slate-900 font-mono">LOTES.csv</span>
+                  <Download className="w-4 h-4 text-emerald-700" />
                 </button>
 
                 <button
                   onClick={() => handleExportCSV("REGIS_HUMEDAD", humedades)}
-                  className="p-3 bg-slate-850 hover:bg-slate-800 border border-slate-750 rounded-xl flex items-center justify-between text-left cursor-pointer"
+                  className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="font-bold text-white font-mono">REGIS_HUM.csv</span>
-                  <Download className="w-4 h-4 text-emerald-400" />
+                  <span className="font-bold text-slate-900 font-mono">REGIS_HUM.csv</span>
+                  <Download className="w-4 h-4 text-emerald-700" />
                 </button>
 
                 <button
                   onClick={() => handleExportCSV("ANALISIS_HUMEDO", analisisHum)}
-                  className="p-3 bg-slate-850 hover:bg-slate-800 border border-slate-750 rounded-xl flex items-center justify-between text-left cursor-pointer"
+                  className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="font-bold text-white font-mono">ANALISIS_HUMEDO.csv</span>
-                  <Download className="w-4 h-4 text-emerald-400" />
+                  <span className="font-bold text-slate-900 font-mono">ANALISIS_HUMEDO.csv</span>
+                  <Download className="w-4 h-4 text-emerald-700" />
                 </button>
 
                 <button
                   onClick={() => handleExportCSV("CONTROL_VAPORIZADO", controles)}
-                  className="p-3 bg-slate-850 hover:bg-slate-800 border border-slate-750 rounded-xl flex items-center justify-between text-left cursor-pointer"
+                  className="p-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl flex items-center justify-between text-left cursor-pointer"
                 >
-                  <span className="font-bold text-white font-mono">CONTROL_VAPORIZADO.csv</span>
-                  <Download className="w-4 h-4 text-emerald-400" />
+                  <span className="font-bold text-slate-900 font-mono">CONTROL_VAPORIZADO.csv</span>
+                  <Download className="w-4 h-4 text-emerald-700" />
                 </button>
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex justify-between items-center">
-                <span className="text-slate-400">Descargar copia de seguridad en JSON:</span>
+              <div className="pt-3 border-t border-slate-200 flex justify-between items-center">
+                <span className="text-slate-600">Descargar copia de seguridad en JSON:</span>
                 <button
                   id="btn-export-full-json"
                   onClick={handleExportJSON}
@@ -1485,10 +1485,10 @@ export const ExcelSyncModal: React.FC<ExcelSyncModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-3 sm:p-4 border-t border-slate-800 bg-slate-950/60 flex justify-end">
+        <div className="p-3 sm:p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
           <button 
             onClick={onClose} 
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl cursor-pointer"
+            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl cursor-pointer"
           >
             Cerrar
           </button>

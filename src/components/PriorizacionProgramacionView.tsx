@@ -102,7 +102,7 @@ interface PriorizacionProgramacionViewProps {
   onSelectLoteForFicha: (loteId: string) => void;
   onSaveProgramacion: (prog: Partial<ProgramacionApit>) => Promise<void>;
   onSaveBatch?: (batchData: Partial<BatchVaporizado>, assignedLotes: any[]) => Promise<void>;
-  onDeleteBatch?: (batchId: string) => Promise<void>;
+  onDeleteBatch?: (batchId: string, force?: boolean) => Promise<boolean | void>;
   onRefreshData?: () => void;
   onApplyPlanToProgramacion?: (plan: AIPlanProgramacionDia) => void;
   onRequestAIRecommendation?: (loteId: string) => Promise<AIRecommendation>;
@@ -584,23 +584,23 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
   return (
     <div className="space-y-6 pb-12">
       {/* Top Banner & Action Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-900 border border-slate-750 p-5 rounded-2xl shadow-xl">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-white border border-slate-200 p-5 rounded-2xl shadow-xl">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-700">
               <FileSpreadsheet className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
                 <span>Priorización y Programación Oficial APIT</span>
                 {kpis.emergencias > 0 && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/40 flex items-center gap-1 animate-pulse">
+                  <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold border border-rose-300 flex items-center gap-1 animate-pulse">
                     <AlertOctagon className="w-3.5 h-3.5" />
                     {kpis.emergencias} Emergencias
                   </span>
                 )}
               </h1>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Programación técnica de Batches de 35 TN, cálculo analítico ponderado y matriz de priorización por riesgo de almacenamiento.
               </p>
             </div>
@@ -621,18 +621,18 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
           <button
             id="btn-criterios-union"
             onClick={() => setIsCriteriosUnionModalOpen(true)}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-cyan-300 border border-cyan-500/40 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-cyan-700 border border-cyan-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <ShieldCheck className="w-4 h-4 text-cyan-400" />
+            <ShieldCheck className="w-4 h-4 text-cyan-700" />
             <span>Criterios para Unir Lotes</span>
           </button>
 
           <button
             id="btn-config-priorizacion"
             onClick={() => setIsConfigModalOpen(true)}
-            className="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Sliders className="w-4 h-4 text-amber-400" />
+            <Sliders className="w-4 h-4 text-amber-700" />
             <span>Criterios & Pesos</span>
           </button>
         </div>
@@ -640,61 +640,61 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
 
       {/* KPI Cards Row - Compacto */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
-        <div className="bg-slate-800/80 border border-slate-700/70 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
-          <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Lotes Pendientes</div>
+        <div className="bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
+          <div className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Lotes Pendientes</div>
           <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
-            <div className="text-base font-black text-white">{kpis.total}</div>
-            <div className="text-[10px] font-medium text-slate-400">{kpis.totalSacos} sacos ({kpis.totalPesoTn} TN)</div>
+            <div className="text-base font-black text-slate-900">{kpis.total}</div>
+            <div className="text-[10px] font-medium text-slate-600">{kpis.totalSacos} sacos ({kpis.totalPesoTn} TN)</div>
           </div>
         </div>
 
-        <div className="bg-rose-950/20 border border-rose-800/40 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
-          <div className="text-[10px] font-bold text-rose-400 uppercase tracking-wider flex items-center gap-1">
-            <AlertOctagon className="w-3 h-3 text-rose-400 shrink-0" />
+        <div className="bg-rose-50 border border-rose-300 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
+          <div className="text-[10px] font-bold text-rose-600 uppercase tracking-wider flex items-center gap-1">
+            <AlertOctagon className="w-3 h-3 text-rose-600 shrink-0" />
             <span>Emergencia</span>
           </div>
           <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
-            <div className="text-base font-black text-rose-300">{kpis.emergencias}</div>
-            <div className="text-[10px] text-rose-400/80">Score &ge; 96 pts / Crítico</div>
+            <div className="text-base font-black text-rose-700">{kpis.emergencias}</div>
+            <div className="text-[10px] text-rose-600">Score &ge; 96 pts / Crítico</div>
           </div>
         </div>
 
-        <div className="bg-amber-950/20 border border-amber-800/40 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
-          <div className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-            <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+        <div className="bg-amber-50 border border-amber-300 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
+          <div className="text-[10px] font-bold text-amber-700 uppercase tracking-wider flex items-center gap-1">
+            <AlertTriangle className="w-3 h-3 text-amber-700 shrink-0" />
             <span>Riesgo Alto</span>
           </div>
           <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
-            <div className="text-base font-black text-amber-300">{kpis.altos}</div>
-            <div className="text-[10px] text-amber-400/80">Score 90 - 95 pts</div>
+            <div className="text-base font-black text-amber-700">{kpis.altos}</div>
+            <div className="text-[10px] text-amber-700">Score 90 - 95 pts</div>
           </div>
         </div>
 
-        <div className="bg-blue-950/20 border border-blue-800/40 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
-          <div className="text-[10px] font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1">
-            <Clock className="w-3 h-3 text-blue-400 shrink-0" />
+        <div className="bg-blue-50 border border-blue-300 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
+          <div className="text-[10px] font-bold text-blue-600 uppercase tracking-wider flex items-center gap-1">
+            <Clock className="w-3 h-3 text-blue-600 shrink-0" />
             <span>Riesgo Medio</span>
           </div>
           <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
-            <div className="text-base font-black text-blue-300">{kpis.medios}</div>
-            <div className="text-[10px] text-blue-400/80">Score 85 - 89 pts</div>
+            <div className="text-base font-black text-blue-700">{kpis.medios}</div>
+            <div className="text-[10px] text-blue-600">Score 85 - 89 pts</div>
           </div>
         </div>
 
-        <div className="bg-emerald-950/20 border border-emerald-800/40 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
-          <div className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+        <div className="bg-emerald-50 border border-emerald-300 px-2.5 py-1.5 rounded-lg flex flex-col justify-between">
+          <div className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1">
+            <CheckCircle2 className="w-3 h-3 text-emerald-700 shrink-0" />
             <span>Riesgo Bajo</span>
           </div>
           <div className="flex items-baseline justify-between gap-1.5 mt-0.5">
-            <div className="text-base font-black text-emerald-300">{kpis.bajos}</div>
-            <div className="text-[10px] text-emerald-400/80">Score &le; 84 pts</div>
+            <div className="text-base font-black text-emerald-700">{kpis.bajos}</div>
+            <div className="text-[10px] text-emerald-700">Score &le; 84 pts</div>
           </div>
         </div>
       </div>
 
       {/* Selector de Vistas de Programación */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-750 p-3 rounded-2xl shadow-xl">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 p-3 rounded-2xl shadow-xl">
         <div className="flex flex-wrap items-center gap-2">
           <button
             id="tab-sub-programacion-oficial"
@@ -703,7 +703,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeSubTab === "programacion_oficial"
                 ? "bg-amber-500 text-slate-950 shadow-md font-black ring-2 ring-amber-300"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-750 hover:text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-900"
             }`}
           >
             <FileSpreadsheet className="w-4 h-4" />
@@ -717,17 +717,17 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
             className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
               activeSubTab === "matriz"
                 ? "bg-amber-500 text-slate-950 shadow-md font-black ring-2 ring-amber-300"
-                : "bg-slate-800 text-slate-300 hover:bg-slate-750 hover:text-white"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-900"
             }`}
           >
-            <Sparkles className="w-4 h-4 text-purple-400" />
+            <Sparkles className="w-4 h-4 text-purple-600" />
             <span>⚡ Matriz de Priorización de Lotes Pendientes ({calculatedLots.length})</span>
           </button>
         </div>
 
-        <div className="text-xs text-slate-400 flex items-center gap-1.5 font-medium">
+        <div className="text-xs text-slate-600 flex items-center gap-1.5 font-medium">
           <span>Vista activa:</span>
-          <span className="font-bold text-amber-400">
+          <span className="font-bold text-amber-700">
             {activeSubTab === "programacion_oficial" ? "Batches & Bandeja de Lotes" : "Matriz de Riesgo y Prelación"}
           </span>
         </div>
@@ -771,7 +771,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
           {selectedLoteIdsInMatrix.length > 0 && (
             <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-slate-950 p-4 rounded-2xl shadow-2xl border-2 border-amber-300 flex flex-col md:flex-row md:items-center justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-slate-950 text-amber-400 flex items-center justify-center font-black text-lg shadow-inner">
+                <div className="w-12 h-12 rounded-xl bg-slate-50 text-amber-700 flex items-center justify-center font-black text-lg shadow-inner">
                   {selectedLoteIdsInMatrix.length}
                 </div>
                 <div>
@@ -790,15 +790,15 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
               </div>
 
               {/* Autoclave Load Progress (35 TN Limit) */}
-              <div className="flex-1 max-w-xs bg-slate-950/20 p-2.5 rounded-xl border border-slate-950/20">
+              <div className="flex-1 max-w-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                 <div className="flex justify-between items-center text-[11px] font-bold text-slate-950 mb-1">
                   <span>Capacidad Autoclave (35 TN):</span>
                   <span>{totalKgSel.toLocaleString()} / 35,000 kg</span>
                 </div>
-                <div className="w-full bg-slate-950/30 h-2.5 rounded-full overflow-hidden">
+                <div className="w-full bg-slate-50 h-2.5 rounded-full overflow-hidden">
                   <div 
                     className={`h-full rounded-full transition-all duration-300 ${
-                      totalKgSel > 35000 ? "bg-rose-900" : "bg-slate-950"
+                      totalKgSel > 35000 ? "bg-rose-100" : "bg-slate-50"
                     }`}
                     style={{ width: `${pctCargaAutoclave}%` }}
                   />
@@ -817,16 +817,16 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                 <button
                   id="btn-limpiar-seleccion-matriz"
                   onClick={() => setSelectedLoteIdsInMatrix([])}
-                  className="px-3 py-2 bg-slate-950/20 hover:bg-slate-950/30 text-slate-950 font-bold text-xs rounded-xl transition-colors cursor-pointer"
+                  className="px-3 py-2 bg-slate-50 hover:bg-slate-100 text-slate-950 font-bold text-xs rounded-xl transition-colors cursor-pointer"
                 >
                   Deseleccionar ({selectedLoteIdsInMatrix.length})
                 </button>
                 <button
                   id="btn-programar-batch-seleccionados"
                   onClick={() => handleProgramarEnOficialBatch(selectedLoteIdsInMatrix)}
-                  className="px-5 py-2.5 bg-slate-950 hover:bg-slate-900 text-amber-400 hover:text-amber-300 font-black text-xs rounded-xl shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer ring-2 ring-slate-950"
+                  className="px-5 py-2.5 bg-slate-50 hover:bg-slate-100 text-amber-700 hover:text-amber-800 font-black text-xs rounded-xl shadow-lg flex items-center gap-2 transition-all active:scale-95 cursor-pointer ring-2 ring-slate-200"
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-amber-400" />
+                  <FileSpreadsheet className="w-4 h-4 text-amber-700" />
                   <span>⚡ Programar en Batch Oficial</span>
                 </button>
               </div>
@@ -834,14 +834,14 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
           )}
 
           {/* MATRIZ TABLE CONTAINER */}
-          <div className="bg-slate-850 p-5 rounded-2xl border border-slate-750 shadow-md space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-750 pb-3">
+          <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-md space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
-                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-amber-400" />
+                <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-amber-700" />
                   Matriz Completa de Priorización y Evaluación Organoléptica
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Seleccione uno o varios lotes para conformar un <strong>Batch Oficial de 35 TN</strong> con cálculo analítico ponderado.
                 </p>
               </div>
@@ -855,7 +855,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                     placeholder="Filtrar por lote, cliente, variedad..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 w-48 sm:w-64"
+                    className="bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 w-48 sm:w-64"
                   />
                 </div>
 
@@ -863,7 +863,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                 <select
                   value={filterCalidad}
                   onChange={(e) => setFilterCalidad(e.target.value)}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-amber-500"
                   title="Filtrar por Aptitud de Calidad"
                 >
                   <option value="TODOS">Toda Aptitud (Aprob/Obs/Exp)</option>
@@ -876,7 +876,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                 <select
                   value={filterRiesgo}
                   onChange={(e) => setFilterRiesgo(e.target.value)}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-amber-500"
                 >
                   <option value="TODOS">Todos los Riesgos</option>
                   <option value="EMERGENCIA">🚨 Emergencia</option>
@@ -889,7 +889,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                 <select
                   value={filterVariedad}
                   onChange={(e) => setFilterVariedad(e.target.value)}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500"
+                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-amber-500"
                 >
                   <option value="TODAS">Todas las Variedades</option>
                   {uniqueVarieties.map((v) => (
@@ -903,15 +903,15 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-900 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-750 font-bold">
+                  <tr className="bg-white text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200 font-bold">
                     <th className="py-2.5 px-3 w-10 text-center">
                       <button
                         onClick={handleToggleSelectAllFiltered}
                         title="Seleccionar / Deseleccionar todos"
-                        className="text-slate-400 hover:text-amber-400 cursor-pointer"
+                        className="text-slate-600 hover:text-amber-800 cursor-pointer"
                       >
                         {selectedLoteIdsInMatrix.length === filteredLots.length && filteredLots.length > 0 ? (
-                          <CheckSquare className="w-4 h-4 text-amber-400" />
+                          <CheckSquare className="w-4 h-4 text-amber-700" />
                         ) : (
                           <Square className="w-4 h-4" />
                         )}
@@ -920,8 +920,8 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                     <th className="py-2.5 px-3"># Pos</th>
                     <th className="py-2.5 px-3">Lote ID</th>
                     <th className="py-2.5 px-3">Fecha Ingreso</th>
-                    <th className="py-2.5 px-3 text-center bg-amber-950/20 text-amber-300 border-x border-slate-800">Días en Espera</th>
-                    <th className="py-2.5 px-3 text-center bg-cyan-950/20 text-cyan-300 border-r border-slate-800">Días Resistencia</th>
+                    <th className="py-2.5 px-3 text-center bg-amber-50 text-amber-700 border-x border-slate-200">Días en Espera</th>
+                    <th className="py-2.5 px-3 text-center bg-cyan-50 text-cyan-700 border-r border-slate-200">Días Resistencia</th>
                     <th className="py-2.5 px-3">Variedad / Cliente</th>
                     <th className="py-2.5 px-3">Sacos / TN</th>
                     <th className="py-2.5 px-3 text-center">Humedad</th>
@@ -932,7 +932,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                     <th className="py-2.5 px-3 text-right">Acciones de Programación</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {filteredLots.length === 0 ? (
                     <tr>
                       <td colSpan={14} className="py-8 text-center text-slate-500 text-xs">
@@ -955,24 +955,24 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
 
                       const badgeStyle = 
                         lote.nivelRiesgo === "EMERGENCIA" 
-                          ? "bg-rose-950 text-rose-300 border-rose-800 font-black animate-pulse"
+                          ? "bg-rose-50 text-rose-700 border-rose-300 font-black animate-pulse"
                           : lote.nivelRiesgo === "ALTO"
-                          ? "bg-amber-950 text-amber-300 border-amber-800 font-bold"
+                          ? "bg-amber-50 text-amber-700 border-amber-300 font-bold"
                           : lote.nivelRiesgo === "MEDIO"
-                          ? "bg-blue-950 text-blue-300 border-blue-800"
-                          : "bg-emerald-950 text-emerald-300 border-emerald-800";
+                          ? "bg-blue-50 text-blue-700 border-blue-300"
+                          : "bg-emerald-50 text-emerald-700 border-emerald-300";
 
                       return (
                         <tr 
                           key={lote.loteId} 
                           className={`transition-colors ${
                             yaAsignadoEnBatch
-                              ? "bg-slate-900/50 opacity-75"
+                              ? "bg-white opacity-75"
                               : !aptitud.esProgramable
-                              ? "bg-rose-950/20 opacity-85"
+                              ? "bg-rose-50 opacity-85"
                               : isSelected 
-                              ? "bg-amber-500/10 border-l-2 border-amber-500" 
-                              : "hover:bg-slate-800/60"
+                              ? "bg-amber-50 border-l-2 border-amber-500" 
+                              : "hover:bg-slate-100"
                           }`}
                         >
                           <td className="py-2.5 px-3 text-center">
@@ -981,7 +981,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                               checked={isSelected}
                               disabled={!aptitud.esProgramable || yaAsignadoEnBatch}
                               onChange={() => handleToggleSelectLote(lote.loteId)}
-                              className="w-4 h-4 rounded border-slate-700 bg-slate-900 text-amber-500 focus:ring-amber-400 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                              className="w-4 h-4 rounded border-slate-300 bg-white text-amber-500 focus:ring-amber-400 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                               title={
                                 yaAsignadoEnBatch
                                   ? `Bloqueado: El lote ya está asignado al Batch ${batchInfo.batchCodigo}. Los lotes no se pueden repetir.`
@@ -991,14 +991,14 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                               }
                             />
                           </td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-amber-400">
+                          <td className="py-2.5 px-3 font-mono font-bold text-amber-700">
                             #{lote.posicion}
                           </td>
-                          <td className="py-2.5 px-3 font-bold text-white">
+                          <td className="py-2.5 px-3 font-bold text-slate-900">
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <span>{lote.loteId}</span>
                               {yaAsignadoEnBatch ? (
-                                <span className="px-1.5 py-0.2 text-[9px] rounded font-bold bg-amber-950/90 text-amber-300 border border-amber-700/80 flex items-center gap-0.5" title={`Lote ya asignado a ${batchInfo.batchCodigo} (${batchInfo.caso})`}>
+                                <span className="px-1.5 py-0.2 text-[9px] rounded font-bold bg-amber-50 text-amber-700 border border-amber-300 flex items-center gap-0.5" title={`Lote ya asignado a ${batchInfo.batchCodigo} (${batchInfo.caso})`}>
                                   🔒 {batchInfo.batchCodigo}
                                 </span>
                               ) : (
@@ -1007,64 +1007,64 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                                 </span>
                               )}
                               {lote.cambioManual && (
-                                <span className="px-1 py-0.2 bg-purple-950 text-purple-300 text-[9px] rounded border border-purple-800">
+                                <span className="px-1 py-0.2 bg-purple-50 text-purple-700 text-[9px] rounded border border-purple-300">
                                   Manual
                                 </span>
                               )}
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-300 whitespace-nowrap">
+                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-700 whitespace-nowrap">
                             {lote.fechaIngreso || loteObj?.FECHA_INGRESO || "-"}
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono border-x border-slate-800/60 bg-slate-900/20">
+                          <td className="py-2.5 px-3 text-center font-mono border-x border-slate-200 bg-white">
                             <span className={`px-2 py-0.5 rounded font-bold text-xs border ${
                               lote.diasRestantes <= 0
-                                ? "bg-rose-950 text-rose-300 border-rose-600 animate-pulse"
+                                ? "bg-rose-50 text-rose-700 border-rose-600 animate-pulse"
                                 : lote.diasRestantes <= 2
-                                ? "bg-amber-950 text-amber-300 border-amber-600"
-                                : "bg-slate-900 text-amber-300 border-amber-700/50"
+                                ? "bg-amber-50 text-amber-700 border-amber-600"
+                                : "bg-white text-amber-700 border-amber-300"
                             }`}>
                               {lote.diasTranscurridos} {lote.diasTranscurridos === 1 ? "día" : "días"}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono border-r border-slate-800/60 bg-slate-900/20">
+                          <td className="py-2.5 px-3 text-center font-mono border-r border-slate-200 bg-white">
                             <div className="inline-flex flex-col items-center">
                               <span className={`px-2 py-0.5 rounded font-bold text-xs border ${
                                 lote.diasRestantes <= 0
-                                  ? "bg-rose-950 text-rose-300 border-rose-600"
+                                  ? "bg-rose-50 text-rose-700 border-rose-600"
                                   : lote.diasRestantes <= 2
-                                  ? "bg-amber-950 text-amber-300 border-amber-600"
-                                  : "bg-cyan-950/70 text-cyan-300 border-cyan-700/60"
+                                  ? "bg-amber-50 text-amber-700 border-amber-600"
+                                  : "bg-cyan-50 text-cyan-700 border-cyan-300"
                               }`}>
                                 {lote.diasResistencia} {lote.diasResistencia === 1 ? "día" : "días"}
                               </span>
                               <span className={`text-[9px] font-bold mt-0.5 leading-none ${
-                                lote.diasRestantes <= 0 ? "text-rose-400" : lote.diasRestantes <= 2 ? "text-amber-400" : "text-emerald-400"
+                                lote.diasRestantes <= 0 ? "text-rose-600" : lote.diasRestantes <= 2 ? "text-amber-700" : "text-emerald-700"
                               }`}>
                                 {lote.diasRestantes > 0 ? `Quedan ${lote.diasRestantes}d` : lote.diasRestantes === 0 ? "🚨 Límite hoy" : `🚨 Vencido (${Math.abs(lote.diasRestantes)}d)`}
                               </span>
                             </div>
                           </td>
                           <td className="py-2.5 px-3">
-                            <div className="font-semibold text-slate-200">{lote.variedad}</div>
-                            <div className="text-[10px] text-slate-400">{lote.cliente} • {lote.zona}</div>
+                            <div className="font-semibold text-slate-800">{lote.variedad}</div>
+                            <div className="text-[10px] text-slate-600">{lote.cliente} • {lote.zona}</div>
                           </td>
                           <td className="py-2.5 px-3 font-mono">
                             <div>{lote.sacos} sacos</div>
-                            <div className="text-[10px] text-slate-400">{lote.pesoTn} TN</div>
+                            <div className="text-[10px] text-slate-600">{lote.pesoTn} TN</div>
                           </td>
                           <td className="py-2.5 px-3 text-center font-mono font-bold">
-                            <span className={lote.humedad > 15 ? "text-rose-400" : "text-slate-200"}>
+                            <span className={lote.humedad > 15 ? "text-rose-600" : "text-slate-800"}>
                               {lote.humedad}%
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono text-slate-300">
+                          <td className="py-2.5 px-3 text-center font-mono text-slate-700">
                             {lote.prioridadBaseHumedad}
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono text-slate-300">
+                          <td className="py-2.5 px-3 text-center font-mono text-slate-700">
                             +{lote.puntosOrganolepticos}
                           </td>
-                          <td className="py-2.5 px-3 text-center font-mono font-black text-amber-400 text-sm">
+                          <td className="py-2.5 px-3 text-center font-mono font-black text-amber-700 text-sm">
                             {lote.puntuacionFinal}
                           </td>
                           <td className="py-2.5 px-3 text-center">
@@ -1078,10 +1078,10 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                               {yaAsignadoEnBatch ? (
                                 <button
                                   disabled
-                                  className="px-2.5 py-1 bg-slate-900 text-amber-400 border border-amber-900/60 font-bold rounded-lg text-[10px] cursor-not-allowed opacity-80 flex items-center gap-1"
+                                  className="px-2.5 py-1 bg-white text-amber-700 border border-amber-300 font-bold rounded-lg text-[10px] cursor-not-allowed opacity-80 flex items-center gap-1"
                                   title={`El lote ya está programado en ${batchInfo.batchCodigo}. Los lotes no se pueden repetir.`}
                                 >
-                                  <Lock className="w-3 h-3 text-amber-400" />
+                                  <Lock className="w-3 h-3 text-amber-700" />
                                   <span>En {batchInfo.batchCodigo}</span>
                                 </button>
                               ) : aptitud.esProgramable ? (
@@ -1096,7 +1096,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                               ) : (
                                 <button
                                   disabled
-                                  className="px-2 py-1 bg-rose-950/60 text-rose-400 border border-rose-800/80 font-bold rounded-lg text-[10px] cursor-not-allowed opacity-75 flex items-center gap-1"
+                                  className="px-2 py-1 bg-rose-50 text-rose-600 border border-rose-300 font-bold rounded-lg text-[10px] cursor-not-allowed opacity-75 flex items-center gap-1"
                                   title={`Bloqueado por Control de Calidad: ${aptitud.motivoBloqueo}`}
                                 >
                                   <span>🚫 No Apto</span>
@@ -1109,8 +1109,8 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                                   onClick={() => handleToggleSelectLote(lote.loteId)}
                                   className={`px-2 py-1 rounded font-bold text-[10px] border transition-colors cursor-pointer ${
                                     isSelected
-                                      ? "bg-amber-500/20 text-amber-300 border-amber-500/50"
-                                      : "bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700"
+                                      ? "bg-amber-100 text-amber-700 border-amber-300"
+                                      : "bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
                                   }`}
                                 >
                                   {isSelected ? "Deseleccionar" : "+ Agregar"}
@@ -1125,7 +1125,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                                   setManualReorderReason(lote.cambioManual?.motivo || "");
                                 }}
                                 title="Mover Posición Manual"
-                                className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-purple-300 border border-slate-700"
+                                className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-purple-700 border border-slate-300"
                               >
                                 <ArrowUpDown className="w-3.5 h-3.5" />
                               </button>
@@ -1134,7 +1134,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                               <button
                                 onClick={() => setSelectedLoteForFormula(lote)}
                                 title="Ver Desglose de Cálculo"
-                                className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 border border-slate-700"
+                                className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300"
                               >
                                 <HelpCircle className="w-3.5 h-3.5" />
                               </button>
@@ -1143,7 +1143,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                               <button
                                 onClick={() => onSelectLoteForFicha(lote.loteId)}
                                 title="Ver Ficha Técnica"
-                                className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                                className="p-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                               </button>
@@ -1162,39 +1162,39 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
 
       {/* MODAL: Desglose de Fórmula */}
       {selectedLoteForFormula && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-amber-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 text-amber-700" />
                 Desglose de Cálculo: {selectedLoteForFormula.loteId}
               </h3>
               <button
                 onClick={() => setSelectedLoteForFormula(null)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-400"
+                className="p-1 rounded-lg hover:bg-slate-100 text-slate-600"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex justify-between items-center font-mono">
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 flex justify-between items-center font-mono">
                 <span>Puntos Base por Humedad ({selectedLoteForFormula.humedad}%):</span>
-                <span className="font-bold text-amber-300 text-sm">{selectedLoteForFormula.prioridadBaseHumedad} pts</span>
+                <span className="font-bold text-amber-700 text-sm">{selectedLoteForFormula.prioridadBaseHumedad} pts</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex justify-between items-center font-mono">
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 flex justify-between items-center font-mono">
                 <span>Días de Almacenamiento ({selectedLoteForFormula.diasTranscurridos}d transcurridos / {selectedLoteForFormula.diasResistencia}d resistencia):</span>
-                <span className="font-bold text-amber-300 text-sm">{selectedLoteForFormula.diasRestantes}d restantes</span>
+                <span className="font-bold text-amber-700 text-sm">{selectedLoteForFormula.diasRestantes}d restantes</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-slate-800/80 border border-slate-700 flex justify-between items-center font-mono">
+              <div className="p-3 rounded-xl bg-slate-100 border border-slate-300 flex justify-between items-center font-mono">
                 <span>Puntos por Defectos Organolépticos:</span>
-                <span className="font-bold text-amber-300 text-sm">+{selectedLoteForFormula.puntosOrganolepticos} pts</span>
+                <span className="font-bold text-amber-700 text-sm">+{selectedLoteForFormula.puntosOrganolepticos} pts</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex justify-between items-center font-mono text-amber-300">
-                <span className="font-bold text-white">Score Total de Prioridad:</span>
+              <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex justify-between items-center font-mono text-amber-700">
+                <span className="font-bold text-slate-900">Score Total de Prioridad:</span>
                 <span className="font-black text-lg">{selectedLoteForFormula.puntuacionFinal} pts ({selectedLoteForFormula.nivelRiesgo})</span>
               </div>
             </div>
@@ -1202,7 +1202,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setSelectedLoteForFormula(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-bold"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-bold"
               >
                 Cerrar
               </button>
@@ -1213,16 +1213,16 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
 
       {/* MODAL: Reordenamiento Manual */}
       {reorderModalLote && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <ArrowUpDown className="w-4 h-4 text-purple-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+              <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                <ArrowUpDown className="w-4 h-4 text-purple-600" />
                 Mover Posición: {reorderModalLote.loteId}
               </h3>
               <button
                 onClick={() => setReorderModalLote(null)}
-                className="p-1 rounded-lg hover:bg-slate-800 text-slate-400"
+                className="p-1 rounded-lg hover:bg-slate-100 text-slate-600"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1230,7 +1230,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
 
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Nueva Posición en Cola (1 a {calculatedLots.length}):
                 </label>
                 <input
@@ -1239,12 +1239,12 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                   max={calculatedLots.length}
                   value={manualNewPosition}
                   onChange={(e) => setManualNewPosition(Number(e.target.value))}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono text-sm focus:outline-none focus:border-purple-500"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 font-mono text-sm focus:outline-none focus:border-purple-500"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1">
                   Motivo del Cambio (Requerido para Auditoría):
                 </label>
                 <textarea
@@ -1252,7 +1252,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                   value={manualReorderReason}
                   onChange={(e) => setManualReorderReason(e.target.value)}
                   placeholder="Ej. Solicitud urgente de cliente para despacho en 24h, tolva especial asignada..."
-                  className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-purple-500"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 text-xs placeholder-slate-400 focus:outline-none focus:border-purple-500"
                 />
               </div>
             </div>
@@ -1265,7 +1265,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                     handleResetManualReorder(reorderModalLote.loteId);
                     setReorderModalLote(null);
                   }}
-                  className="text-xs text-rose-400 hover:underline"
+                  className="text-xs text-rose-600 hover:underline"
                 >
                   Restaurar Orden Automático
                 </button>
@@ -1274,7 +1274,7 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
               <div className="flex gap-2">
                 <button
                   onClick={() => setReorderModalLote(null)}
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-bold"
+                  className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold"
                 >
                   Cancelar
                 </button>
@@ -1322,15 +1322,15 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
 
       {/* In-App Notice Dialog */}
       {noticeModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white border border-slate-300 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className={`p-2.5 rounded-xl border ${
                 noticeModal.type === "error" 
-                  ? "bg-rose-500/20 border-rose-500/40 text-rose-400"
+                  ? "bg-rose-100 border-rose-300 text-rose-600"
                   : noticeModal.type === "warning"
-                  ? "bg-amber-500/20 border-amber-500/40 text-amber-400"
-                  : "bg-cyan-500/20 border-cyan-500/40 text-cyan-400"
+                  ? "bg-amber-100 border-amber-300 text-amber-700"
+                  : "bg-cyan-100 border-cyan-300 text-cyan-700"
               }`}>
                 {noticeModal.type === "error" ? (
                   <AlertOctagon className="w-5 h-5" />
@@ -1341,12 +1341,12 @@ export const PriorizacionProgramacionView: React.FC<PriorizacionProgramacionView
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white">{noticeModal.title}</h3>
-                <p className="text-xs text-slate-400">Notificación del Sistema de Priorización</p>
+                <h3 className="text-sm font-bold text-slate-900">{noticeModal.title}</h3>
+                <p className="text-xs text-slate-600">Notificación del Sistema de Priorización</p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed whitespace-pre-line bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+            <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line bg-slate-50 p-3 rounded-xl border border-slate-200">
               {noticeModal.message}
             </p>
 

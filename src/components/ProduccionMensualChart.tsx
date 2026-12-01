@@ -332,53 +332,53 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
     : EQUIPO_COLORS[selectedEquipo] || "#06b6d4";
 
   return (
-    <div id="section-produccion-mensual-chart" className="bg-slate-850 border border-slate-750 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+    <div id="section-produccion-mensual-chart" className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
       {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-750 pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-4">
         <div>
-          <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">
-            <Factory className="w-4 h-4 text-amber-400" />
+          <div className="flex items-center gap-2 text-amber-700 font-bold text-xs uppercase tracking-wider mb-1">
+            <Factory className="w-4 h-4 text-amber-700" />
             <span>Volumen de Producción Mensual • Vaporizado & Secado</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-black text-white tracking-tight flex items-center gap-2">
+          <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
             <span>Rendimiento de Producción ({selectedYear})</span>
-            <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 text-xs font-bold border border-amber-500/30">
+            <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-300">
               {selectedEquipo === "TODOS" ? "Todo el Secado (Planta)" : selectedEquipo === "GINSAC" ? "Secado en GINSAC" : "Secado en APIT"}
             </span>
           </h3>
-          <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-            Todo el vaporizado se realiza en autoclave <strong className="text-amber-300">APIT</strong>. El secado posterior se procesa entre las líneas de <strong className="text-amber-300">APIT</strong> y <strong className="text-cyan-300">GINSAC</strong>. Filtra por Secado en APIT o Secado en GINSAC para evaluar la carga de secado y volumen.
+          <p className="text-xs text-slate-600 mt-1 max-w-2xl">
+            Todo el vaporizado se realiza en autoclave <strong className="text-amber-700">APIT</strong>. El secado posterior se procesa entre las líneas de <strong className="text-amber-700">APIT</strong> y <strong className="text-cyan-700">GINSAC</strong>. Filtra por Secado en APIT o Secado en GINSAC para evaluar la carga de secado y volumen.
           </p>
         </div>
 
         {/* Filter Toolbar */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Equipment / Secado Filter Dropdown */}
-          <div className="flex items-center gap-1.5 bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 shadow-sm">
-            <Filter className="w-3.5 h-3.5 text-amber-400" />
-            <label htmlFor="filter-equipo-planta" className="text-[11px] text-slate-400 font-bold uppercase">Secado:</label>
+          <div className="flex items-center gap-1.5 bg-white/95 border border-slate-300 rounded-xl px-2.5 py-1.5 shadow-sm">
+            <Filter className="w-3.5 h-3.5 text-amber-700" />
+            <label htmlFor="filter-equipo-planta" className="text-[11px] text-slate-600 font-bold uppercase">Secado:</label>
             <select
               id="filter-equipo-planta"
               aria-label="Filtrar producción por línea de secado"
               value={selectedEquipo}
               onChange={(e) => setSelectedEquipo(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer border-none pr-1"
+              className="bg-transparent text-xs font-semibold text-slate-900 focus:outline-none cursor-pointer border-none pr-1"
             >
-              <option value="TODOS" className="bg-slate-900 text-slate-100">🏭 Todo el Secado (Planta Completa)</option>
-              <option value="APIT" className="bg-slate-900 text-slate-100">♨️ Secado en APIT</option>
-              <option value="GINSAC" className="bg-slate-900 text-slate-100">♨️ Secado en GINSAC</option>
+              <option value="TODOS" className="bg-white text-slate-900">🏭 Todo el Secado (Planta Completa)</option>
+              <option value="APIT" className="bg-white text-slate-900">♨️ Secado en APIT</option>
+              <option value="GINSAC" className="bg-white text-slate-900">♨️ Secado en GINSAC</option>
             </select>
           </div>
 
           {/* Metric Selector Tabs */}
-          <div className="flex items-center bg-slate-900 rounded-xl p-0.5 border border-slate-700">
+          <div className="flex items-center bg-white rounded-xl p-0.5 border border-slate-300">
             <button
               id="btn-metric-tn"
               onClick={() => setMetricView("TN")}
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 metricView === "TN" 
                   ? "bg-amber-500 text-slate-950 shadow" 
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               Toneladas (TN)
@@ -389,7 +389,7 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 metricView === "SACOS" 
                   ? "bg-amber-500 text-slate-950 shadow" 
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               Sacos (50kg)
@@ -400,7 +400,7 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
               className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 metricView === "LOTES" 
                   ? "bg-amber-500 text-slate-950 shadow" 
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-600 hover:text-slate-800"
               }`}
             >
               N° Batches
@@ -413,20 +413,20 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
             aria-label="Seleccionar año de producción"
             value={selectedYear}
             onChange={(e) => setSelectedYear(e.target.value)}
-            className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-amber-500 cursor-pointer"
+            className="bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-amber-500 cursor-pointer"
           >
             <option value="2026">Año 2026</option>
             <option value="2025">Año 2025</option>
           </select>
 
           {/* Chart Style Toggle */}
-          <div className="flex items-center bg-slate-900 rounded-xl p-0.5 border border-slate-700">
+          <div className="flex items-center bg-white rounded-xl p-0.5 border border-slate-300">
             <button
               id="btn-chart-composed"
               onClick={() => setChartType("COMPOSED")}
               title="Gráfico Mixto (Barras + Tendencia)"
               className={`p-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                chartType === "COMPOSED" ? "bg-slate-750 text-amber-400" : "text-slate-400 hover:text-slate-200"
+                chartType === "COMPOSED" ? "bg-slate-100 text-amber-700" : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5" />
@@ -436,7 +436,7 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
               onClick={() => setChartType("AREA")}
               title="Gráfico de Área Suave"
               className={`p-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                chartType === "AREA" ? "bg-slate-750 text-cyan-400" : "text-slate-400 hover:text-slate-200"
+                chartType === "AREA" ? "bg-slate-100 text-cyan-700" : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <TrendingUp className="w-3.5 h-3.5" />
@@ -450,14 +450,14 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 border shadow-md transition-all cursor-pointer ${
                 canExportInformeMensual
                   ? "bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-400"
-                  : "bg-slate-900 hover:bg-slate-800 text-amber-300 border-amber-500/40"
+                  : "bg-white hover:bg-slate-100 text-amber-700 border-amber-300"
               }`}
               title="Exportar Informe Mensual Completo de Producción (Acceso exclusivo Jefe de Vaporizado)"
             >
               {canExportInformeMensual ? (
                 <FileSpreadsheet className="w-3.5 h-3.5" />
               ) : (
-                <Lock className="w-3.5 h-3.5 text-amber-400" />
+                <Lock className="w-3.5 h-3.5 text-amber-700" />
               )}
               <span>Exportar Informe Mensual</span>
             </button>
@@ -468,76 +468,76 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
       {/* KPI Ribbon */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Total Producido */}
-        <div className="bg-slate-900/80 border border-slate-750 rounded-xl p-3 flex flex-col justify-between">
-          <span className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+          <span className="text-[11px] font-semibold text-slate-600 flex items-center justify-between">
             <span>Total Volumen ({selectedYear})</span>
-            <Factory className="w-3.5 h-3.5 text-amber-400" />
+            <Factory className="w-3.5 h-3.5 text-amber-700" />
           </span>
           <div className="mt-1.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-white font-mono">{kpis.totalTn.toLocaleString()}</span>
-            <span className="text-xs font-bold text-amber-400">TN</span>
+            <span className="text-xl sm:text-2xl font-black text-slate-900 font-mono">{kpis.totalTn.toLocaleString()}</span>
+            <span className="text-xs font-bold text-amber-700">TN</span>
           </div>
-          <div className="text-[10px] text-slate-400 mt-1">
-            Equivalente a <strong className="text-slate-200">{kpis.totalSacos.toLocaleString()}</strong> sacos
+          <div className="text-[10px] text-slate-600 mt-1">
+            Equivalente a <strong className="text-slate-800">{kpis.totalSacos.toLocaleString()}</strong> sacos
           </div>
         </div>
 
         {/* Promedio Mensual */}
-        <div className="bg-slate-900/80 border border-slate-750 rounded-xl p-3 flex flex-col justify-between">
-          <span className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+          <span className="text-[11px] font-semibold text-slate-600 flex items-center justify-between">
             <span>Promedio Mensual</span>
-            <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
+            <TrendingUp className="w-3.5 h-3.5 text-cyan-700" />
           </span>
           <div className="mt-1.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-cyan-300 font-mono">{kpis.avgMensualTn.toLocaleString()}</span>
-            <span className="text-xs font-bold text-cyan-400">TN/mes</span>
+            <span className="text-xl sm:text-2xl font-black text-cyan-700 font-mono">{kpis.avgMensualTn.toLocaleString()}</span>
+            <span className="text-xs font-bold text-cyan-700">TN/mes</span>
           </div>
-          <div className="text-[10px] text-slate-400 mt-1">
+          <div className="text-[10px] text-slate-600 mt-1">
             Ritmo promedio de molienda
           </div>
         </div>
 
         {/* Mes Pico */}
-        <div className="bg-slate-900/80 border border-slate-750 rounded-xl p-3 flex flex-col justify-between">
-          <span className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+          <span className="text-[11px] font-semibold text-slate-600 flex items-center justify-between">
             <span>Mes Pico de Mayor Flujo</span>
-            <Flame className="w-3.5 h-3.5 text-orange-400" />
+            <Flame className="w-3.5 h-3.5 text-orange-600" />
           </span>
           <div className="mt-1.5">
-            <span className="text-base sm:text-lg font-black text-orange-400">{kpis.mesPico}</span>
+            <span className="text-base sm:text-lg font-black text-orange-600">{kpis.mesPico}</span>
           </div>
-          <div className="text-[10px] text-slate-400 font-medium mt-1">
+          <div className="text-[10px] text-slate-600 font-medium mt-1">
             {kpis.totalTn > 0 ? "✓ Capacidad plena alcanzada" : "En espera de datos de lotes"}
           </div>
         </div>
 
         {/* Total Batches / Lotes */}
-        <div className="bg-slate-900/80 border border-slate-750 rounded-xl p-3 flex flex-col justify-between">
-          <span className="text-[11px] font-semibold text-slate-400 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+          <span className="text-[11px] font-semibold text-slate-600 flex items-center justify-between">
             <span>Total Batches Procesados</span>
-            <Layers className="w-3.5 h-3.5 text-emerald-400" />
+            <Layers className="w-3.5 h-3.5 text-emerald-700" />
           </span>
           <div className="mt-1.5 flex items-baseline gap-1.5">
-            <span className="text-xl sm:text-2xl font-black text-emerald-400 font-mono">{kpis.totalBatches}</span>
-            <span className="text-xs font-bold text-emerald-300">batches</span>
+            <span className="text-xl sm:text-2xl font-black text-emerald-700 font-mono">{kpis.totalBatches}</span>
+            <span className="text-xs font-bold text-emerald-700">batches</span>
           </div>
-          <div className="text-[10px] text-slate-400 mt-1">
+          <div className="text-[10px] text-slate-600 mt-1">
             ~{kpis.totalLotes} lotes vinculados
           </div>
         </div>
       </div>
 
       {/* Main Recharts Container */}
-      <div className="bg-slate-900/90 border border-slate-750 rounded-xl p-3 sm:p-4 pt-5">
+      <div className="bg-white/95 border border-slate-200 rounded-xl p-3 sm:p-4 pt-5">
         {kpis.totalTn === 0 && kpis.totalBatches === 0 && kpis.totalLotes === 0 ? (
-          <div className="h-[320px] w-full flex flex-col items-center justify-center p-6 text-center bg-slate-950/40 rounded-xl border border-dashed border-slate-750">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3">
+          <div className="h-[320px] w-full flex flex-col items-center justify-center p-6 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
               <Factory className="w-6 h-6" />
             </div>
-            <h4 className="text-sm font-bold text-white">
+            <h4 className="text-sm font-bold text-slate-900">
               Sin datos de producción para el año {selectedYear}
             </h4>
-            <p className="text-xs text-slate-400 mt-1 max-w-md">
+            <p className="text-xs text-slate-600 mt-1 max-w-md">
               Aún no se han subido lotes ni registrado batches de producción. Las barras y volúmenes mensuales se generarán automáticamente a partir de los lotes subidos al sistema.
             </p>
             {onNavigate && (
@@ -669,19 +669,19 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
         )}
 
         {/* Dynamic Legend / Footnote */}
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400 mt-3 pt-3 border-t border-slate-800">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600 mt-3 pt-3 border-t border-slate-200">
           <div className="flex items-center gap-4 flex-wrap">
             <span className="flex items-center gap-1.5 font-medium">
               <span className="w-3 h-3 rounded bg-amber-500 inline-block"></span>
               {metricView === "TN" ? "Volumen Procesado (TN)" : metricView === "SACOS" ? "Sacos Procesados (50kg)" : "Batches Totales"}
             </span>
             {chartType === "COMPOSED" && (
-              <span className="flex items-center gap-1.5 font-medium text-cyan-400">
+              <span className="flex items-center gap-1.5 font-medium text-cyan-700">
                 <span className="w-3 h-0.5 bg-cyan-400 inline-block"></span>
                 Curva de Frecuencia de Batches
               </span>
             )}
-            <span className="flex items-center gap-1.5 text-orange-400">
+            <span className="flex items-center gap-1.5 text-orange-600">
               <span className="w-2.5 h-2.5 rounded-full bg-orange-400 inline-block"></span>
               Mes con Mayor Carga Operativa
             </span>
@@ -690,7 +690,7 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
           <button
             id="btn-toggle-monthly-table"
             onClick={() => setShowTableDetails(!showTableDetails)}
-            className="text-amber-400 hover:text-amber-300 font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors"
+            className="text-amber-700 hover:text-amber-800 font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors"
           >
             <span>{showTableDetails ? "Ocultar Tabla de Detalle" : "Ver Desglose Mensual Detallado"}</span>
             <ChevronRight className={`w-3.5 h-3.5 transition-transform ${showTableDetails ? "rotate-90" : ""}`} />
@@ -700,20 +700,20 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
 
       {/* Detailed Monthly Breakdown Table (Expandable) */}
       {showTableDetails && (
-        <div className="bg-slate-900 border border-slate-750 rounded-xl overflow-hidden shadow-inner transition-all animate-fadeIn">
-          <div className="px-4 py-3 bg-slate-800/80 border-b border-slate-750 flex items-center justify-between">
-            <span className="text-xs font-bold text-white flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-amber-400" />
+        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-inner transition-all animate-fadeIn">
+          <div className="px-4 py-3 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-900 flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-amber-700" />
               Tabla de Producción Mensual • Año {selectedYear}
             </span>
-            <span className="text-[11px] text-slate-400">
-              Filtro: <strong className="text-amber-300">{selectedEquipo === "TODOS" ? "Todo el Secado (Planta Completa)" : selectedEquipo === "GINSAC" ? "Secado en GINSAC" : "Secado en APIT"}</strong>
+            <span className="text-[11px] text-slate-600">
+              Filtro: <strong className="text-amber-700">{selectedEquipo === "TODOS" ? "Todo el Secado (Planta Completa)" : selectedEquipo === "GINSAC" ? "Secado en GINSAC" : "Secado en APIT"}</strong>
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/60 text-slate-400 font-semibold border-b border-slate-800">
+              <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-2.5 px-3">Mes</th>
                   <th className="py-2.5 px-3 text-right">Volumen (TN)</th>
@@ -724,42 +724,42 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
                   <th className="py-2.5 px-3 text-center">Acciones</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-200 font-mono">
+              <tbody className="divide-y divide-slate-200 text-slate-800 font-mono">
                 {chartData.map((row) => {
                   const pct = kpis.totalTn > 0 ? ((row.volumenTn / kpis.totalTn) * 100).toFixed(1) : "0.0";
                   return (
-                    <tr key={row.mes} className="hover:bg-slate-800/50 transition-colors">
-                      <td className="py-2.5 px-3 font-sans font-bold text-white flex items-center gap-2">
+                    <tr key={row.mes} className="hover:bg-slate-100 transition-colors">
+                      <td className="py-2.5 px-3 font-sans font-bold text-slate-900 flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                         {row.mesCompleto}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-black text-amber-300">
+                      <td className="py-2.5 px-3 text-right font-black text-amber-700">
                         {row.volumenTn.toLocaleString()} TN
                       </td>
-                      <td className="py-2.5 px-3 text-right text-slate-300">
+                      <td className="py-2.5 px-3 text-right text-slate-700">
                         {row.sacos.toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3 text-center">
-                        <span className="px-2 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700 text-[11px] font-bold">
+                        <span className="px-2 py-0.5 rounded bg-slate-100 text-cyan-700 border border-slate-300 text-[11px] font-bold">
                           {row.batches} B
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-center text-slate-400">
+                      <td className="py-2.5 px-3 text-center text-slate-600">
                         {row.lotes}
                       </td>
                       <td className="py-2.5 px-3 text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <div className="w-16 bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                          <div className="w-16 bg-slate-100 h-1.5 rounded-full overflow-hidden">
                             <div className="bg-amber-400 h-full rounded-full" style={{ width: `${pct}%` }}></div>
                           </div>
-                          <span className="text-[11px] text-slate-400">{pct}%</span>
+                          <span className="text-[11px] text-slate-600">{pct}%</span>
                         </div>
                       </td>
                       <td className="py-2.5 px-3 text-center font-sans">
                         {onNavigate && (
                           <button
                             onClick={() => onNavigate("batches")}
-                            className="px-2 py-1 rounded bg-slate-800 hover:bg-slate-750 text-amber-400 text-[10px] font-bold border border-slate-700 transition-colors cursor-pointer"
+                            className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200/70 text-amber-700 text-[10px] font-bold border border-slate-300 transition-colors cursor-pointer"
                           >
                             Ver Batches →
                           </button>
@@ -769,12 +769,12 @@ export const ProduccionMensualChart: React.FC<ProduccionMensualChartProps> = ({
                   );
                 })}
               </tbody>
-              <tfoot className="bg-slate-950 font-bold text-white border-t border-slate-700 font-mono">
+              <tfoot className="bg-slate-50 font-bold text-slate-900 border-t border-slate-300 font-mono">
                 <tr>
                   <td className="py-3 px-3 font-sans">Total Anual</td>
-                  <td className="py-3 px-3 text-right text-amber-400 font-black">{kpis.totalTn.toLocaleString()} TN</td>
+                  <td className="py-3 px-3 text-right text-amber-700 font-black">{kpis.totalTn.toLocaleString()} TN</td>
                   <td className="py-3 px-3 text-right">{kpis.totalSacos.toLocaleString()}</td>
-                  <td className="py-3 px-3 text-center text-cyan-400">{kpis.totalBatches} B</td>
+                  <td className="py-3 px-3 text-center text-cyan-700">{kpis.totalBatches} B</td>
                   <td className="py-3 px-3 text-center">{kpis.totalLotes}</td>
                   <td className="py-3 px-3 text-right">100.0%</td>
                   <td></td>
@@ -807,36 +807,36 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="bg-slate-900 border border-slate-700 rounded-xl p-3 shadow-2xl text-xs space-y-2 min-w-[210px] backdrop-blur-md">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-1.5">
-          <span className="font-bold text-white text-sm">{data.mesCompleto} {data.mesLabel?.split(" ")[1] || "2026"}</span>
-          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase">
+      <div className="bg-white border border-slate-300 rounded-xl p-3 shadow-2xl text-xs space-y-2 min-w-[210px] backdrop-blur-md">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
+          <span className="font-bold text-slate-900 text-sm">{data.mesCompleto} {data.mesLabel?.split(" ")[1] || "2026"}</span>
+          <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 text-[10px] font-black uppercase">
             {selectedEquipo === "TODOS" ? "Planta Completa" : (selectedEquipo === "GINSAC" ? "Secado GINSAC" : "Secado APIT")}
           </span>
         </div>
 
         <div className="space-y-1.5">
-          <div className="flex justify-between items-center text-slate-300">
+          <div className="flex justify-between items-center text-slate-700">
             <span>Volumen Secado:</span>
-            <strong className="text-amber-400 font-mono text-sm">{data.volumenTn.toLocaleString()} TN</strong>
+            <strong className="text-amber-700 font-mono text-sm">{data.volumenTn.toLocaleString()} TN</strong>
           </div>
-          <div className="flex justify-between items-center text-slate-300">
+          <div className="flex justify-between items-center text-slate-700">
             <span>Sacos Equivalentes:</span>
-            <strong className="text-slate-100 font-mono">{data.sacos.toLocaleString()} sacos</strong>
+            <strong className="text-slate-900 font-mono">{data.sacos.toLocaleString()} sacos</strong>
           </div>
-          <div className="flex justify-between items-center text-slate-300">
+          <div className="flex justify-between items-center text-slate-700">
             <span>Batches Ejecutados:</span>
-            <strong className="text-cyan-400 font-mono">{data.batches} batches</strong>
+            <strong className="text-cyan-700 font-mono">{data.batches} batches</strong>
           </div>
-          <div className="flex justify-between items-center text-slate-300">
+          <div className="flex justify-between items-center text-slate-700">
             <span>Lotes Vinculados:</span>
-            <strong className="text-emerald-400 font-mono">{data.lotes} lotes</strong>
+            <strong className="text-emerald-700 font-mono">{data.lotes} lotes</strong>
           </div>
         </div>
 
-        <div className="pt-1.5 border-t border-slate-800 text-[10px] text-slate-400 space-y-0.5">
-          <div>Vaporizado: <strong className="text-white">Autoclave APIT</strong></div>
-          <div>Línea de Secado: <strong className="text-amber-300">{selectedEquipo === "TODOS" ? "Líneas APIT / GINSAC" : (selectedEquipo === "GINSAC" ? "Secado en GINSAC" : "Secado en APIT")}</strong></div>
+        <div className="pt-1.5 border-t border-slate-200 text-[10px] text-slate-600 space-y-0.5">
+          <div>Vaporizado: <strong className="text-slate-900">Autoclave APIT</strong></div>
+          <div>Línea de Secado: <strong className="text-amber-700">{selectedEquipo === "TODOS" ? "Líneas APIT / GINSAC" : (selectedEquipo === "GINSAC" ? "Secado en GINSAC" : "Secado en APIT")}</strong></div>
         </div>
       </div>
     );

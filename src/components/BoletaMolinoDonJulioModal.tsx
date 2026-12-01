@@ -132,13 +132,13 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
       <div className="relative w-full max-w-4xl bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-300 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
         
         {/* Barra superior de control */}
-        <div className="bg-slate-900 text-white px-5 py-3 flex items-center justify-between print:hidden">
+        <div className="bg-white text-slate-900 px-5 py-3 flex items-center justify-between print:hidden">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-amber-400" />
+            <FileText className="w-5 h-5 text-amber-700" />
             <span className="font-black text-sm tracking-wide">
               Boleta Oficial de Calidad de Laboratorio — MOLINO DON JULIO S.A.C.
             </span>
@@ -146,7 +146,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setVistaComparativa(!vistaComparativa)}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-lg text-xs font-bold flex items-center gap-1.5 border border-amber-500/30 cursor-pointer"
+              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-amber-700 rounded-lg text-xs font-bold flex items-center gap-1.5 border border-amber-300 cursor-pointer"
             >
               <ArrowRightLeft className="w-3.5 h-3.5" />
               <span>{vistaComparativa ? "Ver Boleta Estándar" : "Ver Comparativo [Ingreso vs Salida]"}</span>
@@ -161,7 +161,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-all cursor-pointer"
+              className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition-all cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -172,7 +172,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
         <div ref={sheetRef} className="p-6 sm:p-8 space-y-5 bg-white text-slate-900 font-sans text-xs print:p-0">
           
           {/* ENCABEZADO OFICIAL */}
-          <div className="border-b-2 border-slate-900 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="border-b-2 border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-950 uppercase flex items-center gap-2">
                 MOLINO DON JULIO S.A.C.
@@ -185,7 +185,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
               </p>
             </div>
 
-            <div className="text-right border-2 border-slate-900 rounded-lg p-2 bg-slate-50 min-w-[170px]">
+            <div className="text-right border-2 border-slate-200 rounded-lg p-2 bg-slate-50 min-w-[170px]">
               <span className="text-[10px] font-black text-slate-500 uppercase block">Nº Boleta / Control</span>
               <span className="text-lg font-black text-rose-600 tracking-wider">
                 Nº {boletaNro}
@@ -228,15 +228,15 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
 
           {/* SECCIÓN DE HUMEDAD: HUMEDAD FINAL DE VAPORIZADO / SALIDA */}
           <div className="border border-slate-300 rounded-xl overflow-hidden">
-            <div className="bg-slate-800 text-white px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-black uppercase">
+            <div className="bg-slate-100 text-slate-900 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-black uppercase">
               <div className="flex items-center gap-2">
-                <Droplets className="w-4 h-4 text-cyan-400" />
+                <Droplets className="w-4 h-4 text-cyan-700" />
                 <span>Humedad Final de Vaporizado / Salida de Secado</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-xs">Humedad de Salida: <strong className="text-cyan-300 text-sm">{avgHumedad}%</strong></span>
-                <span className="text-xs text-slate-300">Desv: <strong className="text-amber-300">{desvHumedad}%</strong></span>
-                <span className="text-xs bg-slate-900/80 px-2 py-0.5 rounded border border-slate-700 text-slate-300">
+                <span className="text-xs">Humedad de Salida: <strong className="text-cyan-700 text-sm">{avgHumedad}%</strong></span>
+                <span className="text-xs text-slate-700">Desv: <strong className="text-amber-700">{desvHumedad}%</strong></span>
+                <span className="text-xs bg-white px-2 py-0.5 rounded border border-slate-300 text-slate-700">
                   (Hum. Ingreso Base: {humIngreso}%)
                 </span>
               </div>
@@ -269,7 +269,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
               <div className="grid grid-cols-6 sm:grid-cols-9 gap-1.5 text-center text-[11px]">
                 {tomasHumedad.map((val, idx) => (
                   <div key={idx} className="bg-white border border-slate-200 rounded p-1 shadow-2xs">
-                    <span className="text-[8px] text-slate-400 font-bold block">H{idx + 1}</span>
+                    <span className="text-[8px] text-slate-600 font-bold block">H{idx + 1}</span>
                     <span className="font-black text-slate-900">{typeof val === "number" ? val.toFixed(1) : val}%</span>
                   </div>
                 ))}
@@ -295,7 +295,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
                   <span className="text-[10px] text-slate-500 font-bold uppercase block">% Grano Entero</span>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-slate-500">{ingEntero}%</span>
-                    <span className="font-bold text-slate-400">➔</span>
+                    <span className="font-bold text-slate-600">➔</span>
                     <span className="font-black text-emerald-700">{entero}%</span>
                   </div>
                   <span className="text-[10px] font-black text-emerald-600 block mt-1">
@@ -307,7 +307,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
                   <span className="text-[10px] text-slate-500 font-bold uppercase block">% Trizado (Fisuras)</span>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-slate-500">{ingTZ}%</span>
-                    <span className="font-bold text-slate-400">➔</span>
+                    <span className="font-bold text-slate-600">➔</span>
                     <span className="font-black text-emerald-700">{trizado}%</span>
                   </div>
                   <span className="text-[10px] font-black text-emerald-600 block mt-1">
@@ -319,7 +319,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
                   <span className="text-[10px] text-slate-500 font-bold uppercase block">% Tiza Total</span>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-slate-500">{ingTT}%</span>
-                    <span className="font-bold text-slate-400">➔</span>
+                    <span className="font-bold text-slate-600">➔</span>
                     <span className="font-black text-emerald-700">{tizaTotal}%</span>
                   </div>
                   <span className="text-[10px] font-black text-emerald-600 block mt-1">
@@ -331,7 +331,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
                   <span className="text-[10px] text-slate-500 font-bold uppercase block">% Rendimiento Blanco (RB)</span>
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-slate-500">{ingRB}%</span>
-                    <span className="font-bold text-slate-400">➔</span>
+                    <span className="font-bold text-slate-600">➔</span>
                     <span className="font-black text-emerald-700">{rBlanco}%</span>
                   </div>
                   <span className="text-[10px] font-black text-emerald-600 block mt-1">
@@ -344,9 +344,9 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
 
           {/* PARÁMETROS FÍSICOS & RENDIMIENTOS (16 PARÁMETROS OFICIALES) */}
           <div>
-            <div className="bg-slate-800 text-white px-3 py-1.5 rounded-t-xl text-[11px] font-black uppercase flex items-center justify-between">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-t-xl text-[11px] font-black uppercase flex items-center justify-between">
               <span>Parámetros Físicos y Rendimiento de Pilado / Vaporizado (16 Parámetros Oficiales)</span>
-              <span className="text-[9px] text-slate-300 font-normal">Idéntico a Análisis de Ingreso</span>
+              <span className="text-[9px] text-slate-700 font-normal">Idéntico a Análisis de Ingreso</span>
             </div>
             <div className="border-x border-b border-slate-300 rounded-b-xl overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
@@ -415,9 +415,9 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
 
           {/* PROPIEDADES ORGANOLÉPTICAS Y DEFECTOS CUALITATIVOS (6 PARÁMETROS OFICIALES - MISMOS CRITERIOS DE INGRESO) */}
           <div>
-            <div className="bg-slate-800 text-white px-3 py-1.5 rounded-t-xl text-[11px] font-black uppercase flex flex-wrap items-center justify-between gap-1">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-t-xl text-[11px] font-black uppercase flex flex-wrap items-center justify-between gap-1">
               <span>Propiedades Organolépticas & Defectos Cualitativos (6 Parámetros Oficiales)</span>
-              <span className="text-[10px] font-normal text-emerald-300 font-mono">Escala: N (Ninguno / No Presenta - NP) • P (Poco) • R (Regular) • V (Variado) • B (Bastante)</span>
+              <span className="text-[10px] font-normal text-emerald-700 font-mono">Escala: N (Ninguno / No Presenta - NP) • P (Poco) • R (Regular) • V (Variado) • B (Bastante)</span>
             </div>
             <div className="border-x border-b border-slate-300 rounded-b-xl p-3 bg-slate-50 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-xs">
               {(() => {
@@ -434,7 +434,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
                   <div key={idx} className="p-2 bg-white rounded-lg border border-slate-200 flex flex-col justify-between shadow-xs">
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-slate-700 text-[11px]">{p.label}:</span>
-                      <span className="text-[9px] font-mono text-slate-400 font-bold">({p.abrev})</span>
+                      <span className="text-[9px] font-mono text-slate-600 font-bold">({p.abrev})</span>
                     </div>
                     <div className="flex items-center justify-between mt-1 pt-1 border-t border-slate-100">
                       <span className={`px-2 py-0.5 rounded font-black text-xs ${
@@ -446,7 +446,7 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
                       }`}>
                         {p.val.label}
                       </span>
-                      <span className="text-[9px] text-slate-400 font-medium">Apto: {p.apto}</span>
+                      <span className="text-[9px] text-slate-600 font-medium">Apto: {p.apto}</span>
                     </div>
                   </div>
                 ));
@@ -456,12 +456,12 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
 
           {/* RESUMEN SINTÉTICO DE VARIABLES DE COCCIÓN & ENVASE PROYECTADO */}
           <div className="border border-slate-300 rounded-xl overflow-hidden">
-            <div className="bg-slate-800 text-white px-3 py-1.5 rounded-t-xl text-[11px] font-black uppercase flex items-center justify-between">
+            <div className="bg-slate-100 text-slate-900 px-3 py-1.5 rounded-t-xl text-[11px] font-black uppercase flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <Flame className="w-3.5 h-3.5 text-amber-400" />
+                <Flame className="w-3.5 h-3.5 text-amber-700" />
                 <span>Resumen Sintético de Variables de Cocción & Envase Proyectado</span>
               </div>
-              <span className="text-[10px] text-amber-300 font-bold">
+              <span className="text-[10px] text-amber-700 font-bold">
                 {coccion ? "✓ Evaluación Oficial de Olla" : "Parámetros Homologados"}
               </span>
             </div>
@@ -559,11 +559,11 @@ export const BoletaMolinoDonJulioModal: React.FC<BoletaMolinoDonJulioModalProps>
 
           {/* FIRMAS DE CONFORMIDAD */}
           <div className="pt-6 grid grid-cols-2 gap-8 text-center text-xs">
-            <div className="border-t border-slate-800 pt-2">
+            <div className="border-t border-slate-200 pt-2">
               <span className="font-black text-slate-900 block">{analisis.RESPONSABLE_ANALISIS || "Analista de Control de Calidad"}</span>
               <span className="text-[10px] text-slate-500 uppercase font-bold block">Responsable del Análisis</span>
             </div>
-            <div className="border-t border-slate-800 pt-2">
+            <div className="border-t border-slate-200 pt-2">
               <span className="font-black text-slate-900 block">{analisis.VB_JEFE_AREA || "Ing. Jefe de Planta y Calidad"}</span>
               <span className="text-[10px] text-slate-500 uppercase font-bold block">V°B° Jefe de Área</span>
             </div>

@@ -192,30 +192,30 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
     await printOrExportElementToPdf(
       sheetRef.current,
       `FICHA_UNIFICADA_LOTE_${(lote.LOTE_ID || "LOTE").replace(/[^a-zA-Z0-9_-]/g, "")}.pdf`,
-      { orientation: "portrait", backgroundColor: "#0f172a" }
+      { orientation: "portrait", backgroundColor: "#ffffff" }
     );
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
       <div
         ref={sheetRef}
-        className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-200"
+        className="bg-white border border-slate-300 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-800"
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-4 bg-slate-850 border-b border-slate-750 shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 bg-slate-50 border-b border-slate-200 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-amber-500/20 border border-amber-500/40 rounded-xl text-amber-400">
+            <div className="p-2 bg-amber-100 border border-amber-300 rounded-xl text-amber-700">
               <FileText className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white">Ficha Técnica Unificada & Dictamen de Calidad</h3>
-                <span className="px-2.5 py-0.5 bg-amber-950 text-amber-300 border border-amber-800 rounded font-mono font-bold text-xs">
+                <h3 className="text-base font-bold text-slate-900">Ficha Técnica Unificada & Dictamen de Calidad</h3>
+                <span className="px-2.5 py-0.5 bg-amber-50 text-amber-700 border border-amber-300 rounded font-mono font-bold text-xs">
                   {lote.LOTE_ID}
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Evaluación ponderada oficial bajo matriz de {evaluacion.items.length} parámetros ({evaluacion.maxPuntaje} pts / 100%)
               </p>
             </div>
@@ -225,7 +225,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
             {onOpenConfigEvaluacion && (
               <button
                 onClick={onOpenConfigEvaluacion}
-                className="p-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 rounded-lg border border-amber-500/30 transition cursor-pointer"
+                className="p-2 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-lg border border-amber-300 transition cursor-pointer"
                 title="Configuración Maestra de Parámetros (%)"
               >
                 <Sliders className="w-4 h-4" />
@@ -233,14 +233,14 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
             )}
             <button
               onClick={handlePrint}
-              className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg border border-slate-700 transition cursor-pointer"
+              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-lg border border-slate-300 transition cursor-pointer"
               title="Imprimir Ficha"
             >
               <Printer className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
-              className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-lg border border-slate-700 transition cursor-pointer"
+              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 rounded-lg border border-slate-300 transition cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -250,36 +250,36 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
         {/* Modal Body */}
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* LOTE HEADER DETAILS */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-850 p-4 rounded-xl border border-slate-750 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
             <div>
-              <span className="text-slate-400 block text-[11px] mb-0.5">Cliente / Productor</span>
-              <div className="flex items-center gap-1.5 font-bold text-white truncate">
-                <Building className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span className="text-slate-600 block text-[11px] mb-0.5">Cliente / Productor</span>
+              <div className="flex items-center gap-1.5 font-bold text-slate-900 truncate">
+                <Building className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                 <span>{lote.CLIENTE || "Sin registrar"}</span>
               </div>
             </div>
 
             <div>
-              <span className="text-slate-400 block text-[11px] mb-0.5">Variedad / Procedencia</span>
-              <div className="font-bold text-emerald-400">
+              <span className="text-slate-600 block text-[11px] mb-0.5">Variedad / Procedencia</span>
+              <div className="font-bold text-emerald-700">
                 {lote.VARIEDAD || "Sin variedad"} {lote.ZONA ? `(${lote.ZONA})` : ""}
               </div>
             </div>
 
             <div>
-              <span className="text-slate-400 block text-[11px] mb-0.5">Fecha de Ingreso</span>
-              <div className="flex items-center gap-1.5 text-slate-200">
-                <Calendar className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span className="text-slate-600 block text-[11px] mb-0.5">Fecha de Ingreso</span>
+              <div className="flex items-center gap-1.5 text-slate-800">
+                <Calendar className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                 <span>{lote.FECHA_INGRESO || "---"}</span>
               </div>
             </div>
 
             <div>
-              <span className="text-slate-400 block text-[11px] mb-0.5">Volumen & Peso</span>
-              <div className="flex items-center gap-1.5 text-slate-200">
-                <Scale className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                <span className="font-bold text-white">{lote.SACOS || 0} sacos</span>
-                <span className="text-slate-400">({lote.PESO_KG ? `${(lote.PESO_KG / 1000).toFixed(1)} TN` : "---"})</span>
+              <span className="text-slate-600 block text-[11px] mb-0.5">Volumen & Peso</span>
+              <div className="flex items-center gap-1.5 text-slate-800">
+                <Scale className="w-3.5 h-3.5 text-cyan-700 shrink-0" />
+                <span className="font-bold text-slate-900">{lote.SACOS || 0} sacos</span>
+                <span className="text-slate-600">({lote.PESO_KG ? `${(lote.PESO_KG / 1000).toFixed(1)} TN` : "---"})</span>
               </div>
             </div>
           </div>
@@ -288,7 +288,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
           <div className={`p-5 rounded-2xl border ${evaluacion.colorEstado} flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg`}>
             <div className="flex items-center gap-4">
               <div className="relative flex items-center justify-center">
-                <div className="w-20 h-20 rounded-full flex flex-col items-center justify-center border-4 border-current bg-slate-950 font-black">
+                <div className="w-20 h-20 rounded-full flex flex-col items-center justify-center border-4 border-current bg-slate-50 font-black">
                   <span className="text-2xl leading-none">{evaluacion.porcentajeAprobacion}%</span>
                   <span className="text-[9px] uppercase tracking-tighter opacity-80 mt-0.5">
                     {evaluacion.tieneVetoCritico ? "VETO" : "Aprobación"}
@@ -303,7 +303,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                     DICTAMEN: LOTE {evaluacion.estadoAprobacion}
                   </span>
                   {evaluacion.tieneVetoCritico && (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-black bg-rose-950 text-rose-300 border border-rose-600">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-black bg-rose-50 text-rose-700 border border-rose-600">
                       VETO CRÍTICO
                     </span>
                   )}
@@ -317,10 +317,10 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                     : `Lote desaprobado por calidad (Puntaje < ${evaluacionConfig?.umbrales.umbralExperimental ?? evaluacionConfig?.umbrales.umbralRiesgo ?? 86}%). No apto para proceso estándar.`}
                 </p>
                 <div className="flex items-center justify-center sm:justify-start gap-4 text-[11px] pt-1">
-                  <span className="text-emerald-400 font-bold flex items-center gap-1">
+                  <span className="text-emerald-700 font-bold flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> {cumpleCount} parámetros cumplidos
                   </span>
-                  <span className="text-rose-400 font-bold flex items-center gap-1">
+                  <span className="text-rose-600 font-bold flex items-center gap-1">
                     <XCircle className="w-3.5 h-3.5" /> {noCumpleCount} desviaciones
                   </span>
                 </div>
@@ -328,23 +328,23 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
             </div>
 
             {/* Score Legend Box */}
-            <div className="bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-[11px] space-y-1 shrink-0 w-full md:w-auto">
-              <div className="text-slate-400 font-bold text-[10px] uppercase border-b border-slate-800 pb-1">
+            <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 text-[11px] space-y-1 shrink-0 w-full md:w-auto">
+              <div className="text-slate-600 font-bold text-[10px] uppercase border-b border-slate-200 pb-1">
                 Escala Oficial de Aprobación
               </div>
-              <div className="flex items-center justify-between gap-4 text-emerald-400">
+              <div className="flex items-center justify-between gap-4 text-emerald-700">
                 <span>&gt; {evaluacionConfig?.umbrales.umbralAprobado || 96}%</span>
                 <strong className="font-bold">Aprobado</strong>
               </div>
-              <div className="flex items-center justify-between gap-4 text-amber-400">
+              <div className="flex items-center justify-between gap-4 text-amber-700">
                 <span>{evaluacionConfig?.umbrales.umbralObservacion || 91}% a {evaluacionConfig?.umbrales.umbralAprobado || 96}%</span>
                 <strong className="font-bold">Observados</strong>
               </div>
-              <div className="flex items-center justify-between gap-4 text-orange-400">
+              <div className="flex items-center justify-between gap-4 text-orange-600">
                 <span>{evaluacionConfig?.umbrales.umbralExperimental ?? evaluacionConfig?.umbrales.umbralRiesgo ?? 86}% a {(evaluacionConfig?.umbrales.umbralObservacion || 91) - 0.1}%</span>
                 <strong className="font-bold">Experimental</strong>
               </div>
-              <div className="flex items-center justify-between gap-4 text-rose-400">
+              <div className="flex items-center justify-between gap-4 text-rose-600">
                 <span>&lt; {evaluacionConfig?.umbrales.umbralExperimental ?? evaluacionConfig?.umbrales.umbralRiesgo ?? 86}%</span>
                 <strong className="font-bold">Desaprobado</strong>
               </div>
@@ -353,21 +353,21 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
 
           {/* VETO CRITICO DETAILS BOX */}
           {evaluacion.tieneVetoCritico && evaluacion.motivosVeto.length > 0 && (
-            <div className="p-4 rounded-2xl bg-rose-950/60 border border-rose-600/80 space-y-2 text-xs">
-              <div className="flex items-center gap-2 text-rose-300 font-bold">
-                <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+            <div className="p-4 rounded-2xl bg-rose-50 border border-rose-300 space-y-2 text-xs">
+              <div className="flex items-center gap-2 text-rose-700 font-bold">
+                <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                 <span>DETALLE DE VETOS CRÍTICOS QUE IMPIDEN LA APROBACIÓN:</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
                 {evaluacion.motivosVeto.map((veto, idx) => (
-                  <div key={idx} className="bg-rose-900/40 p-2.5 rounded-xl border border-rose-700/60 text-rose-200">
-                    <div className="font-black text-rose-300 flex items-center justify-between">
+                  <div key={idx} className="bg-rose-50 p-2.5 rounded-xl border border-rose-300 text-rose-800">
+                    <div className="font-black text-rose-700 flex items-center justify-between">
                       <span>{veto.parametro}</span>
-                      <span className="text-[10px] font-mono bg-rose-950 px-1.5 py-0.5 rounded border border-rose-700">
+                      <span className="text-[10px] font-mono bg-rose-50 px-1.5 py-0.5 rounded border border-rose-300">
                         Detectado: {veto.valorDetectado} (Máx: {veto.limitePermitido})
                       </span>
                     </div>
-                    <div className="text-[11px] text-rose-200 mt-1">{veto.descripcion}</div>
+                    <div className="text-[11px] text-rose-800 mt-1">{veto.descripcion}</div>
                   </div>
                 ))}
               </div>
@@ -376,26 +376,26 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
 
           {/* SECCIÓN ESPECIAL: RECLASIFICACIÓN A EXPERIMENTAL PARA LOTES DESAPROBADOS (SOLO JEFE DE ÁREA O PROGRAMADOR) */}
           {(evaluacion.estadoAprobacion === "DESAPROBADO" || evaluacion.tieneVetoCritico || lote.ES_EXPERIMENTAL || lote.AUTORIZACION_EXPERIMENTAL) && (
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-orange-950/80 via-slate-900 to-slate-900 border border-orange-600/70 space-y-3">
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-orange-50 via-slate-50 to-slate-50 border border-orange-300 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-orange-600/20 text-orange-400 border border-orange-500/40 rounded-xl">
+                  <div className="p-2.5 bg-orange-100 text-orange-600 border border-orange-300 rounded-xl">
                     <FlaskConical className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-white flex items-center gap-2">
+                    <h4 className="font-bold text-sm text-slate-900 flex items-center gap-2">
                       <span>Reclasificación a Modo Experimental</span>
                       {lote.AUTORIZACION_EXPERIMENTAL ? (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600 font-mono font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-600 font-mono font-bold">
                           AUTORIZADO ACTIVO
                         </span>
                       ) : (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-700 font-mono font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-300 font-mono font-bold">
                           NO AUTORIZADO
                         </span>
                       )}
                     </h4>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-slate-700">
                       Permite ingresar lotes desaprobados al flujo de producción bajo supervisión y parámetros controlados de mezcla.
                     </p>
                   </div>
@@ -407,7 +407,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                       id="btn-ver-sustento-experimental-modal"
                       type="button"
                       onClick={() => setModalExperimentalOpen(true)}
-                      className="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md shadow-orange-950/40 transition cursor-pointer"
+                      className="px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs rounded-xl flex items-center gap-1.5 shadow-md shadow-orange-500/20 transition cursor-pointer"
                     >
                       <FlaskConical className="w-4 h-4 text-orange-200" />
                       <span>Ver / Modificar Sustento Experimental</span>
@@ -417,7 +417,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                       id="btn-pasar-exp-ficha-modal"
                       type="button"
                       onClick={() => setModalExperimentalOpen(true)}
-                      className="px-4 py-2 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-black text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-orange-950/50 transition cursor-pointer border border-orange-400/40"
+                      className="px-4 py-2 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-black text-xs rounded-xl flex items-center gap-1.5 shadow-lg shadow-orange-500/20 transition cursor-pointer border border-orange-400/40"
                     >
                       <FlaskConical className="w-4 h-4 text-orange-200" />
                       <span>🧪 Pasar a Modo Experimental</span>
@@ -427,16 +427,16 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
               </div>
 
               {lote.AUTORIZACION_EXPERIMENTAL && (
-                <div className="bg-slate-950/90 p-3 rounded-xl border border-slate-800 space-y-1.5 text-xs">
-                  <div className="flex flex-wrap items-center justify-between text-slate-400 text-[11px] gap-2">
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between text-slate-600 text-[11px] gap-2">
                     <span>
-                      Autorizado por: <strong className="text-white">{lote.AUTORIZACION_EXPERIMENTAL.autorizadoPor}</strong> ({lote.AUTORIZACION_EXPERIMENTAL.rol})
+                      Autorizado por: <strong className="text-slate-900">{lote.AUTORIZACION_EXPERIMENTAL.autorizadoPor}</strong> ({lote.AUTORIZACION_EXPERIMENTAL.rol})
                     </span>
-                    <span className="text-emerald-400 font-medium">
+                    <span className="text-emerald-700 font-medium">
                       Condición: {lote.AUTORIZACION_EXPERIMENTAL.condicionUso}
                     </span>
                   </div>
-                  <div className="italic text-slate-200 font-serif bg-slate-900/90 p-2.5 rounded-lg border border-slate-800">
+                  <div className="italic text-slate-800 font-serif bg-white/95 p-2.5 rounded-lg border border-slate-200">
                     "{lote.AUTORIZACION_EXPERIMENTAL.sustento}"
                   </div>
                 </div>
@@ -445,16 +445,16 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
           )}
 
           {/* EVALUATION PARAMETERS TABLE */}
-          <div className="bg-slate-850 rounded-2xl border border-slate-750 overflow-hidden">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden">
             {/* Table Filter Tabs */}
-            <div className="flex items-center justify-between p-3 bg-slate-900 border-b border-slate-750 flex-wrap gap-2">
+            <div className="flex items-center justify-between p-3 bg-white border-b border-slate-200 flex-wrap gap-2">
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setFiltroCategoria("todos")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     filtroCategoria === "todos"
                       ? "bg-amber-500 text-slate-950 font-black"
-                      : "bg-slate-800 text-slate-300 hover:bg-slate-750"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Todos los 24 Parámetros (100%)
@@ -464,7 +464,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     filtroCategoria === "humedad"
                       ? "bg-cyan-500 text-slate-950 font-black"
-                      : "bg-slate-800 text-cyan-300 hover:bg-slate-750"
+                      : "bg-slate-100 text-cyan-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Humedad (9%)
@@ -474,7 +474,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     filtroCategoria === "fisicos"
                       ? "bg-emerald-500 text-slate-950 font-black"
-                      : "bg-slate-800 text-emerald-300 hover:bg-slate-750"
+                      : "bg-slate-100 text-emerald-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Físicos & Calidad (65%)
@@ -484,7 +484,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
                     filtroCategoria === "organolepticos"
                       ? "bg-amber-500 text-slate-950 font-black"
-                      : "bg-slate-800 text-amber-300 hover:bg-slate-750"
+                      : "bg-slate-100 text-amber-700 hover:bg-slate-200/70"
                   }`}
                 >
                   Organolépticos (26%)
@@ -492,18 +492,18 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="hidden lg:flex items-center gap-1.5 text-[10px] bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800">
-                  <span className="text-slate-400 font-bold">Escala:</span>
-                  <span className="text-emerald-400 font-bold">P: Poco</span>
+                <div className="hidden lg:flex items-center gap-1.5 text-[10px] bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                  <span className="text-slate-600 font-bold">Escala:</span>
+                  <span className="text-emerald-700 font-bold">P: Poco</span>
                   <span className="text-slate-600">|</span>
-                  <span className="text-amber-400 font-bold">R: Regular</span>
+                  <span className="text-amber-700 font-bold">R: Regular</span>
                   <span className="text-slate-600">|</span>
-                  <span className="text-orange-400 font-bold">V: Variado</span>
+                  <span className="text-orange-600 font-bold">V: Variado</span>
                   <span className="text-slate-600">|</span>
-                  <span className="text-rose-400 font-bold">B: Bastante</span>
+                  <span className="text-rose-600 font-bold">B: Bastante</span>
                 </div>
-                <div className="text-xs text-slate-400 font-mono">
-                  Puntaje Total: <strong className="text-amber-400 text-sm">{evaluacion.puntajeTotal}</strong> / 100 pts
+                <div className="text-xs text-slate-600 font-mono">
+                  Puntaje Total: <strong className="text-amber-700 text-sm">{evaluacion.puntajeTotal}</strong> / 100 pts
                 </div>
               </div>
             </div>
@@ -512,7 +512,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-900/90 text-slate-400 border-b border-slate-750 uppercase text-[10px] tracking-wider">
+                  <tr className="bg-white/95 text-slate-600 border-b border-slate-200 uppercase text-[10px] tracking-wider">
                     <th className="py-2.5 px-4">Parámetro</th>
                     <th className="py-2.5 px-3">Abreviatura</th>
                     <th className="py-2.5 px-4">Condición de Apto</th>
@@ -522,32 +522,32 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                     <th className="py-2.5 px-3 text-center">Cumplimiento</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800">
+                <tbody className="divide-y divide-slate-200">
                   {/* SECCION HUMEDAD */}
                   {(filtroCategoria === "todos" || filtroCategoria === "humedad") && (
                     <>
-                      <tr className="bg-cyan-950/30 text-cyan-400 font-bold text-[11px]">
-                        <td colSpan={7} className="py-1.5 px-4 tracking-wider uppercase border-t border-b border-cyan-900/40">
+                      <tr className="bg-cyan-50 text-cyan-700 font-bold text-[11px]">
+                        <td colSpan={7} className="py-1.5 px-4 tracking-wider uppercase border-t border-b border-cyan-300">
                           Parámetros de Humedad & Muestreo (9% Total)
                         </td>
                       </tr>
                       {itemsHumedad.map((item, idx) => (
-                        <tr key={idx} className={item.cumple ? "hover:bg-slate-800/40" : "bg-rose-950/10 hover:bg-rose-950/20"}>
-                          <td className="py-2.5 px-4 font-semibold text-white">{item.nombre}</td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-cyan-400">{item.abreviatura}</td>
-                          <td className="py-2.5 px-4 text-slate-300 font-mono">{item.condicion}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-slate-300">{item.peso}%</td>
-                          <td className="py-2.5 px-4 text-center font-mono font-bold text-white">{item.valorActual}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-emerald-400">
+                        <tr key={idx} className={item.cumple ? "hover:bg-slate-100" : "bg-rose-50 hover:bg-rose-100"}>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900">{item.nombre}</td>
+                          <td className="py-2.5 px-3 font-mono font-bold text-cyan-700">{item.abreviatura}</td>
+                          <td className="py-2.5 px-4 text-slate-700 font-mono">{item.condicion}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-slate-700">{item.peso}%</td>
+                          <td className="py-2.5 px-4 text-center font-mono font-bold text-slate-900">{item.valorActual}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-emerald-700">
                             {item.puntos > 0 ? `+${item.puntos}%` : "0%"}
                           </td>
                           <td className="py-2.5 px-3 text-center">
                             {item.cumple ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
                                 <CheckCircle2 className="w-3 h-3" /> Apto
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-300 text-[10px] font-bold">
                                 <XCircle className="w-3 h-3" /> No cumple
                               </span>
                             )}
@@ -560,28 +560,28 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   {/* SECCION RENDIMIENTOS Y CALIDAD FISICA */}
                   {(filtroCategoria === "todos" || filtroCategoria === "fisicos") && (
                     <>
-                      <tr className="bg-emerald-950/30 text-emerald-400 font-bold text-[11px]">
-                        <td colSpan={7} className="py-1.5 px-4 tracking-wider uppercase border-t border-b border-emerald-900/40">
+                      <tr className="bg-emerald-50 text-emerald-700 font-bold text-[11px]">
+                        <td colSpan={7} className="py-1.5 px-4 tracking-wider uppercase border-t border-b border-emerald-300">
                           Parámetros Físicos, Rendimiento & Defectos (65% Total)
                         </td>
                       </tr>
                       {itemsFisicos.map((item, idx) => (
-                        <tr key={idx} className={item.cumple ? "hover:bg-slate-800/40" : "bg-rose-950/10 hover:bg-rose-950/20"}>
-                          <td className="py-2.5 px-4 font-semibold text-white">{item.nombre}</td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-emerald-400">{item.abreviatura}</td>
-                          <td className="py-2.5 px-4 text-slate-300 font-mono">{item.condicion}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-slate-300">{item.peso}%</td>
-                          <td className="py-2.5 px-4 text-center font-mono font-bold text-white">{item.valorActual}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-emerald-400">
+                        <tr key={idx} className={item.cumple ? "hover:bg-slate-100" : "bg-rose-50 hover:bg-rose-100"}>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900">{item.nombre}</td>
+                          <td className="py-2.5 px-3 font-mono font-bold text-emerald-700">{item.abreviatura}</td>
+                          <td className="py-2.5 px-4 text-slate-700 font-mono">{item.condicion}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-slate-700">{item.peso}%</td>
+                          <td className="py-2.5 px-4 text-center font-mono font-bold text-slate-900">{item.valorActual}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-emerald-700">
                             {item.puntos > 0 ? `+${item.puntos}%` : "0%"}
                           </td>
                           <td className="py-2.5 px-3 text-center">
                             {item.cumple ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
                                 <CheckCircle2 className="w-3 h-3" /> Apto
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-300 text-[10px] font-bold">
                                 <XCircle className="w-3 h-3" /> No cumple
                               </span>
                             )}
@@ -594,28 +594,28 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   {/* SECCION ORGANOLEPTICOS */}
                   {(filtroCategoria === "todos" || filtroCategoria === "organolepticos") && (
                     <>
-                      <tr className="bg-amber-950/30 text-amber-400 font-bold text-[11px]">
-                        <td colSpan={7} className="py-1.5 px-4 tracking-wider uppercase border-t border-b border-amber-900/40">
+                      <tr className="bg-amber-50 text-amber-700 font-bold text-[11px]">
+                        <td colSpan={7} className="py-1.5 px-4 tracking-wider uppercase border-t border-b border-amber-300">
                           Parámetros Organolépticos & Sanidad (26% Total)
                         </td>
                       </tr>
                       {itemsOrganolepticos.map((item, idx) => (
-                        <tr key={idx} className={item.cumple ? "hover:bg-slate-800/40" : "bg-rose-950/10 hover:bg-rose-950/20"}>
-                          <td className="py-2.5 px-4 font-semibold text-white">{item.nombre}</td>
-                          <td className="py-2.5 px-3 font-mono font-bold text-amber-400">{item.abreviatura}</td>
-                          <td className="py-2.5 px-4 text-slate-300 font-mono">{item.condicion}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-slate-300">{item.peso}%</td>
-                          <td className="py-2.5 px-4 text-center font-mono font-bold text-white">{item.valorActual}</td>
-                          <td className="py-2.5 px-3 text-center font-bold text-emerald-400">
+                        <tr key={idx} className={item.cumple ? "hover:bg-slate-100" : "bg-rose-50 hover:bg-rose-100"}>
+                          <td className="py-2.5 px-4 font-semibold text-slate-900">{item.nombre}</td>
+                          <td className="py-2.5 px-3 font-mono font-bold text-amber-700">{item.abreviatura}</td>
+                          <td className="py-2.5 px-4 text-slate-700 font-mono">{item.condicion}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-slate-700">{item.peso}%</td>
+                          <td className="py-2.5 px-4 text-center font-mono font-bold text-slate-900">{item.valorActual}</td>
+                          <td className="py-2.5 px-3 text-center font-bold text-emerald-700">
                             {item.puntos > 0 ? `+${item.puntos}%` : "0%"}
                           </td>
                           <td className="py-2.5 px-3 text-center">
                             {item.cumple ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-300 text-[10px] font-bold">
                                 <CheckCircle2 className="w-3 h-3" /> Apto
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-950 text-rose-400 border border-rose-800 text-[10px] font-bold">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-600 border border-rose-300 text-[10px] font-bold">
                                 <XCircle className="w-3 h-3" /> No cumple
                               </span>
                             )}
@@ -626,13 +626,13 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   )}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-slate-900 text-white font-bold border-t-2 border-slate-700">
+                  <tr className="bg-white text-slate-900 font-bold border-t-2 border-slate-300">
                     <td colSpan={3} className="py-3 px-4 text-right uppercase tracking-wider text-xs">
                       Puntaje Total de Evaluación Ponderada:
                     </td>
-                    <td className="py-3 px-3 text-center text-amber-400 font-black text-sm">100%</td>
+                    <td className="py-3 px-3 text-center text-amber-700 font-black text-sm">100%</td>
                     <td className="py-3 px-4"></td>
-                    <td className="py-3 px-3 text-center text-emerald-400 font-black text-sm">
+                    <td className="py-3 px-3 text-center text-emerald-700 font-black text-sm">
                       {evaluacion.puntajeTotal}%
                     </td>
                     <td className="py-3 px-3 text-center">
@@ -647,17 +647,17 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
           </div>
 
           {/* OBSERVACIÓN DEL ANALISTA DE CALIDAD / LABORATORIO (AL FINAL DE LA FICHA) */}
-          <div className="bg-slate-850 rounded-2xl border border-amber-500/40 p-4 shadow-md space-y-2.5">
+          <div className="bg-slate-50 rounded-2xl border border-amber-300 p-4 shadow-md space-y-2.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2">
-                <div className="p-2 bg-amber-500/15 border border-amber-500/30 rounded-xl text-amber-400">
+                <div className="p-2 bg-amber-50 border border-amber-300 rounded-xl text-amber-700">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-black uppercase tracking-wider text-amber-300">
+                  <h4 className="text-xs font-black uppercase tracking-wider text-amber-700">
                     Observación del Analista de Calidad / Laboratorio
                   </h4>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     Anotaciones técnicas registradas por el analista para la evaluación del lote {lote.LOTE_ID}
                   </p>
                 </div>
@@ -670,7 +670,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                     setObsDraft(observacionAnalista);
                     setEditandoObs(true);
                   }}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 rounded-lg text-[11px] font-bold transition cursor-pointer"
+                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 rounded-lg text-[11px] font-bold transition cursor-pointer"
                 >
                   {observacionAnalista ? "Editar Observación" : "+ Agregar Observación"}
                 </button>
@@ -684,14 +684,14 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   value={obsDraft}
                   onChange={(e) => setObsDraft(e.target.value)}
                   placeholder="Escriba la observación del analista sobre el lote (uniformidad, humedad, defectos críticos, recomendación de proceso...)"
-                  className="w-full bg-slate-950 border border-amber-500/50 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                  className="w-full bg-white border border-amber-300 rounded-xl p-3 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"
                 />
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     disabled={guardandoObs}
                     onClick={() => setEditandoObs(false)}
-                    className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg cursor-pointer"
+                    className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg cursor-pointer"
                   >
                     Cancelar
                   </button>
@@ -728,11 +728,11 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                 </div>
               </div>
             ) : observacionAnalista ? (
-              <div className="bg-slate-950/90 border border-amber-500/30 rounded-xl p-3.5 text-xs text-amber-100 leading-relaxed font-medium whitespace-pre-wrap">
+              <div className="bg-slate-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-900 leading-relaxed font-medium whitespace-pre-wrap">
                 {observacionAnalista}
               </div>
             ) : (
-              <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3 text-xs text-slate-400 italic">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-600 italic">
                 Sin observaciones registradas por el analista para este lote.
               </div>
             )}
@@ -740,9 +740,9 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-850 border-t border-slate-750 shrink-0">
-          <div className="text-xs text-slate-400">
-            Regla Oficial: <strong className="text-emerald-400">≥95% Aprobado</strong> | <strong className="text-amber-400">85-94% Observación</strong> | <strong className="text-orange-400">80-84% Riesgo</strong> | <strong className="text-rose-400">&lt;80% Rechazado</strong>
+        <div className="flex items-center justify-between px-5 py-3.5 bg-slate-50 border-t border-slate-200 shrink-0">
+          <div className="text-xs text-slate-600">
+            Regla Oficial: <strong className="text-emerald-700">≥95% Aprobado</strong> | <strong className="text-amber-700">85-94% Observación</strong> | <strong className="text-orange-600">80-84% Riesgo</strong> | <strong className="text-rose-600">&lt;80% Rechazado</strong>
           </div>
 
           <div className="flex items-center gap-2">
@@ -750,7 +750,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmarEliminar(true)}
-                className="px-3.5 py-2 bg-rose-950/70 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-800/80 font-bold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer transition mr-auto"
+                className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-slate-900 border border-rose-300 font-bold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer transition mr-auto"
                 title="Eliminar este lote permanentemente"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -765,7 +765,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                   onClose();
                   onEditLote(loteId);
                 }}
-                className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg cursor-pointer"
+                className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-xs rounded-lg cursor-pointer"
               >
                 Editar Análisis del Lote
               </button>
@@ -784,26 +784,26 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
 
       {/* CONFIRMACIÓN IN-APP PARA ELIMINAR LOTE */}
       {confirmarEliminar && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-rose-600/80 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border border-rose-300 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-rose-950/80 border border-rose-800 rounded-xl text-rose-400">
+              <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-600">
                 <Trash2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-base text-white">¿Eliminar este Lote?</h4>
-                <p className="text-xs text-rose-300 font-mono">Código: {lote.LOTE_ID}</p>
+                <h4 className="font-bold text-base text-slate-900">¿Eliminar este Lote?</h4>
+                <p className="text-xs text-rose-700 font-mono">Código: {lote.LOTE_ID}</p>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Esta acción eliminará definitivamente el lote <strong>{lote.LOTE_ID}</strong> ({lote.CLIENTE} - {lote.VARIEDAD}) junto con sus registros de análisis físico, humedad y programación. <strong className="text-rose-400">Esta acción no se puede deshacer.</strong>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              Esta acción eliminará definitivamente el lote <strong>{lote.LOTE_ID}</strong> ({lote.CLIENTE} - {lote.VARIEDAD}) junto con sus registros de análisis físico, humedad y programación. <strong className="text-rose-600">Esta acción no se puede deshacer.</strong>
             </p>
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-200">
               <button
                 type="button"
                 disabled={isDeleting}
                 onClick={() => setConfirmarEliminar(false)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer"
               >
                 Cancelar
               </button>
@@ -823,7 +823,7 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
                     setIsDeleting(false);
                   }
                 }}
-                className="px-5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black rounded-xl flex items-center gap-2 cursor-pointer shadow-lg shadow-rose-900/40"
+                className="px-5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black rounded-xl flex items-center gap-2 cursor-pointer shadow-lg shadow-rose-500/20"
               >
                 {isDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 <span>{isDeleting ? "Eliminando..." : "Sí, Eliminar Lote"}</span>
@@ -858,28 +858,28 @@ export const FichaUnificadaModal: React.FC<FichaUnificadaModalProps> = ({
 
       {/* DIÁLOGO INFORMATIVO SI EL ROL NO TIENE PERMISO */}
       {noticeAccessDenied && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-slate-750 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-amber-950/80 border border-amber-800 rounded-xl text-amber-400">
+              <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-amber-700">
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-base text-white">Acceso Restringido</h4>
-                <p className="text-xs text-amber-300">Exclusivo Jefe de Área o Programador</p>
+                <h4 className="font-bold text-base text-slate-900">Acceso Restringido</h4>
+                <p className="text-xs text-amber-700">Exclusivo Jefe de Área o Programador</p>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               La reclasificación de un lote desaprobado a condición experimental requiere rol de <strong>JEFE_PLANTA</strong>, <strong>JEFE_VAPORIZADO</strong>, <strong>PROGRAMADOR</strong> o <strong>ADMIN</strong> junto con el registro obligatorio del sustento técnico.
             </p>
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs">
-              <span className="text-slate-400">Su rol actual:</span>{" "}
-              <strong className="text-white font-mono bg-slate-800 px-2 py-0.5 rounded">{currentUser?.rol || "Sin rol"}</strong>
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+              <span className="text-slate-600">Su rol actual:</span>{" "}
+              <strong className="text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">{currentUser?.rol || "Sin rol"}</strong>
             </div>
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setNoticeAccessDenied(false)}
-                className="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition cursor-pointer"
+                className="px-5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs rounded-xl transition cursor-pointer"
               >
                 Entendido
               </button>

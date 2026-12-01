@@ -363,15 +363,15 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
     <div className="space-y-6 pb-16">
       {/* Toast Notifier */}
       {toastMessage && (
-        <div className="p-3.5 bg-emerald-500/20 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-xl animate-in fade-in">
+        <div className="p-3.5 bg-emerald-100 border border-emerald-300 rounded-xl text-emerald-700 text-xs font-semibold flex items-center justify-between shadow-xl animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>{toastMessage}</span>
           </div>
           <button 
             type="button"
             onClick={() => setToastMessage(null)}
-            className="text-emerald-400 hover:text-white p-1 cursor-pointer"
+            className="text-emerald-700 hover:text-slate-900 p-1 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -379,21 +379,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
       )}
 
       {/* Main Header */}
-      <div className="bg-slate-850 p-5 rounded-2xl border border-slate-750 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap mb-1.5">
-            <span className="px-2.5 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-400 text-xs font-mono font-bold flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-amber-700 text-xs font-mono font-bold flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5" />
               EVALUACIÓN DE COCCIONES
             </span>
-            <span className="px-2.5 py-0.5 rounded-md bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px] font-bold">
+            <span className="px-2.5 py-0.5 rounded-md bg-rose-50 border border-rose-300 text-rose-700 text-[11px] font-bold">
               Control de Lotes & Batches Pendientes
             </span>
           </div>
-          <h2 className="text-xl font-black text-white flex items-center gap-2">
+          <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
             Carga y Control de Batches Pendientes de Cocción
           </h2>
-          <p className="text-xs text-slate-400 mt-1 max-w-3xl leading-relaxed">
+          <p className="text-xs text-slate-600 mt-1 max-w-3xl leading-relaxed">
             Esta sección muestra <strong>únicamente los lotes y batches que tienen pendiente el ingreso de sus datos de cocción</strong> (o al menos uno de ellos: tiempo de cocción, dosificación, prueba de olla, textura o envase proyectado).
           </p>
         </div>
@@ -420,17 +420,17 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
           onClick={() => { setViewFilter("solo_pendientes"); setMissingFieldFilter("todos"); }}
           className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
             viewFilter === "solo_pendientes"
-              ? "bg-rose-500/20 border-rose-500 text-white shadow-lg shadow-rose-500/10 ring-2 ring-rose-500/40"
-              : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400"
+              ? "bg-rose-100 border-rose-500 text-slate-900 shadow-lg shadow-rose-500/10 ring-2 ring-rose-500/40"
+              : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider block text-rose-400">
+          <span className="text-[10px] font-bold uppercase tracking-wider block text-rose-600">
             • Solo Pendientes
           </span>
-          <span className="text-2xl font-black text-rose-400 mt-1 block">
+          <span className="text-2xl font-black text-rose-600 mt-1 block">
             {counts.pendientes}
           </span>
-          <span className="text-[10px] text-slate-400 mt-0.5 block">
+          <span className="text-[10px] text-slate-600 mt-0.5 block">
             Falta 1 o más datos
           </span>
         </button>
@@ -440,17 +440,17 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
           onClick={() => { setViewFilter("sin_datos"); setMissingFieldFilter("todos"); }}
           className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
             viewFilter === "sin_datos"
-              ? "bg-amber-500/20 border-amber-500 text-white shadow-lg shadow-amber-500/10 ring-2 ring-amber-500/40"
-              : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400"
+              ? "bg-amber-100 border-amber-500 text-slate-900 shadow-lg shadow-amber-500/10 ring-2 ring-amber-500/40"
+              : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider block text-amber-400">
+          <span className="text-[10px] font-bold uppercase tracking-wider block text-amber-700">
             Sin Registro
           </span>
-          <span className="text-2xl font-black text-amber-400 mt-1 block">
+          <span className="text-2xl font-black text-amber-700 mt-1 block">
             {counts.sinDatos}
           </span>
-          <span className="text-[10px] text-slate-400 mt-0.5 block">
+          <span className="text-[10px] text-slate-600 mt-0.5 block">
             Totalmente vacío
           </span>
         </button>
@@ -460,17 +460,17 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
           onClick={() => { setViewFilter("parciales"); setMissingFieldFilter("todos"); }}
           className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
             viewFilter === "parciales"
-              ? "bg-yellow-500/20 border-yellow-500 text-white shadow-lg shadow-yellow-500/10 ring-2 ring-yellow-500/40"
-              : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400"
+              ? "bg-yellow-100 border-yellow-500 text-slate-900 shadow-lg shadow-yellow-500/10 ring-2 ring-yellow-500/40"
+              : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider block text-yellow-400">
+          <span className="text-[10px] font-bold uppercase tracking-wider block text-amber-700">
             Datos Parciales
           </span>
-          <span className="text-2xl font-black text-yellow-400 mt-1 block">
+          <span className="text-2xl font-black text-amber-700 mt-1 block">
             {counts.parciales}
           </span>
-          <span className="text-[10px] text-slate-400 mt-0.5 block">
+          <span className="text-[10px] text-slate-600 mt-0.5 block">
             Faltan campos específicos
           </span>
         </button>
@@ -480,17 +480,17 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
           onClick={() => { setViewFilter("completados"); setMissingFieldFilter("todos"); }}
           className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
             viewFilter === "completados"
-              ? "bg-emerald-500/20 border-emerald-500 text-white shadow-lg shadow-emerald-500/10 ring-2 ring-emerald-500/40"
-              : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400"
+              ? "bg-emerald-100 border-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/10 ring-2 ring-emerald-500/40"
+              : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider block text-emerald-400">
+          <span className="text-[10px] font-bold uppercase tracking-wider block text-emerald-700">
             Completos
           </span>
-          <span className="text-2xl font-black text-emerald-400 mt-1 block">
+          <span className="text-2xl font-black text-emerald-700 mt-1 block">
             {counts.completados}
           </span>
-          <span className="text-[10px] text-slate-400 mt-0.5 block">
+          <span className="text-[10px] text-slate-600 mt-0.5 block">
             100% de datos cargados
           </span>
         </button>
@@ -500,34 +500,34 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
           onClick={() => { setViewFilter("todos"); setMissingFieldFilter("todos"); }}
           className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
             viewFilter === "todos"
-              ? "bg-purple-500/20 border-purple-500 text-white shadow-lg shadow-purple-500/10 ring-2 ring-purple-500/40"
-              : "bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-400"
+              ? "bg-purple-100 border-purple-500 text-slate-900 shadow-lg shadow-purple-500/10 ring-2 ring-purple-500/40"
+              : "bg-white border-slate-200 hover:border-slate-300 text-slate-600"
           }`}
         >
-          <span className="text-[10px] font-bold uppercase tracking-wider block text-purple-400">
+          <span className="text-[10px] font-bold uppercase tracking-wider block text-purple-600">
             Total Batches
           </span>
-          <span className="text-2xl font-black text-white mt-1 block">
+          <span className="text-2xl font-black text-slate-900 mt-1 block">
             {counts.total}
           </span>
-          <span className="text-[10px] text-slate-400 mt-0.5 block">
+          <span className="text-[10px] text-slate-600 mt-0.5 block">
             Histórico registrado
           </span>
         </button>
       </div>
 
       {/* Control Bar: Filter by missing field, search, variety */}
-      <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-xs text-slate-400 font-semibold mr-1">
-            <Filter className="w-3.5 h-3.5 text-amber-400" />
+          <div className="flex items-center gap-1.5 text-xs text-slate-600 font-semibold mr-1">
+            <Filter className="w-3.5 h-3.5 text-amber-700" />
             <span>Filtrar por dato pendiente:</span>
           </div>
 
           <select
             value={missingFieldFilter}
             onChange={(e) => setMissingFieldFilter(e.target.value)}
-            className="bg-slate-900 border border-slate-750 text-amber-300 text-xs font-bold rounded-lg px-3 py-1.5 focus:border-amber-500 focus:outline-none"
+            className="bg-white border border-slate-200 text-amber-700 text-xs font-bold rounded-lg px-3 py-1.5 focus:border-amber-500 focus:outline-none"
           >
             <option value="todos">Todos los campos pendientes</option>
             <option value="tiempoCoccion">⏱️ Falta Tiempo de Cocción (min)</option>
@@ -543,7 +543,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
           <select
             value={selectedVariedad}
             onChange={(e) => setSelectedVariedad(e.target.value)}
-            className="bg-slate-900 border border-slate-750 text-slate-200 text-xs font-semibold rounded-lg px-3 py-1.5 focus:border-amber-500 focus:outline-none"
+            className="bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-lg px-3 py-1.5 focus:border-amber-500 focus:outline-none"
           >
             <option value="TODAS">Variedad: Todas ({variedadesDisponibles.length})</option>
             {variedadesDisponibles.map(v => (
@@ -554,27 +554,27 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
 
         {/* Buscador */}
         <div className="relative min-w-[240px] flex-1 sm:flex-initial">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Buscar correlativo, batch, lote, cliente..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-900 border border-slate-750 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-500 focus:outline-none font-medium"
+            className="w-full bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:border-amber-500 focus:outline-none font-medium"
           />
         </div>
       </div>
 
       {/* Warning Notice Banner if in "solo_pendientes" */}
       {viewFilter === "solo_pendientes" && (
-        <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-300">
+        <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl flex items-center justify-between gap-3 text-xs text-amber-700">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
             <span>
               Mostrando <strong>{filteredBatches.length} batches con datos de cocción pendientes</strong>. Ingrese los datos haciendo clic en <strong>"Cargar / Completar Datos"</strong> o use <strong>"Carga Estándar Rápida"</strong>.
             </span>
           </div>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 font-bold shrink-0">
+          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 font-bold shrink-0">
             Filtro Estricto Activo
           </span>
         </div>
@@ -582,14 +582,14 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
 
       {/* Batches List */}
       {filteredBatches.length === 0 ? (
-        <div className="p-12 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-3">
-          <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto opacity-70" />
-          <h3 className="text-base font-bold text-white">
+        <div className="p-12 text-center bg-white rounded-2xl border border-slate-200 space-y-3">
+          <CheckCircle2 className="w-12 h-12 text-emerald-700 mx-auto opacity-70" />
+          <h3 className="text-base font-bold text-slate-900">
             {viewFilter === "solo_pendientes" 
               ? "¡Excelente! No hay batches pendientes de ingresar datos de cocción."
               : "No se encontraron batches con los filtros seleccionados."}
           </h3>
-          <p className="text-xs text-slate-400 max-w-md mx-auto">
+          <p className="text-xs text-slate-600 max-w-md mx-auto">
             {viewFilter === "solo_pendientes"
               ? "Todos los batches registrados tienen sus variables de cocción en olla completas y homologadas."
               : "Intente cambiar el filtro de vista o el término de búsqueda."}
@@ -598,7 +598,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
             <button
               type="button"
               onClick={() => setViewFilter("todos")}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 rounded-xl text-xs font-bold transition cursor-pointer"
+              className="px-4 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer"
             >
               Ver todos los batches ({counts.total})
             </button>
@@ -614,57 +614,57 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
             return (
               <div
                 key={b.BATCH_ID}
-                className={`bg-slate-850 rounded-2xl border transition-all shadow-md ${
+                className={`bg-slate-50 rounded-2xl border transition-all shadow-md ${
                   item.estado === "SIN_DATOS"
-                    ? "border-rose-500/50 hover:border-rose-400/80"
+                    ? "border-rose-300 hover:border-rose-300"
                     : item.estado === "PARCIAL"
-                    ? "border-yellow-500/50 hover:border-yellow-400/80"
-                    : "border-slate-750 hover:border-slate-700"
+                    ? "border-yellow-300 hover:border-yellow-300"
+                    : "border-slate-200 hover:border-slate-300"
                 }`}
               >
                 {/* Header Row */}
                 <div className="p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-base font-black text-white font-mono flex items-center gap-2">
+                      <span className="text-base font-black text-slate-900 font-mono flex items-center gap-2">
                         BATCH {b.CORRELATIVO || b.BATCH_ID}
                       </span>
 
                       {/* State Badge */}
                       {item.estado === "SIN_DATOS" && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-black flex items-center gap-1">
-                          <AlertTriangle className="w-3 h-3 text-rose-400" />
+                        <span className="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-300 text-xs font-black flex items-center gap-1">
+                          <AlertTriangle className="w-3 h-3 text-rose-600" />
                           PENDIENTE TOTAL (Sin Datos)
                         </span>
                       )}
                       {item.estado === "PARCIAL" && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 text-xs font-black flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-yellow-400" />
+                        <span className="px-2.5 py-0.5 rounded-full bg-yellow-100 text-amber-700 border border-yellow-300 text-xs font-black flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-amber-700" />
                           DATOS PARCIALES ({item.totalFaltantes} campos pendientes)
                         </span>
                       )}
                       {item.estado === "COMPLETO" && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-black flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 text-xs font-black flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                           COCCIÓN COMPLETA (100%)
                         </span>
                       )}
 
-                      <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-semibold">
+                      <span className="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300 font-semibold">
                         {b.VARIEDAD || "Variedad General"}
                       </span>
                       {b.CLIENTE && (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-slate-600">
                           • {b.CLIENTE}
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs text-slate-400 flex-wrap">
-                      <span>Lotes MP: <strong className="text-slate-200">{item.loteIds.length > 0 ? item.loteIds.join(", ") : "Sin asignar"}</strong></span>
-                      <span>Sacos: <strong className="text-slate-200">{b.TOTAL_SACOS || "—"}</strong></span>
-                      <span>Autoclave: <strong className="text-slate-200">{b.EQUIPO_ASIGNADO || "—"}</strong></span>
-                      {b.FECHA_REGISTRO && <span>Fecha: <strong className="text-slate-300">{b.FECHA_REGISTRO}</strong></span>}
+                    <div className="flex items-center gap-3 text-xs text-slate-600 flex-wrap">
+                      <span>Lotes MP: <strong className="text-slate-800">{item.loteIds.length > 0 ? item.loteIds.join(", ") : "Sin asignar"}</strong></span>
+                      <span>Sacos: <strong className="text-slate-800">{b.TOTAL_SACOS || "—"}</strong></span>
+                      <span>Autoclave: <strong className="text-slate-800">{b.EQUIPO_ASIGNADO || "—"}</strong></span>
+                      {b.FECHA_REGISTRO && <span>Fecha: <strong className="text-slate-700">{b.FECHA_REGISTRO}</strong></span>}
                     </div>
                   </div>
 
@@ -677,7 +677,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       className={`px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition-all shadow cursor-pointer active:scale-95 ${
                         item.esPendiente
                           ? "bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-amber-500/20 ring-2 ring-amber-400/40"
-                          : "bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-750"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-200"
                       }`}
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -690,10 +690,10 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                         type="button"
                         onClick={() => handleCargaRapidaEstandar(item)}
                         disabled={isSaving}
-                        className="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/40 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow transition active:scale-95"
+                        className="px-3 py-2 bg-white hover:bg-slate-100 text-amber-700 border border-amber-300 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow transition active:scale-95"
                         title="Rellenar automáticamente con datos estándar de laboratorio (30 min, 3 tz arroz, 3.5 tz agua, etc.)"
                       >
-                        <Zap className="w-3.5 h-3.5 text-amber-400 fill-current" />
+                        <Zap className="w-3.5 h-3.5 text-amber-700 fill-current" />
                         <span>Carga Estándar Rápida</span>
                       </button>
                     )}
@@ -703,7 +703,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       <button
                         type="button"
                         onClick={() => setExpandedBatchId(isExpanded ? null : b.BATCH_ID)}
-                        className="p-2 bg-slate-900 hover:bg-slate-800 text-slate-300 rounded-xl border border-slate-750 transition cursor-pointer"
+                        className="p-2 bg-white hover:bg-slate-100 text-slate-700 rounded-xl border border-slate-200 transition cursor-pointer"
                         title={isExpanded ? "Ocultar Resumen Sintético" : "Ver Resumen Sintético de Cocción"}
                       >
                         {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -718,21 +718,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     {/* 1. Tiempo de Cocción */}
                     <div className={`p-2.5 rounded-xl border text-xs transition ${
                       item.faltantes.tiempoCoccion 
-                        ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
-                        : "bg-slate-900/90 border-slate-800 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-700"
+                        : "bg-white/95 border-slate-200 text-slate-700"
                     }`}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-amber-400" />
+                        <span className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-amber-700" />
                           Tiempo Cocción
                         </span>
                         {item.faltantes.tiempoCoccion ? (
-                          <span className="text-[9px] font-black px-1 rounded bg-rose-500/30 text-rose-300">FALTA</span>
+                          <span className="text-[9px] font-black px-1 rounded bg-rose-100 text-rose-700">FALTA</span>
                         ) : (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         )}
                       </div>
-                      <div className="font-mono font-black text-xs text-white">
+                      <div className="font-mono font-black text-xs text-slate-900">
                         {item.faltantes.tiempoCoccion ? "⚠️ No registrado" : `${c?.tiempoCoccionMin} min`}
                       </div>
                     </div>
@@ -740,21 +740,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     {/* 2. Dosificación */}
                     <div className={`p-2.5 rounded-xl border text-xs transition ${
                       item.faltantes.dosificacion 
-                        ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
-                        : "bg-slate-900/90 border-slate-800 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-700"
+                        : "bg-white/95 border-slate-200 text-slate-700"
                     }`}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                          <Scale className="w-3 h-3 text-cyan-400" />
+                        <span className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1">
+                          <Scale className="w-3 h-3 text-cyan-700" />
                           Dosificación
                         </span>
                         {item.faltantes.dosificacion ? (
-                          <span className="text-[9px] font-black px-1 rounded bg-rose-500/30 text-rose-300">FALTA</span>
+                          <span className="text-[9px] font-black px-1 rounded bg-rose-100 text-rose-700">FALTA</span>
                         ) : (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         )}
                       </div>
-                      <div className="font-bold text-xs text-white truncate">
+                      <div className="font-bold text-xs text-slate-900 truncate">
                         {item.faltantes.dosificacion ? "⚠️ No registrado" : `${c?.tazasArroz} tz / ${c?.tazasAgua}`}
                       </div>
                     </div>
@@ -762,21 +762,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     {/* 3. Grano Cocido / Olla */}
                     <div className={`p-2.5 rounded-xl border text-xs transition ${
                       item.faltantes.granoCocido 
-                        ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
-                        : "bg-slate-900/90 border-slate-800 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-700"
+                        : "bg-white/95 border-slate-200 text-slate-700"
                     }`}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                          <Layers className="w-3 h-3 text-purple-400" />
+                        <span className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1">
+                          <Layers className="w-3 h-3 text-purple-600" />
                           Prueba de Olla
                         </span>
                         {item.faltantes.granoCocido ? (
-                          <span className="text-[9px] font-black px-1 rounded bg-rose-500/30 text-rose-300">FALTA</span>
+                          <span className="text-[9px] font-black px-1 rounded bg-rose-100 text-rose-700">FALTA</span>
                         ) : (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         )}
                       </div>
-                      <div className="font-bold text-xs text-white truncate">
+                      <div className="font-bold text-xs text-slate-900 truncate">
                         {item.faltantes.granoCocido ? "⚠️ No registrado" : `${c?.sabor || "Neutro"} • ${c?.desplazamientoSeg || "—"}`}
                       </div>
                     </div>
@@ -784,21 +784,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     {/* 4. Textura / Pegoteo */}
                     <div className={`p-2.5 rounded-xl border text-xs transition ${
                       item.faltantes.texturaPegoteo 
-                        ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
-                        : "bg-slate-900/90 border-slate-800 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-700"
+                        : "bg-white/95 border-slate-200 text-slate-700"
                     }`}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                          <Droplets className="w-3 h-3 text-blue-400" />
+                        <span className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1">
+                          <Droplets className="w-3 h-3 text-blue-600" />
                           Textura al Frío
                         </span>
                         {item.faltantes.texturaPegoteo ? (
-                          <span className="text-[9px] font-black px-1 rounded bg-rose-500/30 text-rose-300">FALTA</span>
+                          <span className="text-[9px] font-black px-1 rounded bg-rose-100 text-rose-700">FALTA</span>
                         ) : (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         )}
                       </div>
-                      <div className="font-bold text-xs text-white truncate">
+                      <div className="font-bold text-xs text-slate-900 truncate">
                         {item.faltantes.texturaPegoteo ? "⚠️ No registrado" : (c?.texturaFrio || c?.texturaFrioDescarga || "Suave")}
                       </div>
                     </div>
@@ -806,21 +806,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     {/* 5. Puntaje de Cocción */}
                     <div className={`p-2.5 rounded-xl border text-xs transition ${
                       item.faltantes.puntajeCoccion 
-                        ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
-                        : "bg-slate-900/90 border-slate-800 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-700"
+                        : "bg-white/95 border-slate-200 text-slate-700"
                     }`}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                          <Award className="w-3 h-3 text-amber-400" />
+                        <span className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1">
+                          <Award className="w-3 h-3 text-amber-700" />
                           Puntaje Olla
                         </span>
                         {item.faltantes.puntajeCoccion ? (
-                          <span className="text-[9px] font-black px-1 rounded bg-rose-500/30 text-rose-300">FALTA</span>
+                          <span className="text-[9px] font-black px-1 rounded bg-rose-100 text-rose-700">FALTA</span>
                         ) : (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         )}
                       </div>
-                      <div className="font-mono font-black text-xs text-amber-400">
+                      <div className="font-mono font-black text-xs text-amber-700">
                         {item.faltantes.puntajeCoccion ? "⚠️ Sin score" : `${c?.puntajeCoccion ?? 0} pts`}
                       </div>
                     </div>
@@ -828,21 +828,21 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     {/* 6. Envase Proyectado */}
                     <div className={`p-2.5 rounded-xl border text-xs transition ${
                       item.faltantes.envaseProyectado 
-                        ? "bg-rose-500/10 border-rose-500/40 text-rose-300"
-                        : "bg-slate-900/90 border-slate-800 text-slate-300"
+                        ? "bg-rose-50 border-rose-300 text-rose-700"
+                        : "bg-white/95 border-slate-200 text-slate-700"
                     }`}>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-                          <Package className="w-3 h-3 text-amber-400" />
+                        <span className="text-[10px] uppercase font-bold text-slate-600 flex items-center gap-1">
+                          <Package className="w-3 h-3 text-amber-700" />
                           Envase Proyectado
                         </span>
                         {item.faltantes.envaseProyectado ? (
-                          <span className="text-[9px] font-black px-1 rounded bg-rose-500/30 text-rose-300">FALTA</span>
+                          <span className="text-[9px] font-black px-1 rounded bg-rose-100 text-rose-700">FALTA</span>
                         ) : (
-                          <Check className="w-3 h-3 text-emerald-400" />
+                          <Check className="w-3 h-3 text-emerald-700" />
                         )}
                       </div>
-                      <div className="font-bold text-xs text-cyan-300 truncate" title={c?.envaseProyectado}>
+                      <div className="font-bold text-xs text-cyan-700 truncate" title={c?.envaseProyectado}>
                         {item.faltantes.envaseProyectado ? "⚠️ Sin envase" : (c?.envaseProyectado || "Don Julio Extra")}
                       </div>
                     </div>
@@ -851,16 +851,16 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
 
                 {/* Resumen Expandido Sintético Oficial */}
                 {isExpanded && c && (
-                  <div className="p-4 sm:p-5 border-t border-slate-800 bg-slate-900/80 rounded-b-2xl animate-in fade-in space-y-4">
+                  <div className="p-4 sm:p-5 border-t border-slate-200 bg-white rounded-b-2xl animate-in fade-in space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                      <span className="text-xs font-black text-amber-700 uppercase tracking-wider flex items-center gap-2">
                         <FileText className="w-4 h-4" />
                         Ficha Oficial: Resumen Sintético de Variables de Cocción
                       </span>
                       <button
                         type="button"
                         onClick={() => handleOpenCargaCoccion(item)}
-                        className="text-xs text-amber-400 hover:text-white underline font-semibold cursor-pointer"
+                        className="text-xs text-amber-700 hover:text-slate-900 underline font-semibold cursor-pointer"
                       >
                         Editar estos valores
                       </button>
@@ -876,23 +876,23 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
 
       {/* MODAL DE CARGA RÁPIDA DE COCCIÓN */}
       {modalBatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-          <div className="bg-slate-900 border-2 border-amber-500/60 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-white border-2 border-amber-300 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
             {/* Header */}
-            <div className="bg-slate-850 p-4 border-b border-slate-750 flex items-center justify-between">
+            <div className="bg-slate-50 p-4 border-b border-slate-200 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider block">
+                <span className="text-[10px] font-mono font-bold text-amber-700 uppercase tracking-wider block">
                   REGISTRO OPERATIVO DE COCCIÓN
                 </span>
-                <h3 className="text-base font-black text-white flex items-center gap-2 mt-0.5">
-                  <Flame className="w-5 h-5 text-amber-400" />
+                <h3 className="text-base font-black text-slate-900 flex items-center gap-2 mt-0.5">
+                  <Flame className="w-5 h-5 text-amber-700" />
                   Cargar Datos de Cocción — Batch {modalBatch.CORRELATIVO || modalBatch.BATCH_ID}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setModalBatch(null)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800"
+                className="text-slate-600 hover:text-slate-900 p-1 rounded-lg bg-slate-100"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -901,38 +901,38 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
             {/* Form */}
             <form onSubmit={handleGuardarCoccionModal} className="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
               {/* Batch Info Summary */}
-              <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div>
                   <span className="text-[10px] text-slate-500 block">Variedad:</span>
-                  <strong className="text-amber-300 font-bold">{modalBatch.VARIEDAD || "—"}</strong>
+                  <strong className="text-amber-700 font-bold">{modalBatch.VARIEDAD || "—"}</strong>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">Cliente:</span>
-                  <strong className="text-white font-bold truncate block">{modalBatch.CLIENTE || "—"}</strong>
+                  <strong className="text-slate-900 font-bold truncate block">{modalBatch.CLIENTE || "—"}</strong>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">Total Sacos:</span>
-                  <strong className="text-white font-bold">{modalBatch.TOTAL_SACOS || "—"}</strong>
+                  <strong className="text-slate-900 font-bold">{modalBatch.TOTAL_SACOS || "—"}</strong>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-500 block">Autoclave:</span>
-                  <strong className="text-white font-bold">{modalBatch.EQUIPO_ASIGNADO || "—"}</strong>
+                  <strong className="text-slate-900 font-bold">{modalBatch.EQUIPO_ASIGNADO || "—"}</strong>
                 </div>
               </div>
 
               {/* SECCIÓN 1: DOSIFICACIÓN & TIEMPO */}
-              <div className="p-4 bg-slate-850 rounded-xl border border-slate-750 space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-750 pb-2">
-                  <span className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                     <Scale className="w-4 h-4" />
                     1. Dosificación Estándar & Tiempo
                   </span>
-                  <span className="text-[10px] text-slate-400">Protocolo de Laboratorio</span>
+                  <span className="text-[10px] text-slate-600">Protocolo de Laboratorio</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       Tazas Arroz
                     </label>
                     <input
@@ -940,27 +940,27 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       step="0.5"
                       value={modalFormData.tazasArroz ?? 3}
                       onChange={(e) => setModalFormData(p => ({ ...p, tazasArroz: Number(e.target.value) }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-bold focus:border-amber-500 focus:outline-none"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       Tazas Agua
                     </label>
                     <input
                       type="text"
                       value={modalFormData.tazasAgua || "3 1/2"}
                       onChange={(e) => setModalFormData(p => ({ ...p, tazasAgua: e.target.value }))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-cyan-300 font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-cyan-700 font-bold focus:border-amber-500 focus:outline-none"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
-                      Tiempo Cocción (min) <span className="text-amber-400">*</span>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      Tiempo Cocción (min) <span className="text-amber-700">*</span>
                     </label>
                     <input
                       type="number"
@@ -968,7 +968,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       max="90"
                       value={typeof modalFormData.tiempoCoccionMin === "number" ? modalFormData.tiempoCoccionMin : 30}
                       onChange={(e) => setModalFormData(p => ({ ...p, tiempoCoccionMin: Number(e.target.value) }))}
-                      className="w-full bg-slate-950 border-2 border-amber-500/60 rounded-lg px-3 py-2 text-xs text-amber-400 font-black focus:border-amber-400 focus:outline-none"
+                      className="w-full bg-white border-2 border-amber-300 rounded-lg px-3 py-2 text-xs text-amber-700 font-black focus:border-amber-400 focus:outline-none"
                       required
                     />
                   </div>
@@ -976,18 +976,18 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
               </div>
 
               {/* SECCIÓN 2: EVALUACIÓN DE GRANO COCIDO EN OLLA */}
-              <div className="p-4 bg-slate-850 rounded-xl border border-slate-750 space-y-3">
-                <div className="flex items-center justify-between border-b border-slate-750 pb-2">
-                  <span className="text-xs font-black uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
+              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <span className="text-xs font-black uppercase tracking-wider text-purple-600 flex items-center gap-1.5">
                     <Layers className="w-4 h-4" />
                     2. Evaluación de Grano Cocido en Olla
                   </span>
-                  <span className="text-[10px] text-slate-400">Soltura y Textura</span>
+                  <span className="text-[10px] text-slate-600">Soltura y Textura</span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       Sabor en Olla
                     </label>
                     <input
@@ -995,12 +995,12 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.sabor || ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, sabor: e.target.value }))}
                       placeholder="Ej: Neutro Característico"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white font-semibold focus:border-purple-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-semibold focus:border-purple-500 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       Desplazamiento (seg)
                     </label>
                     <input
@@ -1008,12 +1008,12 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.desplazamientoSeg || ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, desplazamientoSeg: e.target.value }))}
                       placeholder="Ej: 15 seg"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-cyan-300 font-semibold focus:border-purple-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-cyan-700 font-semibold focus:border-purple-500 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       Textura al Frío
                     </label>
                     <input
@@ -1021,12 +1021,12 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.texturaFrio || ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, texturaFrio: e.target.value }))}
                       placeholder="Ej: Suave al frío"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-emerald-300 font-semibold focus:border-purple-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-emerald-700 font-semibold focus:border-purple-500 focus:outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       % Quebrado en Olla
                     </label>
                     <input
@@ -1035,12 +1035,12 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.granoQuebradoOllaPct ?? ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, granoQuebradoOllaPct: e.target.value === "" ? undefined : Number(e.target.value) }))}
                       placeholder="0.0"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-300 font-bold focus:outline-none focus:border-amber-500"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-amber-700 font-bold focus:outline-none focus:border-amber-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       % Grano Hinchado
                     </label>
                     <input
@@ -1049,12 +1049,12 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.granoHinchadoPct ?? ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, granoHinchadoPct: e.target.value === "" ? undefined : Number(e.target.value) }))}
                       placeholder="0.0"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-purple-300 font-bold focus:outline-none focus:border-purple-500"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-purple-700 font-bold focus:outline-none focus:border-purple-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
                       % Grano Abierto
                     </label>
                     <input
@@ -1063,27 +1063,27 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.granoAbiertoPct ?? ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, granoAbiertoPct: e.target.value === "" ? undefined : Number(e.target.value) }))}
                       placeholder="0.0"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-rose-300 font-bold focus:outline-none focus:border-rose-500"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-rose-700 font-bold focus:outline-none focus:border-rose-500"
                     />
                   </div>
                 </div>
               </div>
 
               {/* SECCIÓN 3: ENVASE PROYECTADO & PUNTAJE */}
-              <div className="p-4 bg-gradient-to-r from-amber-500/10 via-slate-850 to-amber-500/10 rounded-xl border-2 border-amber-500/40 space-y-3">
-                <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
-                  <span className="text-xs font-black uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <div className="p-4 bg-gradient-to-r from-amber-50 via-slate-50 to-amber-50 rounded-xl border-2 border-amber-300 space-y-3">
+                <div className="flex items-center justify-between border-b border-amber-300 pb-2">
+                  <span className="text-xs font-black uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
                     <Package className="w-4 h-4" />
                     3. Envase Proyectado & Calificación de Calidad
                   </span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-700">
                     ★ Certificación de Olla
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-200 mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       Presentación / Envase Proyectado Oficial
                     </label>
                     <input
@@ -1092,7 +1092,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       onChange={(e) => setModalFormData(p => ({ ...p, envaseProyectado: e.target.value }))}
                       placeholder="Ej: Saco 50 kg Don Julio Extra Selección"
                       list="envases-sugeridos"
-                      className="w-full bg-slate-950 border border-amber-500/50 rounded-lg px-3 py-2 text-xs text-white font-black focus:border-amber-400 focus:outline-none"
+                      className="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-xs text-slate-900 font-black focus:border-amber-400 focus:outline-none"
                     />
                     <datalist id="envases-sugeridos">
                       <option value="Saco 50 kg Don Julio Extra Selección" />
@@ -1105,7 +1105,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-200 mb-1">
+                    <label className="block text-xs font-bold text-slate-800 mb-1">
                       Puntaje / Calificación Global de Cocción (0 - 100)
                     </label>
                     <input
@@ -1115,13 +1115,13 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                       value={modalFormData.puntajeCoccion ?? ""}
                       onChange={(e) => setModalFormData(p => ({ ...p, puntajeCoccion: e.target.value === "" ? undefined : Number(e.target.value) }))}
                       placeholder="Ej: 95"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-400 font-black focus:border-amber-400 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-amber-700 font-black focus:border-amber-400 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
                     Observaciones / Panelista
                   </label>
                   <input
@@ -1129,7 +1129,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                     value={modalFormData.observaciones || ""}
                     onChange={(e) => setModalFormData(p => ({ ...p, observaciones: e.target.value }))}
                     placeholder="Ej: Prueba satisfactoria, sin pegoteo, grano con excelente soltura."
-                    className="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:border-amber-500 focus:outline-none"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-800 focus:border-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
@@ -1139,7 +1139,7 @@ export const EvaluacionCoccionesView: React.FC<EvaluacionCoccionesViewProps> = (
                 <button
                   type="button"
                   onClick={() => setModalBatch(null)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 rounded-xl text-xs font-bold transition cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-700 rounded-xl text-xs font-bold transition cursor-pointer"
                 >
                   Cancelar
                 </button>

@@ -204,23 +204,23 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Top Header & Sub-Tabs */}
-      <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <Wind className="w-5 h-5 text-amber-400" />
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <Wind className="w-5 h-5 text-amber-700" />
             Etapas de Presecado & Análisis Seco Final
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Registro de muestras post-presecado y comparación rigurosa Antes vs Después del Secado.
           </p>
         </div>
 
         {/* Sub-Tabs Switch */}
-        <div className="flex bg-slate-900 p-1 rounded-lg border border-slate-700">
+        <div className="flex bg-white p-1 rounded-lg border border-slate-300">
           <button
             onClick={() => setActiveTab("seco")}
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors ${
-              activeTab === "seco" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+              activeTab === "seco" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             Análisis Seco (Antes vs Después)
@@ -228,7 +228,7 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
           <button
             onClick={() => setActiveTab("presecado")}
             className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors ${
-              activeTab === "presecado" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-400 hover:text-white"
+              activeTab === "presecado" ? "bg-amber-500 text-slate-950 shadow" : "text-slate-600 hover:text-slate-900"
             }`}
           >
             Ficha de Presecado
@@ -237,30 +237,30 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
       </div>
 
       {validationError && (
-        <div className="p-3 bg-rose-950/90 border border-rose-500 rounded-xl flex items-center gap-2.5 text-rose-200 text-xs">
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+        <div className="p-3 bg-rose-50 border border-rose-500 rounded-xl flex items-center gap-2.5 text-rose-800 text-xs">
+          <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{validationError}</span>
         </div>
       )}
 
       {saveSuccess && (
-        <div className="p-3 bg-emerald-950/90 border border-emerald-500 rounded-xl flex items-center gap-2.5 text-emerald-200 text-xs">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-3 bg-emerald-50 border border-emerald-500 rounded-xl flex items-center gap-2.5 text-emerald-800 text-xs">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
           <span>¡Datos guardados con éxito para el lote <strong>{selectedLoteId}</strong>!</span>
         </div>
       )}
 
       {/* Lote Selector */}
-      <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
-        <label className="block text-xs font-semibold text-slate-300 mb-1">
-          Seleccionar Lote <span className="text-amber-400">*</span>
+      <div className="bg-slate-100 rounded-xl border border-slate-300 p-4">
+        <label className="block text-xs font-semibold text-slate-700 mb-1">
+          Seleccionar Lote <span className="text-amber-700">*</span>
         </label>
         <select
           id="select-presecado-lote"
           aria-label="Seleccionar lote para presecado o seco"
           value={selectedLoteId}
           onChange={(e) => setSelectedLoteId(e.target.value)}
-          className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500 font-semibold"
+          className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-amber-500 font-semibold"
         >
           <option value="">-- Seleccionar Lote --</option>
           {lotes.map((l) => (
@@ -275,84 +275,84 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
       {activeTab === "seco" && (
         <div className="space-y-6">
           {/* Comparison Matrix: ANTES VS DESPUÉS */}
-          <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-white mb-4 flex items-center gap-2 border-b border-slate-700 pb-2">
-              <Scale className="w-4 h-4 text-amber-400" />
+          <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm">
+            <h3 className="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2 border-b border-slate-300 pb-2">
+              <Scale className="w-4 h-4 text-amber-700" />
               Comparativa de Secado: ANTES DEL SECADO vs. DESPUÉS DEL SECADO
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-center">
               {/* Humedad */}
-              <div className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold uppercase">Humedad (%)</div>
+              <div className="bg-white/95 rounded-xl p-3.5 border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold uppercase">Humedad (%)</div>
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  <span className="text-slate-400 text-xs">{initialAh?.HUMEDADES || selectedLote?.HUM || 14.2}%</span>
+                  <span className="text-slate-600 text-xs">{initialAh?.HUMEDADES || selectedLote?.HUM || 14.2}%</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="text-cyan-400 text-base font-black">
+                  <span className="text-cyan-700 text-base font-black">
                     {secoForm.Humedad_Final !== undefined ? `${secoForm.Humedad_Final}%` : "---"}
                   </span>
                 </div>
-                <div className="text-[11px] font-bold text-cyan-400 mt-1">
+                <div className="text-[11px] font-bold text-cyan-700 mt-1">
                   {deltaHumedad !== null ? `Δ ${deltaHumedad}% (Evaporación)` : "Pendiente"}
                 </div>
               </div>
 
               {/* Quebrado Inicial vs Final */}
-              <div className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold uppercase">Quebrado QI (%)</div>
+              <div className="bg-white/95 rounded-xl p-3.5 border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold uppercase">Quebrado QI (%)</div>
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  <span className="text-slate-400 text-xs">{initialAh?.QI || 8.5}%</span>
+                  <span className="text-slate-600 text-xs">{initialAh?.QI || 8.5}%</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="text-amber-400 text-base font-black">
+                  <span className="text-amber-700 text-base font-black">
                     {secoForm.QI_Final !== undefined ? `${secoForm.QI_Final}%` : "---"}
                   </span>
                 </div>
-                <div className={`text-[11px] font-bold mt-1 ${deltaQuebrado !== null && deltaQuebrado <= 2.0 ? "text-emerald-400" : "text-rose-400"}`}>
+                <div className={`text-[11px] font-bold mt-1 ${deltaQuebrado !== null && deltaQuebrado <= 2.0 ? "text-emerald-700" : "text-rose-600"}`}>
                   {deltaQuebrado !== null ? `Δ ${deltaQuebrado > 0 ? `+${deltaQuebrado}` : deltaQuebrado}%` : "Pendiente"}
                 </div>
               </div>
 
               {/* Grano Entero */}
-              <div className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold uppercase">Grano Entero (%)</div>
+              <div className="bg-white/95 rounded-xl p-3.5 border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold uppercase">Grano Entero (%)</div>
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  <span className="text-slate-400 text-xs">{initialAh?.ENTERO || 52.6}%</span>
+                  <span className="text-slate-600 text-xs">{initialAh?.ENTERO || 52.6}%</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="text-emerald-400 text-base font-black">
+                  <span className="text-emerald-700 text-base font-black">
                     {secoForm.Entero_Final !== undefined ? `${secoForm.Entero_Final}%` : "---"}
                   </span>
                 </div>
-                <div className="text-[11px] font-bold text-emerald-400 mt-1">
+                <div className="text-[11px] font-bold text-emerald-700 mt-1">
                   {deltaEntero !== null ? `Δ ${deltaEntero > 0 ? `+${deltaEntero}` : deltaEntero}%` : "Pendiente"}
                 </div>
               </div>
 
               {/* Trizado */}
-              <div className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold uppercase">Trizado TZ (%)</div>
+              <div className="bg-white/95 rounded-xl p-3.5 border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold uppercase">Trizado TZ (%)</div>
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  <span className="text-slate-400 text-xs">{initialAh?.TZ || 2.1}%</span>
+                  <span className="text-slate-600 text-xs">{initialAh?.TZ || 2.1}%</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="text-rose-300 text-base font-black">
+                  <span className="text-rose-700 text-base font-black">
                     {secoForm.Trizado_Final !== undefined ? `${secoForm.Trizado_Final}%` : "---"}
                   </span>
                 </div>
-                <div className="text-[11px] font-bold text-slate-300 mt-1">
+                <div className="text-[11px] font-bold text-slate-700 mt-1">
                   {deltaTrizado !== null ? `Δ ${deltaTrizado > 0 ? `+${deltaTrizado}` : deltaTrizado}%` : "Pendiente"}
                 </div>
               </div>
 
               {/* Blancura Final */}
-              <div className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-750">
-                <div className="text-[10px] text-slate-400 font-bold uppercase">Blancura (BL)</div>
+              <div className="bg-white/95 rounded-xl p-3.5 border border-slate-200">
+                <div className="text-[10px] text-slate-600 font-bold uppercase">Blancura (BL)</div>
                 <div className="flex items-center justify-center gap-2 mt-2">
-                  <span className="text-slate-400 text-xs">{initialAh?.["B. PULIDO"] || 30.5}</span>
+                  <span className="text-slate-600 text-xs">{initialAh?.["B. PULIDO"] || 30.5}</span>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="text-white text-base font-black">
+                  <span className="text-slate-900 text-base font-black">
                     {secoForm.Blancura_Final !== undefined ? secoForm.Blancura_Final : "---"}
                   </span>
                 </div>
-                <div className="text-[11px] font-bold text-slate-300 mt-1">
+                <div className="text-[11px] font-bold text-slate-700 mt-1">
                   {deltaBlancura !== null ? `Δ ${deltaBlancura > 0 ? `+${deltaBlancura}` : deltaBlancura}` : "Pendiente"}
                 </div>
               </div>
@@ -360,98 +360,98 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
           </div>
 
           {/* Form Analisis Seco */}
-          <form onSubmit={handleSaveSeco} className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm space-y-4">
+          <form onSubmit={handleSaveSeco} className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+              <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">
                 Registrar Análisis Seco Post-Secado
               </h3>
               <button
                 type="button"
                 onClick={handleFillSecoReference}
-                className="px-2.5 py-1 bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/60 rounded text-[11px] font-bold flex items-center gap-1 shadow-sm cursor-pointer transition-colors"
+                className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 rounded text-[11px] font-bold flex items-center gap-1 shadow-sm cursor-pointer transition-colors"
                 title="Rellenar valores estándar post-secado para agilizar pruebas"
               >
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                 <span>Valores de Referencia Seco</span>
               </button>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-cyan-300 mb-1">Humedad Final (%)</label>
+                <label className="block text-[11px] font-bold text-cyan-700 mb-1">Humedad Final (%)</label>
                 <input
                   id="input-as-humedad"
                   type="number"
                   step="0.1"
                   value={secoForm.Humedad_Final || ""}
                   onChange={(e) => setSecoForm((p) => ({ ...p, Humedad_Final: parseFloat(e.target.value) || 0 }))}
-                  className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-cyan-300 font-bold"
+                  className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-cyan-700 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-amber-300 mb-1">QI Final (%)</label>
+                <label className="block text-[11px] font-bold text-amber-700 mb-1">QI Final (%)</label>
                 <input
                   id="input-as-qi"
                   type="number"
                   step="0.1"
                   value={secoForm.QI_Final || ""}
                   onChange={(e) => setSecoForm((p) => ({ ...p, QI_Final: parseFloat(e.target.value) || 0 }))}
-                  className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-amber-300 font-bold"
+                  className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-amber-700 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-emerald-300 mb-1">Entero Final (%)</label>
+                <label className="block text-[11px] font-bold text-emerald-700 mb-1">Entero Final (%)</label>
                 <input
                   id="input-as-entero"
                   type="number"
                   step="0.1"
                   value={secoForm.Entero_Final || ""}
                   onChange={(e) => setSecoForm((p) => ({ ...p, Entero_Final: parseFloat(e.target.value) || 0 }))}
-                  className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-emerald-300 font-bold"
+                  className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-emerald-700 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-white mb-1">Blancura Kett Final</label>
+                <label className="block text-[11px] font-bold text-slate-900 mb-1">Blancura Kett Final</label>
                 <input
                   id="input-as-blancura"
                   type="number"
                   step="0.1"
                   value={secoForm.Blancura_Final || ""}
                   onChange={(e) => setSecoForm((p) => ({ ...p, Blancura_Final: parseFloat(e.target.value) || 0 }))}
-                  className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white font-bold"
+                  className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-purple-300 mb-1">Score Cocción (0-100)</label>
+                <label className="block text-[11px] font-bold text-purple-700 mb-1">Score Cocción (0-100)</label>
                 <input
                   id="input-as-coccion"
                   type="number"
                   value={secoForm.Coccion_Score || 90}
                   onChange={(e) => setSecoForm((p) => ({ ...p, Coccion_Score: parseInt(e.target.value) || 0 }))}
-                  className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-purple-300 font-bold"
+                  className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-purple-700 font-bold"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Observaciones</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Observaciones</label>
               <textarea
                 id="textarea-as-obs"
                 rows={2}
                 value={secoForm.OBSERVACIONES || ""}
                 onChange={(e) => setSecoForm((p) => ({ ...p, OBSERVACIONES: e.target.value }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+                className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900"
                 placeholder="Grano traslúcido, comportamiento en columna de secado..."
               />
             </div>
 
             <div className="flex items-center justify-between pt-2">
               {saveSuccess && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+                <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
                   <CheckCircle2 className="w-4 h-4" />
                   Análisis seco guardado. Formulario vaciado para nuevo registro.
                 </div>
@@ -460,7 +460,7 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setSecoForm(getEmptySecoForm(selectedLoteId))}
-                  className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-300 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Vaciar
@@ -482,95 +482,95 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
 
       {/* TAB 2: PRESECADO */}
       {activeTab === "presecado" && (
-        <form onSubmit={handleSavePre} className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm space-y-4">
-          <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+        <form onSubmit={handleSavePre} className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm space-y-4">
+          <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider">
             Ficha de Análisis Post-Presecado (PRESECADO)
           </h3>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Humedad</label>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">Humedad</label>
               <input
                 id="input-pre-humedad"
                 type="number"
                 step="0.1"
                 value={preForm.Humedad || ""}
                 onChange={(e) => setPreForm((p) => ({ ...p, Humedad: parseFloat(e.target.value) || 0 }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-cyan-300 font-bold"
+                className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-cyan-700 font-bold"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Impurezas</label>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">Impurezas</label>
               <input
                 id="input-pre-impurezas"
                 type="number"
                 step="0.1"
                 value={preForm.Impurezas || ""}
                 onChange={(e) => setPreForm((p) => ({ ...p, Impurezas: parseFloat(e.target.value) || 0 }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white font-bold"
+                className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900 font-bold"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">RI</label>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">RI</label>
               <input
                 id="input-pre-ri"
                 type="number"
                 step="0.1"
                 value={preForm.RI || ""}
                 onChange={(e) => setPreForm((p) => ({ ...p, RI: parseFloat(e.target.value) || 0 }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-white font-bold"
+                className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-slate-900 font-bold"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">QI</label>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">QI</label>
               <input
                 id="input-pre-qi"
                 type="number"
                 step="0.1"
                 value={preForm.QI || ""}
                 onChange={(e) => setPreForm((p) => ({ ...p, QI: parseFloat(e.target.value) || 0 }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-amber-300 font-bold"
+                className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-amber-700 font-bold"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Entero</label>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">Entero</label>
               <input
                 id="input-pre-entero"
                 type="number"
                 step="0.1"
                 value={preForm.Entero || ""}
                 onChange={(e) => setPreForm((p) => ({ ...p, Entero: parseFloat(e.target.value) || 0 }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-emerald-300 font-bold"
+                className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-emerald-700 font-bold"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-300 mb-1">Trizado (TZ)</label>
+              <label className="block text-[11px] font-bold text-slate-700 mb-1">Trizado (TZ)</label>
               <input
                 id="input-pre-tz"
                 type="number"
                 step="0.1"
                 value={preForm.TZ || ""}
                 onChange={(e) => setPreForm((p) => ({ ...p, TZ: parseFloat(e.target.value) || 0 }))}
-                className="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-rose-300 font-bold"
+                className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-xs text-rose-700 font-bold"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Observaciones</label>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Observaciones</label>
             <textarea
               id="textarea-pre-obs"
               rows={2}
               value={preForm.OBSERVACIONES || ""}
               onChange={(e) => setPreForm((p) => ({ ...p, OBSERVACIONES: e.target.value }))}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900"
               placeholder="Resultado post-presecado..."
             />
           </div>
 
           <div className="flex items-center justify-between">
             {saveSuccess && (
-              <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold">
+              <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
                 <CheckCircle2 className="w-4 h-4" />
                 Ficha de presecado guardada. Formulario vaciado para nuevo ingreso.
               </div>
@@ -579,7 +579,7 @@ export const PresecadoSecoView: React.FC<PresecadoSecoViewProps> = ({
               <button
                 type="button"
                 onClick={() => setPreForm(getEmptyPreForm(selectedLoteId))}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+                className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 border border-slate-300 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Vaciar

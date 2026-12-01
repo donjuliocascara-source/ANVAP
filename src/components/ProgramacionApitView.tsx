@@ -221,13 +221,13 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
   return (
     <div className="space-y-6 pb-12">
       {/* Top Header */}
-      <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+      <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
-            <CalendarCheck className="w-5 h-5 text-cyan-400" />
+          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <CalendarCheck className="w-5 h-5 text-cyan-700" />
             Programación de Proceso APIT (PROGRAMACION_APIT)
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Criterio de aptitud técnica, asignación de prioridad, cubicaje por lote (Sacos y Peso) y conformación de Batches multi-código.
           </p>
         </div>
@@ -236,7 +236,7 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
           {onNavigate && (
             <button
               onClick={() => onNavigate("priorizacion")}
-              className="px-3.5 py-2 bg-slate-800 hover:bg-slate-750 text-amber-300 border border-amber-500/30 font-bold text-xs rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200/70 text-amber-700 border border-amber-300 font-bold text-xs rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Flame className="w-4 h-4" />
               Ver Tablero de Priorización
@@ -263,9 +263,9 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
         {/* Formulario de Programación & Conformación de Batches */}
         <div className="lg:col-span-2 space-y-5">
           {/* Main Programacion Form */}
-          <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm space-y-4">
-            <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2 border-b border-slate-700 pb-2">
-              <CalendarCheck className="w-4 h-4 text-cyan-400" />
+          <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm space-y-4">
+            <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2 border-b border-slate-300 pb-2">
+              <CalendarCheck className="w-4 h-4 text-cyan-700" />
               1. Registro de Programación de Lote Individual
             </h3>
 
@@ -273,15 +273,15 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Lote */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Lote a Programar <span className="text-amber-400">*</span>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Lote a Programar <span className="text-amber-700">*</span>
                   </label>
                   <select
                     id="select-prog-lote"
                     aria-label="Seleccionar lote disponible para programación"
                     value={selectedLoteId}
                     onChange={(e) => handleLoteChange(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-bold"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-cyan-500 font-bold"
                     required
                   >
                     <option value="">Seleccione un Lote</option>
@@ -294,22 +294,22 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
 
                   {/* Lote Quick Info Tag */}
                   {selectedLotePrio && (
-                    <div className="mt-2 p-2.5 rounded-lg bg-slate-900/90 border border-slate-750 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div className="mt-2 p-2.5 rounded-lg bg-white/95 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-2">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           selectedLotePrio.nivelRiesgo === "EMERGENCIA"
-                            ? "bg-rose-950 text-rose-300 border border-rose-800 animate-pulse"
+                            ? "bg-rose-50 text-rose-700 border border-rose-300 animate-pulse"
                             : selectedLotePrio.nivelRiesgo === "ALTO"
-                            ? "bg-orange-950 text-orange-300 border border-orange-800"
-                            : "bg-emerald-950 text-emerald-300 border border-emerald-800"
+                            ? "bg-orange-50 text-orange-700 border border-orange-300"
+                            : "bg-emerald-50 text-emerald-700 border border-emerald-300"
                         }`}>
                           {selectedLotePrio.nivelRiesgo} ({selectedLotePrio.puntuacionFinal} pts)
                         </span>
-                        <span className="text-slate-300 font-mono">
+                        <span className="text-slate-700 font-mono">
                           {selectedLotePrio.diasRestantes <= 0 ? "¡Resistencia Vencida!" : `${selectedLotePrio.diasRestantes} días restantes`}
                         </span>
                       </div>
-                      <div className="font-mono text-cyan-300 font-bold">
+                      <div className="font-mono text-cyan-700 font-bold">
                         {selectedLotePrio.sacos} Sacos / {selectedLotePrio.pesoTn} TN
                       </div>
                     </div>
@@ -318,15 +318,15 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
 
                 {/* Batch Asignado */}
                 <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    Batch Destino <span className="text-amber-400">*</span>
+                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    Batch Destino <span className="text-amber-700">*</span>
                   </label>
                   <select
                     id="select-prog-batch"
                     aria-label="Seleccionar batch de destino"
                     value={selectedBatchId}
                     onChange={(e) => setSelectedBatchId(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500 font-bold"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs text-slate-900 focus:outline-none focus:border-cyan-500 font-bold"
                     required
                   >
                     {batches.map((b) => (
@@ -339,10 +339,10 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
               </div>
 
               {/* Sacos y Peso Columns */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-850 p-3.5 rounded-xl border border-slate-750">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                    Cantidad de Sacos <span className="text-amber-400">*</span>
+                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    Cantidad de Sacos <span className="text-amber-700">*</span>
                   </label>
                   <input
                     id="input-prog-sacos"
@@ -356,42 +356,42 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                         PESO_PROGRAMADO_KG: sacosVal * 50
                       }));
                     }}
-                    className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-white font-bold font-mono"
+                    className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-900 font-bold font-mono"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                    Peso Total (KG) <span className="text-amber-400">*</span>
+                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    Peso Total (KG) <span className="text-amber-700">*</span>
                   </label>
                   <input
                     id="input-prog-peso"
                     type="number"
                     value={formData.PESO_PROGRAMADO_KG || ""}
                     onChange={(e) => setFormData((p) => ({ ...p, PESO_PROGRAMADO_KG: parseInt(e.target.value) || 0 }))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-cyan-300 font-bold font-mono"
+                    className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-cyan-700 font-bold font-mono"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
                     Peso Equivalente (TN)
                   </label>
-                  <div className="w-full bg-slate-900/60 border border-slate-700/60 rounded px-2.5 py-1.5 text-xs text-cyan-400 font-mono font-extrabold">
+                  <div className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-cyan-700 font-mono font-extrabold">
                     {((formData.PESO_PROGRAMADO_KG || 0) / 1000).toFixed(2)} TN
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Prioridad</label>
+                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">Prioridad</label>
                   <select
                     id="select-prog-prioridad"
                     aria-label="Seleccionar prioridad del lote"
                     value={formData.PRIORIDAD || "ALTA"}
                     onChange={(e) => setFormData((p) => ({ ...p, PRIORIDAD: e.target.value as any }))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-amber-300 font-bold"
+                    className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-amber-700 font-bold"
                   >
                     <option value="ALTA">ALTA (Emergencia)</option>
                     <option value="MEDIA">MEDIA</option>
@@ -403,13 +403,13 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
               {/* Apto APIT & Observaciones */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Apto APIT</label>
+                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">Apto APIT</label>
                   <select
                     id="select-prog-apto"
                     aria-label="Seleccionar estado de aptitud APIT"
                     value={formData.APTO_APIT || "SI"}
                     onChange={(e) => setFormData((p) => ({ ...p, APTO_APIT: e.target.value as any }))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-emerald-400 font-bold"
+                    className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-emerald-700 font-bold"
                   >
                     <option value="SI">SI - Conforme</option>
                     <option value="OBSERVADO">OBSERVADO</option>
@@ -418,20 +418,20 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Observaciones</label>
+                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">Observaciones</label>
                   <input
                     type="text"
                     placeholder="Instrucciones operativas..."
                     value={formData.OBSERVACIONES || ""}
                     onChange={(e) => setFormData((p) => ({ ...p, OBSERVACIONES: e.target.value }))}
-                    className="w-full bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-xs text-slate-200"
+                    className="w-full bg-white border border-slate-300 rounded px-2.5 py-1.5 text-xs text-slate-800"
                   />
                 </div>
               </div>
 
               <div className="flex items-center justify-between pt-2">
                 {saveSuccess && (
-                  <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
+                  <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
                     <CheckCircle2 className="w-4 h-4" />
                     Programación guardada exitosamente
                   </span>
@@ -451,14 +451,14 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
           </div>
 
           {/* Multi-lot Batch Composition Section */}
-          <div className="bg-slate-800 rounded-xl border border-slate-700 p-5 shadow-sm space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-2">
+          <div className="bg-slate-100 rounded-xl border border-slate-300 p-5 shadow-sm space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-300 pb-2">
               <div className="space-y-0.5">
-                <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider flex items-center gap-2">
                   <Layers className="w-4 h-4" />
                   2. Conformación de Batch Multi-Lote (1 a Más Códigos con Sacos y Peso)
                 </h3>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-slate-600">
                   Agrupe múltiples lotes en un solo Batch de vaporizado verificando balance de masa vs capacidad de autoclave.
                 </p>
               </div>
@@ -473,7 +473,7 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                       e.target.value = "";
                     }
                   }}
-                  className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 font-sans"
+                  className="bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800 font-sans"
                   defaultValue=""
                 >
                   <option value="" disabled>+ Agregar lote al Batch...</option>
@@ -488,7 +488,7 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
 
             {/* Batch Lots Table */}
             {selectedBatchLotes.length === 0 ? (
-              <div className="p-6 text-center border border-dashed border-slate-750 rounded-xl text-xs text-slate-500 space-y-2">
+              <div className="p-6 text-center border border-dashed border-slate-200 rounded-xl text-xs text-slate-500 space-y-2">
                 <Layers className="w-8 h-8 mx-auto text-slate-600" />
                 <p>No ha agregado lotes a la conformación de este batch.</p>
                 <button
@@ -496,16 +496,16 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                   onClick={() => {
                     if (selectedLoteId) handleAddLoteToBatchComposition(selectedLoteId);
                   }}
-                  className="px-3 py-1.5 bg-slate-750 hover:bg-slate-700 text-slate-200 rounded-lg text-xs font-semibold"
+                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg text-xs font-semibold"
                 >
                   + Agregar lote actual ({selectedLoteId || "C02020"})
                 </button>
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="overflow-x-auto border border-slate-750 rounded-xl bg-slate-900/60">
+                <div className="overflow-x-auto border border-slate-200 rounded-xl bg-white">
                   <table className="w-full text-left text-xs font-mono">
-                    <thead className="bg-slate-850 text-slate-300 text-[11px] font-semibold border-b border-slate-750">
+                    <thead className="bg-slate-50 text-slate-700 text-[11px] font-semibold border-b border-slate-200">
                       <tr>
                         <th className="p-2.5">Código Lote</th>
                         <th className="p-2.5 font-sans">Cliente</th>
@@ -518,23 +518,23 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                         <th className="p-2.5 text-right font-sans">Quitar</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800">
+                    <tbody className="divide-y divide-slate-200">
                       {selectedBatchLotes.map((item) => (
-                        <tr key={item.loteId} className="hover:bg-slate-800/40">
-                          <td className="p-2.5 font-bold text-amber-400">{item.loteId}</td>
-                          <td className="p-2.5 font-sans text-slate-300 text-[11px]">{item.cliente}</td>
-                          <td className="p-2.5 font-sans text-slate-400 text-[11px]">{item.variedad}</td>
-                          <td className="p-2.5 text-center text-amber-300">{item.humedad}%</td>
-                          <td className="p-2.5 text-right font-bold text-white">{item.sacos} sacos</td>
-                          <td className="p-2.5 text-right text-slate-300">{item.pesoKg?.toLocaleString()} kg</td>
-                          <td className="p-2.5 text-right font-bold text-cyan-300">{item.pesoTn} TN</td>
+                        <tr key={item.loteId} className="hover:bg-slate-100">
+                          <td className="p-2.5 font-bold text-amber-700">{item.loteId}</td>
+                          <td className="p-2.5 font-sans text-slate-700 text-[11px]">{item.cliente}</td>
+                          <td className="p-2.5 font-sans text-slate-600 text-[11px]">{item.variedad}</td>
+                          <td className="p-2.5 text-center text-amber-700">{item.humedad}%</td>
+                          <td className="p-2.5 text-right font-bold text-slate-900">{item.sacos} sacos</td>
+                          <td className="p-2.5 text-right text-slate-700">{item.pesoKg?.toLocaleString()} kg</td>
+                          <td className="p-2.5 text-right font-bold text-cyan-700">{item.pesoTn} TN</td>
                           <td className="p-2.5 text-center font-sans">
                             <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
                               item.riesgo === "EMERGENCIA"
-                                ? "bg-rose-950 text-rose-300"
+                                ? "bg-rose-50 text-rose-700"
                                 : item.riesgo === "ALTO"
-                                ? "bg-orange-950 text-orange-300"
-                                : "bg-emerald-950 text-emerald-300"
+                                ? "bg-orange-50 text-orange-700"
+                                : "bg-emerald-50 text-emerald-700"
                             }`}>
                               {item.riesgo}
                             </span>
@@ -542,7 +542,7 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                           <td className="p-2.5 text-right font-sans">
                             <button
                               onClick={() => handleRemoveLoteFromBatchComposition(item.loteId)}
-                              className="p-1 text-slate-500 hover:text-rose-400 transition-colors"
+                              className="p-1 text-slate-500 hover:text-rose-800 transition-colors"
                               title="Quitar lote de este batch"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -551,18 +551,18 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
                         </tr>
                       ))}
                     </tbody>
-                    <tfoot className="bg-slate-850 font-bold border-t border-slate-700 text-xs">
+                    <tfoot className="bg-slate-50 font-bold border-t border-slate-300 text-xs">
                       <tr>
-                        <td colSpan={4} className="p-2.5 font-sans text-slate-300">
+                        <td colSpan={4} className="p-2.5 font-sans text-slate-700">
                           TOTAL BATCH ({selectedBatchLotes.length} Códigos de Lote):
                         </td>
-                        <td className="p-2.5 text-right text-white font-mono">
+                        <td className="p-2.5 text-right text-slate-900 font-mono">
                           {batchCompositionTotals.totalSacos} sacos
                         </td>
-                        <td className="p-2.5 text-right text-slate-300 font-mono">
+                        <td className="p-2.5 text-right text-slate-700 font-mono">
                           {batchCompositionTotals.totalKg?.toLocaleString()} kg
                         </td>
-                        <td className="p-2.5 text-right text-cyan-300 font-mono font-extrabold">
+                        <td className="p-2.5 text-right text-cyan-700 font-mono font-extrabold">
                           {batchCompositionTotals.totalTn} TN
                         </td>
                         <td colSpan={2}></td>
@@ -592,14 +592,14 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
 
         {/* AI Recommendation Output Card */}
         <div className="space-y-4">
-          <div className="bg-gradient-to-b from-slate-800 to-slate-850 rounded-xl border border-purple-500/40 p-5 shadow-sm space-y-4">
-            <div className="flex items-center justify-between border-b border-purple-500/20 pb-3">
-              <div className="flex items-center gap-2 text-purple-400 font-bold text-xs uppercase tracking-wider">
+          <div className="bg-gradient-to-b from-slate-50 to-slate-50 rounded-xl border border-purple-300 p-5 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-purple-300 pb-3">
+              <div className="flex items-center gap-2 text-purple-600 font-bold text-xs uppercase tracking-wider">
                 <Sparkles className="w-4 h-4" />
                 Diagnóstico & Recomendación IA
               </div>
               {aiRec && (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-700">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-300">
                   Confianza: {aiRec.nivel_confianza_general}
                 </span>
               )}
@@ -607,16 +607,16 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
 
             {aiLoading && (
               <div className="py-12 text-center space-y-3">
-                <Loader2 className="w-8 h-8 text-purple-400 animate-spin mx-auto" />
-                <p className="text-xs text-purple-300 font-medium">
+                <Loader2 className="w-8 h-8 text-purple-600 animate-spin mx-auto" />
+                <p className="text-xs text-purple-700 font-medium">
                   Analizando correlaciones históricas, prioridad por humedad y matriz organoléptica...
                 </p>
               </div>
             )}
 
             {!aiLoading && !aiRec && (
-              <div className="py-8 text-center text-slate-400 space-y-2">
-                <Sparkles className="w-8 h-8 text-purple-400/40 mx-auto" />
+              <div className="py-8 text-center text-slate-600 space-y-2">
+                <Sparkles className="w-8 h-8 text-purple-600 mx-auto" />
                 <p className="text-xs">
                   Haga clic en <strong>"Recomendar Parámetros con IA"</strong> para que Gemini analice los lotes históricos similares y sugiera la receta óptima.
                 </p>
@@ -626,35 +626,35 @@ export const ProgramacionApitView: React.FC<ProgramacionApitViewProps> = ({
             {!aiLoading && aiRec && (
               <div className="space-y-4 text-xs">
                 {/* Diagnóstico */}
-                <div className="bg-slate-900/90 rounded-lg p-3 border border-slate-750">
-                  <div className="text-[10px] text-purple-300 uppercase font-bold mb-1">Resumen del Lote</div>
-                  <p className="text-slate-200 text-xs leading-relaxed">{aiRec.resumen_diagnostico}</p>
+                <div className="bg-white/95 rounded-lg p-3 border border-slate-200">
+                  <div className="text-[10px] text-purple-700 uppercase font-bold mb-1">Resumen del Lote</div>
+                  <p className="text-slate-800 text-xs leading-relaxed">{aiRec.resumen_diagnostico}</p>
                 </div>
 
                 {/* Parámetros Recomendados */}
                 <div className="space-y-2">
-                  <div className="text-[10px] text-slate-400 uppercase font-bold">Parámetros Operativos Sugeridos:</div>
+                  <div className="text-[10px] text-slate-600 uppercase font-bold">Parámetros Operativos Sugeridos:</div>
                   {aiRec.parametros.map((param, idx) => (
-                    <div key={idx} className="bg-slate-900 p-2.5 rounded-lg border border-slate-750 flex flex-col gap-1">
+                    <div key={idx} className="bg-white p-2.5 rounded-lg border border-slate-200 flex flex-col gap-1">
                       <div className="flex justify-between items-baseline">
-                        <span className="font-bold text-white">{param.parametro}</span>
-                        <span className="font-mono text-purple-300 font-bold text-sm">
+                        <span className="font-bold text-slate-900">{param.parametro}</span>
+                        <span className="font-mono text-purple-700 font-bold text-sm">
                           {param.recomendado} {param.unidad}
                         </span>
                       </div>
-                      <div className="text-[10px] text-slate-400">{param.justificacion}</div>
+                      <div className="text-[10px] text-slate-600">{param.justificacion}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Riesgos */}
                 {aiRec.riesgos_identificados?.length > 0 && (
-                  <div className="bg-amber-950/30 border border-amber-800/40 rounded-lg p-3 text-[11px] space-y-1">
-                    <div className="font-bold text-amber-300 flex items-center gap-1.5">
+                  <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 text-[11px] space-y-1">
+                    <div className="font-bold text-amber-700 flex items-center gap-1.5">
                       <AlertTriangle className="w-3.5 h-3.5" />
                       Riesgos Detectados:
                     </div>
-                    <ul className="list-disc pl-4 text-amber-200/90 space-y-0.5">
+                    <ul className="list-disc pl-4 text-amber-900 space-y-0.5">
                       {aiRec.riesgos_identificados.map((r, i) => (
                         <li key={i}>{r}</li>
                       ))}

@@ -81,56 +81,56 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[94vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+      <div className="bg-white border border-slate-200 rounded-2xl max-w-5xl w-full p-5 sm:p-6 shadow-2xl space-y-5 my-auto max-h-[94vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3 flex-shrink-0">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 text-indigo-400">
+            <div className="p-2.5 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-300 text-indigo-600">
               <BrainCircuit className="w-6 h-6 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white">IA Asistente de Operaciones: ¿Qué Lotes Programar Hoy?</h3>
-                <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800/50 rounded-full flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-400" />
+                <h3 className="text-base font-bold text-slate-900">IA Asistente de Operaciones: ¿Qué Lotes Programar Hoy?</h3>
+                <span className="px-2 py-0.5 text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-300 rounded-full flex items-center gap-1">
+                  <Sparkles className="w-3 h-3 text-amber-700" />
                   Gemini Parboiling Engine
                 </span>
               </div>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-600">
                 Optimización de programación según prioridad de riesgo, días de resistencia, capacidad de autoclaves y conformación de batches multi-lote.
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Input Parameters Form (if no result yet or for regenerating) */}
-        <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end flex-shrink-0">
+        <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end flex-shrink-0">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               Capacidad Objetivo Planta (TN):
             </label>
             <input
               type="number"
               value={capacidadObjetivo}
               onChange={(e) => setCapacidadObjetivo(parseInt(e.target.value) || 0)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono font-bold"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900 font-mono font-bold"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
               Turno / Horario:
             </label>
             <select
               value={turno}
               onChange={(e) => setTurno(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white"
+              className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-900"
             >
               <option value="Turno Mañana + Tarde (24h)">Día Completo (24 Horas)</option>
               <option value="Turno 1: 07:00 - 15:00">Turno 1 (07:00 - 15:00)</option>
@@ -138,9 +138,9 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
               <option value="Turno 3: 23:00 - 07:00">Turno 3 (23:00 - 07:00)</option>
             </select>
           </div>
-          <div className="text-xs text-slate-400">
-            <span className="block font-semibold text-slate-300">Lotes en Espera:</span>
-            <span className="font-mono text-amber-400 font-bold">{lotesPriorizados.length} lotes</span> evaluados
+          <div className="text-xs text-slate-600">
+            <span className="block font-semibold text-slate-700">Lotes en Espera:</span>
+            <span className="font-mono text-amber-700 font-bold">{lotesPriorizados.length} lotes</span> evaluados
           </div>
           <div>
             <button
@@ -164,8 +164,8 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-300 text-xs flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+          <div className="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 flex-shrink-0 text-rose-600" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -173,10 +173,10 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
         {/* Content Area */}
         <div className="flex-1 overflow-y-auto space-y-4 pr-1">
           {!planResult && !loading && (
-            <div className="h-64 flex flex-col items-center justify-center text-center p-6 border border-dashed border-slate-800 rounded-2xl bg-slate-950/40 space-y-3">
+            <div className="h-64 flex flex-col items-center justify-center text-center p-6 border border-dashed border-slate-200 rounded-2xl bg-slate-50 space-y-3">
               <BrainCircuit className="w-12 h-12 text-slate-600" />
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-slate-300">¿Listo para optimizar la jornada de vaporizado?</h4>
+                <h4 className="text-sm font-bold text-slate-700">¿Listo para optimizar la jornada de vaporizado?</h4>
                 <p className="text-xs text-slate-500 max-w-md">
                   El motor de IA analizará la prioridad de cada lote por humedad y días de resistencia, el estado y capacidad de autoclaves, y agrupará lotes en batches con control de sacos y toneladas exactas.
                 </p>
@@ -193,10 +193,10 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
 
           {loading && (
             <div className="h-64 flex flex-col items-center justify-center text-center p-6 space-y-4">
-              <Loader2 className="w-10 h-10 text-indigo-400 animate-spin" />
+              <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
               <div className="space-y-1">
-                <h4 className="text-sm font-bold text-white">Analizando matriz de riesgo y capacidad industrial...</h4>
-                <p className="text-xs text-slate-400">
+                <h4 className="text-sm font-bold text-slate-900">Analizando matriz de riesgo y capacidad industrial...</h4>
+                <p className="text-xs text-slate-600">
                   Evaluando {lotesPriorizados.length} lotes contra autoclaves Schule y Buhler...
                 </p>
               </div>
@@ -206,27 +206,27 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
           {planResult && (
             <div className="space-y-5">
               {/* Executive Summary Card */}
-              <div className="bg-gradient-to-r from-indigo-950/40 via-slate-850 to-purple-950/40 p-4 rounded-xl border border-indigo-500/30 space-y-3">
+              <div className="bg-gradient-to-r from-indigo-50 via-slate-50 to-purple-50 p-4 rounded-xl border border-indigo-300 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700" />
+                    <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       Resumen Ejecutivo de la Jornada
                     </span>
                   </div>
-                  <span className="text-[11px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-600 font-mono">
                     Fecha: {planResult.fecha}
                   </span>
                 </div>
-                <p className="text-xs text-slate-200 leading-relaxed font-sans">
+                <p className="text-xs text-slate-800 leading-relaxed font-sans">
                   {planResult.resumen_ejecutivo}
                 </p>
 
                 {/* Key KPIs */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block">Total Programado</span>
-                    <span className="text-sm font-bold text-cyan-300 font-mono">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span className="text-[10px] text-slate-600 block">Total Programado</span>
+                    <span className="text-sm font-bold text-cyan-700 font-mono">
                       {planResult.toneladas_programadas_total} TN
                     </span>
                     <span className="text-[10px] text-slate-500 block font-mono">
@@ -234,30 +234,30 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
                     </span>
                   </div>
 
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-                    <span className="text-[10px] text-slate-400 block">Capacidad Planta</span>
-                    <span className="text-sm font-bold text-slate-200 font-mono">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span className="text-[10px] text-slate-600 block">Capacidad Planta</span>
+                    <span className="text-sm font-bold text-slate-800 font-mono">
                       {planResult.capacidad_total_planta_tn} TN
                     </span>
-                    <span className="text-[10px] text-emerald-400 block">
+                    <span className="text-[10px] text-emerald-700 block">
                       {Math.round((planResult.toneladas_programadas_total / (planResult.capacidad_total_planta_tn || 1)) * 100)}% Ocupación
                     </span>
                   </div>
 
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-rose-900/40">
-                    <span className="text-[10px] text-rose-400 block">Lotes en Emergencia</span>
-                    <span className="text-sm font-bold text-rose-300 font-mono">
+                  <div className="bg-white p-2.5 rounded-lg border border-rose-300">
+                    <span className="text-[10px] text-rose-600 block">Lotes en Emergencia</span>
+                    <span className="text-sm font-bold text-rose-700 font-mono">
                       {planResult.lotes_en_emergencia_count} Lotes
                     </span>
-                    <span className="text-[10px] text-rose-400/80 block">Atención prioritaria</span>
+                    <span className="text-[10px] text-rose-600 block">Atención prioritaria</span>
                   </div>
 
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-amber-900/40">
-                    <span className="text-[10px] text-amber-400 block">Lotes Alto Riesgo</span>
-                    <span className="text-sm font-bold text-amber-300 font-mono">
+                  <div className="bg-white p-2.5 rounded-lg border border-amber-300">
+                    <span className="text-[10px] text-amber-700 block">Lotes Alto Riesgo</span>
+                    <span className="text-sm font-bold text-amber-700 font-mono">
                       {planResult.lotes_alto_riesgo_count} Lotes
                     </span>
-                    <span className="text-[10px] text-amber-400/80 block">Programados hoy</span>
+                    <span className="text-[10px] text-amber-700 block">Programados hoy</span>
                   </div>
                 </div>
               </div>
@@ -265,11 +265,11 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
               {/* Proposed Batches Section */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-amber-400" />
+                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                    <Layers className="w-4 h-4 text-amber-700" />
                     Batches Sugeridos para Vaporizado (Conformación Multi-Lote con Sacos y Peso)
                   </h4>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-slate-600 font-mono">
                     {planResult.batches_propuestos?.length || 0} Batches armados
                   </span>
                 </div>
@@ -278,23 +278,23 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
                   {planResult.batches_propuestos?.map((batch, bIdx) => (
                     <div
                       key={batch.batch_temp_id || bIdx}
-                      className="bg-slate-850 border border-slate-750 rounded-xl overflow-hidden shadow"
+                      className="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden shadow"
                     >
                       {/* Batch Header */}
-                      <div className="bg-slate-800/80 px-4 py-3 border-b border-slate-750 flex flex-wrap items-center justify-between gap-2">
+                      <div className="bg-slate-100 px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5">
                           <span className="px-2.5 py-1 text-xs font-mono font-bold bg-amber-500 text-slate-950 rounded-lg">
                             {batch.batch_temp_id}
                           </span>
-                          <span className="text-xs font-bold text-white">
+                          <span className="text-xs font-bold text-slate-900">
                             {batch.equipo_sugerido}
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs font-mono">
-                          <span className="text-slate-300">
-                            Capacidad: <strong className="text-white">{batch.capacidad_equipo_tn} TN</strong>
+                          <span className="text-slate-700">
+                            Capacidad: <strong className="text-slate-900">{batch.capacidad_equipo_tn} TN</strong>
                           </span>
-                          <span className="text-cyan-300 font-bold bg-slate-900 px-2 py-0.5 rounded border border-slate-700">
+                          <span className="text-cyan-700 font-bold bg-white px-2 py-0.5 rounded border border-slate-300">
                             Carga: {batch.ton_totales_batch} TN ({batch.sacos_totales_batch} sacos)
                           </span>
                         </div>
@@ -302,14 +302,14 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
 
                       {/* Batch Details & Lots Table */}
                       <div className="p-4 space-y-3">
-                        <p className="text-xs text-slate-300 italic">
-                          <strong className="text-amber-400 not-italic font-semibold">Justificación técnica:</strong> {batch.justificacion_tecnica}
+                        <p className="text-xs text-slate-700 italic">
+                          <strong className="text-amber-700 not-italic font-semibold">Justificación técnica:</strong> {batch.justificacion_tecnica}
                         </p>
 
                         {/* Constituent Lots Table */}
-                        <div className="overflow-x-auto border border-slate-750 rounded-lg bg-slate-900/60">
+                        <div className="overflow-x-auto border border-slate-200 rounded-lg bg-white">
                           <table className="w-full text-left text-xs">
-                            <thead className="bg-slate-800 text-slate-300 font-semibold text-[11px] border-b border-slate-750">
+                            <thead className="bg-slate-100 text-slate-700 font-semibold text-[11px] border-b border-slate-200">
                               <tr>
                                 <th className="p-2">Lote ID</th>
                                 <th className="p-2">Cliente</th>
@@ -323,31 +323,31 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
                                 <th className="p-2">Motivo</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800 font-mono">
+                            <tbody className="divide-y divide-slate-200 font-mono">
                               {batch.lotes_incluidos?.map((lote, lIdx) => (
-                                <tr key={lote.lote_id || lIdx} className="hover:bg-slate-800/40">
-                                  <td className="p-2 font-bold text-amber-400">{lote.lote_id}</td>
-                                  <td className="p-2 text-slate-300 font-sans text-[11px]">{lote.cliente}</td>
-                                  <td className="p-2 text-slate-400 font-sans text-[11px]">{lote.variedad}</td>
-                                  <td className="p-2 text-right font-bold text-white">{lote.sacos}</td>
-                                  <td className="p-2 text-right text-slate-300">{lote.peso_kg?.toLocaleString()} kg</td>
-                                  <td className="p-2 text-right font-bold text-cyan-300">{lote.peso_tn} TN</td>
-                                  <td className="p-2 text-center text-amber-300 font-bold">{lote.humedad}%</td>
-                                  <td className="p-2 text-center font-bold text-white">{lote.puntuacion} pts</td>
+                                <tr key={lote.lote_id || lIdx} className="hover:bg-slate-100">
+                                  <td className="p-2 font-bold text-amber-700">{lote.lote_id}</td>
+                                  <td className="p-2 text-slate-700 font-sans text-[11px]">{lote.cliente}</td>
+                                  <td className="p-2 text-slate-600 font-sans text-[11px]">{lote.variedad}</td>
+                                  <td className="p-2 text-right font-bold text-slate-900">{lote.sacos}</td>
+                                  <td className="p-2 text-right text-slate-700">{lote.peso_kg?.toLocaleString()} kg</td>
+                                  <td className="p-2 text-right font-bold text-cyan-700">{lote.peso_tn} TN</td>
+                                  <td className="p-2 text-center text-amber-700 font-bold">{lote.humedad}%</td>
+                                  <td className="p-2 text-center font-bold text-slate-900">{lote.puntuacion} pts</td>
                                   <td className="p-2 text-center font-sans">
                                     <span
                                       className={`px-1.5 py-0.5 text-[10px] font-bold rounded ${
                                         lote.nivel_riesgo === "EMERGENCIA"
-                                          ? "bg-rose-950 text-rose-300 border border-rose-800 animate-pulse"
+                                          ? "bg-rose-50 text-rose-700 border border-rose-300 animate-pulse"
                                           : lote.nivel_riesgo === "ALTO"
-                                          ? "bg-orange-950 text-orange-300 border border-orange-800"
-                                          : "bg-amber-950 text-amber-300 border border-amber-800"
+                                          ? "bg-orange-50 text-orange-700 border border-orange-300"
+                                          : "bg-amber-50 text-amber-700 border border-amber-300"
                                       }`}
                                     >
                                       {lote.nivel_riesgo}
                                     </span>
                                   </td>
-                                  <td className="p-2 text-[11px] font-sans text-slate-400">{lote.motivo_priorizacion}</td>
+                                  <td className="p-2 text-[11px] font-sans text-slate-600">{lote.motivo_priorizacion}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -356,20 +356,20 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
 
                         {/* Parboiling Parameters Suggested */}
                         {batch.parametros_sugeridos && (
-                          <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-                            <span className="text-slate-400 font-semibold flex items-center gap-1.5">
-                              <Flame className="w-3.5 h-3.5 text-orange-400" />
+                          <div className="bg-white p-2.5 rounded-lg border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <span className="text-slate-600 font-semibold flex items-center gap-1.5">
+                              <Flame className="w-3.5 h-3.5 text-orange-600" />
                               Parámetros de Vaporizado Recomendados para este Batch:
                             </span>
                             <div className="flex items-center gap-4 font-mono">
-                              <span className="text-slate-300">
-                                Presión: <strong className="text-cyan-300">{batch.parametros_sugeridos.presion_bar} bar</strong>
+                              <span className="text-slate-700">
+                                Presión: <strong className="text-cyan-700">{batch.parametros_sugeridos.presion_bar} bar</strong>
                               </span>
-                              <span className="text-slate-300">
-                                Tiempo Vapor: <strong className="text-amber-300">{batch.parametros_sugeridos.tiempo_vapor_min} min</strong>
+                              <span className="text-slate-700">
+                                Tiempo Vapor: <strong className="text-amber-700">{batch.parametros_sugeridos.tiempo_vapor_min} min</strong>
                               </span>
-                              <span className="text-slate-300">
-                                Reposo Tolva: <strong className="text-emerald-400">{batch.parametros_sugeridos.tiempo_reposo_min} min</strong>
+                              <span className="text-slate-700">
+                                Reposo Tolva: <strong className="text-emerald-700">{batch.parametros_sugeridos.tiempo_reposo_min} min</strong>
                               </span>
                             </div>
                           </div>
@@ -382,22 +382,22 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
 
               {/* Postponed Lots & Preventive Actions */}
               {planResult.lotes_postergados && planResult.lotes_postergados.length > 0 && (
-                <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-2">
-                  <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-cyan-400" />
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+                  <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-cyan-700" />
                     Lotes Postergados para Siguientes Turnos (Plan Preventivo)
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                     {planResult.lotes_postergados.map((post, pIdx) => (
-                      <div key={post.lote_id || pIdx} className="bg-slate-900 p-3 rounded-lg border border-slate-800 space-y-1 text-xs">
+                      <div key={post.lote_id || pIdx} className="bg-white p-3 rounded-lg border border-slate-200 space-y-1 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-mono font-bold text-amber-400">{post.lote_id}</span>
-                          <span className="text-[10px] text-cyan-300 font-mono font-bold">
+                          <span className="font-mono font-bold text-amber-700">{post.lote_id}</span>
+                          <span className="text-[10px] text-cyan-700 font-mono font-bold">
                             {post.dias_restantes} días de resistencia restantes
                           </span>
                         </div>
-                        <p className="text-slate-300 text-[11px]">{post.motivo_postergacion}</p>
-                        <p className="text-emerald-400 text-[10px]">
+                        <p className="text-slate-700 text-[11px]">{post.motivo_postergacion}</p>
+                        <p className="text-emerald-700 text-[10px]">
                           <strong>Acción preventiva:</strong> {post.accion_preventiva_sugerida}
                         </p>
                       </div>
@@ -408,12 +408,12 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
 
               {/* Operational Warnings */}
               {planResult.advertencias_operativas && planResult.advertencias_operativas.length > 0 && (
-                <div className="bg-amber-950/20 border border-amber-500/30 p-3.5 rounded-xl space-y-1.5 text-xs text-amber-200">
-                  <div className="font-bold flex items-center gap-1.5 text-amber-400">
+                <div className="bg-amber-50 border border-amber-300 p-3.5 rounded-xl space-y-1.5 text-xs text-amber-900">
+                  <div className="font-bold flex items-center gap-1.5 text-amber-700">
                     <ShieldAlert className="w-4 h-4" />
                     Advertencias Operativas y Restricciones de Planta
                   </div>
-                  <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-300 pl-1">
+                  <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-700 pl-1">
                     {planResult.advertencias_operativas.map((adv, aIdx) => (
                       <li key={aIdx}>{adv}</li>
                     ))}
@@ -425,14 +425,14 @@ export const AIPlanificadorDiarioModal: React.FC<AIPlanificadorDiarioModalProps>
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-slate-800 pt-3 flex-shrink-0">
-          <div className="text-xs text-slate-400">
+        <div className="flex items-center justify-between border-t border-slate-200 pt-3 flex-shrink-0">
+          <div className="text-xs text-slate-600">
             {planResult ? "Plan generado con éxito según algoritmo de optimización IA." : "Seleccione parámetros y consulte al asistente."}
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-xs font-bold text-slate-300 hover:text-white hover:bg-slate-800"
+              className="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100"
             >
               Cerrar
             </button>

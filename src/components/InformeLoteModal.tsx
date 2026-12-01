@@ -1268,22 +1268,22 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-slate-900 border border-slate-750 rounded-2xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl flex flex-col justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white border border-slate-200 rounded-2xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl flex flex-col justify-between">
         {/* Modal Action Header */}
-        <div className="p-4 bg-slate-850 border-b border-slate-750 flex items-center justify-between sticky top-0 z-20">
+        <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between sticky top-0 z-20">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <div className="p-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-700">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <span>Informe Técnico Integral de 25 Puntos del Lote</span>
-                <span className="px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 font-mono text-xs border border-amber-500/40">
+                <span className="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-700 font-mono text-xs border border-amber-300">
                   {lote?.LOTE_ID}
                 </span>
               </h2>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-600">
                 Historial completo de trazabilidad, control térmico de vaporizado y análisis de calidad.
               </p>
             </div>
@@ -1295,7 +1295,7 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
               id="btn-descargar-ficha-oficial"
               onClick={handleExportFichaOficialPDF}
               disabled={isGeneratingFichaPdf}
-              className="px-3.5 py-1.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white rounded-lg text-xs font-black flex items-center gap-1.5 shadow-md shadow-amber-900/30 transition-all active:scale-95 cursor-pointer"
+              className="px-3.5 py-1.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white rounded-lg text-xs font-black flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition-all active:scale-95 cursor-pointer"
               title="Descargar Ficha Técnica Oficial de Planta con Vaporizado, Secado y Calidad (FOR-PRO-VAP-004)"
             >
               {isGeneratingFichaPdf ? (
@@ -1345,15 +1345,15 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
             <button
               id="btn-print-report"
               onClick={handlePrint}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-200 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-800 rounded-lg text-xs font-semibold flex items-center gap-1.5 border border-slate-300 cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 text-amber-400" />
+              <Printer className="w-3.5 h-3.5 text-amber-700" />
               <span>Imprimir</span>
             </button>
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+              className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1361,15 +1361,15 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
         </div>
 
         {pdfError && (
-          <div className="mx-4 mt-3 p-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs flex items-center justify-between">
+          <div className="mx-4 mt-3 p-2.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-700 text-xs flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
               <span>{pdfError}</span>
             </div>
             <button
               type="button"
               onClick={() => setPdfError(null)}
-              className="px-2 py-0.5 bg-rose-900/60 rounded text-[10px] text-rose-200"
+              className="px-2 py-0.5 bg-rose-100 rounded text-[10px] text-rose-800"
             >
               Cerrar
             </button>
@@ -1377,206 +1377,206 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
         )}
 
         {/* Printable Document Body */}
-        <div id="printable-technical-report" className="p-6 space-y-6 text-slate-200 text-xs bg-slate-900">
+        <div id="printable-technical-report" className="p-6 space-y-6 text-slate-800 text-xs bg-white">
           {/* Header Molino Industrial */}
           <div className="border-b-2 border-amber-500 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <div className="text-xl font-black text-white tracking-tight uppercase">
+              <div className="text-xl font-black text-slate-900 tracking-tight uppercase">
                 MOLINO DON JULIO S.A.C.
               </div>
-              <div className="text-xs text-amber-400 font-semibold">
+              <div className="text-xs text-amber-700 font-semibold">
                 SISTEMA INTEGRAL DE GESTIÓN Y TRAZABILIDAD DE VAPORIZADO Y SECADO (APIT)
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">
+              <div className="text-[11px] text-slate-600 mt-0.5">
                 Planta de Procesamiento Industrial | Laboratorio de Control de Calidad
               </div>
             </div>
 
-            <div className="text-right bg-slate-850 p-3 rounded-xl border border-slate-750">
-              <div className="text-[10px] text-slate-400 uppercase font-bold">Certificado Oficial N°</div>
-              <div className="text-base font-black text-amber-400 font-mono">INF-2025-{lote?.LOTE_ID}</div>
-              <div className="text-[10px] text-slate-400">Fecha de Emisión: {new Date().toISOString().split("T")[0]}</div>
+            <div className="text-right bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div className="text-[10px] text-slate-600 uppercase font-bold">Certificado Oficial N°</div>
+              <div className="text-base font-black text-amber-700 font-mono">INF-2025-{lote?.LOTE_ID}</div>
+              <div className="text-[10px] text-slate-600">Fecha de Emisión: {new Date().toISOString().split("T")[0]}</div>
             </div>
           </div>
 
           {/* 25 PUNTOS TÉCNICOS OFICIALES */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* SECCIÓN A: DATOS GENERALES (1 - 5) */}
-            <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-2">
-              <h3 className="text-xs font-bold text-amber-400 uppercase tracking-wider border-b border-slate-750 pb-1.5 flex items-center justify-between">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+              <h3 className="text-xs font-bold text-amber-700 uppercase tracking-wider border-b border-slate-200 pb-1.5 flex items-center justify-between">
                 <span>I. Identificación & Origen del Grano (Puntos 1 - 5)</span>
-                <Building className="w-3.5 h-3.5 text-amber-400" />
+                <Building className="w-3.5 h-3.5 text-amber-700" />
               </h3>
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">1. Identificación del Lote:</span>
-                  <strong className="text-white font-mono">{lote?.LOTE_ID}</strong>
+                  <span className="text-slate-600">1. Identificación del Lote:</span>
+                  <strong className="text-slate-900 font-mono">{lote?.LOTE_ID}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">2. Cliente / Procedencia:</span>
-                  <strong className="text-white">{lote?.CLIENTE} ({lote?.ZONA || "Chiclayo"})</strong>
+                  <span className="text-slate-600">2. Cliente / Procedencia:</span>
+                  <strong className="text-slate-900">{lote?.CLIENTE} ({lote?.ZONA || "Chiclayo"})</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">3. Variedad de Arroz:</span>
-                  <strong className="text-amber-300">{lote?.VARIEDAD}</strong>
+                  <span className="text-slate-600">3. Variedad de Arroz:</span>
+                  <strong className="text-amber-700">{lote?.VARIEDAD}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">4. Peso & Cantidad:</span>
-                  <strong className="text-white">{lote?.SACOS} sacos / {((lote?.PESO_KG || 0) / 1000).toFixed(2)} TN ({lote?.PESO_KG?.toLocaleString()} kg)</strong>
+                  <span className="text-slate-600">4. Peso & Cantidad:</span>
+                  <strong className="text-slate-900">{lote?.SACOS} sacos / {((lote?.PESO_KG || 0) / 1000).toFixed(2)} TN ({lote?.PESO_KG?.toLocaleString()} kg)</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">5. Ubicación / Silo:</span>
-                  <strong className="text-slate-200">{lote?.UBICACION || "Silo 02 - Planta Principal"}</strong>
+                  <span className="text-slate-600">5. Ubicación / Silo:</span>
+                  <strong className="text-slate-800">{lote?.UBICACION || "Silo 02 - Planta Principal"}</strong>
                 </div>
               </div>
             </div>
 
             {/* SECCIÓN B: CALIDAD INICIAL (6 - 10) */}
-            <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-2">
-              <h3 className="text-xs font-bold text-cyan-400 uppercase tracking-wider border-b border-slate-750 pb-1.5 flex items-center justify-between">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+              <h3 className="text-xs font-bold text-cyan-700 uppercase tracking-wider border-b border-slate-200 pb-1.5 flex items-center justify-between">
                 <span>II. Calidad Inicial & Programación (Puntos 6 - 10)</span>
-                <Scale className="w-3.5 h-3.5 text-cyan-400" />
+                <Scale className="w-3.5 h-3.5 text-cyan-700" />
               </h3>
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">6. Humedad Inicial (Prom / Desv):</span>
-                  <strong className="text-cyan-400">{regHum?.["H. PROMEDIO"] || lote?.HUM}% (±{regHum?.["DESV."] || "0.15"})</strong>
+                  <span className="text-slate-600">6. Humedad Inicial (Prom / Desv):</span>
+                  <strong className="text-cyan-700">{regHum?.["H. PROMEDIO"] || lote?.HUM}% (±{regHum?.["DESV."] || "0.15"})</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">7. Análisis Físico Inicial:</span>
-                  <strong className="text-white">QI: {qiAntes}%, TZ: {tzAntes}%, TT: {ttAntes}%</strong>
+                  <span className="text-slate-600">7. Análisis Físico Inicial:</span>
+                  <strong className="text-slate-900">QI: {qiAntes}%, TZ: {tzAntes}%, TT: {ttAntes}%</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">8. Criterio de Aptitud APIT:</span>
-                  <strong className="text-emerald-400">{prog?.APTO_APIT || "SI (Apto para vaporizado)"}</strong>
+                  <span className="text-slate-600">8. Criterio de Aptitud APIT:</span>
+                  <strong className="text-emerald-700">{prog?.APTO_APIT || "SI (Apto para vaporizado)"}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">9. Recomendación Previa IA:</span>
-                  <strong className="text-purple-300">1.85 bar / 28 min vapor / 45 min reposo</strong>
+                  <span className="text-slate-600">9. Recomendación Previa IA:</span>
+                  <strong className="text-purple-700">1.85 bar / 28 min vapor / 45 min reposo</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">10. Programación Asignada:</span>
-                  <strong className="text-white">Prioridad {prog?.PRIORIDAD || "ALTA"} ({prog?.FECHA_PROGRAMACION || "2025-02-10"})</strong>
+                  <span className="text-slate-600">10. Programación Asignada:</span>
+                  <strong className="text-slate-900">Prioridad {prog?.PRIORIDAD || "ALTA"} ({prog?.FECHA_PROGRAMACION || "2025-02-10"})</strong>
                 </div>
               </div>
             </div>
 
             {/* SECCIÓN C: PROCESO OPERATIVO (11 - 17) */}
-            <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-2">
-              <h3 className="text-xs font-bold text-orange-400 uppercase tracking-wider border-b border-slate-750 pb-1.5 flex items-center justify-between">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+              <h3 className="text-xs font-bold text-orange-600 uppercase tracking-wider border-b border-slate-200 pb-1.5 flex items-center justify-between">
                 <span>III. Control de Proceso en Planta (Puntos 11 - 17)</span>
-                <Flame className="w-3.5 h-3.5 text-orange-400" />
+                <Flame className="w-3.5 h-3.5 text-orange-600" />
               </h3>
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">11. Batch Asociado:</span>
-                  <strong className="text-white font-mono">{batch?.BATCH_ID}</strong>
+                  <span className="text-slate-600">11. Batch Asociado:</span>
+                  <strong className="text-slate-900 font-mono">{batch?.BATCH_ID}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">12. Equipo Utilizado:</span>
-                  <strong className="text-white">{batch?.EQUIPO || "APIT"}</strong>
+                  <span className="text-slate-600">12. Equipo Utilizado:</span>
+                  <strong className="text-slate-900">{batch?.EQUIPO || "APIT"}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">13. Inyección de Vapor Real:</span>
-                  <strong className="text-amber-400">{ctrl?.PRESION_BAR ? `${ctrl.PRESION_BAR} bar` : "0.45 bar"} @ {ctrl?.RPM || 18} RPM ({ctrl?.TIEMPO_VAPORIZADO_MIN ? `${ctrl.TIEMPO_VAPORIZADO_MIN} min` : "Sin registro"})</strong>
+                  <span className="text-slate-600">13. Inyección de Vapor Real:</span>
+                  <strong className="text-amber-700">{ctrl?.PRESION_BAR ? `${ctrl.PRESION_BAR} bar` : "0.45 bar"} @ {ctrl?.RPM || 18} RPM ({ctrl?.TIEMPO_VAPORIZADO_MIN ? `${ctrl.TIEMPO_VAPORIZADO_MIN} min` : "Sin registro"})</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">14. Parámetros de Reposo:</span>
-                  <strong className="text-white">{ctrl?.TIEMPO_REPOSO_MIN || 45} min (Temp: {ctrl?.TEMP_SUPERIOR_C || 92}°C)</strong>
+                  <span className="text-slate-600">14. Parámetros de Reposo:</span>
+                  <strong className="text-slate-900">{ctrl?.TIEMPO_REPOSO_MIN || 45} min (Temp: {ctrl?.TEMP_SUPERIOR_C || 92}°C)</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">15. Descarga en Caliente:</span>
-                  <strong className="text-white">Temp: {ctrl?.TEMPERATURA_SALIDA_C || 88}°C, Hum: {ctrl?.HUMEDAD_SALIDA || 18.5}%</strong>
+                  <span className="text-slate-600">15. Descarga en Caliente:</span>
+                  <strong className="text-slate-900">Temp: {ctrl?.TEMPERATURA_SALIDA_C || 88}°C, Hum: {ctrl?.HUMEDAD_SALIDA || 18.5}%</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">16. Parámetros de Secado:</span>
-                  <strong className="text-white">Temp: 75°C / Tiempo: 120 min / Columna 01</strong>
+                  <span className="text-slate-600">16. Parámetros de Secado:</span>
+                  <strong className="text-slate-900">Temp: 75°C / Tiempo: 120 min / Columna 01</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">17. Desviaciones Ocurridas:</span>
-                  <strong className="text-emerald-400">{ctrl?.DESVIACION || "Ninguna / Parámetros Estables"}</strong>
+                  <span className="text-slate-600">17. Desviaciones Ocurridas:</span>
+                  <strong className="text-emerald-700">{ctrl?.DESVIACION || "Ninguna / Parámetros Estables"}</strong>
                 </div>
               </div>
             </div>
 
             {/* SECCIÓN D: RESULTADOS POST-PROCESO (18 - 25) */}
-            <div className="bg-slate-850 p-4 rounded-xl border border-slate-750 space-y-2">
-              <h3 className="text-xs font-bold text-emerald-400 uppercase tracking-wider border-b border-slate-750 pb-1.5 flex items-center justify-between">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
+              <h3 className="text-xs font-bold text-emerald-700 uppercase tracking-wider border-b border-slate-200 pb-1.5 flex items-center justify-between">
                 <span>IV. Evaluación Final & Éxito (Puntos 18 - 25)</span>
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
               </h3>
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between">
-                  <span className="text-slate-400">18. Humedad Final Post-Secado:</span>
-                  <strong className="text-cyan-400">{as?.Humedad_Final || 12.8}% HUM</strong>
+                  <span className="text-slate-600">18. Humedad Final Post-Secado:</span>
+                  <strong className="text-cyan-700">{as?.Humedad_Final || 12.8}% HUM</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">19. Calidad Post-Proceso:</span>
-                  <strong className="text-white">QI: {qiDespues}%, Blancura Kett: {blDespues}</strong>
+                  <span className="text-slate-600">19. Calidad Post-Proceso:</span>
+                  <strong className="text-slate-900">QI: {qiDespues}%, Blancura Kett: {blDespues}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">20. Comparativa Antes vs Después:</span>
-                  <strong className="text-slate-200">TZ: {tzAntes}% → {tzDespues}%, TT: {ttAntes}% → {ttDespues}%</strong>
+                  <span className="text-slate-600">20. Comparativa Antes vs Después:</span>
+                  <strong className="text-slate-800">TZ: {tzAntes}% → {tzDespues}%, TT: {ttAntes}% → {ttDespues}%</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">21. Incremento de Quebrado:</span>
-                  <strong className="text-emerald-400">Δ {deltaQuebrado > 0 ? `+${deltaQuebrado}` : deltaQuebrado}% (Excelente)</strong>
+                  <span className="text-slate-600">21. Incremento de Quebrado:</span>
+                  <strong className="text-emerald-700">Δ {deltaQuebrado > 0 ? `+${deltaQuebrado}` : deltaQuebrado}% (Excelente)</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">22. Score de Cocción:</span>
-                  <strong className="text-purple-300">{coccionScore} / 100 (Grano Suelto)</strong>
+                  <span className="text-slate-600">22. Score de Cocción:</span>
+                  <strong className="text-purple-700">{coccionScore} / 100 (Grano Suelto)</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">23. Índice de Éxito Ponderado:</span>
-                  <strong className="text-emerald-400 text-sm font-black">{indiceExito}%</strong>
+                  <span className="text-slate-600">23. Índice de Éxito Ponderado:</span>
+                  <strong className="text-emerald-700 text-sm font-black">{indiceExito}%</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">24. Clasificación Final del Lote:</span>
-                  <strong className="text-amber-400 uppercase font-black">{clasificacion}</strong>
+                  <span className="text-slate-600">24. Clasificación Final del Lote:</span>
+                  <strong className="text-amber-700 uppercase font-black">{clasificacion}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-400">25. Recomendación para Futuros:</span>
-                  <strong className="text-slate-300">Mantener rampa de 1.85 bar para {lote?.VARIEDAD}</strong>
+                  <span className="text-slate-600">25. Recomendación para Futuros:</span>
+                  <strong className="text-slate-700">Mantener rampa de 1.85 bar para {lote?.VARIEDAD}</strong>
                 </div>
               </div>
             </div>
           </div>
 
           {/* TABLA COMPARATIVA 1° PASE VS 2° PASE (SI EL LOTE FUE PROCESADO CON DOBLE INYECCIÓN) */}
-          <div className="bg-slate-850 rounded-xl border border-slate-750 overflow-hidden shadow-lg">
-            <div className="p-3.5 bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border-b border-slate-750 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-lg">
+            <div className="p-3.5 bg-gradient-to-r from-white via-slate-50 to-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-amber-500/20 text-amber-400 rounded-lg border border-amber-500/30">
+                <div className="p-1.5 bg-amber-100 text-amber-700 rounded-lg border border-amber-300">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                       Comparativa Técnica: 1° Pase vs. 2° Pase de Inyección
                     </h3>
                     <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
                       esDoblePase 
-                        ? "bg-amber-500/15 text-amber-300 border-amber-500/30" 
-                        : "bg-slate-750 text-slate-400 border-slate-650"
+                        ? "bg-amber-50 text-amber-700 border-amber-300" 
+                        : "bg-slate-100 text-slate-600 border-slate-650"
                     }`}>
                       {esDoblePase ? "Doble Inyección (2 Pasos Activo)" : "Inyección Estándar (1 Paso)"}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-600">
                     Análisis detallado de rampas térmicas, presiones de vapor y mitigación de choque térmico para control de calidad.
                   </p>
                 </div>
               </div>
 
               {/* Botón de Alternar Modo para Inspección y Auditoría */}
-              <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-lg border border-slate-750">
+              <div className="flex items-center gap-1.5 bg-slate-50 p-1 rounded-lg border border-slate-200">
                 <button
                   type="button"
                   onClick={() => setForzarModoDoblePase(false)}
                   className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all cursor-pointer ${
                     !esDoblePase
-                      ? "bg-slate-700 text-white shadow-sm"
-                      : "text-slate-400 hover:text-slate-200"
+                      ? "bg-slate-200 text-slate-900 shadow-sm"
+                      : "text-slate-600 hover:text-slate-800"
                   }`}
                 >
                   1 Pase (Estándar)
@@ -1587,10 +1587,10 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
                   className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1 ${
                     esDoblePase
                       ? "bg-amber-600 text-white shadow-sm"
-                      : "text-slate-400 hover:text-slate-200"
+                      : "text-slate-600 hover:text-slate-800"
                   }`}
                 >
-                  <Sparkles className="w-3 h-3 text-amber-200" />
+                  <Sparkles className="w-3 h-3 text-amber-900" />
                   2 Pases (Anti-Trizado)
                 </button>
               </div>
@@ -1600,118 +1600,118 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
               <div className="p-4 space-y-3">
                 {/* Resumen Métrico Rápido */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">1° Pase Vapor</span>
-                    <strong className="text-amber-300 text-xs font-mono">{p1.presion || 0.40} bar @ {p1.duracion || "12 min"}</strong>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Temp: {p1.temperatura || 125}°C</span>
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span className="text-slate-600 text-[10px] block">1° Pase Vapor</span>
+                    <strong className="text-amber-700 text-xs font-mono">{p1.presion || 0.40} bar @ {p1.duracion || "12 min"}</strong>
+                    <span className="text-[10px] text-slate-600 block mt-0.5">Temp: {p1.temperatura || 125}°C</span>
                   </div>
 
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">Reposo Inter-Pases</span>
-                    <strong className="text-cyan-300 text-xs font-mono">{reposoInterPases}</strong>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Estabilización de cutícula</span>
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span className="text-slate-600 text-[10px] block">Reposo Inter-Pases</span>
+                    <strong className="text-cyan-700 text-xs font-mono">{reposoInterPases}</strong>
+                    <span className="text-[10px] text-slate-600 block mt-0.5">Estabilización de cutícula</span>
                   </div>
 
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">2° Pase Vapor</span>
-                    <strong className="text-emerald-300 text-xs font-mono">{p2.presion || 0.45} bar @ {p2.duracion || "18 min"}</strong>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Temp: {p2.temperatura || 130}°C</span>
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span className="text-slate-600 text-[10px] block">2° Pase Vapor</span>
+                    <strong className="text-emerald-700 text-xs font-mono">{p2.presion || 0.45} bar @ {p2.duracion || "18 min"}</strong>
+                    <span className="text-[10px] text-slate-600 block mt-0.5">Temp: {p2.temperatura || 130}°C</span>
                   </div>
 
-                  <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-                    <span className="text-slate-400 text-[10px] block">Inyección Neta Acumulada</span>
-                    <strong className="text-purple-300 text-xs font-mono">{tiempoTotalVapor}</strong>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">Gelatinización 98%</span>
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
+                    <span className="text-slate-600 text-[10px] block">Inyección Neta Acumulada</span>
+                    <strong className="text-purple-700 text-xs font-mono">{tiempoTotalVapor}</strong>
+                    <span className="text-[10px] text-slate-600 block mt-0.5">Gelatinización 98%</span>
                   </div>
                 </div>
 
                 {/* Tabla Comparativa */}
-                <div className="overflow-x-auto rounded-lg border border-slate-750">
+                <div className="overflow-x-auto rounded-lg border border-slate-200">
                   <table className="w-full text-[11px] text-left">
-                    <thead className="bg-slate-900 text-slate-300 border-b border-slate-750">
+                    <thead className="bg-white text-slate-700 border-b border-slate-200">
                       <tr>
                         <th className="p-2.5 font-bold">Parámetro de Control</th>
-                        <th className="p-2.5 font-bold text-amber-400">1° Pase (Acondicionamiento)</th>
-                        <th className="p-2.5 font-bold text-emerald-400">2° Pase (Cocción Principal)</th>
-                        <th className="p-2.5 font-bold text-cyan-400 text-center">Variación (Δ Delta)</th>
-                        <th className="p-2.5 font-bold text-emerald-300">Impacto en Calidad</th>
+                        <th className="p-2.5 font-bold text-amber-700">1° Pase (Acondicionamiento)</th>
+                        <th className="p-2.5 font-bold text-emerald-700">2° Pase (Cocción Principal)</th>
+                        <th className="p-2.5 font-bold text-cyan-700 text-center">Variación (Δ Delta)</th>
+                        <th className="p-2.5 font-bold text-emerald-700">Impacto en Calidad</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800 bg-slate-900/40 text-slate-200">
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Fase & Objetivo Térmico</td>
-                        <td className="p-2.5 text-amber-300">Pre-calor & Acondicionamiento</td>
-                        <td className="p-2.5 text-emerald-300">Cocción & Gelatinización Total</td>
-                        <td className="p-2.5 text-center font-mono text-cyan-300">Secuencia Bifásica</td>
-                        <td className="p-2.5 text-emerald-400">Apertura de microporos sin choque térmico</td>
+                    <tbody className="divide-y divide-slate-200 bg-white text-slate-800">
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Fase & Objetivo Térmico</td>
+                        <td className="p-2.5 text-amber-700">Pre-calor & Acondicionamiento</td>
+                        <td className="p-2.5 text-emerald-700">Cocción & Gelatinización Total</td>
+                        <td className="p-2.5 text-center font-mono text-cyan-700">Secuencia Bifásica</td>
+                        <td className="p-2.5 text-emerald-700">Apertura de microporos sin choque térmico</td>
                       </tr>
 
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Presión de Inyección (bar)</td>
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Presión de Inyección (bar)</td>
                         <td className="p-2.5 font-mono">{p1.presion || 0.40} bar (Máx {p1.presionMax || 0.55} bar)</td>
-                        <td className="p-2.5 font-mono text-emerald-300">{p2.presion || 0.45} bar (Máx {p2.presionMax || 0.55} bar)</td>
-                        <td className="p-2.5 text-center font-mono font-bold text-amber-400">
+                        <td className="p-2.5 font-mono text-emerald-700">{p2.presion || 0.45} bar (Máx {p2.presionMax || 0.55} bar)</td>
+                        <td className="p-2.5 text-center font-mono font-bold text-amber-700">
                           {deltaPresion >= 0 ? `+${deltaPresion}` : deltaPresion} bar
                         </td>
-                        <td className="p-2.5 text-slate-300">Rampa de presión progresiva para absorción pareja</td>
+                        <td className="p-2.5 text-slate-700">Rampa de presión progresiva para absorción pareja</td>
                       </tr>
 
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Temperatura de Vapor (°C)</td>
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Temperatura de Vapor (°C)</td>
                         <td className="p-2.5 font-mono">{p1.temperatura || 125} °C</td>
-                        <td className="p-2.5 font-mono text-emerald-300">{p2.temperatura || 130} °C</td>
-                        <td className="p-2.5 text-center font-mono font-bold text-amber-400">
+                        <td className="p-2.5 font-mono text-emerald-700">{p2.temperatura || 130} °C</td>
+                        <td className="p-2.5 text-center font-mono font-bold text-amber-700">
                           {deltaTemp >= 0 ? `+${deltaTemp}` : deltaTemp} °C
                         </td>
-                        <td className="p-2.5 text-slate-300">Gradiente térmico suave; previene fracturas internas</td>
+                        <td className="p-2.5 text-slate-700">Gradiente térmico suave; previene fracturas internas</td>
                       </tr>
 
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Velocidad Autoclave (RPM)</td>
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Velocidad Autoclave (RPM)</td>
                         <td className="p-2.5 font-mono">{p1.rpm || 18} RPM</td>
-                        <td className="p-2.5 font-mono text-emerald-300">{p2.rpm || 18} RPM</td>
-                        <td className="p-2.5 text-center font-mono text-slate-400">Constante (18 RPM)</td>
-                        <td className="p-2.5 text-slate-300">Masa fluidizada homogénea sin fricción dañina</td>
+                        <td className="p-2.5 font-mono text-emerald-700">{p2.rpm || 18} RPM</td>
+                        <td className="p-2.5 text-center font-mono text-slate-600">Constante (18 RPM)</td>
+                        <td className="p-2.5 text-slate-700">Masa fluidizada homogénea sin fricción dañina</td>
                       </tr>
 
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Horario & Duración</td>
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Horario & Duración</td>
                         <td className="p-2.5 font-mono">
                           {p1.inicio && p1.fin ? `${p1.inicio} - ${p1.fin}` : "08:00 - 08:12"} ({p1.duracion || "12 min"})
                         </td>
-                        <td className="p-2.5 font-mono text-emerald-300">
+                        <td className="p-2.5 font-mono text-emerald-700">
                           {p2.inicio && p2.fin ? `${p2.inicio} - ${p2.fin}` : "08:22 - 08:40"} ({p2.duracion || "18 min"})
                         </td>
-                        <td className="p-2.5 text-center font-mono text-cyan-300">Total: {tiempoTotalVapor}</td>
-                        <td className="p-2.5 text-slate-300">Curva de cocción profunda sin sobrecocción superficial</td>
+                        <td className="p-2.5 text-center font-mono text-cyan-700">Total: {tiempoTotalVapor}</td>
+                        <td className="p-2.5 text-slate-700">Curva de cocción profunda sin sobrecocción superficial</td>
                       </tr>
 
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Reposo Posterior</td>
-                        <td className="p-2.5 font-mono text-cyan-300">{reposoInterPases} (Inter-Pases)</td>
-                        <td className="p-2.5 font-mono text-emerald-300">{p2.tiempoReposo || "45 min"} (Hacia 1° Reposo)</td>
-                        <td className="p-2.5 text-center font-mono text-slate-400">Estabilización Térmica</td>
-                        <td className="p-2.5 text-slate-300">Difusión equilibrada de humedad al centro del grano</td>
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Reposo Posterior</td>
+                        <td className="p-2.5 font-mono text-cyan-700">{reposoInterPases} (Inter-Pases)</td>
+                        <td className="p-2.5 font-mono text-emerald-700">{p2.tiempoReposo || "45 min"} (Hacia 1° Reposo)</td>
+                        <td className="p-2.5 text-center font-mono text-slate-600">Estabilización Térmica</td>
+                        <td className="p-2.5 text-slate-700">Difusión equilibrada de humedad al centro del grano</td>
                       </tr>
 
-                      <tr className="hover:bg-slate-800/50">
-                        <td className="p-2.5 font-semibold text-slate-300">Control de Defectos</td>
-                        <td className="p-2.5 text-slate-400">Acondiciona grano seco (&lt;14% H)</td>
-                        <td className="p-2.5 text-emerald-400 font-semibold">Trizado Final: {tzDespues}%</td>
-                        <td className="p-2.5 text-center font-mono font-bold text-emerald-400">
+                      <tr className="hover:bg-slate-100">
+                        <td className="p-2.5 font-semibold text-slate-700">Control de Defectos</td>
+                        <td className="p-2.5 text-slate-600">Acondiciona grano seco (&lt;14% H)</td>
+                        <td className="p-2.5 text-emerald-700 font-semibold">Trizado Final: {tzDespues}%</td>
+                        <td className="p-2.5 text-center font-mono font-bold text-emerald-700">
                           Δ QI: {deltaQuebrado > 0 ? `+${deltaQuebrado}` : deltaQuebrado}%
                         </td>
-                        <td className="p-2.5 text-emerald-300 font-bold">Rendimiento de grano entero comercial protegido</td>
+                        <td className="p-2.5 text-emerald-700 font-bold">Rendimiento de grano entero comercial protegido</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
                 {/* Nota Técnica de Aseguramiento de Calidad */}
-                <div className="bg-amber-500/10 border border-amber-500/25 p-3 rounded-lg flex items-start gap-2.5 text-xs text-amber-200">
-                  <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                <div className="bg-amber-50 border border-amber-300 p-3 rounded-lg flex items-start gap-2.5 text-xs text-amber-900">
+                  <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white block font-semibold mb-0.5">
+                    <strong className="text-slate-900 block font-semibold mb-0.5">
                       Dictamen del Protocolo de Doble Inyección Térmica:
                     </strong>
                     <span>
@@ -1721,16 +1721,16 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="p-4 text-center text-xs text-slate-400 space-y-2">
+              <div className="p-4 text-center text-xs text-slate-600 space-y-2">
                 <p>
-                  Este lote fue procesado bajo el esquema convencional de inyección en <strong className="text-white">1 Pase Único</strong>.
+                  Este lote fue procesado bajo el esquema convencional de inyección en <strong className="text-slate-900">1 Pase Único</strong>.
                 </p>
                 <button
                   type="button"
                   onClick={() => setForzarModoDoblePase(true)}
-                  className="px-3 py-1.5 bg-slate-800 hover:bg-slate-750 text-amber-300 rounded-lg border border-amber-500/30 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
+                  className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-amber-700 rounded-lg border border-amber-300 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                  <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                   Ver Simulación Comparativa de 2 Pases (Anti-Trizado)
                 </button>
               </div>
@@ -1738,26 +1738,26 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
           </div>
 
           {/* Signatures and Technical Approval */}
-          <div className="pt-8 border-t border-slate-750 grid grid-cols-3 gap-6 text-center text-[10px] text-slate-400">
+          <div className="pt-8 border-t border-slate-200 grid grid-cols-3 gap-6 text-center text-[10px] text-slate-600">
             <div>
-              <div className="border-b border-slate-600 pb-8 mb-1 font-signature text-xs text-slate-300">Pedro Huamán C.</div>
+              <div className="border-b border-slate-300 pb-8 mb-1 font-signature text-xs text-slate-700">Pedro Huamán C.</div>
               <strong>Jefe de Planta / Operaciones</strong>
             </div>
             <div>
-              <div className="border-b border-slate-600 pb-8 mb-1 font-signature text-xs text-slate-300">Ing. Carlos Morales</div>
+              <div className="border-b border-slate-300 pb-8 mb-1 font-signature text-xs text-slate-700">Ing. Carlos Morales</div>
               <strong>Responsable de Control de Calidad</strong>
             </div>
             <div>
-              <div className="border-b border-slate-600 pb-8 mb-1 font-signature text-xs text-slate-300">ArrozVapor IA Engine v2.0</div>
+              <div className="border-b border-slate-300 pb-8 mb-1 font-signature text-xs text-slate-700">ArrozVapor IA Engine v2.0</div>
               <strong>Validación & Auditoría Digital</strong>
             </div>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-850 border-t border-slate-750 flex items-center justify-between">
-          <div className="text-[11px] text-slate-400 flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <div className="text-[11px] text-slate-600 flex items-center gap-1.5">
+            <FileText className="w-3.5 h-3.5 text-emerald-700" />
             <span>Documento técnico listo para exportación en formato PDF de alta resolución.</span>
           </div>
 
@@ -1766,7 +1766,7 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
               id="btn-footer-descargar-ficha"
               onClick={handleExportFichaOficialPDF}
               disabled={isGeneratingFichaPdf}
-              className="px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold text-xs rounded-lg flex items-center gap-1.5 shadow-md shadow-amber-900/30 transition-all active:scale-95 cursor-pointer"
+              className="px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-bold text-xs rounded-lg flex items-center gap-1.5 shadow-md shadow-amber-500/20 transition-all active:scale-95 cursor-pointer"
             >
               {isGeneratingFichaPdf ? (
                 <>
@@ -1795,7 +1795,7 @@ export const InformeLoteModal: React.FC<InformeLoteModalProps> = ({
             </button>
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold text-xs rounded-lg border border-slate-700 cursor-pointer"
+              className="px-4 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-700 font-bold text-xs rounded-lg border border-slate-300 cursor-pointer"
             >
               Cerrar
             </button>

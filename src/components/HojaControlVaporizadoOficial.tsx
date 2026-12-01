@@ -2183,16 +2183,16 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
     <div className="space-y-6">
       {/* OCR Success Notification Toast */}
       {ocrSuccessToast && (
-        <div className="p-3.5 bg-emerald-950 border border-emerald-500/80 rounded-xl text-emerald-200 text-xs font-bold flex items-center justify-between shadow-2xl animate-fadeIn">
+        <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-800 text-xs font-bold flex items-center justify-between shadow-2xl animate-fadeIn">
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700">
               <Check className="w-4 h-4" />
             </div>
             <span>{ocrSuccessToast}</span>
           </div>
           <button 
             onClick={() => setOcrSuccessToast(null)}
-            className="text-emerald-400 hover:text-white px-2 py-1 rounded text-[11px] cursor-pointer"
+            className="text-emerald-700 hover:text-slate-900 px-2 py-1 rounded text-[11px] cursor-pointer"
           >
             Cerrar
           </button>
@@ -2200,26 +2200,26 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
       )}
 
       {/* Action Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 border border-slate-800 p-4 rounded-xl shadow-md print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 p-4 rounded-xl shadow-md print:hidden">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-bold text-xs">
+          <span className="inline-flex items-center px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-xs">
             📄 Formato Oficial de Hoja de Planta (Excel de Producción)
           </span>
 
           {/* Auto-Save Live Status Indicator */}
           {autoSaveStatus === "saving" ? (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs font-bold animate-pulse">
-              <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-700 text-xs font-bold animate-pulse">
+              <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-700" />
               <span>Guardando automáticamente...</span>
             </div>
           ) : autoSaveStatus === "error" ? (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-300 text-xs font-bold">
-              <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-700 text-xs font-bold">
+              <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
               <span>Copia guardada localmente (reintentando red...)</span>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-bold shadow-xs">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-bold shadow-xs">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
               <span>
                 Guardado automático {lastSavedTime ? `(último: ${lastSavedTime})` : "activo"}
               </span>
@@ -2231,9 +2231,9 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
           <button
             type="button"
             onClick={handlePrint}
-            className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-cyan-400" />
+            <Printer className="w-4 h-4 text-cyan-700" />
             <span>Imprimir Ficha Oficial</span>
           </button>
 
@@ -2263,10 +2263,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
             <button
               type="button"
               onClick={() => onNavigate("batches", batchCorrelativo || batchId || "")}
-              className="px-3.5 py-2 bg-indigo-950/90 hover:bg-indigo-900 text-indigo-200 border border-indigo-500/50 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
+              className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 rounded-lg text-xs font-bold flex items-center gap-1.5 shadow transition-colors cursor-pointer"
               title="Ir a la lista de batches para visualizar y gestionar el batch"
             >
-              <FileSpreadsheet className="w-4 h-4 text-indigo-400" />
+              <FileSpreadsheet className="w-4 h-4 text-indigo-600" />
               <span>Ver en Batches</span>
             </button>
           )}
@@ -2274,7 +2274,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
       </div>
 
       {saveSuccess && (
-        <div className="p-3 bg-emerald-950/80 border border-emerald-500/60 rounded-xl text-emerald-300 text-xs font-bold flex items-center gap-2 shadow animate-fadeIn">
+        <div className="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-700 text-xs font-bold flex items-center gap-2 shadow animate-fadeIn">
           <CheckCircle2 className="w-4 h-4" />
           <span>Ficha oficial de control guardada y sincronizada exitosamente con el sistema central.</span>
         </div>
@@ -2289,7 +2289,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
         {/* 1. HEADER BANNER */}
         <div className="text-center py-2 px-4 rounded bg-[#366427] text-white font-black text-sm tracking-wider uppercase shadow-sm border border-emerald-900 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline-flex items-center gap-1.5 bg-emerald-900/80 px-2.5 py-0.5 rounded text-[10px] font-bold border border-emerald-400/40 text-emerald-200 print:hidden">
+            <span className="hidden sm:inline-flex items-center gap-1.5 bg-emerald-100 px-2.5 py-0.5 rounded text-[10px] font-bold border border-emerald-300 text-emerald-800 print:hidden">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               <span>Auto-guardado activo</span>
             </span>
@@ -2384,115 +2384,115 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
         </div>
 
         {/* BANNER OFICIAL: PARÁMETROS OPERATIVOS DE PLANTA ESTABLECIDOS EN LA PROGRAMACIÓN */}
-        <div id="banner-parametros-operativos-planta" className="mt-3 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border-2 border-amber-400 rounded-xl p-3 shadow-xl text-white">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/30 pb-2 mb-2.5">
+        <div id="banner-parametros-operativos-planta" className="mt-3 bg-gradient-to-r from-white via-slate-50 to-slate-50 border-2 border-amber-400 rounded-xl p-3 shadow-xl text-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300 pb-2 mb-2.5">
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-xs">
                 PARÁMETROS DE OPERACIÓN
               </span>
-              <span className="font-mono text-amber-300 font-bold text-xs bg-slate-900 px-2.5 py-0.5 rounded border border-amber-400/40">
+              <span className="font-mono text-amber-700 font-bold text-xs bg-white px-2.5 py-0.5 rounded border border-amber-300">
                 BATCH {currentBatchCode || programacionOficialBatch?.batch || ""}
               </span>
               {parametrosSupervisor ? (
-                <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px] border border-emerald-500/40 tracking-wide uppercase">
+                <span className="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px] border border-emerald-300 tracking-wide uppercase">
                   DETERMINADOS POR EL SUPERVISOR
                 </span>
               ) : (
-                <span className="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold text-[10px] border border-sky-500/40 tracking-wide uppercase">
+                <span className="px-2.5 py-0.5 rounded bg-sky-100 text-sky-700 font-bold text-[10px] border border-sky-300 tracking-wide uppercase">
                   PROGRAMACIÓN OFICIAL
                 </span>
               )}
             </div>
-            <div className="text-[10px] text-slate-300 font-semibold flex items-center gap-1.5">
-              <span className="text-amber-400 font-bold">{programacionOficialBatch?.caso || "OPERATIVO ESTÁNDAR"}</span>
+            <div className="text-[10px] text-slate-700 font-semibold flex items-center gap-1.5">
+              <span className="text-amber-700 font-bold">{programacionOficialBatch?.caso || "OPERATIVO ESTÁNDAR"}</span>
               <span>•</span>
               <span>{currentBatchCliente || "CLIENTE GENERAL"}</span>
               <span>•</span>
-              <span className="text-emerald-300 font-bold">{currentBatchVariedad || "TINAJONES"}</span>
+              <span className="text-emerald-700 font-bold">{currentBatchVariedad || "TINAJONES"}</span>
             </div>
           </div>
 
           {/* 3 ETAPAS DE OPERACIÓN (VAPORIZADO, ENFRIAMIENTO, SECADO) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
             {/* ETAPA DE VAPORIZADO */}
-            <div className="bg-slate-900/90 border border-amber-500/40 rounded-lg p-2.5 shadow-inner">
-              <div className="flex items-center justify-between border-b border-amber-500/20 pb-1 mb-2">
-                <span className="text-[10px] font-black text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                  <Flame className="w-3.5 h-3.5 text-amber-400" /> ETAPA DE VAPORIZADO
+            <div className="bg-white/95 border border-amber-300 rounded-lg p-2.5 shadow-inner">
+              <div className="flex items-center justify-between border-b border-amber-300 pb-1 mb-2">
+                <span className="text-[10px] font-black text-amber-700 uppercase tracking-wider flex items-center gap-1">
+                  <Flame className="w-3.5 h-3.5 text-amber-700" /> ETAPA DE VAPORIZADO
                 </span>
-                <span className="text-[9px] font-bold text-amber-300 bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-500/30 uppercase">
+                <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-300 uppercase">
                   Modo: {modoVaporizadoProg}
                 </span>
               </div>
               <div className="grid grid-cols-3 gap-1.5 text-center">
-                <div className="bg-slate-950/80 rounded p-1 border border-slate-800">
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase">P (Presión)</span>
-                  <span className="text-xs font-black text-white font-mono">{presionRecomendadaProg} bar</span>
+                <div className="bg-slate-50 rounded p-1 border border-slate-200">
+                  <span className="block text-[8px] font-bold text-slate-600 uppercase">P (Presión)</span>
+                  <span className="text-xs font-black text-slate-900 font-mono">{presionRecomendadaProg} bar</span>
                 </div>
-                <div className="bg-slate-950/80 rounded p-1 border border-slate-800">
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase">Esc (Esclusa)</span>
-                  <span className="text-xs font-black text-white font-mono">{velExclusaRecomendadaProg} RPM</span>
+                <div className="bg-slate-50 rounded p-1 border border-slate-200">
+                  <span className="block text-[8px] font-bold text-slate-600 uppercase">Esc (Esclusa)</span>
+                  <span className="text-xs font-black text-slate-900 font-mono">{velExclusaRecomendadaProg} RPM</span>
                 </div>
-                <div className="bg-slate-950/80 rounded p-1 border border-slate-800">
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase">Reposo</span>
-                  <span className="text-xs font-black text-white font-mono">{tiempoReposoRecomendadoProgMin} min</span>
+                <div className="bg-slate-50 rounded p-1 border border-slate-200">
+                  <span className="block text-[8px] font-bold text-slate-600 uppercase">Reposo</span>
+                  <span className="text-xs font-black text-slate-900 font-mono">{tiempoReposoRecomendadoProgMin} min</span>
                 </div>
               </div>
             </div>
 
             {/* ETAPA DE ENFRIAMIENTO */}
-            <div className="bg-slate-900/90 border border-cyan-500/40 rounded-lg p-2.5 shadow-inner">
-              <div className="flex items-center justify-between border-b border-cyan-500/20 pb-1 mb-2">
-                <span className="text-[10px] font-black text-cyan-400 uppercase tracking-wider flex items-center gap-1">
-                  <Wind className="w-3.5 h-3.5 text-cyan-400" /> ETAPA DE ENFRIAMIENTO
+            <div className="bg-white/95 border border-cyan-300 rounded-lg p-2.5 shadow-inner">
+              <div className="flex items-center justify-between border-b border-cyan-300 pb-1 mb-2">
+                <span className="text-[10px] font-black text-cyan-700 uppercase tracking-wider flex items-center gap-1">
+                  <Wind className="w-3.5 h-3.5 text-cyan-700" /> ETAPA DE ENFRIAMIENTO
                 </span>
-                <span className="text-[9px] font-bold text-cyan-300 bg-cyan-950/80 px-1.5 py-0.5 rounded border border-cyan-500/30 uppercase">
+                <span className="text-[9px] font-bold text-cyan-700 bg-cyan-50 px-1.5 py-0.5 rounded border border-cyan-300 uppercase">
                   {enfriamientoTieneReposoProg ? `CON reposo (${enfriamientoTiempoReposoProgMin}m)` : "SIN reposo"}
                 </span>
               </div>
               <div className="space-y-1 text-xs">
-                <div className="flex items-center justify-between bg-slate-950/80 rounded px-2 py-1 border border-slate-800">
-                  <span className="text-[9px] text-slate-400 font-medium">Flujo:</span>
-                  <span className="text-[11px] font-bold text-cyan-300">{enfriamientoTipoAireProg}</span>
+                <div className="flex items-center justify-between bg-slate-50 rounded px-2 py-1 border border-slate-200">
+                  <span className="text-[9px] text-slate-600 font-medium">Flujo:</span>
+                  <span className="text-[11px] font-bold text-cyan-700">{enfriamientoTipoAireProg}</span>
                 </div>
-                <div className="flex items-center justify-between bg-slate-950/80 rounded px-2 py-1 border border-slate-800">
-                  <span className="text-[9px] text-slate-400 font-medium">Temperatura:</span>
-                  <span className="text-[11px] font-black text-white font-mono">{enfriamientoTempAireProg}°C</span>
+                <div className="flex items-center justify-between bg-slate-50 rounded px-2 py-1 border border-slate-200">
+                  <span className="text-[9px] text-slate-600 font-medium">Temperatura:</span>
+                  <span className="text-[11px] font-black text-slate-900 font-mono">{enfriamientoTempAireProg}°C</span>
                 </div>
               </div>
             </div>
 
             {/* ETAPA DE SECADO */}
-            <div className="bg-slate-900/90 border border-orange-500/40 rounded-lg p-2.5 shadow-inner">
-              <div className="flex items-center justify-between border-b border-orange-500/20 pb-1 mb-2">
-                <span className="text-[10px] font-black text-orange-400 uppercase tracking-wider flex items-center gap-1">
-                  <Sun className="w-3.5 h-3.5 text-orange-400" /> ETAPA DE SECADO
+            <div className="bg-white/95 border border-orange-300 rounded-lg p-2.5 shadow-inner">
+              <div className="flex items-center justify-between border-b border-orange-300 pb-1 mb-2">
+                <span className="text-[10px] font-black text-orange-600 uppercase tracking-wider flex items-center gap-1">
+                  <Sun className="w-3.5 h-3.5 text-orange-600" /> ETAPA DE SECADO
                 </span>
-                <span className="text-[9px] font-bold text-emerald-300 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-500/30 uppercase">
+                <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300 uppercase">
                   Descarga: {secadoHumedadDescargaProg}%
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-1.5 text-center mb-1.5">
-                <div className="bg-slate-950/80 rounded p-1 border border-slate-800">
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase">T° PROG (Perfil 1)</span>
-                  <span className="text-xs font-black text-white font-mono">{secadoTempProgPerfil1Prog}°C</span>
+                <div className="bg-slate-50 rounded p-1 border border-slate-200">
+                  <span className="block text-[8px] font-bold text-slate-600 uppercase">T° PROG (Perfil 1)</span>
+                  <span className="text-xs font-black text-slate-900 font-mono">{secadoTempProgPerfil1Prog}°C</span>
                 </div>
-                <div className="bg-slate-950/80 rounded p-1 border border-slate-800">
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase">Circulación</span>
-                  <span className="text-xs font-black text-orange-300 font-mono">{secadoConfigCirculacionProg}</span>
+                <div className="bg-slate-50 rounded p-1 border border-slate-200">
+                  <span className="block text-[8px] font-bold text-slate-600 uppercase">Circulación</span>
+                  <span className="text-xs font-black text-orange-700 font-mono">{secadoConfigCirculacionProg}</span>
                 </div>
               </div>
-              <div className="flex items-center justify-between text-[9px] bg-slate-950/80 rounded px-2 py-0.5 border border-slate-800">
-                <span className="text-slate-400">T° máx: <strong className="text-white">{secadoTempMaxProg}°C</strong></span>
-                <span className="text-slate-400">Enf. Descarga: <strong className="text-orange-300">{secadoTiempoEnfriamientoDescargaProgMin} min ({secadoTipoAireDescargaProg})</strong></span>
+              <div className="flex items-center justify-between text-[9px] bg-slate-50 rounded px-2 py-0.5 border border-slate-200">
+                <span className="text-slate-600">T° máx: <strong className="text-slate-900">{secadoTempMaxProg}°C</strong></span>
+                <span className="text-slate-600">Enf. Descarga: <strong className="text-orange-700">{secadoTiempoEnfriamientoDescargaProgMin} min ({secadoTipoAireDescargaProg})</strong></span>
               </div>
             </div>
           </div>
 
           {observacionProg && (
-            <div className="mt-2 pt-1.5 border-t border-slate-800 flex items-center justify-between text-[10px]">
-              <span className="text-slate-400 font-bold uppercase tracking-wider">OBSERVACIONES / CONDICIONES:</span>
-              <span className="text-amber-300 font-semibold">{observacionProg}</span>
+            <div className="mt-2 pt-1.5 border-t border-slate-200 flex items-center justify-between text-[10px]">
+              <span className="text-slate-600 font-bold uppercase tracking-wider">OBSERVACIONES / CONDICIONES:</span>
+              <span className="text-amber-700 font-semibold">{observacionProg}</span>
             </div>
           )}
         </div>
@@ -2506,7 +2506,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
               <div className="bg-[#366427] text-white font-bold py-1 px-2 text-xs tracking-wide uppercase flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <span>DATOS DE INGRESO</span>
-                  <span className="text-[9px] font-bold text-emerald-100 bg-emerald-900/80 px-1.5 py-0.5 rounded border border-emerald-500/40">
+                  <span className="text-[9px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300">
                     Auto-Batch
                   </span>
                 </div>
@@ -2630,7 +2630,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
               <div className="bg-[#366427] text-white font-bold py-1 px-2 text-xs tracking-wide uppercase flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
                   <span>PARAMETROS DEL PADDY</span>
-                  <span className="text-[9px] font-bold text-emerald-100 bg-emerald-900/80 px-1.5 py-0.5 rounded border border-emerald-500/40">
+                  <span className="text-[9px] font-bold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300">
                     Ingreso = Prom. Lotes
                   </span>
                 </div>
@@ -2722,7 +2722,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               : row.variacion < 0
                               ? "text-blue-700 bg-blue-50/60"
                               : "text-slate-600"
-                            : "text-slate-400"
+                            : "text-slate-600"
                         }`}>
                           {row.variacion !== undefined ? (row.variacion > 0 ? `+${row.variacion}` : row.variacion) : "-"}
                         </td>
@@ -2760,14 +2760,14 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
                 <div className="flex items-center gap-2">
                   {/* Selector rápido de pases - BOTONES MÁS GRANDES */}
-                  <div className="flex items-center bg-slate-900/80 rounded-lg p-1 border border-emerald-500/50 text-xs shadow-sm">
+                  <div className="flex items-center bg-white rounded-lg p-1 border border-emerald-300 text-xs shadow-sm">
                     <button
                       type="button"
                       onClick={() => handleVaporizadoHeaderChange("modalidadPases", "1_PASE")}
                       className={`px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs ${
                         datosVaporizado.modalidadPases !== "2_PASES"
                           ? "bg-emerald-500 text-slate-950 font-black shadow-md ring-1 ring-emerald-300"
-                          : "text-slate-300 hover:text-white hover:bg-slate-800/80"
+                          : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                       }`}
                       title="Para lotes húmedos (≥14% H): inyección estándar en un solo paso"
                     >
@@ -2779,7 +2779,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                       className={`px-3 py-1.5 rounded-md font-bold transition-all cursor-pointer text-xs ${
                         datosVaporizado.modalidadPases === "2_PASES"
                           ? "bg-amber-400 text-amber-950 font-black shadow-md ring-1 ring-amber-300"
-                          : "text-slate-300 hover:text-white hover:bg-slate-800/80"
+                          : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
                       }`}
                       title="Para lotes secos (<14% H): doble inyección para amortiguar choque térmico y evitar trizado"
                     >
@@ -2857,7 +2857,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                             const dur = calculateDuration(now, cur.fin);
                             handleVaporizadoHeaderChange("llenadoTolvaPulmon", { ...cur, inicio: now, duracion: dur });
                           }}
-                          className="p-0.5 text-slate-400 hover:text-emerald-700 hover:bg-emerald-100 rounded transition-colors cursor-pointer print:hidden"
+                          className="p-0.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-100 rounded transition-colors cursor-pointer print:hidden"
                           title="Insertar hora actual (H.INICIO)"
                         >
                           <Clock className="w-3 h-3" />
@@ -2886,7 +2886,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                             const dur = calculateDuration(cur.inicio, now);
                             handleVaporizadoHeaderChange("llenadoTolvaPulmon", { ...cur, fin: now, duracion: dur });
                           }}
-                          className="p-0.5 text-slate-400 hover:text-emerald-700 hover:bg-emerald-100 rounded transition-colors cursor-pointer print:hidden"
+                          className="p-0.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-100 rounded transition-colors cursor-pointer print:hidden"
                           title="Insertar hora actual (HR. FINAL)"
                         >
                           <Clock className="w-3 h-3" />
@@ -2922,25 +2922,25 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     </div>
 
                     {/* Barra de Parámetros Recomendados / Establecidos en Programación */}
-                    <div className="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-amber-400/40 rounded-lg text-[11px] text-white shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-1.5 bg-gradient-to-r from-white via-slate-50 to-slate-50 border border-amber-300 rounded-lg text-[11px] text-slate-900 shadow-xs">
                       <div className="flex items-center gap-2">
-                        <span className="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 font-extrabold text-[9px] border border-amber-400/40 uppercase tracking-wider">
+                        <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-extrabold text-[9px] border border-amber-300 uppercase tracking-wider">
                           {parametrosSupervisor ? "PARÁMETROS DEL SUPERVISOR" : "PARÁMETROS ESTABLECIDOS EN PROGRAMACIÓN"}
                         </span>
-                        <span className="font-semibold text-slate-300 text-[10.5px]">Recomendación para Pase Único:</span>
+                        <span className="font-semibold text-slate-700 text-[10.5px]">Recomendación para Pase Único:</span>
                       </div>
                       <div className="flex items-center gap-2.5 font-mono text-[11px] flex-wrap">
-                        <span className="text-amber-300 flex items-center gap-1 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-700">
-                          <span className="text-[9px] text-slate-400 font-sans font-normal">PRESIÓN:</span>
-                          <span className="text-xs font-black text-white">{presionRecomendadaProg}</span> bar
+                        <span className="text-amber-700 flex items-center gap-1 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">
+                          <span className="text-[9px] text-slate-600 font-sans font-normal">PRESIÓN:</span>
+                          <span className="text-xs font-black text-slate-900">{presionRecomendadaProg}</span> bar
                         </span>
-                        <span className="text-amber-300 flex items-center gap-1 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-700">
-                          <span className="text-[9px] text-slate-400 font-sans font-normal">V.EXCL:</span>
-                          <span className="text-xs font-black text-white">{velExclusaRecomendadaProg}</span>
+                        <span className="text-amber-700 flex items-center gap-1 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">
+                          <span className="text-[9px] text-slate-600 font-sans font-normal">V.EXCL:</span>
+                          <span className="text-xs font-black text-slate-900">{velExclusaRecomendadaProg}</span>
                         </span>
-                        <span className="text-amber-300 flex items-center gap-1 bg-slate-800/80 px-1.5 py-0.5 rounded border border-slate-700">
-                          <span className="text-[9px] text-slate-400 font-sans font-normal">REPOSO:</span>
-                          <span className="text-xs font-black text-white">{tiempoReposoRecomendadoProgMin} min</span>
+                        <span className="text-amber-700 flex items-center gap-1 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-300">
+                          <span className="text-[9px] text-slate-600 font-sans font-normal">REPOSO:</span>
+                          <span className="text-xs font-black text-slate-900">{tiempoReposoRecomendadoProgMin} min</span>
                         </span>
                         <button
                           type="button"
@@ -3049,7 +3049,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                             }}
                             className="w-full text-center font-black text-emerald-950 bg-white border border-slate-300 rounded-md px-1 py-1 text-xs outline-none focus:ring-1 focus:ring-emerald-500 pr-7 shadow-2xs"
                           />
-                          <span className="absolute right-1.5 text-[10px] font-bold text-slate-400 pointer-events-none">bar</span>
+                          <span className="absolute right-1.5 text-[10px] font-bold text-slate-600 pointer-events-none">bar</span>
                         </div>
                       </div>
 
@@ -3112,31 +3112,31 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     </div>
 
                     {/* Barra de Parámetros Recomendados / Establecidos en Programación para Doble Pase */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-amber-400/40 rounded-lg text-white shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-gradient-to-r from-white via-slate-50 to-slate-50 border border-amber-300 rounded-lg text-slate-900 shadow-xs">
                       <div className="flex items-center gap-2">
-                        <span className="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 font-extrabold text-[9px] border border-amber-400/40 uppercase tracking-wider">
+                        <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-extrabold text-[9px] border border-amber-300 uppercase tracking-wider">
                           {parametrosSupervisor ? "PARÁMETROS DEL SUPERVISOR" : "PARÁMETROS ESTABLECIDOS EN PROGRAMACIÓN"}
                         </span>
-                        <span className="font-semibold text-slate-300 text-[10.5px]">Guía para Doble Pase:</span>
+                        <span className="font-semibold text-slate-700 text-[10.5px]">Guía para Doble Pase:</span>
                       </div>
 
                       <div className="flex items-center gap-3 text-xs flex-wrap font-mono">
-                        <div className="flex items-center gap-1.5 bg-amber-950/60 border border-amber-500/40 px-2 py-0.5 rounded">
-                          <span className="text-amber-400 font-sans font-black text-[10px]">1° PASE:</span>
-                          <span className="text-white font-black text-xs">{presionPase1Prog} bar</span>
-                          <span className="text-slate-400 text-[10px]">|</span>
-                          <span className="text-white text-[11px]">{tiempoReposoPase1Prog}</span>
-                          <span className="text-slate-400 text-[10px]">|</span>
-                          <span className="text-amber-200 text-[10.5px]">V.{velExclusaRecomendadaProg}</span>
+                        <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded">
+                          <span className="text-amber-700 font-sans font-black text-[10px]">1° PASE:</span>
+                          <span className="text-slate-900 font-black text-xs">{presionPase1Prog} bar</span>
+                          <span className="text-slate-600 text-[10px]">|</span>
+                          <span className="text-slate-900 text-[11px]">{tiempoReposoPase1Prog}</span>
+                          <span className="text-slate-600 text-[10px]">|</span>
+                          <span className="text-amber-900 text-[10.5px]">V.{velExclusaRecomendadaProg}</span>
                         </div>
 
-                        <div className="flex items-center gap-1.5 bg-emerald-950/60 border border-emerald-500/40 px-2 py-0.5 rounded">
-                          <span className="text-emerald-400 font-sans font-black text-[10px]">2° PASE:</span>
-                          <span className="text-white font-black text-xs">{presionPase2Prog} bar</span>
-                          <span className="text-slate-400 text-[10px]">|</span>
-                          <span className="text-white text-[11px]">{tiempoReposoPase2Prog}</span>
-                          <span className="text-slate-400 text-[10px]">|</span>
-                          <span className="text-emerald-200 text-[10.5px]">V.{velExclusaRecomendadaProg}</span>
+                        <div className="flex items-center gap-1.5 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded">
+                          <span className="text-emerald-700 font-sans font-black text-[10px]">2° PASE:</span>
+                          <span className="text-slate-900 font-black text-xs">{presionPase2Prog} bar</span>
+                          <span className="text-slate-600 text-[10px]">|</span>
+                          <span className="text-slate-900 text-[11px]">{tiempoReposoPase2Prog}</span>
+                          <span className="text-slate-600 text-[10px]">|</span>
+                          <span className="text-emerald-800 text-[10.5px]">V.{velExclusaRecomendadaProg}</span>
                         </div>
 
                         <button
@@ -3239,7 +3239,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 onChange={(e) => handleVaporizadoPaseChange("inyeccionVaporPase1", "presion", e.target.value === "" ? undefined : parseFloat(e.target.value))}
                                 className="w-full text-center font-black text-amber-950 bg-white border border-slate-300 rounded-md px-1 py-1 text-xs outline-none focus:ring-1 focus:ring-amber-500 pr-7 shadow-2xs"
                               />
-                              <span className="absolute right-1.5 text-[10px] font-bold text-slate-400 pointer-events-none">bar</span>
+                              <span className="absolute right-1.5 text-[10px] font-bold text-slate-600 pointer-events-none">bar</span>
                             </div>
                           </div>
 
@@ -3379,7 +3379,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 onChange={(e) => handleVaporizadoPaseChange("inyeccionVaporPase2", "presion", e.target.value === "" ? undefined : parseFloat(e.target.value))}
                                 className="w-full text-center font-black text-emerald-950 bg-white border border-slate-300 rounded-md px-1 py-1 text-xs outline-none focus:ring-1 focus:ring-emerald-500 pr-7 shadow-2xs"
                               />
-                              <span className="absolute right-1.5 text-[10px] font-bold text-slate-400 pointer-events-none">bar</span>
+                              <span className="absolute right-1.5 text-[10px] font-bold text-slate-600 pointer-events-none">bar</span>
                             </div>
                           </div>
 
@@ -3443,7 +3443,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
                       <div className="flex items-center gap-1.5">
                         <span className="font-black text-amber-950 uppercase text-[10px]">Tiempo Total de Vapor Inyectado:</span>
-                        <span className="px-2 py-0.5 rounded bg-emerald-800 text-white font-black font-mono text-[11px] shadow-xs">
+                        <span className="px-2 py-0.5 rounded bg-emerald-700 text-white font-black font-mono text-[11px] shadow-xs">
                           {(() => {
                             const p1 = parseNumMins(calculateDuration(datosVaporizado.inyeccionVaporPase1?.inicio, datosVaporizado.inyeccionVaporPase1?.fin));
                             const p2 = parseNumMins(calculateDuration(datosVaporizado.inyeccionVaporPase2?.inicio, datosVaporizado.inyeccionVaporPase2?.fin));
@@ -3469,7 +3469,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   <div
                     className={`px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 transition-colors ${
                       tieneParadasMecanicasActivas || isParadasMecanicasDesglosado
-                        ? "bg-gradient-to-r from-rose-900 via-rose-800 to-slate-900 text-white"
+                        ? "bg-gradient-to-r from-rose-50 via-rose-50 to-slate-50 text-slate-900"
                         : "bg-slate-100 text-slate-800"
                     }`}
                   >
@@ -3477,7 +3477,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                       <span
                         className={`p-1 rounded ${
                           tieneParadasMecanicasActivas || isParadasMecanicasDesglosado
-                            ? "bg-rose-500/30 text-rose-200 border border-rose-400/40"
+                            ? "bg-rose-100 text-rose-800 border border-rose-300"
                             : "bg-slate-200 text-slate-700"
                         }`}
                       >
@@ -3490,7 +3490,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         <span
                           className={`text-[9.5px] font-medium block ${
                             tieneParadasMecanicasActivas || isParadasMecanicasDesglosado
-                              ? "text-rose-200"
+                              ? "text-rose-800"
                               : "text-slate-500"
                           }`}
                         >
@@ -3510,7 +3510,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
                     {/* Botones de Activación / Desglose */}
                     <div className="flex items-center gap-1.5 print:hidden">
-                      <div className="flex items-center bg-slate-900/90 p-0.5 rounded-lg border border-slate-700 text-[10px]">
+                      <div className="flex items-center bg-white/95 p-0.5 rounded-lg border border-slate-300 text-[10px]">
                         <button
                           id="btn-sin-paradas-mecanicas"
                           type="button"
@@ -3518,7 +3518,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                           className={`px-2.5 py-1 rounded-md font-bold transition-all cursor-pointer ${
                             !tieneParadasMecanicasActivas && !isParadasMecanicasDesglosado
                               ? "bg-emerald-500 text-slate-950 font-black shadow-xs"
-                              : "text-slate-300 hover:text-white"
+                              : "text-slate-700 hover:text-slate-900"
                           }`}
                         >
                           ✓ Sin Paradas
@@ -3530,7 +3530,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                           className={`px-2.5 py-1 rounded-md font-bold transition-all cursor-pointer flex items-center gap-1 ${
                             tieneParadasMecanicasActivas || isParadasMecanicasDesglosado
                               ? "bg-rose-500 text-white font-black shadow-xs ring-1 ring-rose-300"
-                              : "text-slate-300 hover:text-white"
+                              : "text-slate-700 hover:text-slate-900"
                           }`}
                         >
                           <Wrench className="w-3 h-3" />
@@ -3542,7 +3542,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         <button
                           type="button"
                           onClick={() => setIsParadasMecanicasDesglosado(!isParadasMecanicasDesglosado)}
-                          className="px-2 py-1 rounded bg-white/15 hover:bg-white/25 text-white text-[10px] font-bold flex items-center gap-1 cursor-pointer border border-white/20"
+                          className="px-2 py-1 rounded bg-white/15 hover:bg-white/25 text-slate-900 text-[10px] font-bold flex items-center gap-1 cursor-pointer border border-white/20"
                           title={isParadasMecanicasDesglosado ? "Plegar Ficha de Paradas" : "Desglosar Ficha de Paradas"}
                         >
                           {isParadasMecanicasDesglosado ? (
@@ -3770,7 +3770,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                       <button
                                         type="button"
                                         onClick={() => handleRemoveParadaMecanica(pIdx)}
-                                        className="p-1 text-rose-400 hover:text-rose-700 hover:bg-rose-100 rounded transition-colors cursor-pointer font-bold"
+                                        className="p-1 text-rose-600 hover:text-rose-700 hover:bg-rose-100 rounded transition-colors cursor-pointer font-bold"
                                         title="Eliminar este registro de parada"
                                       >
                                         <Trash2 className="w-3.5 h-3.5" />
@@ -3824,14 +3824,14 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
                     {/* Badge destacado de Tiempo Real Simultáneo de la Batería */}
                     <div 
-                      className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-950 text-indigo-100 border border-indigo-500/60 shadow-xs"
+                      className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-300 shadow-xs"
                       title="Tiempo real contabilizado por diferencia de la hora menor y la hora mayor registrada entre todos los silos (acciones simultáneas)"
                     >
-                      <Clock className="w-3 h-3 text-indigo-400" />
-                      <span className="text-[9.5px] font-bold text-indigo-300">T. Real Batería:</span>
-                      <span className="text-[10px] font-black text-white font-mono">{totalBateriaSilosMin > 0 ? `${totalBateriaSilosMin} min` : "0 min"}</span>
+                      <Clock className="w-3 h-3 text-indigo-600" />
+                      <span className="text-[9.5px] font-bold text-indigo-700">T. Real Batería:</span>
+                      <span className="text-[10px] font-black text-slate-900 font-mono">{totalBateriaSilosMin > 0 ? `${totalBateriaSilosMin} min` : "0 min"}</span>
                       {horaInicioBateriaSilos && horaFinBateriaSilos && horaInicioBateriaSilos !== horaFinBateriaSilos && (
-                        <span className="text-[8.5px] text-indigo-200 font-mono">
+                        <span className="text-[8.5px] text-indigo-800 font-mono">
                           ({horaInicioBateriaSilos} ➔ {horaFinBateriaSilos})
                         </span>
                       )}
@@ -3891,10 +3891,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     id="btn-photo-silos"
                     type="button"
                     onClick={() => handleOpenOCR("SILOS")}
-                    className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-100 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md transition-all cursor-pointer print:hidden"
+                    className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 rounded-xl text-xs font-black flex items-center gap-1.5 shadow-md transition-all cursor-pointer print:hidden"
                     title="Capturar foto de pizarra de control de silos"
                   >
-                    <Camera className="w-4 h-4 text-emerald-400" />
+                    <Camera className="w-4 h-4 text-emerald-700" />
                     <span>Foto Silos</span>
                   </button>
                 </div>
@@ -3932,10 +3932,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 return (
                 <div key={`${silo.siloNumber}-${datosVaporizado.modalidadPases === "2_PASES" ? siloActivePase : 1}`} className="border border-slate-400 rounded-lg overflow-hidden flex flex-col bg-white shadow-xs">
                   {/* Silo Title */}
-                  <div className={`text-white font-black text-center py-1 text-[11px] border-b uppercase tracking-wide flex items-center justify-between px-2 ${
+                  <div className={`font-black text-center py-1 text-[11px] border-b uppercase tracking-wide flex items-center justify-between px-2 ${
                     datosVaporizado.modalidadPases === "2_PASES"
-                      ? (siloActivePase === 1 ? "bg-amber-800 border-amber-900" : "bg-emerald-850 bg-emerald-900 border-emerald-950")
-                      : "bg-slate-800 border-slate-900"
+                      ? (siloActivePase === 1 ? "bg-amber-100 text-amber-950 border-amber-300" : "bg-emerald-100 text-emerald-950 border-emerald-300")
+                      : "bg-slate-100 text-slate-900 border-slate-200"
                   }`}>
                     <span>SILO {silo.siloNumber}</span>
                     {datosVaporizado.modalidadPases === "2_PASES" && (
@@ -3965,7 +3965,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         <button
                           type="button"
                           onClick={() => handleSiloExclusaChange(idx, "inicio", getHoraActual())}
-                          className="p-0.5 text-slate-400 hover:text-amber-700 hover:bg-amber-100 rounded transition-colors cursor-pointer print:hidden"
+                          className="p-0.5 text-slate-600 hover:text-amber-700 hover:bg-amber-100 rounded transition-colors cursor-pointer print:hidden"
                           title="Insertar hora actual"
                         >
                           <Clock className="w-2.5 h-2.5" />
@@ -3985,7 +3985,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         <button
                           type="button"
                           onClick={() => handleSiloExclusaChange(idx, "fin", getHoraActual())}
-                          className="p-0.5 text-slate-400 hover:text-amber-700 hover:bg-amber-100 rounded transition-colors cursor-pointer print:hidden"
+                          className="p-0.5 text-slate-600 hover:text-amber-700 hover:bg-amber-100 rounded transition-colors cursor-pointer print:hidden"
                           title="Insertar hora actual"
                         >
                           <Clock className="w-2.5 h-2.5" />
@@ -4056,7 +4056,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   {/* Silo Graphic Illustration with Upper/Lower Temperature Badges and Reposo Display */}
                   <div className="relative py-2 px-1 flex flex-col items-center justify-center bg-gradient-to-b from-slate-100 via-slate-50 to-slate-100 border-b border-slate-300 min-h-[120px]">
                     {/* SVG Silo Contour */}
-                    <svg viewBox="0 0 100 130" className="w-16 h-24 text-slate-400 opacity-60">
+                    <svg viewBox="0 0 100 130" className="w-16 h-24 text-slate-600 opacity-60">
                       {/* Roof / Cone Top */}
                       <path d="M 15 35 L 50 10 L 85 35 Z" fill="#cfd8dc" stroke="#78909c" strokeWidth="2" />
                       {/* Silo Body Cylindrical */}
@@ -4128,7 +4128,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         <button
                           type="button"
                           onClick={() => handleSiloDescargaChange(idx, "inicio", getHoraActual())}
-                          className="p-0.5 text-slate-400 hover:text-blue-700 hover:bg-blue-100 rounded transition-colors cursor-pointer print:hidden"
+                          className="p-0.5 text-slate-600 hover:text-blue-700 hover:bg-blue-100 rounded transition-colors cursor-pointer print:hidden"
                           title="Insertar hora actual"
                         >
                           <Clock className="w-2.5 h-2.5" />
@@ -4150,7 +4150,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         <button
                           type="button"
                           onClick={() => handleSiloDescargaChange(idx, "fin", getHoraActual())}
-                          className="p-0.5 text-slate-400 hover:text-blue-700 hover:bg-blue-100 rounded transition-colors cursor-pointer print:hidden"
+                          className="p-0.5 text-slate-600 hover:text-blue-700 hover:bg-blue-100 rounded transition-colors cursor-pointer print:hidden"
                           title="Insertar hora actual"
                         >
                           <Clock className="w-2.5 h-2.5" />
@@ -4343,87 +4343,87 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
         {/* 4. SECCIÓN DE CONTROL TÉRMICO CONTINUO: REPOSO 1, ENFRIAMIENTO, REPOSO 2 Y SECADO */}
         <div className="mt-4 space-y-3">
           {/* BANNER DE RESUMEN Y CÁLCULO DE TIEMPOS DE ETAPAS INTERCONECTADAS */}
-          <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700 rounded-lg p-3 text-white shadow-sm space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+          <div className="bg-gradient-to-r from-white via-slate-50 to-slate-50 border border-slate-300 rounded-lg p-3 text-slate-900 shadow-sm space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 pb-2">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-amber-400" />
-                <span className="text-xs font-black tracking-wide uppercase text-slate-100">
+                <Clock className="w-4 h-4 text-amber-700" />
+                <span className="text-xs font-black tracking-wide uppercase text-slate-900">
                   Línea de Continuidad Térmica de Proceso (Cadena Completa)
                 </span>
                 <span className={`px-2 py-0.5 rounded text-[10px] font-black border ${
                   datosVaporizado.modalidadPases === "2_PASES"
-                    ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                    : "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                    ? "bg-amber-100 text-amber-700 border-amber-300"
+                    : "bg-emerald-100 text-emerald-700 border-emerald-300"
                 }`}>
                   {datosVaporizado.modalidadPases === "2_PASES" ? "Modo 2 Pases (Lote Seco)" : "Modo 1 Solo Pase (Lote Húmedo)"}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 {tiempoTotalPerdidoMecanicoMin > 0 && (
-                  <span className="px-2.5 py-0.5 rounded bg-rose-500/25 text-rose-300 text-xs font-black border border-rose-500/50 flex items-center gap-1">
-                    <Wrench className="w-3.5 h-3.5 text-rose-400" />
+                  <span className="px-2.5 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-black border border-rose-300 flex items-center gap-1">
+                    <Wrench className="w-3.5 h-3.5 text-rose-600" />
                     <span>T. Perdido Fallas Mec.: {tiempoTotalPerdidoMecanicoMin} min ({paradasMecanicasList.length})</span>
                   </span>
                 )}
-                <span className="text-[11px] text-slate-300 font-medium">Ciclo Total Acumulado:</span>
-                <span className="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-black border border-emerald-500/40">
+                <span className="text-[11px] text-slate-700 font-medium">Ciclo Total Acumulado:</span>
+                <span className="px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-black border border-emerald-300">
                   {totalCicloTermicoMins} min {totalCicloTermicoMins > 0 ? `(~${(totalCicloTermicoMins / 60).toFixed(1)} hrs)` : ""}
                 </span>
               </div>
             </div>
 
             {/* DIAGRAMA DE CONTINUIDAD SECUENCIAL (FLUJO EN CADENA) */}
-            <div className="bg-slate-950/70 p-2 rounded border border-slate-800 flex flex-wrap items-center justify-between gap-1 text-[10px]">
+            <div className="bg-slate-50 p-2 rounded border border-slate-200 flex flex-wrap items-center justify-between gap-1 text-[10px]">
               {/* Etapa 1: Tolva Pulmón */}
-              <div className="bg-amber-950/90 text-amber-200 border border-amber-500/50 px-2 py-1 rounded flex flex-col items-center min-w-[76px]">
-                <span className="font-bold text-[9px] uppercase text-amber-300">Tolva Pulmón</span>
-                <span className="font-black text-white">{duracionTolvaPulmonCalc || (duracionTolvaPulmonMin > 0 ? `${duracionTolvaPulmonMin} min` : "--")}</span>
-                <span className="text-[8px] text-slate-300">
+              <div className="bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded flex flex-col items-center min-w-[76px]">
+                <span className="font-bold text-[9px] uppercase text-amber-700">Tolva Pulmón</span>
+                <span className="font-black text-slate-900">{duracionTolvaPulmonCalc || (duracionTolvaPulmonMin > 0 ? `${duracionTolvaPulmonMin} min` : "--")}</span>
+                <span className="text-[8px] text-slate-700">
                   {datosVaporizado.llenadoTolvaPulmon?.inicio ? `Ini: ${datosVaporizado.llenadoTolvaPulmon.inicio}` : "--:--"}
                 </span>
               </div>
 
-              <span className="text-amber-400 font-black text-sm">➔</span>
+              <span className="text-amber-700 font-black text-sm">➔</span>
 
               {/* Etapa 2: Vaporizado */}
               {datosVaporizado.modalidadPases === "2_PASES" ? (
                 <>
-                  <div className="bg-amber-950/90 text-amber-200 border border-amber-500/40 px-2 py-1 rounded flex flex-col items-center">
-                    <span className="font-bold text-[9px] uppercase text-amber-400">1° Pase Vapor</span>
-                    <span className="font-black text-white">{calculateDuration(datosVaporizado.inyeccionVaporPase1?.inicio, datosVaporizado.inyeccionVaporPase1?.fin) || "--"}</span>
-                    <span className="text-[8px] text-slate-400">{datosVaporizado.inyeccionVaporPase1?.inicio || "--:--"}</span>
+                  <div className="bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded flex flex-col items-center">
+                    <span className="font-bold text-[9px] uppercase text-amber-700">1° Pase Vapor</span>
+                    <span className="font-black text-slate-900">{calculateDuration(datosVaporizado.inyeccionVaporPase1?.inicio, datosVaporizado.inyeccionVaporPase1?.fin) || "--"}</span>
+                    <span className="text-[8px] text-slate-600">{datosVaporizado.inyeccionVaporPase1?.inicio || "--:--"}</span>
                   </div>
 
                   <span className="text-slate-500 font-bold">➔</span>
 
-                  <div className="bg-slate-900 text-slate-300 border border-slate-700 px-1.5 py-1 rounded flex flex-col items-center">
-                    <span className="font-semibold text-[8.5px] uppercase text-slate-400">Pausa Inter-Pase</span>
-                    <span className="font-mono text-amber-300">{duracionReposoInterPasesCalc || "--"}</span>
+                  <div className="bg-white text-slate-700 border border-slate-300 px-1.5 py-1 rounded flex flex-col items-center">
+                    <span className="font-semibold text-[8.5px] uppercase text-slate-600">Pausa Inter-Pase</span>
+                    <span className="font-mono text-amber-700">{duracionReposoInterPasesCalc || "--"}</span>
                   </div>
 
                   <span className="text-slate-500 font-bold">➔</span>
 
-                  <div className="bg-amber-950/90 text-amber-200 border border-amber-500/40 px-2 py-1 rounded flex flex-col items-center">
-                    <span className="font-bold text-[9px] uppercase text-amber-400">2° Pase Vapor</span>
-                    <span className="font-black text-white">{calculateDuration(datosVaporizado.inyeccionVaporPase2?.inicio, datosVaporizado.inyeccionVaporPase2?.fin) || "--"}</span>
-                    <span className="text-[8px] text-amber-300 font-bold">Fin: {horaFinInyeccionVapor || "--:--"}</span>
+                  <div className="bg-amber-50 text-amber-900 border border-amber-300 px-2 py-1 rounded flex flex-col items-center">
+                    <span className="font-bold text-[9px] uppercase text-amber-700">2° Pase Vapor</span>
+                    <span className="font-black text-slate-900">{calculateDuration(datosVaporizado.inyeccionVaporPase2?.inicio, datosVaporizado.inyeccionVaporPase2?.fin) || "--"}</span>
+                    <span className="text-[8px] text-amber-700 font-bold">Fin: {horaFinInyeccionVapor || "--:--"}</span>
                   </div>
                 </>
               ) : (
-                <div className="bg-emerald-950/90 text-emerald-200 border border-emerald-500/40 px-2.5 py-1 rounded flex flex-col items-center">
-                  <span className="font-bold text-[9px] uppercase text-emerald-400">Inyección Pase Único</span>
-                  <span className="font-black text-white">{calculateDuration(datosVaporizado.inyeccionVapor?.inicio, datosVaporizado.inyeccionVapor?.fin) || "--"}</span>
-                  <span className="text-[8px] text-emerald-300 font-bold">Fin: {horaFinInyeccionVapor || "--:--"}</span>
+                <div className="bg-emerald-50 text-emerald-800 border border-emerald-300 px-2.5 py-1 rounded flex flex-col items-center">
+                  <span className="font-bold text-[9px] uppercase text-emerald-700">Inyección Pase Único</span>
+                  <span className="font-black text-slate-900">{calculateDuration(datosVaporizado.inyeccionVapor?.inicio, datosVaporizado.inyeccionVapor?.fin) || "--"}</span>
+                  <span className="text-[8px] text-emerald-700 font-bold">Fin: {horaFinInyeccionVapor || "--:--"}</span>
                 </div>
               )}
 
-              <span className="text-amber-400 font-black text-sm">➔</span>
+              <span className="text-amber-700 font-black text-sm">➔</span>
 
               {/* Etapa 3: Batería de Enfriamiento y Reposo (Todos los Silos - Tiempo Total) */}
-              <div className="bg-indigo-950/90 text-indigo-100 border border-indigo-500/50 px-2 py-1 rounded flex flex-col items-center min-w-[85px]">
-                <span className="font-bold text-[9px] uppercase text-indigo-300">Batería Silos (5)</span>
-                <span className="font-black text-white">{totalBateriaSilosMin > 0 ? `${totalBateriaSilosMin} min` : (duracionSpanBateriaSilos || "--")}</span>
-                <span className="text-[8px] text-indigo-300 font-medium">
+              <div className="bg-indigo-50 text-indigo-800 border border-indigo-300 px-2 py-1 rounded flex flex-col items-center min-w-[85px]">
+                <span className="font-bold text-[9px] uppercase text-indigo-700">Batería Silos (5)</span>
+                <span className="font-black text-slate-900">{totalBateriaSilosMin > 0 ? `${totalBateriaSilosMin} min` : (duracionSpanBateriaSilos || "--")}</span>
+                <span className="text-[8px] text-indigo-700 font-medium">
                   {horaInicioBateriaSilos ? `${horaInicioBateriaSilos} ➔ ${horaFinBateriaSilos || "..."}` : "Enfr. y Reposo"}
                 </span>
               </div>
@@ -4431,159 +4431,159 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
               <span className="text-slate-500 font-bold">➔</span>
 
               {/* Etapa 4: 1° Reposo */}
-              <div className="bg-amber-900/60 text-amber-100 border border-amber-600/50 px-2 py-1 rounded flex flex-col items-center">
-                <span className="font-bold text-[9px] uppercase text-amber-300">1° Reposo</span>
-                <span className="font-black text-white">{duracionReposo1Calc || "--"}</span>
-                <span className="text-[8px] text-slate-300">Ini: {etapaReposo1[0]?.horaInicio || "--:--"}</span>
+              <div className="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-1 rounded flex flex-col items-center">
+                <span className="font-bold text-[9px] uppercase text-amber-700">1° Reposo</span>
+                <span className="font-black text-slate-900">{duracionReposo1Calc || "--"}</span>
+                <span className="text-[8px] text-slate-700">Ini: {etapaReposo1[0]?.horaInicio || "--:--"}</span>
               </div>
 
               <span className="text-slate-500 font-bold">➔</span>
 
               {/* Etapa 5: Enfriamiento */}
-              <div className="bg-sky-950/80 text-sky-100 border border-sky-600/50 px-2 py-1 rounded flex flex-col items-center">
-                <span className="font-bold text-[9px] uppercase text-sky-300">Enfriamiento</span>
-                <span className="font-black text-white">{duracionEnfriamientoCalc || "--"}</span>
-                <span className="text-[8px] text-slate-300">Ini: {etapaEnfriamiento[0]?.horaInicio || "--:--"}</span>
+              <div className="bg-sky-50 text-sky-800 border border-sky-300 px-2 py-1 rounded flex flex-col items-center">
+                <span className="font-bold text-[9px] uppercase text-sky-700">Enfriamiento</span>
+                <span className="font-black text-slate-900">{duracionEnfriamientoCalc || "--"}</span>
+                <span className="text-[8px] text-slate-700">Ini: {etapaEnfriamiento[0]?.horaInicio || "--:--"}</span>
               </div>
 
               <span className="text-slate-500 font-bold">➔</span>
 
               {/* Etapa 6: 2° Reposo */}
-              <div className="bg-amber-900/60 text-amber-100 border border-amber-600/50 px-2 py-1 rounded flex flex-col items-center">
-                <span className="font-bold text-[9px] uppercase text-amber-300">2° Reposo</span>
-                <span className="font-black text-white">{duracionReposo2Calc || "--"}</span>
-                <span className="text-[8px] text-slate-300">Ini: {etapaReposo2[0]?.horaInicio || "--:--"}</span>
+              <div className="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-1 rounded flex flex-col items-center">
+                <span className="font-bold text-[9px] uppercase text-amber-700">2° Reposo</span>
+                <span className="font-black text-slate-900">{duracionReposo2Calc || "--"}</span>
+                <span className="text-[8px] text-slate-700">Ini: {etapaReposo2[0]?.horaInicio || "--:--"}</span>
               </div>
 
               <span className="text-slate-500 font-bold">➔</span>
 
               {/* Etapa 7: Secado */}
-              <div className="bg-rose-950/80 text-rose-100 border border-rose-600/50 px-2 py-1 rounded flex flex-col items-center">
-                <span className="font-bold text-[9px] uppercase text-rose-300">Secado ({perfilesSecado.length} Perf.)</span>
-                <span className="font-black text-white">{secadoTotalMins > 0 ? `${secadoTotalMins} min` : "--"}</span>
-                <span className="text-[8px] text-slate-300">Ini: {perfilesSecado[0]?.horaInicio || "--:--"}</span>
+              <div className="bg-rose-50 text-rose-800 border border-rose-300 px-2 py-1 rounded flex flex-col items-center">
+                <span className="font-bold text-[9px] uppercase text-rose-700">Secado ({perfilesSecado.length} Perf.)</span>
+                <span className="font-black text-slate-900">{secadoTotalMins > 0 ? `${secadoTotalMins} min` : "--"}</span>
+                <span className="text-[8px] text-slate-700">Ini: {perfilesSecado[0]?.horaInicio || "--:--"}</span>
               </div>
 
               <span className="text-slate-500 font-bold">➔</span>
 
               {/* Etapa 8: Enfriamiento Final */}
-              <div className="bg-teal-950/80 text-teal-100 border border-teal-600/50 px-2 py-1 rounded flex flex-col items-center">
-                <span className="font-bold text-[9px] uppercase text-teal-300">Enfr. Final</span>
-                <span className="font-black text-white">{duracionEnfriamientoFinalCalc || "--"}</span>
-                <span className="text-[8px] text-slate-300">Ini: {etapaEnfriamientoFinal[0]?.horaInicio || "--:--"}</span>
+              <div className="bg-teal-50 text-teal-800 border border-teal-300 px-2 py-1 rounded flex flex-col items-center">
+                <span className="font-bold text-[9px] uppercase text-teal-700">Enfr. Final</span>
+                <span className="font-black text-slate-900">{duracionEnfriamientoFinalCalc || "--"}</span>
+                <span className="text-[8px] text-slate-700">Ini: {etapaEnfriamientoFinal[0]?.horaInicio || "--:--"}</span>
               </div>
 
               <span className="text-slate-500 font-bold">➔</span>
 
               {/* Etapa 9: Reposo Final */}
-              <div className="bg-amber-900/60 text-amber-100 border border-amber-600/50 px-2 py-1 rounded flex flex-col items-center">
-                <span className="font-bold text-[9px] uppercase text-amber-300">Reposo Final</span>
-                <span className="font-black text-white">{duracionReposoFinalCalc || "--"}</span>
-                <span className="text-[8px] text-slate-300">Ini: {etapaReposoFinal[0]?.horaInicio || "--:--"}</span>
+              <div className="bg-amber-100 text-amber-900 border border-amber-300 px-2 py-1 rounded flex flex-col items-center">
+                <span className="font-bold text-[9px] uppercase text-amber-700">Reposo Final</span>
+                <span className="font-black text-slate-900">{duracionReposoFinalCalc || "--"}</span>
+                <span className="text-[8px] text-slate-700">Ini: {etapaReposoFinal[0]?.horaInicio || "--:--"}</span>
               </div>
             </div>
 
             {/* TABLA DE METAS Y DURACIONES POR ETAPA (9 ETAPAS TOTALES DE LA CADENA) */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 text-center text-[11px]">
               {/* 1. Llenado Tolva Pulmón */}
-              <div className="bg-slate-950/60 rounded border border-amber-500/40 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-amber-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-amber-300 block font-bold uppercase tracking-tight">1. TOLVA PULMÓN</span>
-                  <span className="text-xs font-black text-white">{duracionTolvaPulmonMin > 0 ? `${duracionTolvaPulmonMin} min` : (duracionTolvaPulmonCalc || "0 min")}</span>
+                  <span className="text-[10px] text-amber-700 block font-bold uppercase tracking-tight">1. TOLVA PULMÓN</span>
+                  <span className="text-xs font-black text-slate-900">{duracionTolvaPulmonMin > 0 ? `${duracionTolvaPulmonMin} min` : (duracionTolvaPulmonCalc || "0 min")}</span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate" title="Llenado de Tolva Pulmón">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate" title="Llenado de Tolva Pulmón">
                   {datosVaporizado.llenadoTolvaPulmon?.inicio ? `${datosVaporizado.llenadoTolvaPulmon.inicio} - ${datosVaporizado.llenadoTolvaPulmon.fin || "..."}` : "Carga tolva"}
                 </span>
               </div>
 
               {/* 2. Vaporizado */}
-              <div className="bg-slate-950/60 rounded border border-amber-500/40 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-amber-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-amber-300 block font-bold uppercase tracking-tight">
+                  <span className="text-[10px] text-amber-700 block font-bold uppercase tracking-tight">
                     {datosVaporizado.modalidadPases === "2_PASES" ? "2. VAPORIZADO (2P)" : "2. VAPORIZADO (1P)"}
                   </span>
-                  <span className="text-xs font-black text-white">{duracionVaporTotalCalc > 0 ? `${duracionVaporTotalCalc} min` : "0 min"}</span>
+                  <span className="text-xs font-black text-slate-900">{duracionVaporTotalCalc > 0 ? `${duracionVaporTotalCalc} min` : "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-amber-400/90 block mt-0.5 font-semibold truncate">
+                <span className="text-[9px] text-amber-700 block mt-0.5 font-semibold truncate">
                   {horaFinInyeccionVapor ? `Fin: ${horaFinInyeccionVapor}` : "Sin fin reg."}
                 </span>
               </div>
 
               {/* 3. Batería de Enfriamiento y Reposo (Todos los Silos) */}
-              <div className="bg-slate-950/60 rounded border border-indigo-500/50 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-indigo-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-indigo-300 block font-bold uppercase tracking-tight">3. BATERÍA SILOS</span>
-                  <span className="text-xs font-black text-white">{totalBateriaSilosMin > 0 ? `${totalBateriaSilosMin} min` : "0 min"}</span>
+                  <span className="text-[10px] text-indigo-700 block font-bold uppercase tracking-tight">3. BATERÍA SILOS</span>
+                  <span className="text-xs font-black text-slate-900">{totalBateriaSilosMin > 0 ? `${totalBateriaSilosMin} min` : "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-indigo-300/90 block mt-0.5 font-medium truncate" title="Tiempo de batería contabilizado por diferencia de la hora menor y mayor registrada entre todos los silos (acciones simultáneas)">
+                <span className="text-[9px] text-indigo-700 block mt-0.5 font-medium truncate" title="Tiempo de batería contabilizado por diferencia de la hora menor y mayor registrada entre todos los silos (acciones simultáneas)">
                   {horaInicioBateriaSilos ? `${horaInicioBateriaSilos} - ${horaFinBateriaSilos || "..."}` : "Acciones simultáneas"}
                 </span>
               </div>
 
               {/* 4. 1° Reposo */}
-              <div className="bg-slate-950/60 rounded border border-amber-500/30 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-amber-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-amber-300 block font-bold uppercase tracking-tight">4. 1° REPOSO</span>
-                  <span className="text-xs font-black text-white">{duracionReposo1Calc || "0 min"}</span>
+                  <span className="text-[10px] text-amber-700 block font-bold uppercase tracking-tight">4. 1° REPOSO</span>
+                  <span className="text-xs font-black text-slate-900">{duracionReposo1Calc || "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate">
                   {etapaReposo1[0]?.horaInicio ? `Ini: ${etapaReposo1[0].horaInicio}` : "Pre-Enfr."}
                 </span>
               </div>
 
               {/* 5. Enfriamiento */}
-              <div className="bg-slate-950/60 rounded border border-sky-500/30 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-sky-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-sky-300 block font-bold uppercase tracking-tight">5. ENFRIAMIENTO</span>
-                  <span className="text-xs font-black text-white">{duracionEnfriamientoCalc || "0 min"}</span>
+                  <span className="text-[10px] text-sky-700 block font-bold uppercase tracking-tight">5. ENFRIAMIENTO</span>
+                  <span className="text-xs font-black text-slate-900">{duracionEnfriamientoCalc || "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate">
                   {etapaEnfriamiento[0]?.horaInicio ? `Ini: ${etapaEnfriamiento[0].horaInicio}` : "Enfriador"}
                 </span>
               </div>
 
               {/* 6. 2° Reposo */}
-              <div className="bg-slate-950/60 rounded border border-amber-500/30 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-amber-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-amber-300 block font-bold uppercase tracking-tight">6. 2° REPOSO</span>
-                  <span className="text-xs font-black text-white">{duracionReposo2Calc || "0 min"}</span>
+                  <span className="text-[10px] text-amber-700 block font-bold uppercase tracking-tight">6. 2° REPOSO</span>
+                  <span className="text-xs font-black text-slate-900">{duracionReposo2Calc || "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate">
                   {etapaReposo2[0]?.horaInicio ? `Ini: ${etapaReposo2[0].horaInicio}` : "Pre-Sec."}
                 </span>
               </div>
 
               {/* 7. Secado */}
-              <div className="bg-slate-950/60 rounded border border-rose-500/30 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-rose-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-rose-300 block font-bold uppercase tracking-tight">7. SECADO</span>
-                  <span className="text-xs font-black text-white">
+                  <span className="text-[10px] text-rose-700 block font-bold uppercase tracking-tight">7. SECADO</span>
+                  <span className="text-xs font-black text-slate-900">
                     {secadoTotalMins} min {secadoTotalMins > 0 ? `(~${(secadoTotalMins / 60).toFixed(1)} h)` : ""}
                   </span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate">
                   {perfilesSecado.length} perf. {perfilesSecado[0]?.horaInicio ? `(${perfilesSecado[0].horaInicio})` : ""}
                 </span>
               </div>
 
               {/* 8. Enfriamiento Final */}
-              <div className="bg-slate-950/60 rounded border border-teal-500/30 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-teal-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-teal-300 block font-bold uppercase tracking-tight">8. ENFR. FINAL</span>
-                  <span className="text-xs font-black text-white">{duracionEnfriamientoFinalCalc || "0 min"}</span>
+                  <span className="text-[10px] text-teal-700 block font-bold uppercase tracking-tight">8. ENFR. FINAL</span>
+                  <span className="text-xs font-black text-slate-900">{duracionEnfriamientoFinalCalc || "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate">
                   {etapaEnfriamientoFinal[0]?.horaInicio ? `Ini: ${etapaEnfriamientoFinal[0].horaInicio}` : "Post-Sec."}
                 </span>
               </div>
 
               {/* 9. Reposo Final */}
-              <div className="bg-slate-950/60 rounded border border-amber-500/30 p-1.5 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded border border-amber-300 p-1.5 flex flex-col justify-between">
                 <div>
-                  <span className="text-[10px] text-amber-300 block font-bold uppercase tracking-tight">9. REPOSO FINAL</span>
-                  <span className="text-xs font-black text-white">{duracionReposoFinalCalc || "0 min"}</span>
+                  <span className="text-[10px] text-amber-700 block font-bold uppercase tracking-tight">9. REPOSO FINAL</span>
+                  <span className="text-xs font-black text-slate-900">{duracionReposoFinalCalc || "0 min"}</span>
                 </div>
-                <span className="text-[9px] text-slate-400 block mt-0.5 truncate">
+                <span className="text-[9px] text-slate-600 block mt-0.5 truncate">
                   {etapaReposoFinal[0]?.horaInicio ? `Ini: ${etapaReposoFinal[0].horaInicio}` : "Final"}
                 </span>
               </div>
@@ -4591,20 +4591,20 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
           </div>
 
           {/* TABLA 1: ETAPA DE 1° REPOSO DEL GRANO (PASE ÚNICO / 2 PASES) — DESGLOSABLE / PLEGABLE */}
-          <div className="border border-amber-600/60 rounded overflow-hidden shadow-xs">
+          <div className="border border-amber-300 rounded overflow-hidden shadow-xs">
             <div 
               onClick={() => setIsReposo1Desglosado(!isReposo1Desglosado)}
               className="bg-[#92400e] hover:bg-[#78350f] text-white font-bold py-1.5 px-3 text-xs tracking-wide uppercase flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors select-none"
               title="Haga clic para desglosar o plegar las casillas de 1° Reposo"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="p-0.5 rounded bg-amber-950/60 text-amber-200">
+                <span className="p-0.5 rounded bg-amber-50 text-amber-900">
                   {isReposo1Desglosado ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
                 <span>
                   1. ETAPA DE 1° REPOSO DEL GRANO {datosVaporizado.modalidadPases === "2_PASES" ? "(POST 2° PASE)" : "(PASE ÚNICO)"} — {etapaReposo1.length} CASILLAS
                 </span>
-                <span className="px-2 py-0.2 bg-amber-950/80 text-amber-200 rounded text-[10px] font-mono border border-amber-400/40" title="Tiempo de 1° Reposo calculado hasta inicio de enfriamiento">
+                <span className="px-2 py-0.2 bg-amber-50 text-amber-900 rounded text-[10px] font-mono border border-amber-300" title="Tiempo de 1° Reposo calculado hasta inicio de enfriamiento">
                   ⏱️ T. 1° Reposo: {duracionReposo1Calc || "--"}
                 </span>
                 {duracionDescargaAReposo1Calc && (
@@ -4617,14 +4617,14 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 </span>
 
                 {!isReposo1Desglosado && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 lowercase first-letter:uppercase">
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300 lowercase first-letter:uppercase">
                     (opcional — desglosar si se utiliza)
                   </span>
                 )}
 
                 {hasReposo1Data && !isReposo1Desglosado && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-300" />
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     Con datos registrados
                   </span>
                 )}
@@ -4636,7 +4636,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   onClick={() => setIsReposo1Desglosado(!isReposo1Desglosado)}
                   className={`px-2.5 py-0.5 rounded text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 print:hidden ${
                     isReposo1Desglosado
-                      ? "bg-amber-950 text-amber-200 hover:bg-slate-900 border border-amber-400/40"
+                      ? "bg-amber-50 text-amber-900 hover:bg-slate-100 border border-amber-300"
                       : "bg-amber-300 hover:bg-white text-amber-950 font-black shadow-xs ring-1 ring-amber-400"
                   }`}
                   title={isReposo1Desglosado ? "Plegar casillas de 1° Reposo" : "Desglosar casillas de 1° Reposo"}
@@ -4699,10 +4699,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
             {!isReposo1Desglosado && (
               <div 
                 onClick={() => setIsReposo1Desglosado(true)}
-                className="bg-amber-950/20 hover:bg-amber-950/30 border-t border-amber-800/40 px-3 py-2 text-[11px] text-amber-200/90 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors print:hidden"
+                className="bg-amber-50 hover:bg-amber-100 border-t border-amber-300 px-3 py-2 text-[11px] text-amber-900 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors print:hidden"
               >
                 <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Info className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>
                     Etapa de 1° Reposo plegada (no siempre se utiliza en la operación diaria). Haga clic en <strong>Desglosar</strong> si este batch requiere registrar reposo térmico del grano antes del enfriamiento.
                   </span>
@@ -4809,8 +4809,8 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               }}
                               className={`p-0.5 rounded transition-colors cursor-pointer print:hidden ${
                                 isInicial 
-                                  ? "text-slate-400 hover:text-emerald-700 hover:bg-emerald-100" 
-                                  : "text-slate-400 hover:text-amber-700 hover:bg-amber-100"
+                                  ? "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100" 
+                                  : "text-slate-600 hover:text-amber-700 hover:bg-amber-100"
                               }`}
                               title={isInicial ? "Insertar hora actual (Inicio)" : "Insertar hora actual (Fin)"}
                             >
@@ -5077,7 +5077,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 const list = etapaReposo1.filter((_, i) => i !== idx && i !== idx + 1);
                                 setFormData(prev => ({ ...prev, etapaReposo1: list }));
                               }}
-                              className="text-red-400 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
+                              className="text-red-600 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
                               title="Eliminar este ciclo de 1° reposo (2 filas)"
                             >
                               ✕
@@ -5093,13 +5093,13 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
           </div>
 
           {/* TABLA 2: ETAPA DE ENFRIAMIENTO DEL GRANO (2 CASILLAS) */}
-          <div className="border border-sky-600/60 rounded overflow-hidden shadow-xs">
+          <div className="border border-sky-300 rounded overflow-hidden shadow-xs">
             <div className="bg-[#0369a1] text-white font-bold py-1 px-3 text-xs tracking-wide uppercase flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span>
                   2. ETAPA DE ENFRIAMIENTO DEL GRANO {datosVaporizado.modalidadPases === "2_PASES" ? "(SHOCK TÉRMICO CONTROLADO)" : "(PASE ÚNICO)"} — 2 FILAS (HORA INICIAL / HORA FINAL)
                 </span>
-                <span className="px-2 py-0.2 bg-sky-950/80 text-sky-200 rounded text-[10px] font-mono border border-sky-400/40" title="Tiempo de enfriamiento calculado entre hora inicial y final">
+                <span className="px-2 py-0.2 bg-sky-50 text-sky-800 rounded text-[10px] font-mono border border-sky-300" title="Tiempo de enfriamiento calculado entre hora inicial y final">
                   ⏱️ T. Enfriamiento: {duracionEnfriamientoCalc || "--"}
                 </span>
                 <span className="px-1.5 py-0.2 bg-sky-700/80 text-sky-100 rounded text-[9.5px] font-bold">
@@ -5231,8 +5231,8 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               }}
                               className={`p-0.5 rounded transition-colors cursor-pointer print:hidden ${
                                 isInicial 
-                                  ? "text-slate-400 hover:text-emerald-700 hover:bg-emerald-100" 
-                                  : "text-slate-400 hover:text-indigo-700 hover:bg-indigo-100"
+                                  ? "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100" 
+                                  : "text-slate-600 hover:text-indigo-700 hover:bg-indigo-100"
                               }`}
                               title={isInicial ? "Insertar hora actual (Inicio)" : "Insertar hora actual (Fin)"}
                             >
@@ -5500,7 +5500,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 const list = etapaEnfriamiento.filter((_, i) => i !== idx && i !== idx + 1);
                                 setFormData(prev => ({ ...prev, etapaEnfriamiento: list }));
                               }}
-                              className="text-red-400 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
+                              className="text-red-600 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
                               title="Eliminar este ciclo de enfriamiento (2 filas)"
                             >
                               ✕
@@ -5516,20 +5516,20 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
           </div>
 
           {/* TABLA 3: ETAPA DE 2° REPOSO DEL GRANO (2 CASILLAS) — DESGLOSABLE / PLEGABLE */}
-          <div className="border border-amber-600/60 rounded overflow-hidden shadow-xs">
+          <div className="border border-amber-300 rounded overflow-hidden shadow-xs">
             <div 
               onClick={() => setIsReposo2Desglosado(!isReposo2Desglosado)}
               className="bg-[#92400e] hover:bg-[#78350f] text-white font-bold py-1.5 px-3 text-xs tracking-wide uppercase flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors select-none"
               title="Haga clic para desglosar o plegar las casillas de 2° Reposo"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="p-0.5 rounded bg-amber-950/60 text-amber-200">
+                <span className="p-0.5 rounded bg-amber-50 text-amber-900">
                   {isReposo2Desglosado ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
                 <span>
                   3. ETAPA DE 2° REPOSO DEL GRANO {datosVaporizado.modalidadPases === "2_PASES" ? "(HOMOGENEIZACIÓN PRE-SECADO)" : "(ESTABILIZACIÓN)"} — {etapaReposo2.length} CASILLAS
                 </span>
-                <span className="px-2 py-0.2 bg-amber-950/80 text-amber-200 rounded text-[10px] font-mono border border-amber-400/40" title="Tiempo de 2° reposo calculado hasta ingreso a secado">
+                <span className="px-2 py-0.2 bg-amber-50 text-amber-900 rounded text-[10px] font-mono border border-amber-300" title="Tiempo de 2° reposo calculado hasta ingreso a secado">
                   ⏱️ T. 2° Reposo: {duracionReposo2Calc || "--"}
                 </span>
                 <span className="px-1.5 py-0.2 bg-amber-700/80 text-amber-100 rounded text-[9.5px] font-bold">
@@ -5537,14 +5537,14 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 </span>
 
                 {!isReposo2Desglosado && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 lowercase first-letter:uppercase">
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-900 border border-amber-300 lowercase first-letter:uppercase">
                     (opcional — desglosar si se utiliza)
                   </span>
                 )}
 
                 {hasReposo2Data && !isReposo2Desglosado && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-300" />
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     Con datos registrados
                   </span>
                 )}
@@ -5556,7 +5556,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   onClick={() => setIsReposo2Desglosado(!isReposo2Desglosado)}
                   className={`px-2.5 py-0.5 rounded text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 print:hidden ${
                     isReposo2Desglosado
-                      ? "bg-amber-950 text-amber-200 hover:bg-slate-900 border border-amber-400/40"
+                      ? "bg-amber-50 text-amber-900 hover:bg-slate-100 border border-amber-300"
                       : "bg-amber-300 hover:bg-white text-amber-950 font-black shadow-xs ring-1 ring-amber-400"
                   }`}
                   title={isReposo2Desglosado ? "Plegar casillas de 2° Reposo" : "Desglosar casillas de 2° Reposo"}
@@ -5619,10 +5619,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
             {!isReposo2Desglosado && (
               <div 
                 onClick={() => setIsReposo2Desglosado(true)}
-                className="bg-amber-950/20 hover:bg-amber-950/30 border-t border-amber-800/40 px-3 py-2 text-[11px] text-amber-200/90 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors print:hidden"
+                className="bg-amber-50 hover:bg-amber-100 border-t border-amber-300 px-3 py-2 text-[11px] text-amber-900 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors print:hidden"
               >
                 <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Info className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>
                     Etapa de 2° Reposo plegada (no siempre se utiliza). Haga clic en <strong>Desglosar</strong> si este batch requiere homogeneización previa al secado.
                   </span>
@@ -5729,8 +5729,8 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               }}
                               className={`p-0.5 rounded transition-colors cursor-pointer print:hidden ${
                                 isInicial 
-                                  ? "text-slate-400 hover:text-emerald-700 hover:bg-emerald-100" 
-                                  : "text-slate-400 hover:text-amber-700 hover:bg-amber-100"
+                                  ? "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100" 
+                                  : "text-slate-600 hover:text-amber-700 hover:bg-amber-100"
                               }`}
                               title={isInicial ? "Insertar hora actual (Inicio)" : "Insertar hora actual (Fin)"}
                             >
@@ -5997,7 +5997,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 const list = etapaReposo2.filter((_, i) => i !== idx && i !== idx + 1);
                                 setFormData(prev => ({ ...prev, etapaReposo2: list }));
                               }}
-                              className="text-red-400 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
+                              className="text-red-600 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
                               title="Eliminar este ciclo de 2° reposo (2 filas)"
                             >
                               ✕
@@ -6048,14 +6048,14 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 </button>
 
                 {/* Selector de Disposición de Receta */}
-                <div className="flex items-center bg-slate-900/80 p-0.5 rounded-lg border border-slate-700 text-[10px]" title="Cambiar la posición de la Receta de Secado para optimizar el espacio en pantalla">
+                <div className="flex items-center bg-white p-0.5 rounded-lg border border-slate-300 text-[10px]" title="Cambiar la posición de la Receta de Secado para optimizar el espacio en pantalla">
                   <button
                     type="button"
                     onClick={() => setRecetaLayoutMode("lateral_derecha")}
                     className={`px-2 py-1 rounded flex items-center gap-1 font-bold transition-all cursor-pointer ${
                       recetaLayoutMode === "lateral_derecha"
                         ? "bg-amber-500 text-slate-950 shadow-xs"
-                        : "text-slate-300 hover:text-white"
+                        : "text-slate-700 hover:text-slate-900"
                     }`}
                     title="Mostrar Receta de Secado AL COSTADO del formato (alineada fila por fila P0-P12)"
                   >
@@ -6069,7 +6069,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     className={`px-2 py-1 rounded flex items-center gap-1 font-bold transition-all cursor-pointer ${
                       recetaLayoutMode === "cinta_superior"
                         ? "bg-amber-500 text-slate-950 shadow-xs"
-                        : "text-slate-300 hover:text-white"
+                        : "text-slate-700 hover:text-slate-900"
                     }`}
                     title="Mostrar Receta en Barra Superior (Horizontal P0 a P12)"
                   >
@@ -6083,7 +6083,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     className={`px-2 py-1 rounded flex items-center gap-1 font-bold transition-all cursor-pointer ${
                       recetaLayoutMode === "oculto"
                         ? "bg-amber-500 text-slate-950 shadow-xs"
-                        : "text-slate-300 hover:text-white"
+                        : "text-slate-700 hover:text-slate-900"
                     }`}
                     title="Ocultar Receta para ver únicamente las columnas del registro del operario"
                   >
@@ -6095,10 +6095,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 <button
                   type="button"
                   onClick={() => setIsPanelRecetaOpen(!isPanelRecetaOpen)}
-                  className="px-2.5 py-1 bg-amber-500/20 hover:bg-amber-500/40 text-amber-200 border border-amber-400/40 rounded text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="px-2.5 py-1 bg-amber-100 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                   title="Abrir o cerrar el panel inteligente de propuesta termodinámica"
                 >
-                  <BrainCircuit className="w-3.5 h-3.5 text-amber-300" />
+                  <BrainCircuit className="w-3.5 h-3.5 text-amber-700" />
                   <span>{isPanelRecetaOpen ? "Ocultar Asistente" : "Asistente (Meta 31°C)"}</span>
                   {isPanelRecetaOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
                 </button>
@@ -6106,10 +6106,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 <button
                   type="button"
                   onClick={() => setShowHistoricoModal(true)}
-                  className="px-2.5 py-1 bg-cyan-900/80 hover:bg-cyan-800 text-cyan-200 border border-cyan-500/40 rounded text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="px-2.5 py-1 bg-cyan-100 hover:bg-cyan-100 text-cyan-800 border border-cyan-300 rounded text-[11px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                   title="Ver las curvas y recetas de secado guardadas en el historial"
                 >
-                  <History className="w-3.5 h-3.5 text-cyan-300" />
+                  <History className="w-3.5 h-3.5 text-cyan-700" />
                   <span>Historial ({historicoRecetas.length})</span>
                 </button>
 
@@ -6128,23 +6128,23 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
             {/* PANEL INTELIGENTE DE PROPUESTA DE RECETA (META: 31°C ± 1°C) */}
             {isPanelRecetaOpen && (
-              <div className="bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 text-slate-100 p-3.5 border-b border-slate-700 print:hidden space-y-3">
+              <div className="bg-gradient-to-r from-white via-slate-50 to-slate-50 text-slate-900 p-3.5 border-b border-slate-300 print:hidden space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+                    <div className="w-8 h-8 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-700">
                       <Target className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-black text-xs text-amber-300 uppercase tracking-wider">
+                        <span className="font-black text-xs text-amber-700 uppercase tracking-wider">
                           Asistente Termodinámico de Receta de Secado
                         </span>
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-black flex items-center gap-1">
-                          <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300 text-[10px] font-black flex items-center gap-1">
+                          <ShieldCheck className="w-3 h-3 text-emerald-700" />
                           Meta Térmica Grano: 31.0°C (±1.0°C)
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-300">
+                      <p className="text-[11px] text-slate-700">
                         Calcula y ajusta la receta óptima de aire caliente por perfil según humedad del grano, temperatura ambiente y humedad relativa (psicrometría).
                       </p>
                     </div>
@@ -6164,23 +6164,23 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     <button
                       type="button"
                       onClick={handleGuardarHistoricoManual}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+                      className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
                       title="Guarda los perfiles y condiciones actuales en la memoria histórica del sistema"
                     >
-                      <Save className="w-3.5 h-3.5 text-cyan-400" />
+                      <Save className="w-3.5 h-3.5 text-cyan-700" />
                       <span>Guardar en Aprendizaje</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Controles de Entrada Psicrométrica */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                   {/* Humedad Inicial */}
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-amber-400 flex items-center gap-1">
+                    <label className="text-[10px] font-bold text-amber-700 flex items-center gap-1">
                       <span>💧 Humedad Inicial Grano (%)</span>
                     </label>
-                    <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded px-2 py-1">
+                    <div className="flex items-center gap-1 bg-white border border-slate-300 rounded px-2 py-1">
                       <input
                         type="number"
                         step="0.1"
@@ -6188,19 +6188,19 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         max="30"
                         value={humedadEntradaSecado}
                         onChange={(e) => setHumedadEntradaSecado(parseFloat(e.target.value) || 16.5)}
-                        className="w-full bg-transparent font-bold text-white text-xs outline-none"
+                        className="w-full bg-transparent font-bold text-slate-900 text-xs outline-none"
                       />
-                      <span className="text-[10px] text-slate-400 font-mono">%</span>
+                      <span className="text-[10px] text-slate-600 font-mono">%</span>
                     </div>
                   </div>
 
                   {/* Temp Ambiente */}
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-cyan-400 flex items-center gap-1">
+                    <label className="text-[10px] font-bold text-cyan-700 flex items-center gap-1">
                       <Thermometer className="w-3 h-3" />
                       <span>T° Ambiente Actual (°C)</span>
                     </label>
-                    <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded px-2 py-1">
+                    <div className="flex items-center gap-1 bg-white border border-slate-300 rounded px-2 py-1">
                       <input
                         type="number"
                         step="0.5"
@@ -6208,19 +6208,19 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         max="45"
                         value={tempAmbienteSecado}
                         onChange={(e) => setTempAmbienteSecado(parseFloat(e.target.value) || 26.0)}
-                        className="w-full bg-transparent font-bold text-white text-xs outline-none"
+                        className="w-full bg-transparent font-bold text-slate-900 text-xs outline-none"
                       />
-                      <span className="text-[10px] text-slate-400 font-mono">°C</span>
+                      <span className="text-[10px] text-slate-600 font-mono">°C</span>
                     </div>
                   </div>
 
                   {/* Humedad Relativa */}
                   <div className="flex flex-col gap-1">
-                    <label className="text-[10px] font-bold text-sky-400 flex items-center gap-1">
+                    <label className="text-[10px] font-bold text-sky-700 flex items-center gap-1">
                       <Wind className="w-3 h-3" />
                       <span>Humedad Relativa (% HR)</span>
                     </label>
-                    <div className="flex items-center gap-1 bg-slate-900 border border-slate-700 rounded px-2 py-1">
+                    <div className="flex items-center gap-1 bg-white border border-slate-300 rounded px-2 py-1">
                       <input
                         type="number"
                         step="1"
@@ -6228,31 +6228,31 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         max="100"
                         value={humedadRelativaSecado}
                         onChange={(e) => setHumedadRelativaSecado(parseFloat(e.target.value) || 65.0)}
-                        className="w-full bg-transparent font-bold text-white text-xs outline-none"
+                        className="w-full bg-transparent font-bold text-slate-900 text-xs outline-none"
                       />
-                      <span className="text-[10px] text-slate-400 font-mono">%</span>
+                      <span className="text-[10px] text-slate-600 font-mono">%</span>
                     </div>
                   </div>
 
                   {/* Indicador de Grano Estimado */}
-                  <div className="flex flex-col justify-center bg-emerald-950/60 border border-emerald-500/40 rounded px-3 py-1 text-center">
-                    <span className="text-[9.5px] font-bold text-emerald-300 uppercase">T° Grano Estimada Promedio</span>
-                    <span className="text-base font-black text-emerald-400 font-mono">
+                  <div className="flex flex-col justify-center bg-emerald-50 border border-emerald-300 rounded px-3 py-1 text-center">
+                    <span className="text-[9.5px] font-bold text-emerald-700 uppercase">T° Grano Estimada Promedio</span>
+                    <span className="text-base font-black text-emerald-700 font-mono">
                       {propuestaReceta?.tempGranoEstimadaPromedio ? `${propuestaReceta.tempGranoEstimadaPromedio}°C` : "31.0°C"}
                     </span>
-                    <span className="text-[9px] text-emerald-200/80">Rango ideal: 30.0°C – 32.0°C</span>
+                    <span className="text-[9px] text-emerald-800">Rango ideal: 30.0°C – 32.0°C</span>
                   </div>
                 </div>
 
                 {/* Explicación Termodinámica y Diagnóstico */}
                 {propuestaReceta && (
-                  <div className="flex items-start gap-2 bg-amber-950/30 border border-amber-500/30 rounded-lg p-2 text-[11px] text-amber-200/90">
-                    <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 bg-amber-50 border border-amber-300 rounded-lg p-2 text-[11px] text-amber-900">
+                    <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold text-amber-300">Fundamento Termodinámico: </span>
+                      <span className="font-bold text-amber-700">Fundamento Termodinámico: </span>
                       <span>{propuestaReceta.explicacionTermodinamica}</span>
                       {propuestaReceta.lotesHistoricosSimilaresCount > 0 && (
-                        <span className="ml-2 px-1.5 py-0.5 rounded bg-cyan-900/60 text-cyan-300 text-[10px] font-bold border border-cyan-500/30">
+                        <span className="ml-2 px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-700 text-[10px] font-bold border border-cyan-300">
                           🎯 Ajustado con {propuestaReceta.lotesHistoricosSimilaresCount} lotes históricos reales
                         </span>
                       )}
@@ -6264,15 +6264,15 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
             {/* RECETA DE SECADO EN BARRA SUPERIOR (CINTA COMPACTA HORIZONTAL P0 A P12 - 0 ESPACIO LATERAL) */}
             {recetaLayoutMode === "cinta_superior" && (
-              <div className="bg-slate-900 border-b border-slate-700 p-2.5 space-y-2">
+              <div className="bg-white border-b border-slate-300 p-2.5 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10.5px] font-black flex items-center gap-1.5">
-                      <Sliders className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-300 text-[10.5px] font-black flex items-center gap-1.5">
+                      <Sliders className="w-3.5 h-3.5 text-emerald-700" />
                       RECETA DE SECADO PROGRAMADA (PERFILES P0 AL P12)
                     </span>
-                    <span className="text-[11px] text-slate-300 hidden sm:inline">
-                      Meta Térmica Grano: <strong className="text-emerald-400 font-mono">31.0°C (±1.0°C)</strong>
+                    <span className="text-[11px] text-slate-700 hidden sm:inline">
+                      Meta Térmica Grano: <strong className="text-emerald-700 font-mono">31.0°C (±1.0°C)</strong>
                     </span>
                   </div>
 
@@ -6289,10 +6289,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     <button
                       type="button"
                       onClick={() => setIsPanelRecetaOpen(true)}
-                      className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded text-[10px] font-bold border border-slate-700 flex items-center gap-1 cursor-pointer"
+                      className="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-[10px] font-bold border border-slate-300 flex items-center gap-1 cursor-pointer"
                       title="Abrir asistente para recalcular según clima psicrométrico"
                     >
-                      <BrainCircuit className="w-3 h-3 text-amber-400" />
+                      <BrainCircuit className="w-3 h-3 text-amber-700" />
                       <span>Ajustar Clima</span>
                     </button>
                   </div>
@@ -6300,37 +6300,37 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
                 {/* Cinta Horizontal con los 13 Perfiles P0 a P12 */}
                 <div className="overflow-x-auto pb-1">
-                  <div className="grid grid-cols-13 min-w-[920px] gap-1.5 bg-slate-950/90 p-2 rounded-lg border border-slate-800">
+                  <div className="grid grid-cols-13 min-w-[920px] gap-1.5 bg-slate-50 p-2 rounded-lg border border-slate-200">
                     {recetaSecado.map((r, idx) => {
                       const perfilCorrespondiente = perfilesSecado[idx];
                       const tempGranoRegistrada = perfilCorrespondiente?.tempGrano;
                       
-                      let estadoGrano = "bg-slate-800/80 text-slate-400 border-slate-700";
+                      let estadoGrano = "bg-slate-100 text-slate-600 border-slate-300";
                       if (tempGranoRegistrada !== undefined && tempGranoRegistrada > 0) {
                         if (tempGranoRegistrada >= 30.0 && tempGranoRegistrada <= 32.0) {
-                          estadoGrano = "bg-emerald-950/90 text-emerald-300 border-emerald-600/60 font-black";
+                          estadoGrano = "bg-emerald-50 text-emerald-700 border-emerald-300 font-black";
                         } else if (tempGranoRegistrada > 32.0) {
-                          estadoGrano = "bg-rose-950/90 text-rose-300 border-rose-600/60 font-black";
+                          estadoGrano = "bg-rose-50 text-rose-700 border-rose-300 font-black";
                         } else {
-                          estadoGrano = "bg-amber-950/90 text-amber-300 border-amber-600/60 font-black";
+                          estadoGrano = "bg-amber-50 text-amber-700 border-amber-300 font-black";
                         }
                       }
 
                       return (
                         <div 
                           key={r.perfil} 
-                          className="bg-slate-900 border border-slate-700/80 rounded-md p-1.5 flex flex-col items-center justify-between text-center gap-1 shadow-xs hover:border-amber-500/50 transition-colors"
+                          className="bg-white border border-slate-300 rounded-md p-1.5 flex flex-col items-center justify-between text-center gap-1 shadow-xs hover:border-amber-300 transition-colors"
                         >
-                          <div className="w-full flex items-center justify-between border-b border-slate-700/60 pb-0.5">
-                            <span className="text-[10px] font-black text-amber-400 font-mono">{r.perfil}</span>
-                            <span className="text-[8px] text-slate-400">
+                          <div className="w-full flex items-center justify-between border-b border-slate-300 pb-0.5">
+                            <span className="text-[10px] font-black text-amber-700 font-mono">{r.perfil}</span>
+                            <span className="text-[8px] text-slate-600">
                               {idx === 0 ? "Ini" : idx === 12 ? "Fin" : `#${idx}`}
                             </span>
                           </div>
 
                           {/* Tiempo */}
-                          <div className="w-full flex items-center justify-between text-[9.5px] bg-slate-950/70 px-1 py-0.5 rounded border border-slate-800">
-                            <span className="text-[8px] text-slate-400">Tiem:</span>
+                          <div className="w-full flex items-center justify-between text-[9.5px] bg-slate-50 px-1 py-0.5 rounded border border-slate-200">
+                            <span className="text-[8px] text-slate-600">Tiem:</span>
                             <div className="flex items-center">
                               <input
                                 type="number"
@@ -6339,15 +6339,15 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 value={r.tiempo !== undefined && r.tiempo > 0 ? r.tiempo : ""}
                                 placeholder="--"
                                 onChange={(e) => handleRecetaItemChange(idx, "tiempo", parseInt(e.target.value) || 0)}
-                                className="w-5 text-right font-bold text-white outline-none bg-transparent hover:bg-amber-500/20 rounded"
+                                className="w-5 text-right font-bold text-slate-900 outline-none bg-transparent hover:bg-amber-100 rounded"
                               />
-                              <span className="text-[7.5px] text-slate-400 ml-0.5">m</span>
+                              <span className="text-[7.5px] text-slate-600 ml-0.5">m</span>
                             </div>
                           </div>
 
                           {/* T° Aire */}
-                          <div className="w-full flex items-center justify-between text-[9.5px] bg-rose-950/40 px-1 py-0.5 rounded border border-rose-900/40">
-                            <span className="text-[8px] text-rose-400">Aire:</span>
+                          <div className="w-full flex items-center justify-between text-[9.5px] bg-rose-50 px-1 py-0.5 rounded border border-rose-300">
+                            <span className="text-[8px] text-rose-600">Aire:</span>
                             <div className="flex items-center">
                               <input
                                 type="number"
@@ -6357,9 +6357,9 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 value={r.temp !== undefined && r.temp > 0 ? r.temp : ""}
                                 placeholder="--"
                                 onChange={(e) => handleRecetaItemChange(idx, "temp", parseFloat(e.target.value) || 0)}
-                                className="w-5 text-right font-black text-rose-300 outline-none bg-transparent hover:bg-rose-500/20 rounded"
+                                className="w-5 text-right font-black text-rose-700 outline-none bg-transparent hover:bg-rose-100 rounded"
                               />
-                              <span className="text-[7.5px] text-rose-400 ml-0.5">°</span>
+                              <span className="text-[7.5px] text-rose-600 ml-0.5">°</span>
                             </div>
                           </div>
 
@@ -6380,15 +6380,15 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
             {/* AVISO CUANDO LA RECETA ESTÁ OCULTA */}
             {recetaLayoutMode === "oculto" && (
-              <div className="bg-slate-900/90 border-b border-slate-700 px-3 py-1.5 text-xs flex items-center justify-between text-slate-300 print:hidden">
+              <div className="bg-white/95 border-b border-slate-300 px-3 py-1.5 text-xs flex items-center justify-between text-slate-700 print:hidden">
                 <div className="flex items-center gap-2">
-                  <Sliders className="w-3.5 h-3.5 text-amber-400" />
+                  <Sliders className="w-3.5 h-3.5 text-amber-700" />
                   <span>Receta de Secado oculta — Tabla de 13 perfiles con 100% de ancho útil</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setRecetaLayoutMode("lateral_derecha")}
-                  className="px-2.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded text-[11px] font-bold border border-slate-600 flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-0.5 bg-slate-100 hover:bg-slate-200 text-amber-700 rounded text-[11px] font-bold border border-slate-300 flex items-center gap-1 cursor-pointer"
                 >
                   <Eye className="w-3 h-3" />
                   <span>Mostrar Receta en Lado Derecho</span>
@@ -6471,9 +6471,9 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                       <th className={`${recetaLayoutMode === "lateral_derecha" ? "border-r border-slate-300" : ""} py-0.5 px-0.5 w-10`}>%TRIZ</th>
                       {recetaLayoutMode === "lateral_derecha" && (
                         <>
-                          <th className="border-l-2 border-emerald-700 border-r border-emerald-800/40 py-0.5 px-0.5 w-9 bg-emerald-950 text-emerald-200 font-bold text-[7.5px]">MIN</th>
-                          <th className="border-r border-emerald-800/40 py-0.5 px-0.5 w-11 bg-emerald-950 text-emerald-200 font-bold text-[7.5px]">T°AIRE</th>
-                          <th className="py-0.5 px-0.5 w-8 bg-emerald-950 text-emerald-300 font-bold text-[7.5px]" title="Meta térmica de grano">GRAN</th>
+                          <th className="border-l-2 border-emerald-300 border-r border-emerald-300 py-0.5 px-0.5 w-9 bg-emerald-50 text-emerald-800 font-bold text-[7.5px]">MIN</th>
+                          <th className="border-r border-emerald-300 py-0.5 px-0.5 w-11 bg-emerald-50 text-emerald-800 font-bold text-[7.5px]">T°AIRE</th>
+                          <th className="py-0.5 px-0.5 w-8 bg-emerald-50 text-emerald-700 font-bold text-[7.5px]" title="Meta térmica de grano">GRAN</th>
                         </>
                       )}
                     </tr>
@@ -6582,7 +6582,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                     value={perfil.motivoReposo ?? ""}
                                     placeholder="Describir inconveniente de calidad del grano..."
                                     onChange={(e) => handleReposoChange(idx, "motivoReposo", e.target.value)}
-                                    className="flex-1 text-[9px] font-semibold text-slate-900 bg-white border border-amber-300 rounded px-1.5 py-0.5 outline-none placeholder:text-slate-400 placeholder:italic"
+                                    className="flex-1 text-[9px] font-semibold text-slate-900 bg-white border border-amber-300 rounded px-1.5 py-0.5 outline-none placeholder:text-slate-600 placeholder:italic"
                                   />
                                   <div className="hidden xl:flex items-center gap-1 print:hidden">
                                     {motivoPresets.slice(0, 3).map((preset) => (
@@ -6745,7 +6745,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                             <button
                               type="button"
                               onClick={() => handlePerfilSecadoChange(idx, "horaInicio", getHoraActual())}
-                              className="p-0.5 text-slate-400 hover:text-emerald-700 hover:bg-emerald-100 rounded transition-colors cursor-pointer print:hidden"
+                              className="p-0.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-100 rounded transition-colors cursor-pointer print:hidden"
                               title="Insertar hora actual"
                             >
                               <Clock className="w-2.5 h-2.5" />
@@ -6928,7 +6928,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               : gradVal <= 1.2
                               ? "bg-emerald-50 text-emerald-900 font-black"
                               : "bg-slate-100 text-slate-800"
-                            : "bg-slate-50/50 text-slate-400"
+                            : "bg-slate-50/50 text-slate-600"
                         }`}>
                           <div
                             className="w-full text-center flex flex-col items-center justify-center cursor-help py-0.5"
@@ -7112,7 +7112,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         {recetaLayoutMode === "lateral_derecha" && (
                           <>
                             {/* RECETA: TIEMPO (MINUTOS) */}
-                            <td className="border-l-2 border-emerald-700 border-r border-emerald-800/30 py-0 px-0.5 bg-amber-50/40">
+                            <td className="border-l-2 border-emerald-300 border-r border-emerald-300 py-0 px-0.5 bg-amber-50/40">
                               <input
                                 type="number"
                                 min="0"
@@ -7125,7 +7125,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               />
                             </td>
                             {/* RECETA: TEMPERATURA DE AIRE */}
-                            <td className="border-r border-emerald-800/30 py-0 px-0.5 bg-rose-50/40 font-black text-rose-900">
+                            <td className="border-r border-emerald-300 py-0 px-0.5 bg-rose-50/40 font-black text-rose-900">
                               <div className="flex items-center justify-center">
                                 <input
                                   type="number"
@@ -7208,10 +7208,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                       <td colSpan={9} className={`${recetaLayoutMode === "lateral_derecha" ? "border-r border-slate-300" : ""} py-1 px-1`}></td>
                       {recetaLayoutMode === "lateral_derecha" && (
                         <>
-                          <td className="border-l-2 border-emerald-700 border-r border-emerald-800/30 py-1 px-0.5 bg-emerald-100 font-black text-emerald-950 font-mono text-[8px]">
+                          <td className="border-l-2 border-emerald-300 border-r border-emerald-300 py-1 px-0.5 bg-emerald-100 font-black text-emerald-950 font-mono text-[8px]">
                             {recetaSecado.reduce((s, r) => s + (r.tiempo || 0), 0)}m
                           </td>
-                          <td className="border-r border-emerald-800/30 py-1 px-0.5 bg-rose-100 font-black text-rose-950 font-mono text-[8px]">
+                          <td className="border-r border-emerald-300 py-1 px-0.5 bg-rose-100 font-black text-rose-950 font-mono text-[8px]">
                             {recetaSecado.filter(r => r.temp && r.temp > 0).length > 0
                               ? (recetaSecado.reduce((s, r) => s + (r.temp || 0), 0) / recetaSecado.filter(r => r.temp && r.temp > 0).length).toFixed(0)
                               : "62"}°
@@ -7228,26 +7228,26 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
             </div>
 
           {/* TABLA 5: ETAPA FINAL DE ENFRIAMIENTO DEL GRANO (POST-SECADO) */}
-          <div className="border border-teal-600/60 rounded overflow-hidden shadow-xs mt-3">
+          <div className="border border-teal-300 rounded overflow-hidden shadow-xs mt-3">
             <div 
               onClick={() => setIsEnfriamientoFinalDesglosado(!isEnfriamientoFinalDesglosado)}
               className="bg-[#0f766e] hover:bg-[#115e59] text-white font-bold py-1.5 px-3 text-xs tracking-wide uppercase flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors select-none"
               title="Haga clic para desglosar o plegar las casillas de Etapa Final de Enfriamiento"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="p-0.5 rounded bg-teal-950/60 text-teal-200">
+                <span className="p-0.5 rounded bg-teal-50 text-teal-800">
                   {isEnfriamientoFinalDesglosado ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Wind className="w-4 h-4 text-teal-300" />
                   <span>5. ETAPA FINAL DE ENFRIAMIENTO DEL GRANO (POST-SECADO) — {etapaEnfriamientoFinal.length} CASILLAS</span>
                 </span>
-                <span className="px-2 py-0.2 bg-teal-950/80 text-teal-200 rounded text-[10px] font-mono border border-teal-400/40" title="Tiempo total de enfriamiento final post-secado">
+                <span className="px-2 py-0.2 bg-teal-50 text-teal-800 rounded text-[10px] font-mono border border-teal-300" title="Tiempo total de enfriamiento final post-secado">
                   ⏱️ T. Enfriamiento Final: {duracionEnfriamientoFinalCalc || "--"}
                 </span>
                 {hasEnfriamientoFinalData && !isEnfriamientoFinalDesglosado && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-300" />
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     Con datos registrados
                   </span>
                 )}
@@ -7259,7 +7259,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   onClick={() => setIsEnfriamientoFinalDesglosado(!isEnfriamientoFinalDesglosado)}
                   className={`px-2.5 py-0.5 rounded text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 print:hidden ${
                     isEnfriamientoFinalDesglosado
-                      ? "bg-teal-950 text-teal-200 hover:bg-slate-900 border border-teal-400/40"
+                      ? "bg-teal-50 text-teal-800 hover:bg-slate-100 border border-teal-300"
                       : "bg-teal-300 hover:bg-white text-teal-950 font-black shadow-xs ring-1 ring-teal-400"
                   }`}
                   title={isEnfriamientoFinalDesglosado ? "Plegar casillas de Enfriamiento Final" : "Desglosar casillas de Enfriamiento Final"}
@@ -7406,8 +7406,8 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               }}
                               className={`p-0.5 rounded transition-colors cursor-pointer print:hidden ${
                                 isInicial 
-                                  ? "text-slate-400 hover:text-emerald-700 hover:bg-emerald-100" 
-                                  : "text-slate-400 hover:text-teal-700 hover:bg-teal-100"
+                                  ? "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100" 
+                                  : "text-slate-600 hover:text-teal-700 hover:bg-teal-100"
                               }`}
                               title={isInicial ? "Insertar hora actual (Inicio)" : "Insertar hora actual (Fin)"}
                             >
@@ -7674,7 +7674,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 const list = etapaEnfriamientoFinal.filter((_, i) => i !== idx && i !== idx + 1);
                                 setFormData(prev => ({ ...prev, etapaEnfriamientoFinal: list }));
                               }}
-                              className="text-red-400 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
+                              className="text-red-600 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
                               title="Eliminar este ciclo de enfriamiento final (2 filas)"
                             >
                               ✕
@@ -7690,25 +7690,25 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
           </div>
 
           {/* TABLA 6: 6. ETAPA DE REPOSO FINAL DEL GRANO (POST-ENFRIAMIENTO) — 2 FILAS (HORA INICIAL / HORA FINAL) */}
-          <div className="border border-amber-600/60 rounded overflow-hidden shadow-xs">
+          <div className="border border-amber-300 rounded overflow-hidden shadow-xs">
             <div 
               onClick={() => setIsReposoFinalDesglosado(!isReposoFinalDesglosado)}
               className="bg-[#92400e] hover:bg-[#78350f] text-white font-bold py-1.5 px-3 text-xs tracking-wide uppercase flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors select-none"
               title="Haga clic para desglosar o plegar las casillas de Reposo Final"
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="p-0.5 rounded bg-amber-950/60 text-amber-200">
+                <span className="p-0.5 rounded bg-amber-50 text-amber-900">
                   {isReposoFinalDesglosado ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <span>6. ETAPA DE REPOSO FINAL DEL GRANO (POST-ENFRIAMIENTO) — {etapaReposoFinal.length} FILAS</span>
                 </span>
-                <span className="px-2 py-0.2 bg-amber-950/80 text-amber-200 rounded text-[10px] font-mono border border-amber-400/40" title="Tiempo total de reposo final post-enfriamiento">
+                <span className="px-2 py-0.2 bg-amber-50 text-amber-900 rounded text-[10px] font-mono border border-amber-300" title="Tiempo total de reposo final post-enfriamiento">
                   ⏱️ T. Reposo Final: {duracionReposoFinalCalc || "--"}
                 </span>
                 {hasReposoFinalData && !isReposoFinalDesglosado && (
-                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/30 text-emerald-200 border border-emerald-400/50 flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3 text-emerald-300" />
+                  <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                     Con datos registrados
                   </span>
                 )}
@@ -7720,7 +7720,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   onClick={() => setIsReposoFinalDesglosado(!isReposoFinalDesglosado)}
                   className={`px-2.5 py-0.5 rounded text-[10px] font-black transition-all cursor-pointer flex items-center gap-1 print:hidden ${
                     isReposoFinalDesglosado
-                      ? "bg-amber-950 text-amber-200 hover:bg-slate-900 border border-amber-400/40"
+                      ? "bg-amber-50 text-amber-900 hover:bg-slate-100 border border-amber-300"
                       : "bg-amber-300 hover:bg-white text-amber-950 font-black shadow-xs ring-1 ring-amber-400"
                   }`}
                   title={isReposoFinalDesglosado ? "Plegar casillas de Reposo Final" : "Desglosar casillas de Reposo Final"}
@@ -7783,10 +7783,10 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
             {!isReposoFinalDesglosado && (
               <div 
                 onClick={() => setIsReposoFinalDesglosado(true)}
-                className="bg-amber-950/20 hover:bg-amber-950/30 border-t border-amber-800/40 px-3 py-2 text-[11px] text-amber-200/90 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors print:hidden"
+                className="bg-amber-50 hover:bg-amber-100 border-t border-amber-300 px-3 py-2 text-[11px] text-amber-900 flex flex-wrap items-center justify-between gap-2 cursor-pointer transition-colors print:hidden"
               >
                 <div className="flex items-center gap-2">
-                  <Info className="w-4 h-4 text-amber-400 shrink-0" />
+                  <Info className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>
                     Etapa de Reposo Final plegada (estabilización post-enfriamiento antes del ensaque o almacenamiento). Haga clic en <strong>Desglosar</strong> para registrar datos.
                   </span>
@@ -7893,8 +7893,8 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                               }}
                               className={`p-0.5 rounded transition-colors cursor-pointer print:hidden ${
                                 isInicial 
-                                  ? "text-slate-400 hover:text-emerald-700 hover:bg-emerald-100" 
-                                  : "text-slate-400 hover:text-amber-700 hover:bg-amber-100"
+                                  ? "text-slate-600 hover:text-emerald-700 hover:bg-emerald-100" 
+                                  : "text-slate-600 hover:text-amber-700 hover:bg-amber-100"
                               }`}
                               title={isInicial ? "Insertar hora actual (Inicio)" : "Insertar hora actual (Fin)"}
                             >
@@ -8161,7 +8161,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                                 const list = etapaReposoFinal.filter((_, i) => i !== idx && i !== idx + 1);
                                 setFormData(prev => ({ ...prev, etapaReposoFinal: list }));
                               }}
-                              className="text-red-400 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
+                              className="text-red-600 hover:text-red-700 font-bold text-xs cursor-pointer px-1"
                               title="Eliminar este ciclo de reposo final (2 filas)"
                             >
                               ✕
@@ -8178,31 +8178,31 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
         {/* MODAL DE HISTORIAL DE RECETAS DE SECADO */}
         {showHistoricoModal && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 print:hidden animate-fadeIn">
-            <div className="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
-              <div className="p-4 bg-slate-850 border-b border-slate-700 flex items-center justify-between">
+          <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 print:hidden animate-fadeIn">
+            <div className="bg-white border border-slate-300 rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+              <div className="p-4 bg-slate-50 border-b border-slate-300 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-400">
+                  <div className="w-8 h-8 rounded-lg bg-cyan-100 flex items-center justify-center text-cyan-700">
                     <BookOpen className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black text-white">Historial de Recetas de Secado Guardadas</h3>
-                    <p className="text-xs text-slate-400">
+                    <h3 className="text-sm font-black text-slate-900">Historial de Recetas de Secado Guardadas</h3>
+                    <p className="text-xs text-slate-600">
                       Curvas de trabajo exitosas registradas en planta para aprendizaje termodinámico (Meta 31°C ±1°C).
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowHistoricoModal(false)}
-                  className="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center font-bold text-sm cursor-pointer"
+                  className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center font-bold text-sm cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
 
-              <div className="p-4 overflow-y-auto space-y-3 flex-1 text-slate-200">
+              <div className="p-4 overflow-y-auto space-y-3 flex-1 text-slate-800">
                 {historicoRecetas.length === 0 ? (
-                  <div className="text-center py-10 text-slate-400">
+                  <div className="text-center py-10 text-slate-600">
                     <History className="w-10 h-10 mx-auto text-slate-600 mb-2" />
                     <p className="font-bold">No hay recetas guardadas aún.</p>
                     <p className="text-xs">Guarda las condiciones de secado actuales para enriquecer el algoritmo de aprendizaje.</p>
@@ -8211,25 +8211,25 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                   historicoRecetas.map((hist, idx) => (
                     <div
                       key={hist.id || idx}
-                      className="p-3.5 bg-slate-800/80 border border-slate-700 hover:border-cyan-500/50 rounded-xl transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+                      className="p-3.5 bg-slate-100 border border-slate-300 hover:border-cyan-300 rounded-xl transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
                     >
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-black text-xs">
+                          <span className="px-2 py-0.5 rounded bg-cyan-100 text-cyan-700 font-black text-xs">
                             Lote: {hist.loteId} (Batch: {hist.batchId})
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs">
+                          <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-bold text-xs">
                             {hist.variedad}
                           </span>
-                          <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-xs">
+                          <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-xs">
                             Grano: {hist.tempGranoPromedio}°C (Meta 31°C)
                           </span>
-                          <span className="text-[11px] text-slate-400 font-mono">
+                          <span className="text-[11px] text-slate-600 font-mono">
                             {new Date(hist.fechaRegistro || hist.fecha || Date.now()).toLocaleDateString()}
                           </span>
                         </div>
 
-                        <div className="text-xs text-slate-300 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+                        <div className="text-xs text-slate-700 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
                           <span>💧 H. Inicial: <strong>{hist.humedadInicial}%</strong></span>
                           <span>🌡️ T° Amb: <strong>{hist.tempAmbientePromedio}°C</strong></span>
                           <span>💨 H.R: <strong>{hist.humedadRelativaPromedio}%</strong></span>
@@ -8237,7 +8237,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                         </div>
 
                         {hist.observaciones && (
-                          <p className="text-[11px] text-slate-400 italic">{hist.observaciones}</p>
+                          <p className="text-[11px] text-slate-600 italic">{hist.observaciones}</p>
                         )}
                       </div>
 
@@ -8256,11 +8256,11 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 )}
               </div>
 
-              <div className="p-3.5 bg-slate-850 border-t border-slate-700 flex justify-end">
+              <div className="p-3.5 bg-slate-50 border-t border-slate-300 flex justify-end">
                 <button
                   type="button"
                   onClick={() => setShowHistoricoModal(false)}
-                  className="px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
+                  className="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-900 rounded-lg text-xs font-bold transition-colors cursor-pointer"
                 >
                   Cerrar
                 </button>
@@ -8302,21 +8302,21 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
 
       {/* Confirmation Modal for Resetting / Clearing Batch Data */}
       {showResetConfirmModal && (
-        <div id="modal-confirmar-reset-batch" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs animate-fadeIn">
-          <div className="bg-slate-900 border border-rose-500/40 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center gap-3 text-rose-400">
-              <div className="p-3 bg-rose-950/80 border border-rose-500/30 rounded-xl">
-                <Trash2 className="w-6 h-6 text-rose-400" />
+        <div id="modal-confirmar-reset-batch" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs animate-fadeIn">
+          <div className="bg-white border border-rose-300 rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center gap-3 text-rose-600">
+              <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl">
+                <Trash2 className="w-6 h-6 text-rose-600" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-100">¿Limpiar y Resetear Ficha?</h3>
-                <p className="text-xs text-slate-400">Batch {batchCorrelativo || batchId || ""}</p>
+                <h3 className="text-base font-bold text-slate-900">¿Limpiar y Resetear Ficha?</h3>
+                <p className="text-xs text-slate-600">Batch {batchCorrelativo || batchId || ""}</p>
               </div>
             </div>
 
-            <div className="text-xs text-slate-300 space-y-2 bg-slate-950/60 p-3.5 rounded-lg border border-slate-800">
-              <p className="font-semibold text-slate-200">Esta acción realizará lo siguiente:</p>
-              <ul className="list-disc pl-4 space-y-1 text-slate-400">
+            <div className="text-xs text-slate-700 space-y-2 bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+              <p className="font-semibold text-slate-800">Esta acción realizará lo siguiente:</p>
+              <ul className="list-disc pl-4 space-y-1 text-slate-600">
                 <li>Eliminará del servidor y borrador local los registros de tiempos, presiones, temperaturas y silos.</li>
                 <li>Restablecerá automáticamente los <strong>Datos de Ingreso</strong> y <strong>Parámetros del Paddy</strong> con los promedios del Batch.</li>
                 <li>Dejará todos los campos operativos en blanco listos para nuevo registro o escaneo fotográfico (OCR).</li>
@@ -8328,7 +8328,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                 id="btn-cancelar-reset-batch"
                 type="button"
                 onClick={() => setShowResetConfirmModal(false)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
               >
                 Cancelar
               </button>
@@ -8341,7 +8341,7 @@ export const HojaControlVaporizadoOficial: React.FC<HojaControlVaporizadoOficial
                     onResetBatchData();
                   }
                 }}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-bold flex items-center gap-2 cursor-pointer shadow-lg shadow-rose-950 transition-colors"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-bold flex items-center gap-2 cursor-pointer shadow-lg shadow-rose-500/20 transition-colors"
               >
                 <Trash2 className="w-4 h-4" />
                 <span>Sí, Limpiar y Resetear</span>

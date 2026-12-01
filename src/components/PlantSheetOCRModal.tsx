@@ -140,22 +140,22 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
   const currentSectionMeta = SECCIONES_OCR_INFO.find(s => s.id === selectedSeccion) || SECCIONES_OCR_INFO[0];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
-      <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col justify-between animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/50 backdrop-blur-md">
+      <div className="bg-white border border-slate-300 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col justify-between animate-fadeIn">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60 sticky top-0 z-10">
+        <div className="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50 sticky top-0 z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-300 flex items-center justify-center text-emerald-700">
               <Camera className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-black text-white">Digitalización por Foto & OCR Inteligente</h3>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40">
+                <h3 className="text-base font-black text-slate-900">Digitalización por Foto & OCR Inteligente</h3>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold border border-emerald-300">
                   Gemini AI Vision
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Fotografía la hoja física de planta, ticket de balanza, libreta o display para autocompletar la sección sin digitación manual.
               </p>
             </div>
@@ -163,7 +163,7 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
           <button
             id="btn-close-plant-ocr"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -173,7 +173,7 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
         <div className="p-4 sm:p-6 space-y-5">
           {/* Section Selection Buttons */}
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wide">
+            <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">
               1. Selecciona la Sección que vas a Fotografiar / Escanear:
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -189,15 +189,15 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
                     }}
                     className={`p-2.5 rounded-xl text-left border transition-all cursor-pointer flex flex-col justify-between ${
                       isSelected
-                        ? "bg-emerald-950/60 border-emerald-500 text-white shadow-md ring-1 ring-emerald-500/50"
-                        : "bg-slate-850 hover:bg-slate-800 border-slate-700/80 text-slate-300"
+                        ? "bg-emerald-50 border-emerald-500 text-slate-900 shadow-md ring-1 ring-emerald-500/50"
+                        : "bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-700"
                     }`}
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-base">{sec.icon}</span>
                       <span className="text-xs font-bold truncate">{sec.label}</span>
                     </div>
-                    <span className="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-tight">
+                    <span className="text-[10px] text-slate-600 mt-1 line-clamp-2 leading-tight">
                       {sec.desc}
                     </span>
                   </button>
@@ -208,21 +208,21 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
 
           {/* Upload or Camera Capture Box */}
           <div>
-            <label className="block text-xs font-bold text-slate-300 mb-2 uppercase tracking-wide">
+            <label className="block text-xs font-bold text-slate-700 mb-2 uppercase tracking-wide">
               2. Capturar Fotografía o Subir Archivo:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Celular / Camera Direct trigger */}
               <div
                 onClick={() => cameraInputRef.current?.click()}
-                className="border-2 border-dashed border-emerald-500/40 hover:border-emerald-400 rounded-xl p-5 text-center cursor-pointer bg-emerald-950/20 hover:bg-emerald-950/40 transition-all flex flex-col items-center justify-center gap-2 group"
+                className="border-2 border-dashed border-emerald-300 hover:border-emerald-400 rounded-xl p-5 text-center cursor-pointer bg-emerald-50 hover:bg-emerald-100 transition-all flex flex-col items-center justify-center gap-2 group"
               >
-                <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform shadow-inner">
+                <div className="w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 group-hover:scale-110 transition-transform shadow-inner">
                   <Camera className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs font-black text-emerald-300">Tomar Foto con Celular o Cámara</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Captura directa instantánea en planta</div>
+                  <div className="text-xs font-black text-emerald-700">Tomar Foto con Celular o Cámara</div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">Captura directa instantánea en planta</div>
                 </div>
                 <input
                   ref={cameraInputRef}
@@ -239,14 +239,14 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
               {/* Subir archivo de imagen */}
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-slate-700 hover:border-slate-500 rounded-xl p-5 text-center cursor-pointer bg-slate-850 hover:bg-slate-800 transition-all flex flex-col items-center justify-center gap-2 group"
+                className="border-2 border-dashed border-slate-300 hover:border-slate-500 rounded-xl p-5 text-center cursor-pointer bg-slate-50 hover:bg-slate-100 transition-all flex flex-col items-center justify-center gap-2 group"
               >
-                <div className="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 group-hover:text-white transition-colors">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 group-hover:text-slate-900 transition-colors">
                   <Upload className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-white">Subir Imagen o Captura</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">Formatos JPG, PNG, WEBP o PDF escaneado</div>
+                  <div className="text-xs font-bold text-slate-900">Subir Imagen o Captura</div>
+                  <div className="text-[10px] text-slate-600 mt-0.5">Formatos JPG, PNG, WEBP o PDF escaneado</div>
                 </div>
                 <input
                   ref={fileInputRef}
@@ -263,11 +263,11 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
 
           {/* Image Preview & Process Button */}
           {imagePreview && (
-            <div className="p-4 bg-slate-850 rounded-xl border border-slate-700 space-y-3">
+            <div className="p-4 bg-slate-50 rounded-xl border border-slate-300 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-200">Vista Previa de la Fotografía:</span>
-                  <span className="text-[11px] text-emerald-400 font-semibold">
+                  <span className="text-xs font-bold text-slate-800">Vista Previa de la Fotografía:</span>
+                  <span className="text-[11px] text-emerald-700 font-semibold">
                     ({selectedFile?.name || "Foto capturada"})
                   </span>
                 </div>
@@ -305,22 +305,22 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
 
           {/* Error Notice */}
           {errorMsg && (
-            <div className="p-3 bg-rose-950/50 border border-rose-800 rounded-xl text-xs text-rose-300 flex items-center gap-2.5">
-              <AlertTriangle className="w-5 h-5 shrink-0 text-rose-400" />
+            <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-xs text-rose-700 flex items-center gap-2.5">
+              <AlertTriangle className="w-5 h-5 shrink-0 text-rose-600" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {/* Extracted Data Review & Confirmation */}
           {extractedData && (
-            <div className="p-4 bg-slate-950 rounded-xl border border-emerald-500/50 space-y-3 shadow-inner">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs">
+            <div className="p-4 bg-slate-50 rounded-xl border border-emerald-300 space-y-3 shadow-inner">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Datos Extraídos con Éxito para: {currentSectionMeta.label}</span>
                 </div>
                 {confidence && (
-                  <span className="px-2 py-0.5 rounded bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded bg-emerald-100 border border-emerald-300 text-emerald-700 text-[10px] font-bold">
                     Confianza: {confidence}
                   </span>
                 )}
@@ -330,50 +330,50 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
               <div className="space-y-2">
                 {/* 1. If DATOS DE INGRESO */}
                 {(selectedSeccion === "DATOS_INGRESO" || extractedData.datosIngreso) && (
-                  <div className="bg-slate-900 rounded-lg p-3 border border-slate-800 text-xs">
-                    <div className="font-bold text-emerald-300 text-[11px] mb-2 flex items-center gap-1.5">
+                  <div className="bg-white rounded-lg p-3 border border-slate-200 text-xs">
+                    <div className="font-bold text-emerald-700 text-[11px] mb-2 flex items-center gap-1.5">
                       <span>📦 Valores Detectados de Ingreso:</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Procedencia</span>
-                        <span className="font-bold text-white">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Procedencia</span>
+                        <span className="font-bold text-slate-900">
                           {extractedData.datosIngreso?.procedencia || extractedData.procedencia || "No detectado"}
                         </span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Código</span>
-                        <span className="font-mono font-bold text-emerald-400">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Código</span>
+                        <span className="font-mono font-bold text-emerald-700">
                           {extractedData.datosIngreso?.codigo || extractedData.codigo || extractedData.LOTE_ID || "No detectado"}
                         </span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">N° Sacos</span>
-                        <span className="font-bold text-white">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">N° Sacos</span>
+                        <span className="font-bold text-slate-900">
                           {extractedData.datosIngreso?.numSacos || extractedData.numSacos || "No detectado"}
                         </span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Peso Total (Kg)</span>
-                        <span className="font-bold text-white">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Peso Total (Kg)</span>
+                        <span className="font-bold text-slate-900">
                           {extractedData.datosIngreso?.pesoKg || extractedData.datosIngreso?.pesoTotalKg || extractedData.pesoKg || "35000"} kg
                         </span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Variedad</span>
-                        <span className="font-bold text-cyan-300">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Variedad</span>
+                        <span className="font-bold text-cyan-700">
                           {extractedData.datosIngreso?.variedad || extractedData.variedad || "No detectado"}
                         </span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">% Humedad</span>
-                        <span className="font-bold text-amber-400">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">% Humedad</span>
+                        <span className="font-bold text-amber-700">
                           {extractedData.datosIngreso?.humedadPct || extractedData.HUMEDAD || extractedData.humedadPct || "No detectado"} %
                         </span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800 col-span-2">
-                        <span className="text-[10px] text-slate-400 block">Tiempo Reposo</span>
-                        <span className="font-bold text-white">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200 col-span-2">
+                        <span className="text-[10px] text-slate-600 block">Tiempo Reposo</span>
+                        <span className="font-bold text-slate-900">
                           {extractedData.datosIngreso?.tiempoReposo || "45 min"}
                         </span>
                       </div>
@@ -383,34 +383,34 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
 
                 {/* 2. If PARAMETROS DEL PADDY */}
                 {(selectedSeccion === "PARAMETROS_PADDY" || extractedData.parametrosPaddy || extractedData.RI !== undefined) && (
-                  <div className="bg-slate-900 rounded-lg p-3 border border-slate-800 text-xs">
-                    <div className="font-bold text-emerald-300 text-[11px] mb-2 flex items-center gap-1.5">
+                  <div className="bg-white rounded-lg p-3 border border-slate-200 text-xs">
+                    <div className="font-bold text-emerald-700 text-[11px] mb-2 flex items-center gap-1.5">
                       <span>🌾 Valores de Calidad y Rendimientos Detectados:</span>
                     </div>
                     <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-[11px]">
-                      <div className="bg-slate-950 p-1.5 rounded border border-slate-800">
-                        <span className="text-[9.5px] text-slate-400 block">Humedad (H.I)</span>
-                        <span className="font-bold text-amber-400">{extractedData.HUMEDAD ?? extractedData.H_I ?? "-"}%</span>
+                      <div className="bg-slate-50 p-1.5 rounded border border-slate-200">
+                        <span className="text-[9.5px] text-slate-600 block">Humedad (H.I)</span>
+                        <span className="font-bold text-amber-700">{extractedData.HUMEDAD ?? extractedData.H_I ?? "-"}%</span>
                       </div>
-                      <div className="bg-slate-950 p-1.5 rounded border border-slate-800">
-                        <span className="text-[9.5px] text-slate-400 block">Rend. Integral</span>
-                        <span className="font-bold text-white">{extractedData.RI ?? "-"}%</span>
+                      <div className="bg-slate-50 p-1.5 rounded border border-slate-200">
+                        <span className="text-[9.5px] text-slate-600 block">Rend. Integral</span>
+                        <span className="font-bold text-slate-900">{extractedData.RI ?? "-"}%</span>
                       </div>
-                      <div className="bg-slate-950 p-1.5 rounded border border-slate-800">
-                        <span className="text-[9.5px] text-slate-400 block">Rend. Blanco</span>
-                        <span className="font-bold text-white">{extractedData.RB ?? "-"}%</span>
+                      <div className="bg-slate-50 p-1.5 rounded border border-slate-200">
+                        <span className="text-[9.5px] text-slate-600 block">Rend. Blanco</span>
+                        <span className="font-bold text-slate-900">{extractedData.RB ?? "-"}%</span>
                       </div>
-                      <div className="bg-slate-950 p-1.5 rounded border border-slate-800">
-                        <span className="text-[9.5px] text-slate-400 block">Quebrado (Q)</span>
-                        <span className="font-bold text-rose-400">{extractedData.QI ?? extractedData.Q ?? extractedData.QUEBRADO ?? "-"}%</span>
+                      <div className="bg-slate-50 p-1.5 rounded border border-slate-200">
+                        <span className="text-[9.5px] text-slate-600 block">Quebrado (Q)</span>
+                        <span className="font-bold text-rose-600">{extractedData.QI ?? extractedData.Q ?? extractedData.QUEBRADO ?? "-"}%</span>
                       </div>
-                      <div className="bg-slate-950 p-1.5 rounded border border-slate-800">
-                        <span className="text-[9.5px] text-slate-400 block">Trizado (TZ)</span>
-                        <span className="font-bold text-rose-400">{extractedData.TZ ?? extractedData.TRIZADO ?? "-"}%</span>
+                      <div className="bg-slate-50 p-1.5 rounded border border-slate-200">
+                        <span className="text-[9.5px] text-slate-600 block">Trizado (TZ)</span>
+                        <span className="font-bold text-rose-600">{extractedData.TZ ?? extractedData.TRIZADO ?? "-"}%</span>
                       </div>
-                      <div className="bg-slate-950 p-1.5 rounded border border-slate-800">
-                        <span className="text-[9.5px] text-slate-400 block">Blancura</span>
-                        <span className="font-bold text-cyan-400">{extractedData.BLANCO_PULIDO ?? extractedData.BL ?? extractedData.BL_I ?? "-"}</span>
+                      <div className="bg-slate-50 p-1.5 rounded border border-slate-200">
+                        <span className="text-[9.5px] text-slate-600 block">Blancura</span>
+                        <span className="font-bold text-cyan-700">{extractedData.BLANCO_PULIDO ?? extractedData.BL ?? extractedData.BL_I ?? "-"}</span>
                       </div>
                     </div>
                   </div>
@@ -418,26 +418,26 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
 
                 {/* 3. If DATOS DE VAPORIZADO */}
                 {(selectedSeccion === "DATOS_VAPORIZADO" || extractedData.datosVaporizado || extractedData.presionVapor !== undefined) && (
-                  <div className="bg-slate-900 rounded-lg p-3 border border-slate-800 text-xs">
-                    <div className="font-bold text-amber-300 text-[11px] mb-2 flex items-center gap-1.5">
+                  <div className="bg-white rounded-lg p-3 border border-slate-200 text-xs">
+                    <div className="font-bold text-amber-700 text-[11px] mb-2 flex items-center gap-1.5">
                       <span>🔥 Parámetros de Autoclave & Vaporizado:</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Presión Vapor</span>
-                        <span className="font-bold text-emerald-400">{extractedData.datosVaporizado?.presionVapor ?? extractedData.PRESION_BAR ?? "0.45"} bar</span>
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Presión Vapor</span>
+                        <span className="font-bold text-emerald-700">{extractedData.datosVaporizado?.presionVapor ?? extractedData.PRESION_BAR ?? "0.45"} bar</span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">RPM</span>
-                        <span className="font-bold text-white">{extractedData.datosVaporizado?.rpm ?? extractedData.RPM ?? "18"} RPM</span>
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">RPM</span>
+                        <span className="font-bold text-slate-900">{extractedData.datosVaporizado?.rpm ?? extractedData.RPM ?? "18"} RPM</span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Temp. Trabajo</span>
-                        <span className="font-bold text-white">{extractedData.datosVaporizado?.tempTrabajo ?? "128 / 130"} °C</span>
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Temp. Trabajo</span>
+                        <span className="font-bold text-slate-900">{extractedData.datosVaporizado?.tempTrabajo ?? "128 / 130"} °C</span>
                       </div>
-                      <div className="bg-slate-950 p-2 rounded border border-slate-800">
-                        <span className="text-[10px] text-slate-400 block">Inyección Vapor</span>
-                        <span className="font-mono text-amber-400">
+                      <div className="bg-slate-50 p-2 rounded border border-slate-200">
+                        <span className="text-[10px] text-slate-600 block">Inyección Vapor</span>
+                        <span className="font-mono text-amber-700">
                           {extractedData.datosVaporizado?.inyeccionVapor?.inicio || "--"} a {extractedData.datosVaporizado?.inyeccionVapor?.fin || "--"}
                         </span>
                       </div>
@@ -446,11 +446,11 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
                 )}
 
                 {/* Raw JSON viewer toggle if user wants full details */}
-                <details className="text-[11px] text-slate-400">
-                  <summary className="cursor-pointer hover:text-slate-200 font-semibold py-1">
+                <details className="text-[11px] text-slate-600">
+                  <summary className="cursor-pointer hover:text-slate-800 font-semibold py-1">
                     Ver estructura JSON completa extraída ({Object.keys(extractedData).length} campos)
                   </summary>
-                  <pre className="mt-1 p-2 bg-slate-900 border border-slate-800 rounded font-mono text-[10px] text-emerald-400 max-h-36 overflow-y-auto">
+                  <pre className="mt-1 p-2 bg-white border border-slate-200 rounded font-mono text-[10px] text-emerald-700 max-h-36 overflow-y-auto">
                     {JSON.stringify(extractedData, null, 2)}
                   </pre>
                 </details>
@@ -460,11 +460,11 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 sm:p-5 border-t border-slate-800 flex items-center justify-between bg-slate-950/80 sticky bottom-0 z-10">
+        <div className="p-4 sm:p-5 border-t border-slate-200 flex items-center justify-between bg-slate-50 sticky bottom-0 z-10">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
           >
             Cancelar
           </button>
@@ -474,7 +474,7 @@ export const PlantSheetOCRModal: React.FC<PlantSheetOCRModalProps> = ({
               id="btn-apply-plant-ocr"
               type="button"
               onClick={handleApply}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl flex items-center gap-2 shadow-xl hover:shadow-emerald-900/40 active:scale-95 transition-all cursor-pointer"
+              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl flex items-center gap-2 shadow-xl hover:shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Aplicar Datos a la Hoja de Planta</span>

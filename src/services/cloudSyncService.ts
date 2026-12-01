@@ -237,7 +237,7 @@ class CloudSyncService {
           const docRef = doc(db, item.col, item.docId);
           await setDoc(docRef, cleanFirestoreData({
             ...item.data,
-            updatedAt: new Date().toISOString()
+            updatedAt: item.data?.updatedAt || new Date().toISOString()
           }), { merge: item.merge });
           this.status.lastSyncTime = new Date();
           this.notifyStatus();
@@ -1095,18 +1095,37 @@ class CloudSyncService {
     if (!batchId) return;
     return this.enqueueWrite(async () => {
       try {
+        const rawUpper = batchId.toString().trim().toUpperCase();
         const cleanId = batchId.toString().trim().replace(/[\/\s]/g, "_");
-        const normKey = batchId.toString().trim().toUpperCase().replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+        const cleanUpper = cleanId.toUpperCase();
+        const normalizeBatchKey = (val?: string) =>
+          (val || "")
+            .toString()
+            .trim()
+            .toUpperCase()
+            .replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B|CTRL|AV)[\s\-_:]*/i, "")
+            .replace(/[\s\-_]/g, "");
+        const targetNorm = normalizeBatchKey(rawUpper);
 
-        // Cancelar y remover cualquier escritura pendiente en coalescencia
+        const isExactBatchMatch = (candidate?: string): boolean => {
+          if (!candidate) return false;
+          const cUpper = candidate.toString().trim().toUpperCase();
+          if (!cUpper) return false;
+          if (cUpper === rawUpper || cUpper === cleanUpper) return true;
+          const cNorm = normalizeBatchKey(cUpper);
+          return Boolean(targetNorm && cNorm && cNorm === targetNorm);
+        };
+
+        // Cancelar y remover cualquier escritura pendiente en coalescencia perteneciente exactamente a este batch
         for (const k of Array.from(this.pendingDocWrites.keys())) {
-          if (
-            (k.startsWith("batchesVaporizado/") || k.startsWith("programaciones/") || k.startsWith("batchLotes/")) &&
-            (k.includes(cleanId) || (normKey && k.includes(normKey)))
-          ) {
-            const pending = this.pendingDocWrites.get(k);
-            if (pending?.timer) clearTimeout(pending.timer);
-            this.pendingDocWrites.delete(k);
+          if (k.startsWith("batchesVaporizado/") || k.startsWith("programaciones/") || k.startsWith("batchLotes/") || k.startsWith("controlesVaporizado/")) {
+            const docPart = k.slice(k.indexOf("/") + 1);
+            const blMatch = k.startsWith("batchLotes/") && docPart.toUpperCase().startsWith(`BL-${rawUpper}-`);
+            if (isExactBatchMatch(docPart) || blMatch) {
+              const pending = this.pendingDocWrites.get(k);
+              if (pending?.timer) clearTimeout(pending.timer);
+              this.pendingDocWrites.delete(k);
+            }
           }
         }
 
@@ -1116,20 +1135,19 @@ class CloudSyncService {
           deleteDoc(doc(db, "controlesVaporizado", `CTRL-${cleanId}`)),
           deleteDoc(doc(db, "analisisVaporizados", cleanId)),
           deleteDoc(doc(db, "programaciones", cleanId)),
-          deleteDoc(doc(db, "programaciones", `PROG-${cleanId}`))
+          deleteDoc(doc(db, "programaciones", `PROG-${cleanId}`)),
+          deleteDoc(doc(db, "programaciones", `PROG-BATCH-${cleanId}`))
         ];
 
         try {
           const blSnap = await getDocs(collection(db, "batchLotes"));
           blSnap.docs.forEach((d) => {
             const data = d.data();
-            const bIdUpper = (data?.BATCH_ID || "").toString().trim().toUpperCase();
-            if (
-              bIdUpper === batchId.toUpperCase() || 
-              bIdUpper === cleanId.toUpperCase() || 
-              d.id.startsWith(cleanId) ||
-              (normKey && bIdUpper.includes(normKey))
-            ) {
+            const blBatch = data?.BATCH_ID || data?.correlativo || "";
+            const docStartsWithBatch =
+              d.id.toUpperCase().startsWith(`BL-${rawUpper}-`) ||
+              d.id.toUpperCase().startsWith(`BL-${cleanUpper}-`);
+            if (isExactBatchMatch(blBatch) || isExactBatchMatch(d.id) || docStartsWithBatch) {
               deleteOps.push(deleteDoc(d.ref));
             }
           });
@@ -1139,8 +1157,38 @@ class CloudSyncService {
           const bvSnap = await getDocs(collection(db, "batchesVaporizado"));
           bvSnap.docs.forEach((d) => {
             const data = d.data();
-            const bId = (data?.BATCH_ID || data?.CORRELATIVO || "").toString().trim().toUpperCase();
-            if (bId === batchId.toUpperCase() || bId === cleanId.toUpperCase() || d.id === cleanId || (normKey && bId.includes(normKey))) {
+            if (
+              isExactBatchMatch(data?.BATCH_ID) ||
+              isExactBatchMatch(data?.CORRELATIVO) ||
+              isExactBatchMatch(data?.id) ||
+              isExactBatchMatch(d.id)
+            ) {
+              deleteOps.push(deleteDoc(d.ref));
+            }
+          });
+        } catch {}
+
+        try {
+          const ctrlSnap = await getDocs(collection(db, "controlesVaporizado"));
+          ctrlSnap.docs.forEach((d) => {
+            const data = d.data();
+            if (
+              isExactBatchMatch(data?.BATCH_ID) ||
+              isExactBatchMatch(data?.CORRELATIVO) ||
+              isExactBatchMatch(data?.CODIGO_INTERNO) ||
+              isExactBatchMatch(data?.datosIngreso?.codigo) ||
+              isExactBatchMatch(d.id)
+            ) {
+              deleteOps.push(deleteDoc(d.ref));
+            }
+          });
+        } catch {}
+
+        try {
+          const avSnap = await getDocs(collection(db, "analisisVaporizados"));
+          avSnap.docs.forEach((d) => {
+            const data = d.data();
+            if (isExactBatchMatch(data?.BATCH_ID) || isExactBatchMatch(data?.CORRELATIVO) || isExactBatchMatch(d.id)) {
               deleteOps.push(deleteDoc(d.ref));
             }
           });
@@ -1150,9 +1198,13 @@ class CloudSyncService {
           const progSnap = await getDocs(collection(db, "programaciones"));
           progSnap.docs.forEach((d) => {
             const data = d.data();
-            const dBatch = (data?.batch || "").toString().trim().toUpperCase();
-            const dId = (data?.id || "").toString().trim().toUpperCase();
-            if (dBatch === batchId.toUpperCase() || dId === batchId.toUpperCase() || d.id === cleanId || (normKey && dBatch.includes(normKey))) {
+            if (
+              isExactBatchMatch(data?.batch) ||
+              isExactBatchMatch(data?.id) ||
+              isExactBatchMatch(data?.PROGRAMACION_ID) ||
+              isExactBatchMatch(data?.BATCH_ID) ||
+              isExactBatchMatch(d.id)
+            ) {
               deleteOps.push(deleteDoc(d.ref));
             }
           });
@@ -1276,6 +1328,96 @@ class CloudSyncService {
   }
 
   /**
+   * Reemplaza de forma atómica los batchLotes de un batch en Firestore,
+   * eliminando documentos huérfanos de lotes que fueron retirados o reindexados al editar.
+   */
+  public async replaceBatchLotesInCloud(
+    batchCode: string,
+    batchLotesList: BatchLote[],
+    originalBatchCode?: string
+  ): Promise<void> {
+    if (!batchCode) return;
+    const normCode = (val?: string) =>
+      (val || "")
+        .toString()
+        .trim()
+        .toUpperCase()
+        .replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B)[\s\-_:]*/i, "")
+        .replace(/[\s\-_]/g, "");
+
+    const targetUpper = batchCode.toString().trim().toUpperCase();
+    const targetNorm = normCode(batchCode);
+    const origUpper = (originalBatchCode || "").toString().trim().toUpperCase();
+    const origNorm = normCode(originalBatchCode);
+
+    const keepDocIds = new Set<string>();
+    const operations: Array<{ ref: any; data: any }> = [];
+    const nowIso = new Date().toISOString();
+
+    for (const bl of (batchLotesList || [])) {
+      if (!bl || (!bl.BATCH_LOTE_ID && (!bl.BATCH_ID || !bl.LOTE_ID))) continue;
+      const rawId = bl.BATCH_LOTE_ID || `BL-${bl.BATCH_ID}-${bl.LOTE_ID}-${bl.PARTE || 1}`;
+      const cleanId = rawId.toString().trim().replace(/[\/\s]/g, "_");
+      keepDocIds.add(cleanId);
+      operations.push({
+        ref: doc(db, "batchLotes", cleanId),
+        data: cleanFirestoreData({
+          ...bl,
+          BATCH_LOTE_ID: cleanId,
+          updatedAt: (bl as any).updatedAt || nowIso
+        })
+      });
+    }
+
+    return this.enqueueWrite(async () => {
+      try {
+        this.isWritingToCloud = true;
+
+        // 1. Buscar y eliminar documentos antiguos de batchLotes para este batch que ya no están en la mezcla actual
+        try {
+          const blSnap = await getDocs(collection(db, "batchLotes"));
+          const deleteOps: Promise<any>[] = [];
+          blSnap.docs.forEach((d) => {
+            if (keepDocIds.has(d.id)) return;
+            const data = d.data();
+            const bIdUpper = (data?.BATCH_ID || data?.correlativo || "").toString().trim().toUpperCase();
+            const bIdNorm = normCode(bIdUpper);
+            const belongsToTarget =
+              bIdUpper === targetUpper ||
+              (targetNorm && bIdNorm === targetNorm) ||
+              (origUpper && bIdUpper === origUpper) ||
+              (origNorm && bIdNorm === origNorm);
+
+            if (belongsToTarget) {
+              deleteOps.push(deleteDoc(d.ref));
+            }
+          });
+          if (deleteOps.length > 0) {
+            await Promise.allSettled(deleteOps);
+          }
+        } catch {
+          // ignore cleanup read errors
+        }
+
+        // 2. Escribir los batchLotes vigentes
+        if (operations.length > 0) {
+          await this.commitOperationsInBatches(operations);
+        }
+
+        this.status.lastSyncTime = new Date();
+        this.notifyStatus();
+      } catch (err: any) {
+        if (isFirestoreQuotaOrResourceError(err)) {
+          return;
+        }
+        console.warn("[CloudSync] Aviso reemplazando batchLotes en Firestore:", err?.message || err);
+      } finally {
+        this.isWritingToCloud = false;
+      }
+    });
+  }
+
+  /**
    * Guarda un análisis seco en Firestore con coalescencia y sincronización inmediata
    */
   public async syncAnalisisSeco(asData: AnalisisSeco): Promise<void> {
@@ -1337,17 +1479,64 @@ class CloudSyncService {
   /**
    * Guarda una programación oficial en Firestore con coalescencia y sincronización inmediata
    */
-  public async syncProgramacion(prog: ProgramacionApit | any): Promise<void> {
+  public async syncProgramacion(
+    prog: ProgramacionApit | any,
+    options?: { cleanupDuplicates?: boolean }
+  ): Promise<void> {
     const rawId = prog?.PROGRAMACION_ID || prog?.id || prog?.batch;
     if (!prog || !rawId) return;
     const lotesActuales = localDB.getLotes();
     if (!lotesActuales || lotesActuales.length === 0) return;
     removeDeletedProgramacionTombstone([prog?.id, prog?.batch, prog?.PROGRAMACION_ID].filter(Boolean) as string[]);
     const cleanId = rawId.toString().trim().replace(/[\/\s]/g, "_");
-    return this.queueDocWrite("programaciones", cleanId, {
+    const payload = {
       ...prog,
-      PROGRAMACION_ID: prog.PROGRAMACION_ID || cleanId
-    }, { merge: true, debounceMs: 0 });
+      PROGRAMACION_ID: prog.PROGRAMACION_ID || cleanId,
+      updatedAt: prog.updatedAt || new Date().toISOString()
+    };
+
+    const writePromise = this.queueDocWrite("programaciones", cleanId, payload, { merge: false, debounceMs: 0 });
+
+    // Si es una edición/guardado directo, limpiar posibles documentos duplicados con el mismo código de batch bajo otro docId
+    if (options?.cleanupDuplicates && prog?.batch) {
+      const normCode = (val?: string) =>
+        (val || "")
+          .toString()
+          .trim()
+          .toUpperCase()
+          .replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B)[\s\-_:]*/i, "")
+          .replace(/[\s\-_]/g, "");
+      const targetBatchUpper = prog.batch.toString().trim().toUpperCase();
+      const targetBatchNorm = normCode(targetBatchUpper);
+      const origBatchNorm = prog.originalBatch ? normCode(prog.originalBatch) : "";
+
+      this.enqueueWrite(async () => {
+        try {
+          const progSnap = await getDocs(collection(db, "programaciones"));
+          const deleteOps: Promise<any>[] = [];
+          progSnap.docs.forEach((d) => {
+            if (d.id === cleanId) return;
+            const data = d.data();
+            const dBatchUpper = (data?.batch || "").toString().trim().toUpperCase();
+            const dBatchNorm = normCode(dBatchUpper);
+            const sameBatch =
+              (dBatchUpper && dBatchUpper === targetBatchUpper) ||
+              (targetBatchNorm && dBatchNorm === targetBatchNorm) ||
+              (origBatchNorm && dBatchNorm === origBatchNorm);
+            if (sameBatch) {
+              deleteOps.push(deleteDoc(d.ref));
+            }
+          });
+          if (deleteOps.length > 0) {
+            await Promise.allSettled(deleteOps);
+          }
+        } catch {
+          // ignore
+        }
+      }).catch(() => {});
+    }
+
+    return writePromise;
   }
 
   /**
@@ -1357,47 +1546,57 @@ class CloudSyncService {
     if (!progId) return;
     return this.enqueueWrite(async () => {
       try {
+        const rawUpper = progId.toString().trim().toUpperCase();
         const cleanId = progId.toString().trim().replace(/[\/\s]/g, "_");
-        const normKey = progId.toString().trim().toUpperCase().replace(/^(BATCH|BAT|B|PROG|PROG-BATCH)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "");
+        const cleanUpper = cleanId.toUpperCase();
+        const normalizeProgKey = (val?: string) =>
+          (val || "")
+            .toString()
+            .trim()
+            .toUpperCase()
+            .replace(/^(PROG[\-_]?BATCH|PROG|BATCH|BAT|B)[\s\-_:]*/i, "")
+            .replace(/[\s\-_]/g, "");
+        const targetNorm = normalizeProgKey(rawUpper);
 
-        // Cancelar y remover cualquier escritura pendiente en coalescencia para esta programación
+        const isExactProgMatch = (candidate?: string): boolean => {
+          if (!candidate) return false;
+          const cUpper = candidate.toString().trim().toUpperCase();
+          if (!cUpper) return false;
+          if (cUpper === rawUpper || cUpper === cleanUpper) return true;
+          const cNorm = normalizeProgKey(cUpper);
+          return Boolean(targetNorm && cNorm && cNorm === targetNorm);
+        };
+
+        // Cancelar y remover cualquier escritura pendiente en coalescencia para esta programación exacta
         for (const k of Array.from(this.pendingDocWrites.keys())) {
-          if (k.startsWith("programaciones/") && (k.includes(cleanId) || (normKey && k.includes(normKey)))) {
-            const pending = this.pendingDocWrites.get(k);
-            if (pending?.timer) clearTimeout(pending.timer);
-            this.pendingDocWrites.delete(k);
+          if (k.startsWith("programaciones/")) {
+            const docPart = k.slice("programaciones/".length);
+            if (isExactProgMatch(docPart)) {
+              const pending = this.pendingDocWrites.get(k);
+              if (pending?.timer) clearTimeout(pending.timer);
+              this.pendingDocWrites.delete(k);
+            }
           }
         }
 
         const deleteOps: Promise<any>[] = [
           deleteDoc(doc(db, "programaciones", cleanId)),
-          deleteDoc(doc(db, "programaciones", `PROG-${cleanId}`))
+          deleteDoc(doc(db, "programaciones", `PROG-${cleanId}`)),
+          deleteDoc(doc(db, "programaciones", `PROG-BATCH-${cleanId}`))
         ];
 
-        // Buscar y eliminar en Firestore cualquier documento cuya clave o datos coincidan
+        // Buscar y eliminar en Firestore documentos cuya clave única coincida exactamente (sin .includes ni caso)
         try {
           const progSnap = await getDocs(collection(db, "programaciones"));
           progSnap.docs.forEach((d) => {
             const data = d.data();
-            const dBatch = (data?.batch || "").toString().trim().toUpperCase();
-            const dId = (data?.id || "").toString().trim().toUpperCase();
-            const dProgId = (data?.PROGRAMACION_ID || "").toString().trim().toUpperCase();
-            const dCaso = (data?.caso || "").toString().trim().toUpperCase();
-            const docIdUpper = d.id.toUpperCase();
-
-            const matches = 
-              d.id === cleanId ||
-              docIdUpper === cleanId.toUpperCase() ||
-              dBatch === progId.toUpperCase() ||
-              dId === progId.toUpperCase() ||
-              dProgId === progId.toUpperCase() ||
-              dCaso === progId.toUpperCase() ||
-              (normKey && (
-                dBatch.replace(/^(BATCH|BAT|B)[\s\-_:]*/i, "").replace(/[\s\-_]/g, "") === normKey ||
-                docIdUpper.includes(normKey)
-              ));
-
-            if (matches) {
+            if (
+              isExactProgMatch(d.id) ||
+              isExactProgMatch(data?.batch) ||
+              isExactProgMatch(data?.id) ||
+              isExactProgMatch(data?.PROGRAMACION_ID) ||
+              isExactProgMatch(data?.BATCH_ID)
+            ) {
               deleteOps.push(deleteDoc(d.ref));
             }
           });

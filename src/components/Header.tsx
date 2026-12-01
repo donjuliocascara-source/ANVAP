@@ -152,44 +152,44 @@ export const Header: React.FC<HeaderProps> = ({
       case "INGENIERO_PROGRAMADOR":
       case "ADMINISTRADOR":
       case "ADMIN":
-        return <Code2 className="w-3.5 h-3.5 text-purple-300" />;
+        return <Code2 className="w-3.5 h-3.5 text-purple-700" />;
       case "JEFE_VAPORIZADO":
       case "JEFE_PLANTA":
-        return <Flame className="w-3.5 h-3.5 text-amber-300" />;
+        return <Flame className="w-3.5 h-3.5 text-amber-700" />;
       case "JEFE_ACOPIO":
-        return <Package className="w-3.5 h-3.5 text-teal-300" />;
+        return <Package className="w-3.5 h-3.5 text-teal-700" />;
       case "JEFE_CALIDAD":
-        return <ShieldAlert className="w-3.5 h-3.5 text-cyan-300" />;
+        return <ShieldAlert className="w-3.5 h-3.5 text-cyan-700" />;
       case "SUPERVISOR":
-        return <ShieldCheck className="w-3.5 h-3.5 text-blue-300" />;
+        return <ShieldCheck className="w-3.5 h-3.5 text-blue-700" />;
       case "ANALISTA_CALIDAD":
       case "CONTROL_CALIDAD":
       case "CALIDAD":
-        return <Microscope className="w-3.5 h-3.5 text-emerald-300" />;
+        return <Microscope className="w-3.5 h-3.5 text-emerald-700" />;
       case "OPERARIO":
       case "OPERADOR":
-        return <Gauge className="w-3.5 h-3.5 text-amber-400" />;
+        return <Gauge className="w-3.5 h-3.5 text-amber-700" />;
       case "GERENCIA":
-        return <Briefcase className="w-3.5 h-3.5 text-indigo-300" />;
+        return <Briefcase className="w-3.5 h-3.5 text-indigo-700" />;
       case "AUDITOR":
-        return <CheckSquare className="w-3.5 h-3.5 text-slate-300" />;
+        return <CheckSquare className="w-3.5 h-3.5 text-slate-700" />;
       default:
-        return <User className="w-3.5 h-3.5 text-slate-300" />;
+        return <User className="w-3.5 h-3.5 text-slate-700" />;
     }
   };
 
   return (
-    <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50 shadow-md">
+    <header className="bg-white text-slate-900 border-b border-slate-200 sticky top-0 z-50 shadow-md">
       {/* Dynamic Floating Notification for Restricted Permission feedback */}
       {permissionToast && (
-        <div className="bg-rose-950/95 border-b border-rose-700/80 px-4 py-2 text-rose-200 text-xs font-semibold flex items-center justify-between shadow-lg animate-in slide-in-from-top duration-150">
+        <div className="bg-rose-50 border-b border-rose-300 px-4 py-2 text-rose-800 text-xs font-semibold flex items-center justify-between shadow-lg animate-in slide-in-from-top duration-150">
           <div className="flex items-center gap-2 max-w-4xl mx-auto w-full">
-            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
             <span>{permissionToast}</span>
           </div>
           <button 
             onClick={() => setPermissionToast(null)}
-            className="text-rose-400 hover:text-white text-xs px-2 py-0.5"
+            className="text-rose-600 hover:text-slate-900 text-xs px-2 py-0.5"
           >
             ✕
           </button>
@@ -204,18 +204,18 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="font-black text-base sm:text-lg tracking-tight text-white flex items-center gap-1.5 whitespace-nowrap">
-                <span className="text-amber-400 font-extrabold tracking-wider">ANVAP</span>
-                <span className="text-slate-300 font-normal text-xs sm:text-sm hidden md:inline">| Planta de Vaporizado y Secado</span>
+              <h1 className="font-black text-base sm:text-lg tracking-tight text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
+                <span className="text-amber-700 font-extrabold tracking-wider">ANVAP</span>
+                <span className="text-slate-700 font-normal text-xs sm:text-sm hidden md:inline">| Planta de Vaporizado y Secado</span>
               </h1>
-              <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <span className="inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-black bg-amber-100 text-amber-700 border border-amber-300">
                 v2.0
               </span>
             </div>
-            <div className="text-[11px] text-slate-400 hidden xl:flex items-center gap-1.5 whitespace-nowrap">
-              <span>Desarrollado por: <strong className="text-purple-300 font-bold">Ing. Fredy Granados Caicedo</strong></span>
+            <div className="text-[11px] text-slate-600 hidden xl:flex items-center gap-1.5 whitespace-nowrap">
+              <span>Desarrollado por: <strong className="text-purple-700 font-bold">Ing. Fredy Granados Caicedo</strong></span>
               <span className="text-slate-600">•</span>
-              <span className="text-slate-400 font-medium">ItsyCreaciones</span>
+              <span className="text-slate-600 font-medium">ItsyCreaciones</span>
             </div>
           </div>
         </div>
@@ -228,12 +228,12 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={canUseOCR ? onOpenOCR : () => handleRestrictedAction(obtenerMensajeRestriccion("usar_ocr_documentos"))}
             className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors shadow-sm active:scale-95 cursor-pointer shrink-0 ${
               canUseOCR
-                ? "bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40"
-                : "bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed opacity-60"
+                ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300"
+                : "bg-slate-100 text-slate-500 border border-slate-300 cursor-not-allowed opacity-60"
             }`}
             title={canUseOCR ? "Subir foto de formatos o tickets con OCR IA" : "Función restringida"}
           >
-            <Camera className={`w-3.5 h-3.5 ${canUseOCR ? "text-emerald-400" : "text-slate-500"}`} />
+            <Camera className={`w-3.5 h-3.5 ${canUseOCR ? "text-emerald-700" : "text-slate-500"}`} />
             <span className="hidden md:inline">Subir Foto</span>
             {!canUseOCR && <Lock className="w-2.5 h-2.5 text-slate-500 ml-0.5" />}
           </button>
@@ -244,12 +244,12 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={canSyncExcel ? onOpenExcelSync : () => handleRestrictedAction(obtenerMensajeRestriccion("sincronizar_excel"))}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all active:scale-95 cursor-pointer shrink-0 shadow-sm ${
               canSyncExcel
-                ? "bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-200 border border-emerald-500/50 ring-1 ring-emerald-500/30"
-                : "bg-slate-800/50 text-slate-500 border border-slate-800 cursor-not-allowed opacity-60"
+                ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 ring-1 ring-emerald-500/20"
+                : "bg-slate-100 text-slate-500 border border-slate-200 cursor-not-allowed opacity-60"
             }`}
             title={canSyncExcel ? "Importar / Exportar 12 Hojas de Excel (Lotes, Análisis, Programación)" : "Sincronización restringida para este rol"}
           >
-            <FileSpreadsheet className={`w-4 h-4 ${canSyncExcel ? "text-emerald-400" : "text-slate-500"}`} />
+            <FileSpreadsheet className={`w-4 h-4 ${canSyncExcel ? "text-emerald-700" : "text-slate-500"}`} />
             <span className="font-bold tracking-wide">Excel</span>
             {!canSyncExcel && <Lock className="w-2.5 h-2.5 text-slate-500 ml-0.5" />}
           </button>
@@ -259,19 +259,19 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               id="btn-settings-dropdown"
               onClick={() => setIsConfigDropdownOpen(!isConfigDropdownOpen)}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/70 text-slate-800 border border-slate-300 text-xs font-semibold transition-colors cursor-pointer"
               title="Configuración de Parámetros de Planta"
             >
-              <Settings className="w-3.5 h-3.5 text-amber-400" />
+              <Settings className="w-3.5 h-3.5 text-amber-700" />
               <span className="hidden md:inline">Ajustes</span>
-              <ChevronDown className="w-3 h-3 text-slate-400" />
+              <ChevronDown className="w-3 h-3 text-slate-600" />
             </button>
 
             {isConfigDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-72 bg-slate-900 rounded-xl border-2 border-slate-600 shadow-[0_20px_50px_rgba(0,0,0,0.85)] ring-1 ring-black py-1.5 z-[100] animate-in fade-in slide-in-from-top-2 duration-150">
-                <div className="px-3.5 py-2 bg-slate-950 border-b border-slate-700 text-[10px] font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between rounded-t-lg">
+              <div className="absolute right-0 mt-2 w-72 bg-white rounded-xl border-2 border-slate-300 shadow-xl ring-1 ring-slate-200 py-1.5 z-[100] animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="px-3.5 py-2 bg-slate-50 border-b border-slate-300 text-[10px] font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between rounded-t-lg">
                   <span>Configuración de Planta</span>
-                  <span className="font-mono text-amber-400">{currentBadge.label}</span>
+                  <span className="font-mono text-amber-700">{currentBadge.label}</span>
                 </div>
 
                 {onOpenConfigEvaluacion && (
@@ -285,21 +285,21 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenConfigEvaluacion();
                       }
                     }}
-                    className="w-full text-left px-3.5 py-2.5 text-xs text-slate-100 hover:bg-slate-800 flex items-center justify-between transition-colors cursor-pointer"
+                    className="w-full text-left px-3.5 py-2.5 text-xs text-slate-900 hover:bg-slate-100 flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Sliders className="w-4 h-4 text-amber-400 shrink-0" />
+                      <Sliders className="w-4 h-4 text-amber-700 shrink-0" />
                       <div>
-                        <div className="font-bold text-white flex items-center gap-1.5">
+                        <div className="font-bold text-slate-900 flex items-center gap-1.5">
                           <span>Criterios de Evaluación</span>
                           {!canEditCriterios && (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] bg-slate-800 text-slate-300 border border-slate-600">Lectura</span>
+                            <span className="px-1.5 py-0.5 rounded text-[9px] bg-slate-100 text-slate-700 border border-slate-300">Lectura</span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-300">Umbrales, pesos y dictámenes %</div>
+                        <div className="text-[11px] text-slate-700">Umbrales, pesos y dictámenes %</div>
                       </div>
                     </div>
-                    {!canEditCriterios && <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
+                    {!canEditCriterios && <Lock className="w-3.5 h-3.5 text-slate-600 shrink-0" />}
                   </button>
                 )}
 
@@ -314,21 +314,21 @@ export const Header: React.FC<HeaderProps> = ({
                         onOpenConfig();
                       }
                     }}
-                    className="w-full text-left px-3.5 py-2.5 text-xs text-slate-100 hover:bg-slate-800 flex items-center justify-between transition-colors cursor-pointer border-t border-slate-800"
+                    className="w-full text-left px-3.5 py-2.5 text-xs text-slate-900 hover:bg-slate-100 flex items-center justify-between transition-colors cursor-pointer border-t border-slate-200"
                   >
                     <div className="flex items-center gap-2.5">
-                      <Scale className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <Scale className="w-4 h-4 text-emerald-700 shrink-0" />
                       <div>
-                        <div className="font-bold text-white flex items-center gap-1.5">
+                        <div className="font-bold text-slate-900 flex items-center gap-1.5">
                           <span>Ponderaciones de Éxito</span>
                           {!canEditPesos && (
-                            <span className="px-1.5 py-0.5 rounded text-[9px] bg-slate-800 text-slate-300 border border-slate-600">Lectura</span>
+                            <span className="px-1.5 py-0.5 rounded text-[9px] bg-slate-100 text-slate-700 border border-slate-300">Lectura</span>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-300">Fórmulas IA quebrado y cocción</div>
+                        <div className="text-[11px] text-slate-700">Fórmulas IA quebrado y cocción</div>
                       </div>
                     </div>
-                    {!canEditPesos && <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
+                    {!canEditPesos && <Lock className="w-3.5 h-3.5 text-slate-600 shrink-0" />}
                   </button>
                 )}
 
@@ -338,15 +338,15 @@ export const Header: React.FC<HeaderProps> = ({
                       setIsConfigDropdownOpen(false);
                       onOpenUsuariosModal();
                     }}
-                    className="w-full text-left px-3.5 py-2.5 text-xs text-slate-100 hover:bg-slate-800 flex items-center gap-2.5 transition-colors cursor-pointer border-t border-slate-800"
+                    className="w-full text-left px-3.5 py-2.5 text-xs text-slate-900 hover:bg-slate-100 flex items-center gap-2.5 transition-colors cursor-pointer border-t border-slate-200"
                   >
-                    <Users className="w-4 h-4 text-purple-400 shrink-0" />
+                    <Users className="w-4 h-4 text-purple-600 shrink-0" />
                     <div>
-                      <div className="font-bold text-white flex items-center gap-1.5">
+                      <div className="font-bold text-slate-900 flex items-center gap-1.5">
                         <span>Gestión y Matriz de Roles</span>
-                        <span className="px-1.5 py-0.5 rounded text-[9px] bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono">{users.length}</span>
+                        <span className="px-1.5 py-0.5 rounded text-[9px] bg-purple-100 text-purple-700 border border-purple-300 font-mono">{users.length}</span>
                       </div>
-                      <div className="text-[11px] text-slate-300">Ver permisos y restricciones</div>
+                      <div className="text-[11px] text-slate-700">Ver permisos y restricciones</div>
                     </div>
                   </button>
                 )}
@@ -358,15 +358,15 @@ export const Header: React.FC<HeaderProps> = ({
                       setIsConfigDropdownOpen(false);
                       onOpenResetTesting();
                     }}
-                    className="w-full text-left px-3.5 py-2.5 text-xs text-rose-300 hover:bg-rose-950/80 hover:text-rose-200 flex items-center gap-2.5 transition-colors cursor-pointer border-t border-slate-800"
+                    className="w-full text-left px-3.5 py-2.5 text-xs text-rose-700 hover:bg-rose-100 hover:text-rose-800 flex items-center gap-2.5 transition-colors cursor-pointer border-t border-slate-200"
                   >
-                    <RotateCcw className="w-4 h-4 text-rose-400 shrink-0" />
+                    <RotateCcw className="w-4 h-4 text-rose-600 shrink-0" />
                     <div>
-                      <div className="font-bold text-rose-300 flex items-center gap-1.5">
+                      <div className="font-bold text-rose-700 flex items-center gap-1.5">
                         <span>Limpiar Datos para Pruebas</span>
-                        <span className="px-1.5 py-0.5 rounded text-[9px] bg-rose-500/20 text-rose-300 border border-rose-500/30 font-mono">Reset</span>
+                        <span className="px-1.5 py-0.5 rounded text-[9px] bg-rose-100 text-rose-700 border border-rose-300 font-mono">Reset</span>
                       </div>
-                      <div className="text-[11px] text-slate-300">Borrar lotes y comenzar de cero</div>
+                      <div className="text-[11px] text-slate-700">Borrar lotes y comenzar de cero</div>
                     </div>
                   </button>
                 )}
@@ -388,10 +388,10 @@ export const Header: React.FC<HeaderProps> = ({
               }
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer ${
                 syncStatus.isSyncing 
-                  ? "bg-amber-500/10 text-amber-300 border border-amber-500/40" 
+                  ? "bg-amber-50 text-amber-700 border border-amber-300" 
                   : syncStatus.isOnline 
-                  ? "bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 hover:border-blue-500" 
-                  : "bg-slate-800 text-slate-400 border border-slate-700 hover:border-slate-600"
+                  ? "bg-blue-50 hover:bg-blue-100 text-blue-600 border border-blue-300 hover:border-blue-500" 
+                  : "bg-slate-100 text-slate-600 border border-slate-300 hover:border-slate-300"
               }`}
             >
               <span className={`w-2 h-2 rounded-full shrink-0 ${
@@ -402,9 +402,9 @@ export const Header: React.FC<HeaderProps> = ({
                   : "bg-amber-500"
               }`} />
               {syncStatus.isSyncing ? (
-                <RefreshCw className="w-3.5 h-3.5 text-amber-400 animate-spin" />
+                <RefreshCw className="w-3.5 h-3.5 text-amber-700 animate-spin" />
               ) : (
-                <Cloud className="w-3.5 h-3.5 text-blue-400" />
+                <Cloud className="w-3.5 h-3.5 text-blue-600" />
               )}
               <span className="hidden md:inline">
                 {syncStatus.isSyncing ? "Guardando..." : syncStatus.isOnline ? "Nube Auto" : "Modo Local"}
@@ -416,14 +416,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={() => setIsShareModalOpen(true)}
             title="Compartir enlace con acceso restringido por rol (Operarios, Calidad, etc.)"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:border-amber-500 text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 hover:border-amber-500 text-xs font-bold transition-all shadow-sm shrink-0 cursor-pointer"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span className="hidden md:inline">Compartir Rol</span>
           </button>
 
           {/* User & Role Switcher */}
-          <div className="flex items-center bg-slate-800/90 hover:bg-slate-800 rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 border border-slate-700 shadow-sm transition-colors shrink-0">
+          <div className="flex items-center bg-slate-100 hover:bg-slate-100 rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 border border-slate-300 shadow-sm transition-colors shrink-0">
             {/* User Avatar Circle */}
             <button
               onClick={onOpenUsuariosModal}
@@ -448,22 +448,22 @@ export const Header: React.FC<HeaderProps> = ({
                     setIsPinPromptOpen(true);
                   }
                 }}
-                className="bg-transparent text-white font-bold text-xs focus:outline-none cursor-pointer pr-5 appearance-none w-auto max-w-[170px] sm:max-w-[220px] md:max-w-[280px] truncate"
+                className="bg-transparent text-slate-900 font-bold text-xs focus:outline-none cursor-pointer pr-5 appearance-none w-auto max-w-[170px] sm:max-w-[220px] md:max-w-[280px] truncate"
               >
                 {effectiveUsers.map((u) => {
                   const nombreItem = (u.nombre || "").trim() || u.cargo || "Usuario";
                   return (
-                    <option key={u.id} value={u.id} className="bg-slate-900 text-white py-1 font-sans">
+                    <option key={u.id} value={u.id} className="bg-white text-slate-900 py-1 font-sans">
                       {nombreItem}
                     </option>
                   );
                 })}
               </select>
-              <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-0 pointer-events-none" />
+              <ChevronDown className="w-3.5 h-3.5 text-slate-600 absolute right-0 pointer-events-none" />
             </div>
 
             {/* Subtle Divider */}
-            <div className="h-4 w-px bg-slate-700 mr-2 shrink-0 hidden sm:block" />
+            <div className="h-4 w-px bg-slate-200 mr-2 shrink-0 hidden sm:block" />
 
             {/* Role Badge pill */}
             <button
@@ -482,7 +482,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 onClick={onLogout}
                 title="Cerrar sesión y bloquear estación (requiere PIN para volver a entrar)"
-                className="ml-2 p-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 text-red-400 hover:text-red-200 border border-red-800/40 transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-mono font-bold"
+                className="ml-2 p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-800 border border-red-300 transition-colors cursor-pointer flex items-center gap-1 text-[10px] font-mono font-bold"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span className="hidden xl:inline">Salir</span>

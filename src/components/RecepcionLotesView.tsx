@@ -197,7 +197,7 @@ export const getDictamenBadgeProps = (
 ) => {
   if (!hasAnalisisData && !evalResult.tieneVetoCritico) {
     return {
-      className: "bg-slate-900/90 hover:bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-500 shadow-sm",
+      className: "bg-white/95 hover:bg-slate-100 text-slate-700 border-slate-300 hover:border-slate-500 shadow-sm",
       dotColor: "bg-slate-500",
       dictamenLabel: "Pendiente de Análisis",
       title: "Lote sin análisis registrado - Clic para abrir Hoja Unificada del Lote"
@@ -207,21 +207,21 @@ export const getDictamenBadgeProps = (
   switch (estadoNormalizado) {
     case "APROBADO":
       return {
-        className: "bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border-emerald-500/80 hover:border-emerald-400 shadow-sm ring-1 ring-emerald-500/30",
+        className: "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300 hover:border-emerald-400 shadow-sm ring-1 ring-emerald-500/30",
         dotColor: "bg-emerald-400",
         dictamenLabel: `Aprobado (${evalResult.porcentajeAprobacion}%)`,
         title: `Dictamen de Calidad: APROBADO (${evalResult.porcentajeAprobacion}%) - Clic para abrir Hoja Unificada del Lote`
       };
     case "OBSERVADO":
       return {
-        className: "bg-amber-950/80 hover:bg-amber-900 text-amber-300 border-amber-500/80 hover:border-amber-400 shadow-sm ring-1 ring-amber-500/30",
+        className: "bg-amber-50 hover:bg-amber-100 text-amber-700 border-amber-300 hover:border-amber-400 shadow-sm ring-1 ring-amber-500/30",
         dotColor: "bg-amber-400",
         dictamenLabel: `Observado (${evalResult.porcentajeAprobacion}%)`,
         title: `Dictamen de Calidad: OBSERVADO (${evalResult.porcentajeAprobacion}%) - Clic para abrir Hoja Unificada del Lote`
       };
     case "EXPERIMENTAL":
       return {
-        className: "bg-orange-950/80 hover:bg-orange-900 text-orange-300 border-orange-500/80 hover:border-orange-400 shadow-sm ring-1 ring-orange-500/30",
+        className: "bg-orange-50 hover:bg-orange-100 text-orange-700 border-orange-300 hover:border-orange-400 shadow-sm ring-1 ring-orange-500/30",
         dotColor: "bg-orange-400",
         dictamenLabel: `Experimental (${evalResult.porcentajeAprobacion}%)`,
         title: `Dictamen de Calidad: EXPERIMENTAL (${evalResult.porcentajeAprobacion}%) - Clic para abrir Hoja Unificada del Lote`
@@ -229,7 +229,7 @@ export const getDictamenBadgeProps = (
     case "DESAPROBADO":
     default:
       return {
-        className: "bg-rose-950/80 hover:bg-rose-900 text-rose-300 border-rose-500/80 hover:border-rose-400 shadow-sm ring-1 ring-rose-500/30",
+        className: "bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-300 hover:border-rose-400 shadow-sm ring-1 ring-rose-500/30",
         dotColor: "bg-rose-400",
         dictamenLabel: evalResult.tieneVetoCritico
           ? `Desaprobado por Veto (${evalResult.porcentajeAprobacion}%)`
@@ -2616,7 +2616,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
         {activeMode !== "catalogo" ? (
           <button
             onClick={() => setActiveMode("catalogo")}
-            className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-700 cursor-pointer"
+            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-1.5 border border-slate-300 cursor-pointer"
           >
             ← Volver a Lista de Lotes
           </button>
@@ -2632,13 +2632,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               type="button"
               onClick={() => directExcelInputRef.current?.click()}
               disabled={isDirectProcessingExcel}
-              className="px-3.5 py-2 font-bold text-xs rounded-xl flex items-center gap-2 border transition-all cursor-pointer shadow-sm bg-emerald-950/60 hover:bg-emerald-900/70 text-emerald-300 border-emerald-500/50 hover:border-emerald-400"
+              className="px-3.5 py-2 font-bold text-xs rounded-xl flex items-center gap-2 border transition-all cursor-pointer shadow-sm bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-300 hover:border-emerald-400"
               title="Cargar o actualizar lotes continuamente desde archivo Excel (.xlsx, .xls, .csv)"
             >
               {isDirectProcessingExcel ? (
-                <RefreshCw className="w-4 h-4 text-emerald-400 animate-spin" />
+                <RefreshCw className="w-4 h-4 text-emerald-700 animate-spin" />
               ) : (
-                <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                <FileSpreadsheet className="w-4 h-4 text-emerald-700" />
               )}
               <span>{isDirectProcessingExcel ? "Sincronizando..." : "Actualizar con Excel"}</span>
             </button>
@@ -2649,10 +2649,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 id="btn-asistente-mapeo-excel"
                 type="button"
                 onClick={onOpenExcelSync}
-                className="px-3 py-2 font-bold text-xs rounded-xl flex items-center gap-1.5 border transition-all cursor-pointer shadow-sm bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700 hover:border-emerald-500/60"
+                className="px-3 py-2 font-bold text-xs rounded-xl flex items-center gap-1.5 border transition-all cursor-pointer shadow-sm bg-slate-100 hover:bg-slate-200/70 text-slate-700 border-slate-300 hover:border-emerald-300"
                 title="Abrir Asistente con Mapeo Manual de Columnas para asociar campos personalizados de Excel"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-400" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-emerald-700" />
                 <span className="hidden sm:inline">Mapear Columnas</span>
               </button>
             )}
@@ -2665,11 +2665,11 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               className={`px-4 py-2 font-black text-xs rounded-xl flex items-center gap-1.5 shadow-md transition-transform active:scale-95 cursor-pointer ${
                 canEditLotes
                   ? "bg-amber-500 hover:bg-amber-400 text-slate-950"
-                  : "bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-750"
+                  : "bg-slate-100 text-slate-600 border border-slate-300 hover:bg-slate-200/70"
               }`}
               title={canEditLotes ? "Registrar nuevo lote manualmente" : "Solo lectura para este rol"}
             >
-              {canEditLotes ? <Plus className="w-4 h-4" /> : <Lock className="w-3.5 h-3.5 text-amber-400" />}
+              {canEditLotes ? <Plus className="w-4 h-4" /> : <Lock className="w-3.5 h-3.5 text-amber-700" />}
               <span>+ Agregar Lote</span>
             </button>
           </div>
@@ -2678,18 +2678,18 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
       {/* Overlay modal cuando se procesa Excel directamente */}
       {isDirectProcessingExcel && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-emerald-500/50 rounded-2xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
-            <div className="w-14 h-14 bg-emerald-500/15 border border-emerald-500/30 rounded-2xl flex items-center justify-center mx-auto text-emerald-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border border-emerald-300 rounded-2xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
+            <div className="w-14 h-14 bg-emerald-50 border border-emerald-300 rounded-2xl flex items-center justify-center mx-auto text-emerald-700">
               <FileSpreadsheet className="w-7 h-7 animate-pulse" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Sincronizando Lotes desde Excel</h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <h3 className="text-base font-bold text-slate-900">Sincronizando Lotes desde Excel</h3>
+              <p className="text-xs text-slate-600 mt-1">
                 Leyendo hojas, actualizando lotes existentes y agregando nuevos con caladas M1-M14 y análisis...
               </p>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-mono text-emerald-400">
+            <div className="flex items-center justify-center gap-2 text-xs font-mono text-emerald-700">
               <RefreshCw className="w-4 h-4 animate-spin" />
               <span>Integrando base de datos...</span>
             </div>
@@ -2699,18 +2699,18 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
       {/* Overlay modal cuando se procesa la fotografía directamente con IA */}
       {isDirectProcessingPhoto && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-emerald-500/50 rounded-2xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
-            <div className="w-14 h-14 bg-emerald-500/15 border border-emerald-500/30 rounded-2xl flex items-center justify-center mx-auto text-emerald-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border border-emerald-300 rounded-2xl p-6 max-w-md w-full shadow-2xl text-center space-y-4">
+            <div className="w-14 h-14 bg-emerald-50 border border-emerald-300 rounded-2xl flex items-center justify-center mx-auto text-emerald-700">
               <Camera className="w-7 h-7 animate-pulse" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Procesando Fotografía con IA</h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <h3 className="text-base font-bold text-slate-900">Procesando Fotografía con IA</h3>
+              <p className="text-xs text-slate-600 mt-1">
                 Extrayendo código C0, pesaje de balanza, 14 caladas de humedad y análisis físico...
               </p>
             </div>
-            <div className="flex items-center justify-center gap-2 text-xs font-mono text-emerald-400">
+            <div className="flex items-center justify-center gap-2 text-xs font-mono text-emerald-700">
               <RefreshCw className="w-4 h-4 animate-spin" />
               <span>Digitalizando ingreso del lote...</span>
             </div>
@@ -2720,15 +2720,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
       {/* Global Validation Error Banner */}
       {validationError && (
-        <div className="bg-rose-950/90 border border-rose-500 text-rose-200 p-3.5 rounded-xl flex items-center justify-between text-xs animate-shake shadow-lg">
+        <div className="bg-rose-50 border border-rose-500 text-rose-800 p-3.5 rounded-xl flex items-center justify-between text-xs animate-shake shadow-lg">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
             <span className="font-semibold">{validationError}</span>
           </div>
           <button
             type="button"
             onClick={() => setValidationError(null)}
-            className="px-2.5 py-1 bg-rose-900/80 hover:bg-rose-800 text-rose-100 text-xs rounded font-bold cursor-pointer"
+            className="px-2.5 py-1 bg-rose-100 hover:bg-rose-100 text-rose-800 text-xs rounded font-bold cursor-pointer"
           >
             Cerrar
           </button>
@@ -2737,15 +2737,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
       {/* Global Success Banner */}
       {saveSuccessMsg && (
-        <div className="bg-emerald-950/90 border border-emerald-500 text-emerald-200 p-3.5 rounded-xl flex items-center justify-between text-xs shadow-lg animate-fade-in">
+        <div className="bg-emerald-50 border border-emerald-500 text-emerald-800 p-3.5 rounded-xl flex items-center justify-between text-xs shadow-lg animate-fade-in">
           <div className="flex items-center gap-2.5">
-            <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
+            <CheckCircle className="w-5 h-5 text-emerald-700 shrink-0" />
             <span className="font-bold text-sm">{saveSuccessMsg}</span>
           </div>
           <button
             type="button"
             onClick={() => setSaveSuccessMsg(null)}
-            className="px-3 py-1 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded text-xs cursor-pointer"
+            className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-xs cursor-pointer"
           >
             Entendido
           </button>
@@ -2764,20 +2764,20 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               onClick={() => setSelectedCategoriaFilter("TODOS")}
               className={`p-2 sm:px-3 sm:py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 selectedCategoriaFilter === "TODOS"
-                  ? "bg-slate-750 border-amber-500 shadow-sm ring-1 ring-amber-500/50"
-                  : "bg-slate-800/80 border-slate-700/80 hover:border-slate-600 hover:bg-slate-750/60"
+                  ? "bg-slate-100 border-amber-500 shadow-sm ring-1 ring-amber-500/50"
+                  : "bg-slate-100 border-slate-300 hover:border-slate-300 hover:bg-slate-200/70"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-slate-300 flex items-center gap-1.5 truncate">
-                  <Package className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                <span className="text-[11px] font-semibold text-slate-700 flex items-center gap-1.5 truncate">
+                  <Package className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                   Todos los Lotes
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">100%</span>
+                <span className="text-[10px] font-mono text-slate-600">100%</span>
               </div>
               <div className="flex items-baseline justify-between mt-1">
-                <span className="text-base sm:text-lg font-black text-white font-mono">{clasificacion.total}</span>
-                <span className="text-[10px] text-slate-400">registrados</span>
+                <span className="text-base sm:text-lg font-black text-slate-900 font-mono">{clasificacion.total}</span>
+                <span className="text-[10px] text-slate-600">registrados</span>
               </div>
             </button>
 
@@ -2786,22 +2786,22 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               onClick={() => setSelectedCategoriaFilter("PENDIENTE")}
               className={`p-2 sm:px-3 sm:py-2 rounded-lg border text-left transition-all cursor-pointer relative overflow-hidden ${
                 selectedCategoriaFilter === "PENDIENTE"
-                  ? "bg-amber-950/70 border-amber-500 shadow-sm ring-1 ring-amber-500/50"
-                  : "bg-slate-800/80 border-amber-900/40 hover:border-amber-700/70 hover:bg-amber-950/30"
+                  ? "bg-amber-50 border-amber-500 shadow-sm ring-1 ring-amber-500/50"
+                  : "bg-slate-100 border-amber-300 hover:border-amber-300 hover:bg-amber-100"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-amber-300 flex items-center gap-1.5 truncate">
-                  <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span className="text-[11px] font-semibold text-amber-700 flex items-center gap-1.5 truncate">
+                  <Clock className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                   Pendientes
                 </span>
-                <span className="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 text-[9px] font-black rounded uppercase">
+                <span className="px-1.5 py-0.5 bg-amber-100 text-amber-700 text-[9px] font-black rounded uppercase">
                   Priorizables
                 </span>
               </div>
               <div className="flex items-baseline justify-between mt-1">
-                <span className="text-base sm:text-lg font-black text-amber-300 font-mono">{clasificacion.totales.pendientes.cantidad}</span>
-                <span className="text-[10px] text-amber-400 font-mono font-bold">{clasificacion.totales.pendientes.tn} TN</span>
+                <span className="text-base sm:text-lg font-black text-amber-700 font-mono">{clasificacion.totales.pendientes.cantidad}</span>
+                <span className="text-[10px] text-amber-700 font-mono font-bold">{clasificacion.totales.pendientes.tn} TN</span>
               </div>
             </button>
 
@@ -2810,20 +2810,20 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               onClick={() => setSelectedCategoriaFilter("EN_PROCESO")}
               className={`p-2 sm:px-3 sm:py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 selectedCategoriaFilter === "EN_PROCESO"
-                  ? "bg-orange-950/70 border-orange-500 shadow-sm ring-1 ring-orange-500/50"
-                  : "bg-slate-800/80 border-orange-900/40 hover:border-orange-700/70 hover:bg-orange-950/30"
+                  ? "bg-orange-50 border-orange-500 shadow-sm ring-1 ring-orange-500/50"
+                  : "bg-slate-100 border-orange-300 hover:border-orange-300 hover:bg-orange-100"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-orange-300 flex items-center gap-1.5 truncate">
-                  <Flame className="w-3.5 h-3.5 text-orange-400 shrink-0 animate-pulse" />
+                <span className="text-[11px] font-semibold text-orange-700 flex items-center gap-1.5 truncate">
+                  <Flame className="w-3.5 h-3.5 text-orange-600 shrink-0 animate-pulse" />
                   En Proceso
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
               </div>
               <div className="flex items-baseline justify-between mt-1">
-                <span className="text-base sm:text-lg font-black text-orange-300 font-mono">{clasificacion.totales.enProceso.cantidad}</span>
-                <span className="text-[10px] text-orange-400 font-mono font-bold">{clasificacion.totales.enProceso.tn} TN</span>
+                <span className="text-base sm:text-lg font-black text-orange-700 font-mono">{clasificacion.totales.enProceso.cantidad}</span>
+                <span className="text-[10px] text-orange-600 font-mono font-bold">{clasificacion.totales.enProceso.tn} TN</span>
               </div>
             </button>
 
@@ -2832,36 +2832,36 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               onClick={() => setSelectedCategoriaFilter("PROCESADO")}
               className={`p-2 sm:px-3 sm:py-2 rounded-lg border text-left transition-all cursor-pointer ${
                 selectedCategoriaFilter === "PROCESADO"
-                  ? "bg-emerald-950/70 border-emerald-500 shadow-sm ring-1 ring-emerald-500/50"
-                  : "bg-slate-800/80 border-emerald-900/40 hover:border-emerald-700/70 hover:bg-emerald-950/30"
+                  ? "bg-emerald-50 border-emerald-500 shadow-sm ring-1 ring-emerald-500/50"
+                  : "bg-slate-100 border-emerald-300 hover:border-emerald-300 hover:bg-emerald-100"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-emerald-300 flex items-center gap-1.5 truncate">
-                  <CheckCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span className="text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5 truncate">
+                  <CheckCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                   Procesados
                 </span>
-                <span className="text-xs font-mono font-bold text-emerald-400">✓</span>
+                <span className="text-xs font-mono font-bold text-emerald-700">✓</span>
               </div>
               <div className="flex items-baseline justify-between mt-1">
-                <span className="text-base sm:text-lg font-black text-emerald-300 font-mono">{clasificacion.totales.procesados.cantidad}</span>
-                <span className="text-[10px] text-emerald-400 font-mono font-bold">{clasificacion.totales.procesados.tn} TN</span>
+                <span className="text-base sm:text-lg font-black text-emerald-700 font-mono">{clasificacion.totales.procesados.cantidad}</span>
+                <span className="text-[10px] text-emerald-700 font-mono font-bold">{clasificacion.totales.procesados.tn} TN</span>
               </div>
             </button>
           </div>
 
           {/* Filtro por Dictamen de Calidad (Aprobados, Observados, Desaprobados) */}
-          <div className="bg-slate-850 p-3 rounded-xl border border-slate-750 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
-                <Filter className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <Filter className="w-3.5 h-3.5 text-amber-700" />
                 Filtrar por Calidad:
               </span>
               {selectedCalidadFilter !== "TODOS" && (
                 <button
                   type="button"
                   onClick={() => setSelectedCalidadFilter("TODOS")}
-                  className="px-2 py-0.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded text-[10px] flex items-center gap-1 cursor-pointer transition-colors border border-slate-700"
+                  className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 rounded text-[10px] flex items-center gap-1 cursor-pointer transition-colors border border-slate-300"
                   title="Quitar filtro de dictamen de calidad"
                 >
                   <span>Ver Todos</span>
@@ -2878,12 +2878,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 onClick={() => setSelectedCalidadFilter("TODOS")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                   selectedCalidadFilter === "TODOS"
-                    ? "bg-slate-700 text-white border-slate-500 shadow-sm ring-1 ring-slate-400/40"
-                    : "bg-slate-900/90 text-slate-400 border-slate-750 hover:bg-slate-800 hover:text-slate-200"
+                    ? "bg-slate-200 text-slate-900 border-slate-500 shadow-sm ring-1 ring-slate-400/40"
+                    : "bg-white/95 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-800"
                 }`}
               >
                 <span>Todos</span>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-slate-100 text-slate-700">
                   {calidadStats.total}
                 </span>
               </button>
@@ -2895,15 +2895,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 onClick={() => setSelectedCalidadFilter("APROBADO")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                   selectedCalidadFilter === "APROBADO"
-                    ? "bg-emerald-950 text-emerald-200 border-emerald-500 shadow-sm ring-1 ring-emerald-500/50"
-                    : "bg-slate-900/90 text-emerald-400/80 border-slate-750 hover:bg-emerald-950/40 hover:border-emerald-700/60 hover:text-emerald-300"
+                    ? "bg-emerald-50 text-emerald-800 border-emerald-500 shadow-sm ring-1 ring-emerald-500/50"
+                    : "bg-white/95 text-emerald-700 border-slate-200 hover:bg-emerald-100 hover:border-emerald-300 hover:text-emerald-800"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                   <span>Aprobados</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-900/70 text-emerald-300 border border-emerald-700/60">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-700 border border-emerald-300">
                   {calidadStats.aprobados}
                 </span>
               </button>
@@ -2915,15 +2915,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 onClick={() => setSelectedCalidadFilter("OBSERVADO")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                   selectedCalidadFilter === "OBSERVADO"
-                    ? "bg-amber-950 text-amber-200 border-amber-500 shadow-sm ring-1 ring-amber-500/50"
-                    : "bg-slate-900/90 text-amber-400/80 border-slate-750 hover:bg-amber-950/40 hover:border-amber-700/60 hover:text-amber-300"
+                    ? "bg-amber-50 text-amber-900 border-amber-500 shadow-sm ring-1 ring-amber-500/50"
+                    : "bg-white/95 text-amber-700 border-slate-200 hover:bg-amber-100 hover:border-amber-300 hover:text-amber-800"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                   <span>Observados</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-900/70 text-amber-300 border border-amber-700/60">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-700 border border-amber-300">
                   {calidadStats.observados}
                 </span>
               </button>
@@ -2935,15 +2935,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 onClick={() => setSelectedCalidadFilter("EXPERIMENTAL")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                   selectedCalidadFilter === "EXPERIMENTAL"
-                    ? "bg-indigo-950 text-indigo-200 border-indigo-500 shadow-sm ring-1 ring-indigo-500/50"
-                    : "bg-slate-900/90 text-indigo-400/80 border-slate-750 hover:bg-indigo-950/40 hover:border-indigo-700/60 hover:text-indigo-300"
+                    ? "bg-indigo-50 text-indigo-800 border-indigo-500 shadow-sm ring-1 ring-indigo-500/50"
+                    : "bg-white/95 text-indigo-600 border-slate-200 hover:bg-indigo-100 hover:border-indigo-300 hover:text-indigo-800"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <FlaskConical className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                  <FlaskConical className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                   <span>Experimentales</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-indigo-900/70 text-indigo-300 border border-indigo-700/60">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-indigo-100 text-indigo-700 border border-indigo-300">
                   {calidadStats.experimentales}
                 </span>
               </button>
@@ -2955,15 +2955,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 onClick={() => setSelectedCalidadFilter("DESAPROBADO")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between gap-2 cursor-pointer border ${
                   selectedCalidadFilter === "DESAPROBADO"
-                    ? "bg-rose-950 text-rose-200 border-rose-500 shadow-sm ring-1 ring-rose-500/50"
-                    : "bg-slate-900/90 text-rose-400/80 border-slate-750 hover:bg-rose-950/40 hover:border-rose-700/60 hover:text-rose-300"
+                    ? "bg-rose-50 text-rose-800 border-rose-500 shadow-sm ring-1 ring-rose-500/50"
+                    : "bg-white/95 text-rose-600 border-slate-200 hover:bg-rose-100 hover:border-rose-300 hover:text-rose-800"
                 }`}
               >
                 <div className="flex items-center gap-1.5">
-                  <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                  <XCircle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                   <span>Desaprobados</span>
                 </div>
-                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-rose-900/70 text-rose-300 border border-rose-700/60">
+                <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-rose-100 text-rose-700 border border-rose-300">
                   {calidadStats.desaprobados}
                 </span>
               </button>
@@ -2973,26 +2973,26 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 type="button"
                 id="btn-guia-significado-triangulos"
                 onClick={() => setShowGuiaSignificados(true)}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border bg-amber-500/10 text-amber-300 border-amber-500/40 hover:bg-amber-500/20 hover:border-amber-400 shadow-sm ml-auto"
+                className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border bg-amber-50 text-amber-700 border-amber-300 hover:bg-amber-100 hover:border-amber-400 shadow-sm ml-auto"
                 title="Conozca el significado exacto de los triángulos de advertencia, el estado de observaciones y el límite de 35 TN"
               >
-                <HelpCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <HelpCircle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                 <span>¿Qué significan los Triángulos y 35 TN?</span>
               </button>
             </div>
           </div>
 
           {/* Quick Filter and Search Bar */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 bg-slate-800 p-3 rounded-xl border border-slate-700">
+          <div className="flex flex-col sm:flex-row items-center gap-3 bg-slate-100 p-3 rounded-xl border border-slate-300">
             <div className="relative flex-1 w-full">
-              <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-600" />
               <input
                 id="input-search-recepcion-lotes"
                 type="text"
                 placeholder="Buscar por código de lote (Ej. C02020), cliente, variedad, procedencia..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                className="w-full bg-white border border-slate-300 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -3003,7 +3003,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 aria-label="Filtrar por dictamen de calidad"
                 value={selectedCalidadFilter}
                 onChange={(e) => setSelectedCalidadFilter(e.target.value as FiltroCalidadAprobacion)}
-                className="w-full sm:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500 font-medium"
+                className="w-full sm:w-auto bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-amber-500 font-medium"
               >
                 <option value="TODOS">Calidad: Todos ({calidadStats.total})</option>
                 <option value="APROBADO">✅ Aprobados ({calidadStats.aprobados})</option>
@@ -3017,7 +3017,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 aria-label="Filtrar por estado progresivo del lote"
                 value={selectedEstadoFilter}
                 onChange={(e) => setSelectedEstadoFilter(e.target.value)}
-                className="w-full sm:w-auto bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-500 font-semibold"
+                className="w-full sm:w-auto bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 focus:outline-none focus:border-amber-500 font-semibold"
               >
                 <option value="">Todos los Estados de Flujo ({lotes.length})</option>
                 <option value="INGRESADO">1. INGRESADO (Solo Paso 1: Balanza)</option>
@@ -3039,15 +3039,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 onClick={() => setIsFiltrosAvanzadosOpen(!isFiltrosAvanzadosOpen)}
                 className={`w-full sm:w-auto px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between sm:justify-start gap-1.5 cursor-pointer border ${
                   activeAdvancedFilterCount > 0
-                    ? "bg-amber-500/20 text-amber-300 border-amber-500/60 shadow-sm ring-1 ring-amber-500/40"
+                    ? "bg-amber-100 text-amber-700 border-amber-300 shadow-sm ring-1 ring-amber-500/40"
                     : isFiltrosAvanzadosOpen
-                    ? "bg-slate-700 text-white border-slate-500 shadow-sm"
-                    : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white"
+                    ? "bg-slate-200 text-slate-900 border-slate-500 shadow-sm"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title="Filtrar por humedad, días en espera, fecha de ingreso, quebrado y variedad"
               >
                 <div className="flex items-center gap-1.5">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                   <span>Filtros Específicos</span>
                 </div>
                 {activeAdvancedFilterCount > 0 ? (
@@ -3060,14 +3060,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               </button>
 
               {/* Selector de Vista: Tarjetas vs Lista */}
-              <div className="flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5 shrink-0">
+              <div className="flex items-center bg-white border border-slate-300 rounded-lg p-0.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode("tarjetas")}
                   className={`p-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
                     viewMode === "tarjetas"
                       ? "bg-amber-500 text-slate-950 shadow-sm font-bold"
-                      : "text-slate-400 hover:text-slate-200"
+                      : "text-slate-600 hover:text-slate-800"
                   }`}
                   title="Vista de Tarjetas"
                 >
@@ -3080,7 +3080,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   className={`p-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
                     viewMode === "lista"
                       ? "bg-amber-500 text-slate-950 shadow-sm font-bold"
-                      : "text-slate-400 hover:text-slate-200"
+                      : "text-slate-600 hover:text-slate-800"
                   }`}
                   title="Vista de Lista / Tabla"
                 >
@@ -3093,12 +3093,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
           {/* Panel de Filtros Específicos Solicitados (Variedad, Humedad, Días en Espera, Fecha de Ingreso, Quebrado) */}
           {(isFiltrosAvanzadosOpen || activeAdvancedFilterCount > 0) && (
-            <div className="bg-slate-850/95 border border-slate-700/80 rounded-xl p-3.5 space-y-3 shadow-md animate-fade-in backdrop-blur-sm">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+            <div className="bg-slate-50 border border-slate-300 rounded-xl p-3.5 space-y-3 shadow-md animate-fade-in backdrop-blur-sm">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-2">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-amber-400" />
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">Filtros de Parámetros de Lotes</span>
-                  <span className="text-[11px] text-slate-400 hidden sm:inline">
+                  <SlidersHorizontal className="w-4 h-4 text-amber-700" />
+                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wider">Filtros de Parámetros de Lotes</span>
+                  <span className="text-[11px] text-slate-600 hidden sm:inline">
                     (Humedad, Días en Espera, Fecha de Ingreso, % Quebrado y Variedad)
                   </span>
                 </div>
@@ -3107,7 +3107,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     <button
                       type="button"
                       onClick={handleLimpiarFiltrosAvanzados}
-                      className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 rounded text-xs flex items-center gap-1 cursor-pointer transition-colors border border-amber-500/30"
+                      className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-amber-700 hover:text-amber-800 rounded text-xs flex items-center gap-1 cursor-pointer transition-colors border border-amber-300"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Restablecer Filtros ({activeAdvancedFilterCount})</span>
@@ -3116,7 +3116,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setIsFiltrosAvanzadosOpen(false)}
-                    className="text-slate-400 hover:text-white p-1 rounded hover:bg-slate-800 transition-colors"
+                    className="text-slate-600 hover:text-slate-900 p-1 rounded hover:bg-slate-100 transition-colors"
                     title="Ocultar panel de filtros"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -3127,17 +3127,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               {/* Grid de 5 Filtros */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 {/* 1. Variedad */}
-                <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-850 space-y-1.5 flex flex-col justify-between">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                <div className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1.5 flex flex-col justify-between">
+                  <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Package className="w-3.5 h-3.5 text-amber-400" />
+                      <Package className="w-3.5 h-3.5 text-amber-700" />
                       Variedad
                     </span>
                     {filtroVariedad !== "TODOS" && (
                       <button
                         type="button"
                         onClick={() => setFiltroVariedad("TODOS")}
-                        className="text-[10px] text-amber-400 hover:text-amber-300 cursor-pointer"
+                        className="text-[10px] text-amber-700 hover:text-amber-800 cursor-pointer"
                       >
                         Borrar
                       </button>
@@ -3148,7 +3148,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     aria-label="Filtrar por variedad de arroz"
                     value={filtroVariedad}
                     onChange={(e) => setFiltroVariedad(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-750 rounded-md px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500 font-medium"
+                    className="w-full bg-white border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none focus:border-amber-500 font-medium"
                   >
                     <option value="TODOS">Todas las Variedades</option>
                     {variedadesDisponibles.map((v) => (
@@ -3163,17 +3163,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 </div>
 
                 {/* 2. Humedad */}
-                <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-850 space-y-1.5 flex flex-col justify-between">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                <div className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1.5 flex flex-col justify-between">
+                  <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Droplet className="w-3.5 h-3.5 text-sky-400" />
+                      <Droplet className="w-3.5 h-3.5 text-sky-700" />
                       Humedad (%)
                     </span>
                     {(filtroHumedadMin !== "" || filtroHumedadMax !== "") && (
                       <button
                         type="button"
                         onClick={() => { setFiltroHumedadMin(""); setFiltroHumedadMax(""); }}
-                        className="text-[10px] text-amber-400 hover:text-amber-300 cursor-pointer"
+                        className="text-[10px] text-amber-700 hover:text-amber-800 cursor-pointer"
                       >
                         Borrar
                       </button>
@@ -3187,7 +3187,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       placeholder="Min %"
                       value={filtroHumedadMin}
                       onChange={(e) => setFiltroHumedadMin(e.target.value)}
-                      className="w-1/2 bg-slate-950 border border-slate-750 rounded-md px-2 py-1 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-1/2 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 font-mono"
                     />
                     <span className="text-slate-500 text-xs">-</span>
                     <input
@@ -3197,7 +3197,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       placeholder="Max %"
                       value={filtroHumedadMax}
                       onChange={(e) => setFiltroHumedadMax(e.target.value)}
-                      className="w-1/2 bg-slate-950 border border-slate-750 rounded-md px-2 py-1 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-sky-500 font-mono"
+                      className="w-1/2 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-sky-500 font-mono"
                     />
                   </div>
                   <div className="flex items-center gap-1 flex-wrap pt-0.5">
@@ -3207,7 +3207,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroHumedadMin === "" && filtroHumedadMax === "13.0"
                           ? "bg-sky-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       &lt;13%
@@ -3218,7 +3218,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroHumedadMin === "13.0" && filtroHumedadMax === "15.0"
                           ? "bg-sky-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       13-15%
@@ -3229,7 +3229,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroHumedadMin === "15.1" && filtroHumedadMax === ""
                           ? "bg-sky-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       &gt;15%
@@ -3238,17 +3238,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 </div>
 
                 {/* 3. Días en Espera */}
-                <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-855 space-y-1.5 flex flex-col justify-between">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                <div className="bg-white p-2.5 rounded-lg border border-slate-855 space-y-1.5 flex flex-col justify-between">
+                  <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-amber-400" />
+                      <Clock className="w-3.5 h-3.5 text-amber-700" />
                       Días en Espera
                     </span>
                     {(filtroDiasEsperaMin !== "" || filtroDiasEsperaMax !== "") && (
                       <button
                         type="button"
                         onClick={() => { setFiltroDiasEsperaMin(""); setFiltroDiasEsperaMax(""); }}
-                        className="text-[10px] text-amber-400 hover:text-amber-300 cursor-pointer"
+                        className="text-[10px] text-amber-700 hover:text-amber-800 cursor-pointer"
                       >
                         Borrar
                       </button>
@@ -3262,7 +3262,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       placeholder="Min d"
                       value={filtroDiasEsperaMin}
                       onChange={(e) => setFiltroDiasEsperaMin(e.target.value)}
-                      className="w-1/2 bg-slate-950 border border-slate-750 rounded-md px-2 py-1 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 font-mono"
+                      className="w-1/2 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 font-mono"
                     />
                     <span className="text-slate-500 text-xs">-</span>
                     <input
@@ -3272,7 +3272,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       placeholder="Max d"
                       value={filtroDiasEsperaMax}
                       onChange={(e) => setFiltroDiasEsperaMax(e.target.value)}
-                      className="w-1/2 bg-slate-950 border border-slate-750 rounded-md px-2 py-1 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-amber-500 font-mono"
+                      className="w-1/2 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 font-mono"
                     />
                   </div>
                   <div className="flex items-center gap-1 flex-wrap pt-0.5">
@@ -3282,7 +3282,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroDiasEsperaMin === "0" && filtroDiasEsperaMax === "5"
                           ? "bg-amber-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       0-5d
@@ -3293,7 +3293,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroDiasEsperaMin === "6" && filtroDiasEsperaMax === "15"
                           ? "bg-amber-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       6-15d
@@ -3304,7 +3304,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroDiasEsperaMin === "16" && filtroDiasEsperaMax === ""
                           ? "bg-amber-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       &gt;15d
@@ -3313,17 +3313,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 </div>
 
                 {/* 4. Fecha de Ingreso */}
-                <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-850 space-y-1.5 flex flex-col justify-between">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                <div className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1.5 flex flex-col justify-between">
+                  <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                      <Calendar className="w-3.5 h-3.5 text-indigo-600" />
                       Fecha de Ingreso
                     </span>
                     {(filtroFechaDesde !== "" || filtroFechaHasta !== "") && (
                       <button
                         type="button"
                         onClick={() => { setFiltroFechaDesde(""); setFiltroFechaHasta(""); }}
-                        className="text-[10px] text-amber-400 hover:text-amber-300 cursor-pointer"
+                        className="text-[10px] text-amber-700 hover:text-amber-800 cursor-pointer"
                       >
                         Borrar
                       </button>
@@ -3337,7 +3337,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         type="date"
                         value={filtroFechaDesde}
                         onChange={(e) => setFiltroFechaDesde(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-750 rounded-md px-1.5 py-0.5 text-xs text-white focus:outline-none focus:border-indigo-500 font-mono"
+                        className="w-full bg-white border border-slate-200 rounded-md px-1.5 py-0.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500 font-mono"
                       />
                     </div>
                     <div className="flex items-center gap-1">
@@ -3347,24 +3347,24 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         type="date"
                         value={filtroFechaHasta}
                         onChange={(e) => setFiltroFechaHasta(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-750 rounded-md px-1.5 py-0.5 text-xs text-white focus:outline-none focus:border-indigo-500 font-mono"
+                        className="w-full bg-white border border-slate-200 rounded-md px-1.5 py-0.5 text-xs text-slate-900 focus:outline-none focus:border-indigo-500 font-mono"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* 5. % Quebrado */}
-                <div className="bg-slate-900/80 p-2.5 rounded-lg border border-slate-850 space-y-1.5 flex flex-col justify-between">
-                  <label className="text-[11px] font-bold text-slate-300 flex items-center justify-between">
+                <div className="bg-white p-2.5 rounded-lg border border-slate-200 space-y-1.5 flex flex-col justify-between">
+                  <label className="text-[11px] font-bold text-slate-700 flex items-center justify-between">
                     <span className="flex items-center gap-1.5">
-                      <Percent className="w-3.5 h-3.5 text-rose-400" />
+                      <Percent className="w-3.5 h-3.5 text-rose-600" />
                       % Quebrado
                     </span>
                     {(filtroQuebradoMin !== "" || filtroQuebradoMax !== "") && (
                       <button
                         type="button"
                         onClick={() => { setFiltroQuebradoMin(""); setFiltroQuebradoMax(""); }}
-                        className="text-[10px] text-amber-400 hover:text-amber-300 cursor-pointer"
+                        className="text-[10px] text-amber-700 hover:text-amber-800 cursor-pointer"
                       >
                         Borrar
                       </button>
@@ -3378,7 +3378,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       placeholder="Min %"
                       value={filtroQuebradoMin}
                       onChange={(e) => setFiltroQuebradoMin(e.target.value)}
-                      className="w-1/2 bg-slate-950 border border-slate-750 rounded-md px-2 py-1 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-rose-500 font-mono"
+                      className="w-1/2 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-rose-500 font-mono"
                     />
                     <span className="text-slate-500 text-xs">-</span>
                     <input
@@ -3388,7 +3388,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       placeholder="Max %"
                       value={filtroQuebradoMax}
                       onChange={(e) => setFiltroQuebradoMax(e.target.value)}
-                      className="w-1/2 bg-slate-950 border border-slate-750 rounded-md px-2 py-1 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-rose-500 font-mono"
+                      className="w-1/2 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-rose-500 font-mono"
                     />
                   </div>
                   <div className="flex items-center gap-1 flex-wrap pt-0.5">
@@ -3398,7 +3398,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroQuebradoMin === "" && filtroQuebradoMax === "15.0"
                           ? "bg-rose-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       &lt;15%
@@ -3409,7 +3409,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroQuebradoMin === "15.0" && filtroQuebradoMax === "20.0"
                           ? "bg-rose-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       15-20%
@@ -3420,7 +3420,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`px-1.5 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                         filtroQuebradoMin === "20.1" && filtroQuebradoMax === ""
                           ? "bg-rose-600 text-white font-bold"
-                          : "bg-slate-800 text-slate-400 hover:bg-slate-750 hover:text-white"
+                          : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                       }`}
                     >
                       &gt;20%
@@ -3431,49 +3431,49 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
               {/* Badges / Chips de Filtros Activos */}
               {activeAdvancedFilterCount > 0 && (
-                <div className="flex items-center gap-2 flex-wrap pt-1.5 border-t border-slate-800/80">
-                  <span className="text-[11px] font-semibold text-slate-400">Filtros aplicados:</span>
+                <div className="flex items-center gap-2 flex-wrap pt-1.5 border-t border-slate-200">
+                  <span className="text-[11px] font-semibold text-slate-600">Filtros aplicados:</span>
                   {filtroVariedad !== "TODOS" && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-300">
                       <span>🌾 Variedad: {filtroVariedad}</span>
-                      <button type="button" onClick={() => setFiltroVariedad("TODOS")} className="hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => setFiltroVariedad("TODOS")} className="hover:text-slate-900 cursor-pointer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   )}
                   {(filtroHumedadMin !== "" || filtroHumedadMax !== "") && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700 border border-sky-300">
                       <span>💧 Humedad: {filtroHumedadMin || "0"}% - {filtroHumedadMax || "∞"}%</span>
-                      <button type="button" onClick={() => { setFiltroHumedadMin(""); setFiltroHumedadMax(""); }} className="hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => { setFiltroHumedadMin(""); setFiltroHumedadMax(""); }} className="hover:text-slate-900 cursor-pointer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   )}
                   {(filtroDiasEsperaMin !== "" || filtroDiasEsperaMax !== "") && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 border border-amber-300">
                       <span>⏱️ Espera: {filtroDiasEsperaMin || "0"}d - {filtroDiasEsperaMax || "∞"}d</span>
-                      <button type="button" onClick={() => { setFiltroDiasEsperaMin(""); setFiltroDiasEsperaMax(""); }} className="hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => { setFiltroDiasEsperaMin(""); setFiltroDiasEsperaMax(""); }} className="hover:text-slate-900 cursor-pointer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   )}
                   {(filtroFechaDesde !== "" || filtroFechaHasta !== "") && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-300">
                       <span>📅 Fecha: {filtroFechaDesde || "Inicio"} a {filtroFechaHasta || "Hoy"}</span>
-                      <button type="button" onClick={() => { setFiltroFechaDesde(""); setFiltroFechaHasta(""); }} className="hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => { setFiltroFechaDesde(""); setFiltroFechaHasta(""); }} className="hover:text-slate-900 cursor-pointer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   )}
                   {(filtroQuebradoMin !== "" || filtroQuebradoMax !== "") && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 border border-rose-300">
                       <span>📉 Quebrado: {filtroQuebradoMin || "0"}% - {filtroQuebradoMax || "∞"}%</span>
-                      <button type="button" onClick={() => { setFiltroQuebradoMin(""); setFiltroQuebradoMax(""); }} className="hover:text-white cursor-pointer">
+                      <button type="button" onClick={() => { setFiltroQuebradoMin(""); setFiltroQuebradoMax(""); }} className="hover:text-slate-900 cursor-pointer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
                   )}
-                  <span className="text-[11px] text-slate-400 ml-auto font-mono">
+                  <span className="text-[11px] text-slate-600 ml-auto font-mono">
                     {filteredLotes.length} lote{filteredLotes.length !== 1 ? "s" : ""} coincidente{filteredLotes.length !== 1 ? "s" : ""}
                   </span>
                 </div>
@@ -3482,9 +3482,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
           )}
 
           {/* BARRA DE ORDENAMIENTO (De Mayor a Menor / Menor a Mayor) */}
-          <div className="bg-slate-850 p-2.5 rounded-xl border border-slate-750 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 shadow-sm">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5 shrink-0">
+              <span className="text-xs font-bold text-amber-700 flex items-center gap-1.5 shrink-0">
                 <ArrowUpDown className="w-3.5 h-3.5" />
                 <span>Ordenar Lotes:</span>
               </span>
@@ -3497,13 +3497,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   criterioOrden === "humedad"
                     ? "bg-amber-500 text-slate-950 border-amber-400 shadow-sm"
-                    : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title="Ordenar por Humedad: Primero Mayor a Menor (↓), o Menor a Mayor (↑)"
               >
                 <span>💧 Humedad</span>
                 {criterioOrden === "humedad" ? (
-                  <span className="bg-slate-950/20 px-1 rounded text-[10px] font-mono">
+                  <span className="bg-slate-50 px-1 rounded text-[10px] font-mono">
                     {direccionOrden === "desc" ? "Mayor a Menor ↓" : "Menor a Mayor ↑"}
                   </span>
                 ) : (
@@ -3519,13 +3519,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   criterioOrden === "diasEspera"
                     ? "bg-amber-500 text-slate-950 border-amber-400 shadow-sm"
-                    : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title="Ordenar por Días en Espera: Primero Mayor a Menor (↓ Más crítico), o Menor a Mayor (↑)"
               >
                 <span>⏳ Días en Espera</span>
                 {criterioOrden === "diasEspera" ? (
-                  <span className="bg-slate-950/20 px-1 rounded text-[10px] font-mono">
+                  <span className="bg-slate-50 px-1 rounded text-[10px] font-mono">
                     {direccionOrden === "desc" ? "Mayor a Menor ↓" : "Menor a Mayor ↑"}
                   </span>
                 ) : (
@@ -3541,13 +3541,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   criterioOrden === "fechaIngreso"
                     ? "bg-amber-500 text-slate-950 border-amber-400 shadow-sm"
-                    : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title="Ordenar por Fecha de Ingreso: Más reciente (↓) o más antiguo (↑)"
               >
                 <span>📅 Fecha Ingreso</span>
                 {criterioOrden === "fechaIngreso" ? (
-                  <span className="bg-slate-950/20 px-1 rounded text-[10px] font-mono">
+                  <span className="bg-slate-50 px-1 rounded text-[10px] font-mono">
                     {direccionOrden === "desc" ? "Más Reciente ↓" : "Más Antiguo ↑"}
                   </span>
                 ) : (
@@ -3563,13 +3563,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   criterioOrden === "quebrado"
                     ? "bg-amber-500 text-slate-950 border-amber-400 shadow-sm"
-                    : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title="Ordenar por % Quebrado: Primero Mayor a Menor (↓), o Menor a Mayor (↑)"
               >
                 <span>🌾 % Quebrado</span>
                 {criterioOrden === "quebrado" ? (
-                  <span className="bg-slate-950/20 px-1 rounded text-[10px] font-mono">
+                  <span className="bg-slate-50 px-1 rounded text-[10px] font-mono">
                     {direccionOrden === "desc" ? "Mayor a Menor ↓" : "Menor a Mayor ↑"}
                   </span>
                 ) : (
@@ -3585,13 +3585,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border ${
                   criterioOrden === "variedad"
                     ? "bg-amber-500 text-slate-950 border-amber-400 shadow-sm"
-                    : "bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800 hover:text-white"
+                    : "bg-white text-slate-700 border-slate-300 hover:bg-slate-100 hover:text-slate-900"
                 }`}
                 title="Ordenar por Variedad: Alfabético A → Z o Z → A"
               >
                 <span>🔤 Variedad</span>
                 {criterioOrden === "variedad" ? (
-                  <span className="bg-slate-950/20 px-1 rounded text-[10px] font-mono">
+                  <span className="bg-slate-50 px-1 rounded text-[10px] font-mono">
                     {direccionOrden === "asc" ? "A → Z ↑" : "Z → A ↓"}
                   </span>
                 ) : (
@@ -3606,7 +3606,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 aria-label="Seleccionar criterio de ordenamiento"
                 value={criterioOrden === "ninguno" ? "ninguno" : `${criterioOrden}_${direccionOrden}`}
                 onChange={(e) => handleSelectOrden(e.target.value)}
-                className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-amber-500 font-medium cursor-pointer"
+                className="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-amber-500 font-medium cursor-pointer"
               >
                 <option value="ninguno">Orden Original (Sin ordenar)</option>
                 <option value="humedad_desc">💧 Humedad: Mayor a Menor (↓)</option>
@@ -3629,10 +3629,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     setCriterioOrden("ninguno");
                     setDireccionOrden("desc");
                   }}
-                  className="px-2 py-1 bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white rounded text-xs flex items-center gap-1 border border-slate-700 cursor-pointer"
+                  className="px-2 py-1 bg-slate-100 hover:bg-slate-200/70 text-slate-700 hover:text-slate-900 rounded text-xs flex items-center gap-1 border border-slate-300 cursor-pointer"
                   title="Restablecer orden predeterminado de los lotes"
                 >
-                  <RotateCcw className="w-3 h-3 text-amber-400" />
+                  <RotateCcw className="w-3 h-3 text-amber-700" />
                   <span className="hidden sm:inline">Restablecer</span>
                 </button>
               )}
@@ -3651,11 +3651,11 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               return (
                 <div
                   key={`${lote.LOTE_ID}-${idx}`}
-                  className="bg-slate-800 hover:bg-slate-750 transition-all rounded-xl border border-slate-700/80 p-4 shadow-sm flex flex-col justify-between"
+                  className="bg-slate-100 hover:bg-slate-200/70 transition-all rounded-xl border border-slate-300 p-4 shadow-sm flex flex-col justify-between"
                 >
                   <div>
                     {/* Card Header */}
-                    <div className="flex items-center justify-between gap-2 border-b border-slate-700/60 pb-2.5">
+                    <div className="flex items-center justify-between gap-2 border-b border-slate-300 pb-2.5">
                       <div>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -3673,17 +3673,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           </span>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-mono">
-                          <span className="text-slate-400">{lote.FECHA_INGRESO || "Fecha sin registrar"}</span>
+                          <span className="text-slate-600">{lote.FECHA_INGRESO || "Fecha sin registrar"}</span>
                           <span className="text-slate-600">•</span>
                           <span
                             className={`px-1.5 py-0.5 rounded border font-bold ${
                               resistenciaInfo.conteoDetenido || cat !== "PENDIENTE"
-                                ? "bg-slate-900 text-slate-400 border-slate-700"
+                                ? "bg-white text-slate-600 border-slate-300"
                                 : resistenciaInfo.esCritico
-                                ? "bg-rose-950/90 text-rose-300 border-rose-600/80 animate-pulse"
+                                ? "bg-rose-50 text-rose-700 border-rose-300 animate-pulse"
                                 : resistenciaInfo.esAlerta
-                                ? "bg-amber-950/80 text-amber-300 border-amber-600/60"
-                                : "bg-slate-900 text-cyan-300 border-cyan-800/60"
+                                ? "bg-amber-50 text-amber-700 border-amber-300"
+                                : "bg-white text-cyan-700 border-cyan-300"
                             }`}
                             title={
                               resistenciaInfo.conteoDetenido
@@ -3696,12 +3696,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           <span
                             className={`px-1.5 py-0.5 rounded border font-bold ${
                               !resistenciaInfo.tieneHumedadRegistrada
-                                ? "bg-slate-900 text-slate-400 border-slate-700"
+                                ? "bg-white text-slate-600 border-slate-300"
                                 : resistenciaInfo.esCritico && cat === "PENDIENTE"
-                                ? "bg-rose-950/90 text-rose-300 border-rose-600/80"
+                                ? "bg-rose-50 text-rose-700 border-rose-300"
                                 : resistenciaInfo.esAlerta && cat === "PENDIENTE"
-                                ? "bg-amber-950/80 text-amber-300 border-amber-600/60"
-                                : "bg-emerald-950/60 text-emerald-300 border-emerald-700/60"
+                                ? "bg-amber-50 text-amber-700 border-amber-300"
+                                : "bg-emerald-50 text-emerald-700 border-emerald-300"
                             }`}
                             title={`Días de resistencia según Configuración Maestra (${resistenciaInfo.rangoEtiqueta}: máx. ${resistenciaInfo.diasResistencia} días)`}
                           >
@@ -3719,16 +3719,16 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       {(() => {
                         const estFlujo = (lote.ESTADO_LOTE || "INGRESADO").toUpperCase().trim();
                         const badgeColors: Record<string, string> = {
-                          "INGRESADO": "bg-slate-900 text-slate-300 border-slate-600",
-                          "ANALIZADO": "bg-cyan-950/80 text-cyan-300 border-cyan-600/60",
-                          "PROGRAMADO": "bg-amber-950/80 text-amber-300 border-amber-600/60",
-                          "EN PROCESO": "bg-blue-950/80 text-blue-300 border-blue-500/70 animate-pulse",
-                          "EN REPOSO": "bg-indigo-950/80 text-indigo-300 border-indigo-500/70 animate-pulse",
-                          "EN SECADO": "bg-orange-950/80 text-orange-300 border-orange-500/70 animate-pulse",
-                          "VAPORIZADO": "bg-purple-950/80 text-purple-300 border-purple-500/70",
-                          "ANALISIS_FINAL": "bg-fuchsia-950/80 text-fuchsia-300 border-fuchsia-500/70",
-                          "EVALUADO": "bg-teal-950/80 text-teal-300 border-teal-500/70",
-                          "CERRADO": "bg-emerald-950/80 text-emerald-300 border-emerald-500/70"
+                          "INGRESADO": "bg-white text-slate-700 border-slate-300",
+                          "ANALIZADO": "bg-cyan-50 text-cyan-700 border-cyan-300",
+                          "PROGRAMADO": "bg-amber-50 text-amber-700 border-amber-300",
+                          "EN PROCESO": "bg-blue-50 text-blue-700 border-blue-300 animate-pulse",
+                          "EN REPOSO": "bg-indigo-50 text-indigo-700 border-indigo-300 animate-pulse",
+                          "EN SECADO": "bg-orange-50 text-orange-700 border-orange-300 animate-pulse",
+                          "VAPORIZADO": "bg-purple-50 text-purple-700 border-purple-300",
+                          "ANALISIS_FINAL": "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-300",
+                          "EVALUADO": "bg-teal-50 text-teal-700 border-teal-300",
+                          "CERRADO": "bg-emerald-50 text-emerald-700 border-emerald-300"
                         };
                         const tooltips: Record<string, string> = {
                           "INGRESADO": "1. INGRESADO: Lote subido sin análisis, solamente con su PASO 1: DATOS DE RECEPCION DE BALANZA",
@@ -3744,7 +3744,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         };
                         return (
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold border whitespace-nowrap ${badgeColors[estFlujo] || "bg-slate-900 text-amber-300 border-amber-800"}`}
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold border whitespace-nowrap ${badgeColors[estFlujo] || "bg-white text-amber-700 border-amber-300"}`}
                             title={tooltips[estFlujo] || estFlujo}
                           >
                             {estFlujo}
@@ -3755,81 +3755,81 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                     {/* Card Body */}
                     <div className="mt-3 space-y-2 text-xs">
-                      <div className="flex items-center gap-1.5 text-slate-200">
-                        <Building className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <div className="flex items-center gap-1.5 text-slate-800">
+                        <Building className="w-3.5 h-3.5 text-slate-600 shrink-0" />
                         <span className="font-semibold truncate">{lote.CLIENTE || "Cliente no especificado"}</span>
                       </div>
 
-                      <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center justify-between text-slate-700">
                         <div className="flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                          <span className="text-slate-400">{lote.UBICACION || lote.ZONA || "Sin ubicación"}</span>
+                          <MapPin className="w-3.5 h-3.5 text-slate-600 shrink-0" />
+                          <span className="text-slate-600">{lote.UBICACION || lote.ZONA || "Sin ubicación"}</span>
                         </div>
-                        <span className="px-2 py-0.5 bg-amber-950/60 border border-amber-800/60 rounded text-[11px] text-amber-300 font-bold">
+                        <span className="px-2 py-0.5 bg-amber-50 border border-amber-300 rounded text-[11px] text-amber-700 font-bold">
                           {lote.VARIEDAD || "Sin variedad"}
                         </span>
                       </div>
 
                       {/* Unified 3 Key Metrics: Sacos, Peso Total (TN), Humedad Promedio */}
-                      <div className="grid grid-cols-3 gap-2 bg-slate-900/80 rounded-lg p-2 text-center text-slate-300 text-[11px] border border-slate-750">
+                      <div className="grid grid-cols-3 gap-2 bg-white rounded-lg p-2 text-center text-slate-700 text-[11px] border border-slate-200">
                         <div>
-                          <div className="text-slate-400 text-[10px]">Sacos</div>
-                          <div className="font-bold text-white">{lote.SACOS || 0}</div>
+                          <div className="text-slate-600 text-[10px]">Sacos</div>
+                          <div className="font-bold text-slate-900">{lote.SACOS || 0}</div>
                         </div>
                         <div>
-                          <div className="text-slate-400 text-[10px]">Peso Balanza</div>
-                          <div className="font-bold text-white">{lote.PESO_KG ? `${(lote.PESO_KG / 1000).toFixed(1)} TN` : "0 TN"}</div>
+                          <div className="text-slate-600 text-[10px]">Peso Balanza</div>
+                          <div className="font-bold text-slate-900">{lote.PESO_KG ? `${(lote.PESO_KG / 1000).toFixed(1)} TN` : "0 TN"}</div>
                         </div>
-                        <div className="bg-slate-950/60 rounded p-1">
-                          <div className="text-cyan-400 text-[10px] flex items-center justify-center gap-0.5">
+                        <div className="bg-slate-50 rounded p-1">
+                          <div className="text-cyan-700 text-[10px] flex items-center justify-center gap-0.5">
                             <Droplet className="w-2.5 h-2.5" />
                             <span>Humedad</span>
                           </div>
                           {hasCaladas ? (
                             <div>
-                              <div className="font-bold text-cyan-300">{avgHum}%</div>
-                              <div className="text-[9px] text-cyan-400/90 font-medium leading-tight">
+                              <div className="font-bold text-cyan-700">{avgHum}%</div>
+                              <div className="text-[9px] text-cyan-700 font-medium leading-tight">
                                 {cardVetoHum10 ? (
-                                  <span className="text-rose-400 font-bold">{cardMenores10} ≤10% (VETO)</span>
+                                  <span className="text-rose-600 font-bold">{cardMenores10} ≤10% (VETO)</span>
                                 ) : cardMenores17 > 0 ? (
-                                  <span className="text-amber-300 font-bold">{cardMenores17}&lt;17% ({cardPctMenores17.toFixed(0)}%)</span>
+                                  <span className="text-amber-700 font-bold">{cardMenores17}&lt;17% ({cardPctMenores17.toFixed(0)}%)</span>
                                 ) : (
-                                  <span className="text-emerald-400">{cardCaladasCount > 0 ? `${cardCaladasCount} caladas ✓` : "14 caladas ✓"}</span>
+                                  <span className="text-emerald-700">{cardCaladasCount > 0 ? `${cardCaladasCount} caladas ✓` : "14 caladas ✓"}</span>
                                 )}
                               </div>
                             </div>
                           ) : (
                             <div>
-                              <div className="font-bold text-amber-300">{avgHum > 0 ? `${avgHum}%` : "Pendiente"}</div>
-                              <div className="text-[9px] text-amber-400/80 leading-none">Sin caladas</div>
+                              <div className="font-bold text-amber-700">{avgHum > 0 ? `${avgHum}%` : "Pendiente"}</div>
+                              <div className="text-[9px] text-amber-700 leading-none">Sin caladas</div>
                             </div>
                           )}
                         </div>
                       </div>
 
                       {/* Unified Quality Parameters */}
-                      <div className="bg-slate-850 p-2 rounded-lg border border-slate-700/50 space-y-1.5 text-[11px]">
-                        <div className="flex items-center justify-between text-slate-300">
-                          <span className="text-slate-400">Rendimiento (RI/RB):</span>
+                      <div className="bg-slate-50 p-2 rounded-lg border border-slate-300 space-y-1.5 text-[11px]">
+                        <div className="flex items-center justify-between text-slate-700">
+                          <span className="text-slate-600">Rendimiento (RI/RB):</span>
                           {anRec ? (
-                            <span className="font-semibold text-emerald-300">
+                            <span className="font-semibold text-emerald-700">
                               RI: {anRec.RI || 0}% | RB: {anRec.RB || 0}%
                             </span>
                           ) : (
                             <span className="text-slate-500 italic">Pendiente de Análisis</span>
                           )}
                         </div>
-                        <div className="flex items-center justify-between text-slate-300">
-                          <span className="text-slate-400">% Quebrado (QB / QI):</span>
+                        <div className="flex items-center justify-between text-slate-700">
+                          <span className="text-slate-600">% Quebrado (QB / QI):</span>
                           {anRec ? (
-                            <span className="font-semibold text-amber-300 font-mono">
+                            <span className="font-semibold text-amber-700 font-mono">
                               {anRec.QB !== undefined && anRec.QB !== null 
                                 ? `${Number(anRec.QB).toFixed(1)}%` 
                                 : (anRec.QI !== undefined && anRec.QI !== null 
                                     ? `${Number(anRec.QI).toFixed(1)}% (QI)` 
                                     : "-")}
                               {anRec.QI !== undefined && anRec.QB !== undefined && (
-                                <span className="text-[10px] text-slate-400 ml-1 font-normal">
+                                <span className="text-[10px] text-slate-600 ml-1 font-normal">
                                   (QI: {Number(anRec.QI).toFixed(1)}%)
                                 </span>
                               )}
@@ -3840,16 +3840,16 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         </div>
 
                         {/* Evaluation Score Badge */}
-                        <div className="pt-1 border-t border-slate-750/80 space-y-1">
+                        <div className="pt-1 border-t border-slate-200 space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="text-slate-400 font-medium">Dictamen Oficial:</span>
+                            <span className="text-slate-600 font-medium">Dictamen Oficial:</span>
                             <span className={`px-2 py-0.5 rounded text-[10px] font-black border flex items-center gap-1 ${evalResult.colorEstado}`}>
                               {evalResult.tieneVetoCritico && <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping"></span>}
                               {evalResult.porcentajeAprobacion}% {evalResult.estadoAprobacion}
                             </span>
                           </div>
                           {evalResult.tieneVetoCritico && evalResult.motivosVeto.length > 0 && (
-                            <div className="text-[10px] text-rose-400 font-medium bg-rose-950/50 p-1 rounded border border-rose-800/40 truncate" title={evalResult.motivosVeto.map(m => `${m.parametro}: ${m.descripcion}`).join(" | ")}>
+                            <div className="text-[10px] text-rose-600 font-medium bg-rose-50 p-1 rounded border border-rose-300 truncate" title={evalResult.motivosVeto.map(m => `${m.parametro}: ${m.descripcion}`).join(" | ")}>
                               ⚠ Veto: {evalResult.motivosVeto[0].parametro} ({evalResult.motivosVeto[0].valorDetectado})
                             </div>
                           )}
@@ -3857,14 +3857,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                         {/* BOTÓN SOLICITADO: PASAR LOTE DESAPROBADO A EXPERIMENTAL */}
                         {isRech && (
-                          <div className="pt-2 border-t border-slate-750/70">
+                          <div className="pt-2 border-t border-slate-200">
                             <button
                               id={`btn-pasar-exp-${lote.LOTE_ID}`}
                               type="button"
                               onClick={() => {
                                 setModalAutorizarExperimental({ lote, evalResult });
                               }}
-                              className="w-full py-2 px-3 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 hover:from-orange-500 hover:to-amber-500 text-white font-black text-xs rounded-xl flex items-center justify-center gap-2 shadow-md shadow-orange-950/50 transition-all cursor-pointer border border-orange-400/40 hover:scale-[1.01] active:scale-[0.99]"
+                              className="w-full py-2 px-3 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 hover:from-orange-500 hover:to-amber-500 text-white font-black text-xs rounded-xl flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all cursor-pointer border border-orange-400/40 hover:scale-[1.01] active:scale-[0.99]"
                               title="Reclasificar Lote Desaprobado a Experimental con sustento técnico"
                             >
                               <FlaskConical className="w-4 h-4 text-orange-200 animate-pulse" />
@@ -3875,16 +3875,16 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                         {/* BANNER SI YA CUENTA CON AUTORIZACIÓN EXPERIMENTAL */}
                         {hasAutorizacionExp && (
-                          <div className="pt-2 border-t border-slate-750/70">
-                            <div className="bg-orange-950/70 border border-orange-600/70 p-2.5 rounded-xl flex items-center justify-between text-[11px] text-orange-200">
+                          <div className="pt-2 border-t border-slate-200">
+                            <div className="bg-orange-50 border border-orange-300 p-2.5 rounded-xl flex items-center justify-between text-[11px] text-orange-800">
                               <div className="flex items-center gap-1.5 font-bold truncate">
-                                <FlaskConical className="w-4 h-4 text-orange-400 shrink-0" />
+                                <FlaskConical className="w-4 h-4 text-orange-600 shrink-0" />
                                 <span className="truncate">Exp. Autorizado ({lote.AUTORIZACION_EXPERIMENTAL?.autorizadoPor || "Jefatura"})</span>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => setModalAutorizarExperimental({ lote, evalResult })}
-                                className="text-[10px] text-orange-300 hover:text-white underline font-bold shrink-0 ml-2 cursor-pointer"
+                                className="text-[10px] text-orange-700 hover:text-slate-900 underline font-bold shrink-0 ml-2 cursor-pointer"
                               >
                                 Ver Sustento
                               </button>
@@ -3896,13 +3896,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   </div>
 
                   {/* Actions for this Lote */}
-                  <div className="mt-4 pt-3 border-t border-slate-700/60 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-4 pt-3 border-t border-slate-300 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => setModalFichaLoteId(lote.LOTE_ID)}
-                        className="px-2.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                       >
-                        <FileText className="w-3.5 h-3.5 text-amber-400" />
+                        <FileText className="w-3.5 h-3.5 text-amber-700" />
                         <span>Ficha</span>
                       </button>
 
@@ -3912,17 +3912,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           setActiveMode("detalle_lote");
                           setFormStep("step_lote");
                         }}
-                        className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 hover:border-amber-500/60 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                        className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-amber-700 border border-amber-300 hover:border-amber-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                         title="Editar datos de recepción, pesaje o análisis del lote"
                       >
-                        <Edit3 className="w-3.5 h-3.5 text-amber-400" />
+                        <Edit3 className="w-3.5 h-3.5 text-amber-700" />
                         <span>Editar</span>
                       </button>
 
                       {onDeleteLote && (
                         <button
                           onClick={() => setLoteAEliminar(lote)}
-                          className="px-2 py-1.5 bg-slate-800 hover:bg-rose-950/80 text-rose-400 hover:text-rose-300 border border-slate-700 hover:border-rose-600/60 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-2 py-1.5 bg-slate-100 hover:bg-rose-100 text-rose-600 hover:text-rose-800 border border-slate-300 hover:border-rose-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                           title="Eliminar lote del sistema"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -3950,20 +3950,20 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setModalAutorizarExperimental({ lote, evalResult })}
-                          className="px-2.5 py-1.5 bg-orange-950/80 hover:bg-orange-900 text-orange-300 border border-orange-600/70 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                           title="Ver Sustento de Autorización Experimental"
                         >
-                          <FlaskConical className="w-3.5 h-3.5 text-orange-400" />
+                          <FlaskConical className="w-3.5 h-3.5 text-orange-600" />
                           <span>Exp.</span>
                         </button>
                       )}
                       {cat === "PENDIENTE" && (
                         <button
                           onClick={() => onNavigate("priorizacion")}
-                          className="px-2.5 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-100 text-amber-700 border border-amber-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                           title="Ver en ranking de priorización inteligente"
                         >
-                          <Flame className="w-3.5 h-3.5 text-amber-400" />
+                          <Flame className="w-3.5 h-3.5 text-amber-700" />
                           <span>Priorizar</span>
                         </button>
                       )}
@@ -3971,10 +3971,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       {cat === "EN_PROCESO" && (
                         <button
                           onClick={() => onNavigate("control-vaporizado")}
-                          className="px-2.5 py-1.5 bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 bg-orange-100 hover:bg-orange-100 text-orange-700 border border-orange-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                           title="Monitorear lote en vaporizado o secado"
                         >
-                          <Flame className="w-3.5 h-3.5 text-orange-400 animate-pulse" />
+                          <Flame className="w-3.5 h-3.5 text-orange-600 animate-pulse" />
                           <span>En Proceso</span>
                         </button>
                       )}
@@ -3982,10 +3982,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       {cat === "PROCESADO" && (
                         <button
                           onClick={() => onNavigate("analisis-vaporizado", lote.LOTE_ID)}
-                          className="px-2.5 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1.5 bg-emerald-100 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                           title="Ver resultados de calidad final e índice de éxito"
                         >
-                          <CheckCheck className="w-3.5 h-3.5 text-emerald-400" />
+                          <CheckCheck className="w-3.5 h-3.5 text-emerald-700" />
                           <span>Análisis Calidad</span>
                         </button>
                       )}
@@ -4005,11 +4005,11 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
           </div>
         ) : (
           /* Master List / Table View */
-          <div className="bg-slate-850 rounded-xl border border-slate-750 overflow-hidden shadow-lg">
+          <div className="bg-slate-50 rounded-xl border border-slate-200 overflow-hidden shadow-lg">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-900 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-750">
+                  <tr className="bg-white text-slate-600 uppercase tracking-wider text-[10px] border-b border-slate-200">
                     <th className="py-3 px-3">Lote ID</th>
 
                     {/* Fecha de Ingreso */}
@@ -4017,15 +4017,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onClick={() => handleToggleOrden("fechaIngreso")}
                       className={`py-3 px-3 cursor-pointer select-none transition-colors group ${
                         criterioOrden === "fechaIngreso"
-                          ? "bg-amber-950/60 text-amber-300 font-bold border-b-2 border-amber-500"
-                          : "hover:bg-slate-800 hover:text-slate-200"
+                          ? "bg-amber-50 text-amber-700 font-bold border-b-2 border-amber-500"
+                          : "hover:bg-slate-100 hover:text-slate-800"
                       }`}
                       title="Haga clic para ordenar por Fecha de Ingreso (Más reciente o más antiguo)"
                     >
                       <div className="flex items-center gap-1.5">
                         <span>Fecha Ingreso</span>
                         {criterioOrden === "fechaIngreso" ? (
-                          <span className="flex items-center gap-0.5 text-amber-400 bg-amber-900/60 px-1 py-0.2 rounded font-mono font-bold text-[9px]">
+                          <span className="flex items-center gap-0.5 text-amber-700 bg-amber-100 px-1 py-0.2 rounded font-mono font-bold text-[9px]">
                             {direccionOrden === "desc" ? <ArrowDown className="w-3 h-3" /> : <ArrowUp className="w-3 h-3" />}
                             {direccionOrden === "desc" ? "Reciente" : "Antiguo"}
                           </span>
@@ -4038,10 +4038,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     {/* Días en Espera */}
                     <th 
                       onClick={() => handleToggleOrden("diasEspera")}
-                      className={`py-3 px-3 text-center border-x border-slate-800 cursor-pointer select-none transition-colors group ${
+                      className={`py-3 px-3 text-center border-x border-slate-200 cursor-pointer select-none transition-colors group ${
                         criterioOrden === "diasEspera"
-                          ? "bg-amber-900/60 text-amber-200 font-bold border-b-2 border-amber-500 shadow-inner"
-                          : "bg-amber-950/20 text-amber-300 hover:bg-amber-950/40"
+                          ? "bg-amber-100 text-amber-900 font-bold border-b-2 border-amber-500 shadow-inner"
+                          : "bg-amber-50 text-amber-700 hover:bg-amber-100"
                       }`}
                       title="Haga clic para ordenar por Días en Espera (Mayor a Menor o Menor a Mayor)"
                     >
@@ -4058,7 +4058,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       </div>
                     </th>
 
-                    <th className="py-3 px-3 text-center bg-cyan-950/20 text-cyan-300 border-r border-slate-800" title="Días máximos de resistencia según su humedad en Configuración Maestra — Priorización de Lotes">
+                    <th className="py-3 px-3 text-center bg-cyan-50 text-cyan-700 border-r border-slate-200" title="Días máximos de resistencia según su humedad en Configuración Maestra — Priorización de Lotes">
                       Días de Resistencia
                     </th>
                     <th className="py-3 px-3">Cliente / Agricultor</th>
@@ -4068,15 +4068,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onClick={() => handleToggleOrden("variedad")}
                       className={`py-3 px-3 cursor-pointer select-none transition-colors group ${
                         criterioOrden === "variedad"
-                          ? "bg-amber-950/60 text-amber-300 font-bold border-b-2 border-amber-500"
-                          : "hover:bg-slate-800 hover:text-slate-200"
+                          ? "bg-amber-50 text-amber-700 font-bold border-b-2 border-amber-500"
+                          : "hover:bg-slate-100 hover:text-slate-800"
                       }`}
                       title="Haga clic para ordenar alfabéticamente por Variedad (A-Z / Z-A)"
                     >
                       <div className="flex items-center gap-1.5">
                         <span>Variedad</span>
                         {criterioOrden === "variedad" ? (
-                          <span className="flex items-center gap-0.5 text-amber-400 bg-amber-900/60 px-1 py-0.2 rounded font-mono font-bold text-[9px]">
+                          <span className="flex items-center gap-0.5 text-amber-700 bg-amber-100 px-1 py-0.2 rounded font-mono font-bold text-[9px]">
                             {direccionOrden === "asc" ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
                             {direccionOrden === "asc" ? "A → Z" : "Z → A"}
                           </span>
@@ -4095,8 +4095,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onClick={() => handleToggleOrden("humedad")}
                       className={`py-3 px-3 text-center cursor-pointer select-none transition-colors group ${
                         criterioOrden === "humedad"
-                          ? "bg-amber-900/60 text-amber-200 font-bold border-b-2 border-amber-500 shadow-inner"
-                          : "hover:bg-slate-800 hover:text-slate-200"
+                          ? "bg-amber-100 text-amber-900 font-bold border-b-2 border-amber-500 shadow-inner"
+                          : "hover:bg-slate-100 hover:text-slate-800"
                       }`}
                       title="Haga clic para ordenar por Humedad % (Mayor a Menor o Menor a Mayor)"
                     >
@@ -4118,8 +4118,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onClick={() => handleToggleOrden("quebrado")}
                       className={`py-3 px-3 text-center cursor-pointer select-none transition-colors group ${
                         criterioOrden === "quebrado"
-                          ? "bg-amber-900/60 text-amber-200 font-bold border-b-2 border-amber-500 shadow-inner"
-                          : "hover:bg-slate-800 hover:text-slate-200"
+                          ? "bg-amber-100 text-amber-900 font-bold border-b-2 border-amber-500 shadow-inner"
+                          : "hover:bg-slate-100 hover:text-slate-800"
                       }`}
                       title="Haga clic para ordenar por % Quebrado (Mayor a Menor o Menor a Mayor)"
                     >
@@ -4140,7 +4140,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     <th className="py-3 px-3 text-right">Acciones</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 text-slate-200">
+                <tbody className="divide-y divide-slate-200 text-slate-800">
                   {paginatedLotes.map(({ lote, humRec, anRec, avgHum, cardDesv, evalResult, estadoNormalizado, hasAnalisisData, hasAutorizacionExp, isRech, resistenciaInfo }, idx) => {
                     const cat = obtenerCategoriaLote(lote.ESTADO_LOTE);
                     const metaCat = obtenerMetaCategoria(cat);
@@ -4150,9 +4150,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     return (
                       <tr 
                         key={`${lote.LOTE_ID}-${idx}`}
-                        className={`hover:bg-slate-800/80 transition-colors ${
+                        className={`hover:bg-slate-100 transition-colors ${
                           esPendiente && resistenciaInfo.esCritico && resistenciaInfo.tieneHumedadRegistrada
-                            ? "bg-rose-950/15"
+                            ? "bg-rose-50"
                             : ""
                         }`}
                       >
@@ -4176,23 +4176,23 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         </td>
 
                         {/* Fecha de Ingreso */}
-                        <td className="py-2.5 px-3 text-slate-300 font-mono text-[11px] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-slate-700 font-mono text-[11px] whitespace-nowrap">
                           {lote.FECHA_INGRESO || "-"}
                         </td>
 
                         {/* Días en Espera (al costado de Fecha de Ingreso) */}
-                        <td className="py-2.5 px-3 text-center border-x border-slate-800/60 bg-slate-900/20">
+                        <td className="py-2.5 px-3 text-center border-x border-slate-200 bg-white">
                           {lote.FECHA_INGRESO ? (
                             <div className="inline-flex flex-col items-center">
                               <span
                                 className={`px-2 py-0.5 rounded-md font-mono font-black text-xs border whitespace-nowrap ${
                                   resistenciaInfo.conteoDetenido || !esPendiente
-                                    ? "bg-slate-900 text-slate-300 border-slate-700"
+                                    ? "bg-white text-slate-700 border-slate-300"
                                     : resistenciaInfo.esCritico && resistenciaInfo.tieneHumedadRegistrada
-                                    ? "bg-rose-950 text-rose-300 border-rose-600 animate-pulse"
+                                    ? "bg-rose-50 text-rose-700 border-rose-600 animate-pulse"
                                     : resistenciaInfo.esAlerta && resistenciaInfo.tieneHumedadRegistrada
-                                    ? "bg-amber-950 text-amber-300 border-amber-600"
-                                    : "bg-slate-900 text-amber-300 border-amber-700/50"
+                                    ? "bg-amber-50 text-amber-700 border-amber-600"
+                                    : "bg-white text-amber-700 border-amber-300"
                                 }`}
                                 title={
                                   resistenciaInfo.conteoDetenido
@@ -4202,7 +4202,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                               >
                                 {resistenciaInfo.diasEnEspera} {resistenciaInfo.diasEnEspera === 1 ? "día" : "días"}
                               </span>
-                              <span className="text-[9px] text-slate-400 mt-0.5 leading-none whitespace-nowrap">
+                              <span className="text-[9px] text-slate-600 mt-0.5 leading-none whitespace-nowrap">
                                 {resistenciaInfo.conteoDetenido || !esPendiente
                                   ? `⏸ Detenido (${metaCat.shortLabel})`
                                   : resistenciaInfo.diasEnEspera === 0
@@ -4216,7 +4216,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         </td>
 
                         {/* Días de Resistencia (según humedad en Configuración Maestra - Priorización de Lotes) */}
-                        <td className="py-2.5 px-3 text-center border-r border-slate-800/60 bg-slate-900/20">
+                        <td className="py-2.5 px-3 text-center border-r border-slate-200 bg-white">
                           {resistenciaInfo.tieneHumedadRegistrada ? (
                             <div
                               className="inline-flex flex-col items-center"
@@ -4225,10 +4225,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                               <span
                                 className={`px-2 py-0.5 rounded-md font-mono font-black text-xs border whitespace-nowrap ${
                                   esPendiente && resistenciaInfo.esCritico
-                                    ? "bg-rose-950 text-rose-300 border-rose-600"
+                                    ? "bg-rose-50 text-rose-700 border-rose-600"
                                     : esPendiente && resistenciaInfo.esAlerta
-                                    ? "bg-amber-950 text-amber-300 border-amber-600"
-                                    : "bg-cyan-950/70 text-cyan-300 border-cyan-700/60"
+                                    ? "bg-amber-50 text-amber-700 border-amber-600"
+                                    : "bg-cyan-50 text-cyan-700 border-cyan-300"
                                 }`}
                               >
                                 {resistenciaInfo.diasResistencia} {resistenciaInfo.diasResistencia === 1 ? "día" : "días"}
@@ -4237,10 +4237,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                                 <span
                                   className={`text-[9px] font-bold mt-0.5 leading-none whitespace-nowrap ${
                                     resistenciaInfo.esCritico
-                                      ? "text-rose-400"
+                                      ? "text-rose-600"
                                       : resistenciaInfo.esAlerta
-                                      ? "text-amber-400"
-                                      : "text-emerald-400"
+                                      ? "text-amber-700"
+                                      : "text-emerald-700"
                                   }`}
                                 >
                                   {resistenciaInfo.diasRestantes > 0
@@ -4263,29 +4263,29 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         </td>
 
                         {/* Cliente */}
-                        <td className="py-2.5 px-3 font-semibold text-slate-200 max-w-[180px] truncate" title={lote.CLIENTE}>
+                        <td className="py-2.5 px-3 font-semibold text-slate-800 max-w-[180px] truncate" title={lote.CLIENTE}>
                           {lote.CLIENTE || "-"}
                         </td>
 
                         {/* Variedad */}
                         <td className="py-2.5 px-3">
-                          <span className="px-2 py-0.5 bg-amber-950/60 border border-amber-800/60 rounded text-[11px] text-amber-300 font-bold">
+                          <span className="px-2 py-0.5 bg-amber-50 border border-amber-300 rounded text-[11px] text-amber-700 font-bold">
                             {lote.VARIEDAD || "-"}
                           </span>
                         </td>
 
                         {/* Ubicación */}
-                        <td className="py-2.5 px-3 text-slate-400 text-[11px]">
+                        <td className="py-2.5 px-3 text-slate-600 text-[11px]">
                           {lote.UBICACION || lote.ZONA || "-"}
                         </td>
 
                         {/* Sacos */}
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-200">
+                        <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-800">
                           {lote.SACOS ? lote.SACOS.toLocaleString() : "-"}
                         </td>
 
                         {/* Peso TN */}
-                        <td className="py-2.5 px-3 text-right font-mono font-bold text-amber-400">
+                        <td className="py-2.5 px-3 text-right font-mono font-bold text-amber-700">
                           {((lote.PESO_KG || 0) / 1000).toFixed(1)} TN
                         </td>
 
@@ -4293,11 +4293,11 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         <td className="py-2.5 px-3 text-center">
                           {avgHum ? (
                             <div className="inline-flex flex-col items-center">
-                              <span className={`font-mono font-bold ${Number(avgHum) > 15 ? "text-rose-400" : "text-cyan-400"}`}>
+                              <span className={`font-mono font-bold ${Number(avgHum) > 15 ? "text-rose-600" : "text-cyan-700"}`}>
                                 {Number(avgHum).toFixed(1)}%
                               </span>
                               {Number(cardDesv) > 0 && (
-                                <span className={`text-[9px] ${Number(cardDesv) > 1.5 ? "text-rose-400 font-bold" : "text-slate-500"}`}>
+                                <span className={`text-[9px] ${Number(cardDesv) > 1.5 ? "text-rose-600 font-bold" : "text-slate-500"}`}>
                                   ±{Number(cardDesv).toFixed(2)}
                                 </span>
                               )}
@@ -4323,13 +4323,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                               return (
                                 <div className="inline-flex flex-col items-center">
                                   <span 
-                                    className={`font-mono font-bold text-xs ${qPrincipal > 18 ? "text-rose-400" : "text-amber-400"}`}
+                                    className={`font-mono font-bold text-xs ${qPrincipal > 18 ? "text-rose-600" : "text-amber-700"}`}
                                     title={qb !== undefined ? `% Quebrado Blanco: ${qb.toFixed(1)}%` : `% Quebrado: ${qPrincipal.toFixed(1)}%`}
                                   >
                                     {qPrincipal.toFixed(1)}%
                                   </span>
                                   {qb !== undefined && qi !== undefined && (
-                                    <span className="text-[9px] text-slate-400 font-mono leading-none mt-0.5" title={`Quebrado Integral: ${qi.toFixed(1)}%`}>
+                                    <span className="text-[9px] text-slate-600 font-mono leading-none mt-0.5" title={`Quebrado Integral: ${qi.toFixed(1)}%`}>
                                       QI: {qi.toFixed(1)}%
                                     </span>
                                   )}
@@ -4346,16 +4346,16 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           {(() => {
                             const estFlujo = (lote.ESTADO_LOTE || "INGRESADO").toUpperCase().trim();
                             const badgeColors: Record<string, string> = {
-                              "INGRESADO": "bg-slate-900 text-slate-300 border-slate-600",
-                              "ANALIZADO": "bg-cyan-950/80 text-cyan-300 border-cyan-600/60",
-                              "PROGRAMADO": "bg-amber-950/80 text-amber-300 border-amber-600/60",
-                              "EN PROCESO": "bg-blue-950/80 text-blue-300 border-blue-500/70 animate-pulse",
-                              "EN REPOSO": "bg-indigo-950/80 text-indigo-300 border-indigo-500/70 animate-pulse",
-                              "EN SECADO": "bg-orange-950/80 text-orange-300 border-orange-500/70 animate-pulse",
-                              "VAPORIZADO": "bg-purple-950/80 text-purple-300 border-purple-500/70",
-                              "ANALISIS_FINAL": "bg-fuchsia-950/80 text-fuchsia-300 border-fuchsia-500/70",
-                              "EVALUADO": "bg-teal-950/80 text-teal-300 border-teal-500/70",
-                              "CERRADO": "bg-emerald-950/80 text-emerald-300 border-emerald-500/70"
+                              "INGRESADO": "bg-white text-slate-700 border-slate-300",
+                              "ANALIZADO": "bg-cyan-50 text-cyan-700 border-cyan-300",
+                              "PROGRAMADO": "bg-amber-50 text-amber-700 border-amber-300",
+                              "EN PROCESO": "bg-blue-50 text-blue-700 border-blue-300 animate-pulse",
+                              "EN REPOSO": "bg-indigo-50 text-indigo-700 border-indigo-300 animate-pulse",
+                              "EN SECADO": "bg-orange-50 text-orange-700 border-orange-300 animate-pulse",
+                              "VAPORIZADO": "bg-purple-50 text-purple-700 border-purple-300",
+                              "ANALISIS_FINAL": "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-300",
+                              "EVALUADO": "bg-teal-50 text-teal-700 border-teal-300",
+                              "CERRADO": "bg-emerald-50 text-emerald-700 border-emerald-300"
                             };
                             const tooltips: Record<string, string> = {
                               "INGRESADO": "1. INGRESADO: Lote subido sin análisis, solamente con su PASO 1: DATOS DE RECEPCION DE BALANZA",
@@ -4371,7 +4371,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                             };
                             return (
                               <span
-                                className={`px-2 py-0.5 rounded text-[10px] font-bold border whitespace-nowrap ${badgeColors[estFlujo] || "bg-slate-900 text-amber-300 border-amber-800"}`}
+                                className={`px-2 py-0.5 rounded text-[10px] font-bold border whitespace-nowrap ${badgeColors[estFlujo] || "bg-white text-amber-700 border-amber-300"}`}
                                 title={tooltips[estFlujo] || estFlujo}
                               >
                                 {estFlujo}
@@ -4402,10 +4402,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setModalAutorizarExperimental({ lote, evalResult })}
-                                className="px-2 py-1 bg-orange-950/80 hover:bg-orange-900 text-orange-300 border border-orange-600/70 font-bold text-[10px] rounded flex items-center gap-1 transition cursor-pointer"
+                                className="px-2 py-1 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-300 font-bold text-[10px] rounded flex items-center gap-1 transition cursor-pointer"
                                 title="Ver Sustento de Autorización Experimental"
                               >
-                                <FlaskConical className="w-3 h-3 text-orange-400" />
+                                <FlaskConical className="w-3 h-3 text-orange-600" />
                                 <span>Exp.</span>
                               </button>
                             )}
@@ -4416,24 +4416,24 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                                 setActiveMode("detalle_lote");
                                 setFormStep("step_lote");
                               }}
-                              className="p-1.5 bg-slate-900 hover:bg-slate-750 text-slate-300 border border-slate-750 rounded text-xs cursor-pointer"
+                              className="p-1.5 bg-white hover:bg-slate-200/70 text-slate-700 border border-slate-200 rounded text-xs cursor-pointer"
                               title="Editar Lote"
                             >
-                              <Edit3 className="w-3.5 h-3.5 text-amber-400" />
+                              <Edit3 className="w-3.5 h-3.5 text-amber-700" />
                             </button>
 
                             <button
                               onClick={() => setModalFichaLoteId(lote.LOTE_ID)}
-                              className="p-1.5 bg-slate-900 hover:bg-slate-750 text-slate-300 border border-slate-750 rounded text-xs cursor-pointer"
+                              className="p-1.5 bg-white hover:bg-slate-200/70 text-slate-700 border border-slate-200 rounded text-xs cursor-pointer"
                               title="Ver Ficha Técnica Unificada"
                             >
-                              <FileText className="w-3.5 h-3.5 text-amber-400" />
+                              <FileText className="w-3.5 h-3.5 text-amber-700" />
                             </button>
 
                             {onDeleteLote && (
                               <button
                                 onClick={() => setLoteAEliminar(lote)}
-                                className="p-1.5 bg-slate-900 hover:bg-rose-950 text-rose-400 border border-slate-750 hover:border-rose-700 rounded text-xs cursor-pointer"
+                                className="p-1.5 bg-white hover:bg-rose-100 text-rose-600 border border-slate-200 hover:border-rose-300 rounded text-xs cursor-pointer"
                                 title="Eliminar Lote"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -4443,10 +4443,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                             {cat === "PENDIENTE" && (
                               <button
                                 onClick={() => onNavigate("priorizacion", lote.LOTE_ID)}
-                                className="px-2 py-1 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold text-[11px] rounded flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 bg-amber-100 hover:bg-amber-100 text-amber-700 border border-amber-300 font-bold text-[11px] rounded flex items-center gap-1 cursor-pointer"
                                 title="Priorización y Programación"
                               >
-                                <Flame className="w-3 h-3 text-amber-400" />
+                                <Flame className="w-3 h-3 text-amber-700" />
                                 <span>Prog.</span>
                               </button>
                             )}
@@ -4454,20 +4454,20 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                             {cat === "EN_PROCESO" && (
                               <button
                                 onClick={() => onNavigate("control-vaporizado")}
-                                className="px-2 py-1 bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/40 font-bold text-[11px] rounded flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 bg-orange-100 hover:bg-orange-100 text-orange-700 border border-orange-300 font-bold text-[11px] rounded flex items-center gap-1 cursor-pointer"
                                 title="Monitorear en Proceso"
                               >
-                                <Flame className="w-3 h-3 text-orange-400" />
+                                <Flame className="w-3 h-3 text-orange-600" />
                               </button>
                             )}
 
                             {cat === "PROCESADO" && (
                               <button
                                 onClick={() => onNavigate("analisis-vaporizado", lote.LOTE_ID)}
-                                className="px-2 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-[11px] rounded flex items-center gap-1 cursor-pointer"
+                                className="px-2 py-1 bg-emerald-100 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-bold text-[11px] rounded flex items-center gap-1 cursor-pointer"
                                 title="Ver Análisis de Calidad Final"
                               >
-                                <CheckCheck className="w-3 h-3 text-emerald-400" />
+                                <CheckCheck className="w-3 h-3 text-emerald-700" />
                               </button>
                             )}
 
@@ -4492,13 +4492,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
         {/* Barra de Paginación de Alto Rendimiento */}
         {filteredLotes.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 bg-slate-850 border border-slate-750 rounded-xl text-xs text-slate-300 shadow-sm">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 shadow-sm">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-slate-400">
-                Mostrando <strong className="text-amber-400 font-mono">{(safeCurrentPage - 1) * pageSize + 1}</strong> - <strong className="text-amber-400 font-mono">{Math.min(filteredLotes.length, safeCurrentPage * pageSize)}</strong> de <strong className="text-white font-mono">{filteredLotes.length}</strong> lotes
+              <span className="text-slate-600">
+                Mostrando <strong className="text-amber-700 font-mono">{(safeCurrentPage - 1) * pageSize + 1}</strong> - <strong className="text-amber-700 font-mono">{Math.min(filteredLotes.length, safeCurrentPage * pageSize)}</strong> de <strong className="text-slate-900 font-mono">{filteredLotes.length}</strong> lotes
               </span>
-              <div className="h-4 w-px bg-slate-700 hidden sm:block mx-1" />
-              <div className="flex items-center gap-1.5 text-slate-400">
+              <div className="h-4 w-px bg-slate-200 hidden sm:block mx-1" />
+              <div className="flex items-center gap-1.5 text-slate-600">
                 <span>Por página:</span>
                 <select
                   value={pageSize}
@@ -4506,7 +4506,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     setPageSize(Number(e.target.value));
                     setCurrentPage(1);
                   }}
-                  className="bg-slate-900 border border-slate-700 text-slate-200 rounded px-2 py-1 text-xs font-mono focus:border-amber-500 focus:outline-none cursor-pointer"
+                  className="bg-white border border-slate-300 text-slate-800 rounded px-2 py-1 text-xs font-mono focus:border-amber-500 focus:outline-none cursor-pointer"
                 >
                   <option value={24}>24 lotes</option>
                   <option value={48}>48 lotes</option>
@@ -4522,14 +4522,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   type="button"
                   disabled={safeCurrentPage <= 1}
                   onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                  className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700 rounded text-slate-200 font-medium transition cursor-pointer"
+                  className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-300 rounded text-slate-800 font-medium transition cursor-pointer"
                 >
                   ← Anterior
                 </button>
 
                 <div className="flex items-center gap-1 px-1">
-                  <span className="text-slate-400 text-xs">
-                    Página <strong className="text-amber-400 font-mono">{safeCurrentPage}</strong> de <strong className="text-slate-300 font-mono">{totalPages}</strong>
+                  <span className="text-slate-600 text-xs">
+                    Página <strong className="text-amber-700 font-mono">{safeCurrentPage}</strong> de <strong className="text-slate-700 font-mono">{totalPages}</strong>
                   </span>
                 </div>
 
@@ -4537,7 +4537,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   type="button"
                   disabled={safeCurrentPage >= totalPages}
                   onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                  className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700 rounded text-slate-200 font-medium transition cursor-pointer"
+                  className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-300 rounded text-slate-800 font-medium transition cursor-pointer"
                 >
                   Siguiente →
                 </button>
@@ -4547,12 +4547,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
         )}
 
           {filteredLotes.length === 0 && (
-            <div className="text-center py-12 bg-slate-800/40 rounded-xl border border-slate-750 p-6 space-y-3">
+            <div className="text-center py-12 bg-slate-100 rounded-xl border border-slate-200 p-6 space-y-3">
               <Package className="w-12 h-12 text-slate-600 mx-auto mb-1" />
-              <p className="text-slate-300 text-sm font-semibold">
+              <p className="text-slate-700 text-sm font-semibold">
                 No se encontraron lotes que coincidan con los filtros seleccionados.
               </p>
-              <p className="text-slate-400 text-xs max-w-lg mx-auto">
+              <p className="text-slate-600 text-xs max-w-lg mx-auto">
                 {selectedCalidadFilter !== "TODOS" && `Calidad: ${selectedCalidadFilter}. `}
                 {selectedCategoriaFilter !== "TODOS" && `Categoría: ${selectedCategoriaFilter}. `}
                 {selectedEstadoFilter && `Estado: ${selectedEstadoFilter}. `}
@@ -4567,7 +4567,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {(selectedCalidadFilter !== "TODOS" || selectedCategoriaFilter !== "TODOS" || searchTerm || selectedEstadoFilter || activeAdvancedFilterCount > 0) && (
                   <button
                     onClick={handleLimpiarTodosLosFiltros}
-                    className="px-3.5 py-1.5 bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs rounded-lg inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                    className="px-3.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-xs rounded-lg inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
                   >
                     <X className="w-4 h-4" /> Limpiar Todos los Filtros
                   </button>
@@ -4575,10 +4575,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {onOpenExcelSync && (
                   <button
                     onClick={onOpenExcelSync}
-                    className="px-3.5 py-1.5 bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 border border-emerald-500/50 font-bold text-xs rounded-lg inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                    className="px-3.5 py-1.5 bg-emerald-100 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 font-bold text-xs rounded-lg inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-all"
                     title="Cargar o exportar hojas de Excel y datos históricos"
                   >
-                    <FileSpreadsheet className="w-4 h-4 text-emerald-400" /> Excel (Importar/Exportar)
+                    <FileSpreadsheet className="w-4 h-4 text-emerald-700" /> Excel (Importar/Exportar)
                   </button>
                 )}
                 <button
@@ -4599,13 +4599,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
       {(activeMode === "nuevo_unificado" || activeMode === "detalle_lote") && (
         <div className="space-y-4">
           {/* Unified Form Step Selector */}
-          <div className="flex items-center gap-2 border-b border-slate-750 pb-2 overflow-x-auto">
+          <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto">
             <button
               onClick={() => setFormStep("step_lote")}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer whitespace-nowrap ${
                 formStep === "step_lote"
                   ? "bg-amber-500 text-slate-950 shadow-md font-extrabold"
-                  : "bg-slate-800 text-slate-300 hover:bg-slate-750 hover:text-white"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200/70 hover:text-slate-900"
               }`}
             >
               <Package className="w-4 h-4" />
@@ -4617,15 +4617,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer whitespace-nowrap ${
                 formStep === "step_calidad" || formStep === "step_humedad" || formStep === "step_analisis"
                   ? "bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 shadow-md font-extrabold"
-                  : "bg-slate-800 text-cyan-300 hover:bg-slate-750 hover:text-cyan-200 border border-cyan-500/20"
+                  : "bg-slate-100 text-cyan-700 hover:bg-slate-200/70 hover:text-cyan-800 border border-cyan-300"
               }`}
             >
               <FlaskConical className="w-4 h-4" />
               <span>Paso 2: Hoja Única de Calidad (14 Caladas + Análisis Físicos)</span>
               <span className={`text-[10px] px-1.5 py-0.5 rounded font-black ${
                 formStep === "step_calidad" || formStep === "step_humedad" || formStep === "step_analisis"
-                  ? "bg-slate-950/40 text-slate-950"
-                  : "bg-slate-900 text-cyan-300 border border-cyan-700/50"
+                  ? "bg-slate-50 text-slate-950"
+                  : "bg-white text-cyan-700 border border-cyan-300"
               }`}>
                 {caladasCount}/{totalCaladasSlots} caladas • {promedioHumedad > 0 ? `${promedioHumedad.toFixed(1)}%` : "---"}
               </span>
@@ -4636,7 +4636,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-xs transition-all cursor-pointer whitespace-nowrap ${
                 formStep === "step_todo"
                   ? "bg-indigo-600 text-white shadow-md font-extrabold"
-                  : "bg-slate-800 text-indigo-300 hover:bg-slate-750 hover:text-indigo-200 border border-indigo-500/20"
+                  : "bg-slate-100 text-indigo-700 hover:bg-slate-200/70 hover:text-indigo-800 border border-indigo-300"
               }`}
             >
               <FileText className="w-4 h-4" />
@@ -4653,26 +4653,26 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
             const allRequiredReady = !isMissingCliente && !isMissingSacos && !isMissingCodigo;
 
             return (
-              <div className="bg-slate-900 border-2 border-amber-500/80 rounded-2xl p-5 shadow-2xl space-y-4 animate-fade-in ring-1 ring-amber-500/20">
+              <div className="bg-white border-2 border-amber-300 rounded-2xl p-5 shadow-2xl space-y-4 animate-fade-in ring-1 ring-amber-500/20">
                 {/* Cabecera del Panel */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
                   <div className="flex items-start gap-3">
-                    <div className="p-2.5 bg-amber-500/20 border border-amber-500/50 rounded-xl text-amber-400 shrink-0">
+                    <div className="p-2.5 bg-amber-100 border border-amber-300 rounded-xl text-amber-700 shrink-0">
                       <Camera className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-black text-amber-400 uppercase tracking-wider bg-amber-950/80 border border-amber-700/60 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-black text-amber-700 uppercase tracking-wider bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-full">
                           Fotografía Procesada con IA
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-600">
                           {ocrPostUploadPanel.formatoNombre}
                         </span>
                       </div>
-                      <h3 className="text-base font-bold text-white mt-1">
+                      <h3 className="text-base font-bold text-slate-900 mt-1">
                         {allRequiredReady ? "¡Formulario Completo! Listo para Guardar o Generar Lote" : "Formulario Autocompletado: Faltan Llenar Datos Obligatorios"}
                       </h3>
-                      <p className="text-xs text-slate-300">
+                      <p className="text-xs text-slate-700">
                         {allRequiredReady
                           ? "Todos los campos mínimos requeridos (Código único, Cliente y Sacos) han sido ingresados con éxito."
                           : "Los datos legibles fueron extraídos de la fotografía. Complete las casillas marcadas para autorizar el guardado del lote."}
@@ -4684,17 +4684,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowPhotoZoomModal(uploadedPhotoUrl || ocrPostUploadPanel.photoUrl || null)}
-                        className="px-3 py-1.5 bg-slate-800 hover:bg-slate-750 text-cyan-300 hover:text-cyan-200 border border-cyan-500/40 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-cyan-700 hover:text-cyan-800 border border-cyan-300 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
                         title="Ver fotografía del documento físico ampliada"
                       >
-                        <Eye className="w-3.5 h-3.5 text-cyan-400" />
+                        <Eye className="w-3.5 h-3.5 text-cyan-700" />
                         <span>Ver Foto</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => setOcrPostUploadPanel(null)}
-                      className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-400 hover:text-slate-200 border border-slate-700 rounded-xl text-xs font-bold cursor-pointer"
+                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-600 hover:text-slate-800 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer"
                       title="Ocultar panel"
                     >
                       <X className="w-4 h-4" />
@@ -4704,11 +4704,11 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Si se detectaron múltiples lotes en la captura de tabla Excel */}
                 {multiLotesFromPhoto && multiLotesFromPhoto.length > 1 && (
-                  <div className="bg-emerald-950/40 border-2 border-emerald-500/80 rounded-xl p-3.5 space-y-2.5 shadow-lg">
+                  <div className="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-3.5 space-y-2.5 shadow-lg">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-emerald-400" />
-                        <span className="text-xs font-black text-emerald-300 uppercase tracking-wide">
+                        <Sparkles className="w-4 h-4 text-emerald-700" />
+                        <span className="text-xs font-black text-emerald-700 uppercase tracking-wide">
                           Tabla Excel Reconocida: {multiLotesFromPhoto.length} Lotes en la Imagen
                         </span>
                       </div>
@@ -4734,7 +4734,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer flex items-center gap-1.5 ${
                             selectedMultiLoteIndex === idx
                               ? "bg-amber-500 text-slate-950 border-amber-300 ring-2 ring-amber-400/50 shadow"
-                              : "bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700 hover:border-slate-500"
+                              : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border-slate-300 hover:border-slate-500"
                           }`}
                         >
                           <span>Fila #{idx + 1}: Lote <strong>{item.LOTE_ID || `#${idx + 1}`}</strong></span>
@@ -4747,14 +4747,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Resumen de Datos Extraídos con Éxito */}
                 {ocrPostUploadPanel.camposDetectados && ocrPostUploadPanel.camposDetectados.length > 0 && (
-                  <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-3">
-                    <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <span className="text-[11px] font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
                       ✓ Datos reconocidos de la imagen:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {ocrPostUploadPanel.camposDetectados.map((c, i) => (
-                        <span key={i} className="text-xs font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-800/60 px-2 py-0.5 rounded-lg flex items-center gap-1">
-                          <Check className="w-3 h-3 text-emerald-400" />
+                        <span key={i} className="text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-300 px-2 py-0.5 rounded-lg flex items-center gap-1">
+                          <Check className="w-3 h-3 text-emerald-700" />
                           <span>{c}</span>
                         </span>
                       ))}
@@ -4767,19 +4767,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   {/* 1. Cliente / Productor */}
                   <div className={`p-3 rounded-xl border transition-all ${
                     isMissingCliente
-                      ? "bg-rose-950/30 border-2 border-rose-500 ring-2 ring-rose-500/30 shadow-md shadow-rose-950/50"
-                      : "bg-slate-950/60 border-emerald-500/50"
+                      ? "bg-rose-50 border-2 border-rose-500 ring-2 ring-rose-500/30 shadow-md shadow-rose-500/20"
+                      : "bg-slate-50 border-emerald-300"
                   }`}>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold flex items-center gap-1 text-white">
+                      <span className="text-xs font-bold flex items-center gap-1 text-slate-900">
                         <span>👤 Cliente / Productor *</span>
                       </span>
                       {isMissingCliente ? (
-                        <span className="text-[10px] font-extrabold text-rose-400 bg-rose-950 px-1.5 py-0.5 rounded border border-rose-700 animate-pulse">
+                        <span className="text-[10px] font-extrabold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-300 animate-pulse">
                           ⚠️ Falta Llenar
                         </span>
                       ) : (
-                        <span className="text-[10px] font-extrabold text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-700">
+                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300">
                           ✓ Completado
                         </span>
                       )}
@@ -4792,13 +4792,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         setValidationError(null);
                         setLoteForm(prev => ({ ...prev, CLIENTE: e.target.value.toUpperCase() }));
                       }}
-                      className={`w-full bg-slate-900 border rounded-lg px-2.5 py-1.5 text-xs text-white uppercase placeholder-slate-500 focus:outline-none ${
-                        isMissingCliente ? "border-rose-500 focus:border-rose-400" : "border-slate-700 focus:border-amber-500"
+                      className={`w-full bg-white border rounded-lg px-2.5 py-1.5 text-xs text-slate-900 uppercase placeholder-slate-400 focus:outline-none ${
+                        isMissingCliente ? "border-rose-500 focus:border-rose-400" : "border-slate-300 focus:border-amber-500"
                       }`}
                     />
                     {isMissingCliente && clientesGuardados.length > 0 && (
                       <div className="flex flex-wrap gap-1 mt-1.5">
-                        <span className="text-[9px] text-slate-400 self-center">Sugeridos:</span>
+                        <span className="text-[9px] text-slate-600 self-center">Sugeridos:</span>
                         {clientesGuardados.slice(0, 3).map((cli) => (
                           <button
                             key={cli}
@@ -4807,7 +4807,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                               setValidationError(null);
                               setLoteForm(prev => ({ ...prev, CLIENTE: cli }));
                             }}
-                            className="text-[10px] px-1.5 py-0.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded border border-slate-700 truncate max-w-[120px] cursor-pointer"
+                            className="text-[10px] px-1.5 py-0.5 bg-slate-100 hover:bg-slate-200 text-amber-700 rounded border border-slate-300 truncate max-w-[120px] cursor-pointer"
                             title={cli}
                           >
                             {cli}
@@ -4820,19 +4820,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   {/* 2. Cantidad de Sacos */}
                   <div className={`p-3 rounded-xl border transition-all ${
                     isMissingSacos
-                      ? "bg-rose-950/30 border-2 border-rose-500 ring-2 ring-rose-500/30 shadow-md shadow-rose-950/50"
-                      : "bg-slate-950/60 border-emerald-500/50"
+                      ? "bg-rose-50 border-2 border-rose-500 ring-2 ring-rose-500/30 shadow-md shadow-rose-500/20"
+                      : "bg-slate-50 border-emerald-300"
                   }`}>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold flex items-center gap-1 text-white">
+                      <span className="text-xs font-bold flex items-center gap-1 text-slate-900">
                         <span>📦 Cantidad de Sacos *</span>
                       </span>
                       {isMissingSacos ? (
-                        <span className="text-[10px] font-extrabold text-rose-400 bg-rose-950 px-1.5 py-0.5 rounded border border-rose-700 animate-pulse">
+                        <span className="text-[10px] font-extrabold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-300 animate-pulse">
                           ⚠️ Falta Llenar
                         </span>
                       ) : (
-                        <span className="text-[10px] font-extrabold text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-700">
+                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300">
                           ✓ Completado ({loteForm.SACOS})
                         </span>
                       )}
@@ -4850,8 +4850,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           SACOS: e.target.value === "" ? 0 : Number(e.target.value)
                         }));
                       }}
-                      className={`w-full bg-slate-900 border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono placeholder-slate-500 focus:outline-none ${
-                        isMissingSacos ? "border-rose-500 focus:border-rose-400" : "border-slate-700 focus:border-amber-500"
+                      className={`w-full bg-white border rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none ${
+                        isMissingSacos ? "border-rose-500 focus:border-rose-400" : "border-slate-300 focus:border-amber-500"
                       }`}
                     />
                     {isMissingSacos && loteForm.PESO_KG && Number(loteForm.PESO_KG) > 0 && (
@@ -4861,9 +4861,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           const est = Math.max(1, Math.round(Number(loteForm.PESO_KG) / 100));
                           setLoteForm(prev => ({ ...prev, SACOS: est }));
                         }}
-                        className="mt-1 text-[10px] text-amber-300 hover:text-amber-200 underline font-semibold flex items-center gap-1 cursor-pointer"
+                        className="mt-1 text-[10px] text-amber-700 hover:text-amber-800 underline font-semibold flex items-center gap-1 cursor-pointer"
                       >
-                        <Sparkles className="w-3 h-3 text-amber-400" />
+                        <Sparkles className="w-3 h-3 text-amber-700" />
                         <span>Estimar: {Math.max(1, Math.round(Number(loteForm.PESO_KG) / 100))} sacos (~100 kg/saco)</span>
                       </button>
                     )}
@@ -4872,19 +4872,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   {/* 3. Peso Total Balanza (Kg) */}
                   <div className={`p-3 rounded-xl border transition-all ${
                     isMissingPeso
-                      ? "bg-amber-950/20 border border-amber-500/60"
-                      : "bg-slate-950/60 border-emerald-500/50"
+                      ? "bg-amber-50 border border-amber-300"
+                      : "bg-slate-50 border-emerald-300"
                   }`}>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-xs font-bold flex items-center gap-1 text-white">
+                      <span className="text-xs font-bold flex items-center gap-1 text-slate-900">
                         <span>⚖️ Peso Total Balanza (Kg)</span>
                       </span>
                       {isMissingPeso ? (
-                        <span className="text-[10px] font-semibold text-amber-400 bg-amber-950 px-1.5 py-0.5 rounded border border-amber-800">
+                        <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-300">
                           Pendiente Balanza
                         </span>
                       ) : (
-                        <span className="text-[10px] font-extrabold text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-700">
+                        <span className="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-300">
                           ✓ {Number(loteForm.PESO_KG).toLocaleString()} kg
                         </span>
                       )}
@@ -4902,7 +4902,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           PESO_KG: e.target.value === "" ? 0 : Number(e.target.value)
                         }));
                       }}
-                      className="w-full bg-slate-900 border border-slate-700 focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono placeholder-slate-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 focus:border-amber-500 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 font-mono placeholder-slate-400 focus:outline-none"
                     />
                     {isMissingPeso && loteForm.SACOS && Number(loteForm.SACOS) > 0 && (
                       <button
@@ -4911,9 +4911,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           const est = Number(loteForm.SACOS) * 100;
                           setLoteForm(prev => ({ ...prev, PESO_KG: est }));
                         }}
-                        className="mt-1 text-[10px] text-amber-300 hover:text-amber-200 underline font-semibold flex items-center gap-1 cursor-pointer"
+                        className="mt-1 text-[10px] text-amber-700 hover:text-amber-800 underline font-semibold flex items-center gap-1 cursor-pointer"
                       >
-                        <Sparkles className="w-3 h-3 text-amber-400" />
+                        <Sparkles className="w-3 h-3 text-amber-700" />
                         <span>Estimar: {(Number(loteForm.SACOS) * 100).toLocaleString()} kg (~100 kg/saco)</span>
                       </button>
                     )}
@@ -4921,7 +4921,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 </div>
 
                 {/* Botón de Acción Principal y Ayudas Rápidas */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-200">
                   <div className="flex items-center gap-2 flex-wrap">
                     {/* Botón para poner 0 a parámetros vacíos si quedaron vacíos */}
                     <button
@@ -4942,9 +4942,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         }));
                         setSaveSuccessMsg("⚡ Defectos no especificados ajustados a 0.00%");
                       }}
-                      className="text-[11px] text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-750 px-2.5 py-1 rounded-lg border border-slate-700 flex items-center gap-1 cursor-pointer"
+                      className="text-[11px] text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 px-2.5 py-1 rounded-lg border border-slate-300 flex items-center gap-1 cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-amber-400" />
+                      <Sparkles className="w-3 h-3 text-amber-700" />
                       <span>Defectos vacíos = 0.00%</span>
                     </button>
 
@@ -4956,9 +4956,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           setLoteForm(prev => ({ ...prev, LOTE_ID: nextId }));
                           setValidationError(null);
                         }}
-                        className="text-[11px] text-amber-300 hover:text-amber-200 bg-amber-950/60 px-2.5 py-1 rounded-lg border border-amber-700 flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] text-amber-700 hover:text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-300 flex items-center gap-1 cursor-pointer"
                       >
-                        <Sparkles className="w-3 h-3 text-amber-400" />
+                        <Sparkles className="w-3 h-3 text-amber-700" />
                         <span>Generar Código Único ({getNextLoteId()})</span>
                       </button>
                     )}
@@ -4979,9 +4979,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       <button
                         type="button"
                         disabled
-                        className="w-full sm:w-auto px-4 py-2 bg-slate-800 text-rose-300 border border-rose-500/40 rounded-xl text-xs font-bold flex items-center justify-center gap-2 opacity-80 cursor-not-allowed"
+                        className="w-full sm:w-auto px-4 py-2 bg-slate-100 text-rose-700 border border-rose-300 rounded-xl text-xs font-bold flex items-center justify-center gap-2 opacity-80 cursor-not-allowed"
                       >
-                        <AlertTriangle className="w-4 h-4 text-rose-400" />
+                        <AlertTriangle className="w-4 h-4 text-rose-600" />
                         <span>Falta: {[isMissingCodigo && "Código", isMissingCliente && "Cliente", isMissingSacos && "Sacos"].filter(Boolean).join(", ")}</span>
                       </button>
                     )}
@@ -4993,15 +4993,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
           {/* In-Form Contextual Validation Error Banner */}
           {validationError && (
-            <div className="bg-rose-950/90 border-2 border-rose-500 text-rose-100 p-3.5 rounded-xl flex items-center justify-between text-xs shadow-xl animate-shake">
+            <div className="bg-rose-50 border-2 border-rose-500 text-rose-800 p-3.5 rounded-xl flex items-center justify-between text-xs shadow-xl animate-shake">
               <div className="flex items-center gap-2.5">
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+                <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
                 <span className="font-bold text-sm leading-snug">{validationError}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setValidationError(null)}
-                className="px-3 py-1 bg-rose-800 hover:bg-rose-700 text-white text-xs rounded font-bold cursor-pointer shrink-0 ml-3"
+                className="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white text-xs rounded font-bold cursor-pointer shrink-0 ml-3"
               >
                 Entendido
               </button>
@@ -5010,15 +5010,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
           {/* In-Form Contextual Success Banner */}
           {saveSuccessMsg && (
-            <div className="bg-emerald-950/90 border-2 border-emerald-500 text-emerald-100 p-3.5 rounded-xl flex items-center justify-between text-xs shadow-xl animate-fade-in">
+            <div className="bg-emerald-50 border-2 border-emerald-500 text-emerald-800 p-3.5 rounded-xl flex items-center justify-between text-xs shadow-xl animate-fade-in">
               <div className="flex items-center gap-2.5">
-                <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
+                <CheckCircle className="w-5 h-5 text-emerald-700 shrink-0" />
                 <span className="font-bold text-sm leading-snug">{saveSuccessMsg}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setSaveSuccessMsg(null)}
-                className="px-3 py-1 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded text-xs cursor-pointer shrink-0 ml-3"
+                className="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded text-xs cursor-pointer shrink-0 ml-3"
               >
                 Cerrar
               </button>
@@ -5027,9 +5027,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
           {/* PASO 1: DATOS DE RECEPCIÓN (BALANZA / TOLVA) */}
           {(formStep === "step_lote" || formStep === "step_todo") && (
-            <div className="bg-slate-850 border border-slate-750 rounded-2xl p-5 shadow-lg space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-750 pb-3">
-                <div className="flex items-center gap-2 text-amber-400 font-bold text-sm">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-lg space-y-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div className="flex items-center gap-2 text-amber-700 font-bold text-sm">
                   <Package className="w-4 h-4" />
                   <span>Sección A: Identificación y Pesaje del Lote</span>
                 </div>
@@ -5053,21 +5053,21 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         ESTADO_LOTE: "INGRESADO"
                       }));
                     }}
-                    className="px-2.5 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 hover:text-amber-200 text-xs font-bold rounded-lg border border-amber-500/50 flex items-center gap-1 cursor-pointer transition shadow-sm"
+                    className="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-100 text-amber-700 hover:text-amber-800 text-xs font-bold rounded-lg border border-amber-300 flex items-center gap-1 cursor-pointer transition shadow-sm"
                     title="Rellenar datos de balanza válidos de forma instantánea para probar"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                     <span>Llenado Rápido</span>
                   </button>
 
-                  <span className="text-xs text-slate-400 ml-1">Paso 1 de 3</span>
+                  <span className="text-xs text-slate-600 ml-1">Paso 1 de 3</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                 {/* Código de Lote C0 */}
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1 flex items-center justify-between">
+                  <label className="block text-slate-700 font-semibold mb-1 flex items-center justify-between">
                     <span>Código de Lote *</span>
                     <div className="flex items-center gap-1.5">
                       <button
@@ -5077,15 +5077,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           setLoteForm({ ...loteForm, LOTE_ID: next });
                           setValidationError(null);
                         }}
-                        className="text-[10px] text-cyan-400 hover:text-cyan-300 underline cursor-pointer"
+                        className="text-[10px] text-cyan-700 hover:text-cyan-800 underline cursor-pointer"
                       >
                         Generar auto
                       </button>
                       {currentNormalizedLoteId && currentNormalizedLoteId !== "0" && (
                         <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${
                           isDuplicateLoteCode
-                            ? "text-rose-300 bg-rose-950 border-rose-500 animate-pulse"
-                            : "text-amber-400 bg-slate-950 border-amber-500/40"
+                            ? "text-rose-700 bg-rose-50 border-rose-500 animate-pulse"
+                            : "text-amber-700 bg-slate-50 border-amber-300"
                         }`}>
                           {isDuplicateLoteCode ? `⚠️ ${currentNormalizedLoteId} (Repetido)` : currentNormalizedLoteId}
                         </span>
@@ -5094,13 +5094,13 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   </label>
                   <div className={`flex rounded-lg overflow-hidden border transition-colors ${
                     isDuplicateLoteCode 
-                      ? "border-rose-500 ring-2 ring-rose-500/40 bg-rose-950/20" 
-                      : "border-slate-700 focus-within:border-amber-500 bg-slate-900"
+                      ? "border-rose-500 ring-2 ring-rose-500/40 bg-rose-50" 
+                      : "border-slate-300 focus-within:border-amber-500 bg-white"
                   }`}>
                     <span className={`inline-flex items-center px-3 font-mono font-black text-xs border-r select-none ${
                       isDuplicateLoteCode
-                        ? "bg-rose-500/20 text-rose-300 border-rose-600"
-                        : "bg-amber-500/20 text-amber-400 border-slate-700"
+                        ? "bg-rose-100 text-rose-700 border-rose-600"
+                        : "bg-amber-100 text-amber-700 border-slate-300"
                     }`}>
                       C0
                     </span>
@@ -5130,18 +5130,18 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           });
                         }
                       }}
-                      className="w-full bg-transparent px-3 py-2 text-white font-mono placeholder-slate-500 focus:outline-none"
+                      className="w-full bg-transparent px-3 py-2 text-slate-900 font-mono placeholder-slate-400 focus:outline-none"
                     />
                   </div>
                   {isDuplicateLoteCode ? (
-                    <div className="mt-2 p-2.5 bg-rose-950/90 border border-rose-500/80 rounded-lg flex items-start gap-2 text-rose-200 text-xs shadow-lg">
-                      <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="mt-2 p-2.5 bg-rose-50 border border-rose-300 rounded-lg flex items-start gap-2 text-rose-800 text-xs shadow-lg">
+                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-bold text-rose-300 block">
+                        <span className="font-bold text-rose-700 block">
                           ¡Código de Lote ya registrado!
                         </span>
-                        <span className="text-[11px] text-rose-200 block mt-0.5">
-                          El código <strong className="font-mono text-white bg-rose-900/80 px-1 py-0.5 rounded border border-rose-700">{currentNormalizedLoteId}</strong> ya existe en el sistema. Los códigos de lote son únicos y <strong>no se pueden repetir</strong>.
+                        <span className="text-[11px] text-rose-800 block mt-0.5">
+                          El código <strong className="font-mono text-slate-900 bg-rose-100 px-1 py-0.5 rounded border border-rose-300">{currentNormalizedLoteId}</strong> ya existe en el sistema. Los códigos de lote son únicos y <strong>no se pueden repetir</strong>.
                         </span>
                         <button
                           type="button"
@@ -5150,7 +5150,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                             setLoteForm({ ...loteForm, LOTE_ID: next });
                             setValidationError(null);
                           }}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 hover:text-amber-200 underline cursor-pointer"
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 hover:text-amber-800 underline cursor-pointer"
                         >
                           <Sparkles className="w-3 h-3" />
                           Generar código único disponible ({getNextLoteId()})
@@ -5158,30 +5158,30 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       </div>
                     </div>
                   ) : (
-                    <p className="text-[10px] text-slate-400 mt-1">
-                      Escriba el número (ej: <strong className="text-amber-300">2020</strong>) y se asignará <strong className="text-amber-300 font-mono">C02020</strong>. Debe ser un código único.
+                    <p className="text-[10px] text-slate-600 mt-1">
+                      Escriba el número (ej: <strong className="text-amber-700">2020</strong>) y se asignará <strong className="text-amber-700 font-mono">C02020</strong>. Debe ser un código único.
                     </p>
                   )}
                 </div>
 
                 {/* Fecha de Ingreso */}
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Fecha de Ingreso *</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Fecha de Ingreso *</label>
                   <input
                     type="date"
                     required
                     value={loteForm.FECHA_INGRESO || ""}
                     onChange={(e) => setLoteForm({ ...loteForm, FECHA_INGRESO: e.target.value })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500"
                   />
                 </div>
 
                 {/* Cliente / Productor */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-slate-300 font-semibold">Cliente / Productor *</label>
+                    <label className="block text-slate-700 font-semibold">Cliente / Productor *</label>
                     {clientesGuardados.length > 0 && (
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[10px] text-slate-600">
                         {clientesGuardados.length} clientes guardados
                       </span>
                     )}
@@ -5196,10 +5196,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       setValidationError(null);
                       setLoteForm({ ...loteForm, CLIENTE: e.target.value.toUpperCase() });
                     }}
-                    className={`w-full bg-slate-900 border rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none transition-colors uppercase ${
+                    className={`w-full bg-white border rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none transition-colors uppercase ${
                       highlightRedMissing && !loteForm.CLIENTE
-                        ? "border-2 border-red-500 bg-red-950/30 ring-2 ring-red-500/50"
-                        : (!loteForm.CLIENTE && validationError ? "border-rose-500 ring-1 ring-rose-500" : "border-slate-700 focus:border-amber-500")
+                        ? "border-2 border-red-500 bg-red-50 ring-2 ring-red-500/50"
+                        : (!loteForm.CLIENTE && validationError ? "border-rose-500 ring-1 ring-rose-500" : "border-slate-300 focus:border-amber-500")
                     }`}
                   />
                   <datalist id="lista-clientes-guardados">
@@ -5221,8 +5221,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           }}
                           className={`text-[10px] px-2 py-0.5 rounded border transition-all truncate max-w-[150px] cursor-pointer ${
                             loteForm.CLIENTE === cli
-                              ? "bg-amber-500/20 text-amber-300 border-amber-500/50 font-bold"
-                              : "bg-slate-900 text-slate-400 border-slate-750 hover:text-slate-200 hover:border-slate-600"
+                              ? "bg-amber-100 text-amber-700 border-amber-300 font-bold"
+                              : "bg-white text-slate-600 border-slate-200 hover:text-slate-800 hover:border-slate-300"
                           }`}
                           title={cli}
                         >
@@ -5235,7 +5235,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Variedad de Arroz */}
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Variedad de Arroz *</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Variedad de Arroz *</label>
                   <select
                     required
                     value={isCustomVariedad ? "OTRA" : (loteForm.VARIEDAD || "")}
@@ -5249,7 +5249,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         setLoteForm({ ...loteForm, VARIEDAD: val });
                       }
                     }}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 focus:outline-none focus:border-amber-500"
                   >
                     <option value="">Seleccionar Variedad...</option>
                     {VARIEDADES_ARROZ_OPCIONES.map((v) => (
@@ -5266,7 +5266,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         setCustomVariedadText(val);
                         setLoteForm({ ...loteForm, VARIEDAD: val });
                       }}
-                      className="mt-2 w-full bg-slate-900 border border-amber-500/60 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none uppercase"
+                      className="mt-2 w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none uppercase"
                     />
                   )}
                 </div>
@@ -5274,14 +5274,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {/* Humedad - Se saca después de ingresar los parámetros */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-slate-300 font-semibold">Humedad (%)</label>
+                    <label className="block text-slate-700 font-semibold">Humedad (%)</label>
                     {promedioHumedad > 0 ? (
-                      <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-700 flex items-center gap-1">
+                      <span className="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300 flex items-center gap-1">
                         <span>✓ Calculada de Parámetros:</span>
-                        <strong className="text-white">{promedioHumedad.toFixed(2)}%</strong>
+                        <strong className="text-slate-900">{promedioHumedad.toFixed(2)}%</strong>
                       </span>
                     ) : (
-                      <span className="text-[10px] text-amber-400 font-medium bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/60 flex items-center gap-1">
+                      <span className="text-[10px] text-amber-700 font-medium bg-amber-50 px-2 py-0.5 rounded border border-amber-300 flex items-center gap-1">
                         <span>Valor inicial: 0.00% (se calcula tras 14 caladas)</span>
                       </span>
                     )}
@@ -5292,22 +5292,22 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       readOnly
                       placeholder="0.00%"
                       value={promedioHumedad > 0 ? `${promedioHumedad.toFixed(2)}%` : (loteForm.HUM !== undefined ? `${Number(loteForm.HUM).toFixed(2)}%` : "0.00%")}
-                      className="w-full bg-slate-900/80 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 font-mono cursor-not-allowed pr-36 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 font-mono cursor-not-allowed pr-36 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setFormStep("step_humedad")}
                       className={`absolute right-1.5 top-1.5 px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer transition-colors flex items-center gap-1 shadow-sm ${
                         promedioHumedad > 0
-                          ? "bg-emerald-950/90 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60"
-                          : "bg-cyan-950/90 hover:bg-cyan-900 text-cyan-300 border border-cyan-700/60"
+                          ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300"
+                          : "bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-300"
                       }`}
                       title="Ingresar o modificar las 14 caladas de muestreo para calcular la humedad del lote"
                     >
                       <span>{promedioHumedad > 0 ? `Editar Caladas (${caladasCount}/${totalCaladasSlots})` : "Ingresar Parámetros →"}</span>
                     </button>
                   </div>
-                  <span className="text-[10px] text-slate-400 mt-1 block">
+                  <span className="text-[10px] text-slate-600 mt-1 block">
                     {promedioHumedad > 0
                       ? `Humedad oficial: ${promedioHumedad.toFixed(2)}% (calculada automáticamente a partir de las 14 caladas de muestreo).`
                       : "Valor inicial en 0.00%. La humedad oficial se calculará al ingresar las 14 caladas de muestreo en el Paso 2."}
@@ -5317,9 +5317,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {/* Cantidad de Sacos */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-slate-300 font-semibold">Cantidad de Sacos *</label>
+                    <label className="block text-slate-700 font-semibold">Cantidad de Sacos *</label>
                     {highlightRedMissing && (!loteForm.SACOS || Number(loteForm.SACOS) <= 0) && (
-                      <span className="text-[10px] text-red-400 font-bold bg-red-950/80 border border-red-800 px-1.5 py-0.2 rounded">
+                      <span className="text-[10px] text-red-600 font-bold bg-red-50 border border-red-300 px-1.5 py-0.2 rounded">
                         ⚠️ Casilla en rojo: Ingrese Sacos
                       </span>
                     )}
@@ -5335,19 +5335,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       setValidationError(null);
                       setLoteForm({ ...loteForm, SACOS: e.target.value === "" ? 0 : parseOptionalNumber(e.target.value) });
                     }}
-                    className={`w-full bg-slate-900 border rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none font-mono transition-colors ${
+                    className={`w-full bg-white border rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none font-mono transition-colors ${
                       highlightRedMissing && (!loteForm.SACOS || Number(loteForm.SACOS) <= 0)
-                        ? "border-2 border-red-500 bg-red-950/30 ring-2 ring-red-500/50"
-                        : "border-slate-700 focus:border-amber-500"
+                        ? "border-2 border-red-500 bg-red-50 ring-2 ring-red-500/50"
+                        : "border-slate-300 focus:border-amber-500"
                     }`}
                   />
                   {loteForm.PESO_KG && Number(loteForm.PESO_KG) > 0 && (!loteForm.SACOS || Number(loteForm.SACOS) <= 0) && (
                     <button
                       type="button"
                       onClick={() => setLoteForm({ ...loteForm, SACOS: Math.max(1, Math.round(Number(loteForm.PESO_KG) / 100)) })}
-                      className="mt-1 text-[10px] text-amber-300 hover:text-amber-200 underline font-semibold flex items-center gap-1 cursor-pointer"
+                      className="mt-1 text-[10px] text-amber-700 hover:text-amber-800 underline font-semibold flex items-center gap-1 cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-amber-400" />
+                      <Sparkles className="w-3 h-3 text-amber-700" />
                       <span>Estimar: {Math.max(1, Math.round(Number(loteForm.PESO_KG) / 100))} sacos (~100 kg/saco)</span>
                     </button>
                   )}
@@ -5356,9 +5356,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {/* Peso Total Balanza (Manual) */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-slate-300 font-semibold">Peso Total Balanza (Kg) - Manual *</label>
+                    <label className="block text-slate-700 font-semibold">Peso Total Balanza (Kg) - Manual *</label>
                     {(!loteForm.PESO_KG || Number(loteForm.PESO_KG) <= 0) && (!loteForm.SACOS || Number(loteForm.SACOS) <= 0) && highlightRedMissing && (
-                      <span className="text-[10px] text-red-400 font-bold bg-red-950/90 border border-red-700 px-2 py-0.5 rounded animate-pulse">
+                      <span className="text-[10px] text-red-600 font-bold bg-red-50 border border-red-300 px-2 py-0.5 rounded animate-pulse">
                         ⚠️ Casilla en rojo: Complete Peso Balanza
                       </span>
                     )}
@@ -5374,19 +5374,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       setValidationError(null);
                       setLoteForm({ ...loteForm, PESO_KG: e.target.value === "" ? 0 : parseOptionalNumber(e.target.value) });
                     }}
-                    className={`w-full bg-slate-900 border rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none font-mono transition-colors ${
+                    className={`w-full bg-white border rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none font-mono transition-colors ${
                       (!loteForm.PESO_KG || Number(loteForm.PESO_KG) <= 0) && (!loteForm.SACOS || Number(loteForm.SACOS) <= 0) && highlightRedMissing
-                        ? "border-2 border-red-500 bg-red-950/30 ring-2 ring-red-500/50 shadow-md shadow-red-500/20"
-                        : "border-slate-700 focus:border-amber-500"
+                        ? "border-2 border-red-500 bg-red-50 ring-2 ring-red-500/50 shadow-md shadow-red-500/20"
+                        : "border-slate-300 focus:border-amber-500"
                     }`}
                   />
                   {loteForm.SACOS && Number(loteForm.SACOS) > 0 && (!loteForm.PESO_KG || Number(loteForm.PESO_KG) <= 0) && (
                     <button
                       type="button"
                       onClick={() => setLoteForm({ ...loteForm, PESO_KG: Number(loteForm.SACOS) * 100 })}
-                      className="mt-1 text-[10px] text-amber-300 hover:text-amber-200 underline font-semibold flex items-center gap-1 cursor-pointer"
+                      className="mt-1 text-[10px] text-amber-700 hover:text-amber-800 underline font-semibold flex items-center gap-1 cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-amber-400" />
+                      <Sparkles className="w-3 h-3 text-amber-700" />
                       <span>Estimar: {(Number(loteForm.SACOS) * 100).toLocaleString()} kg (~100 kg/saco)</span>
                     </button>
                   )}
@@ -5395,8 +5395,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {/* Procedencia / Zona */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-slate-300 font-semibold">Procedencia / Zona</label>
-                    <span className="text-[10px] text-slate-400">Lista desplegable</span>
+                    <label className="block text-slate-700 font-semibold">Procedencia / Zona</label>
+                    <span className="text-[10px] text-slate-600">Lista desplegable</span>
                   </div>
                   <input
                     type="text"
@@ -5404,7 +5404,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     placeholder="Seleccione o escriba zona..."
                     value={loteForm.ZONA || ""}
                     onChange={(e) => setLoteForm({ ...loteForm, ZONA: e.target.value.toUpperCase() })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 uppercase"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 uppercase"
                   />
                   <datalist id="lista-zonas-procedencia">
                     {zonasGuardadas.map((zona) => (
@@ -5422,7 +5422,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         className={`text-[10px] px-2 py-0.5 rounded-md border font-medium cursor-pointer transition-all ${
                           loteForm.ZONA === zona
                             ? "bg-amber-500 text-slate-950 border-amber-400 font-bold shadow"
-                            : "bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700"
+                            : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border-slate-300"
                         }`}
                       >
                         {zona}
@@ -5433,14 +5433,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Ubicación / Silo Pulmón */}
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Ubicación / Silo PulmÓN</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Ubicación / Silo PulmÓN</label>
                   <input
                     type="text"
                     list="lista-ubicaciones-silo"
                     placeholder="Seleccione o escriba ubicación..."
                     value={loteForm.UBICACION || ""}
                     onChange={(e) => setLoteForm({ ...loteForm, UBICACION: e.target.value.toUpperCase() })}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 uppercase"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 uppercase"
                   />
                   <datalist id="lista-ubicaciones-silo">
                     {ubicacionesGuardadas.map((ub) => (
@@ -5456,7 +5456,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`text-[10px] px-2 py-0.5 rounded-md border font-semibold cursor-pointer transition-all ${
                         loteForm.UBICACION === "Tolva de Secadora"
                           ? "bg-amber-500 text-slate-950 border-amber-400 font-bold shadow"
-                          : "bg-slate-800 hover:bg-slate-750 text-amber-300 border-slate-700"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-amber-700 border-slate-300"
                       }`}
                     >
                       🌾 Tolva de Secadora
@@ -5467,7 +5467,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`text-[10px] px-2 py-0.5 rounded-md border font-semibold cursor-pointer transition-all ${
                         loteForm.UBICACION === "Almacén 5"
                           ? "bg-cyan-500 text-slate-950 border-cyan-400 font-bold shadow"
-                          : "bg-slate-800 hover:bg-slate-750 text-cyan-300 border-slate-700"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-cyan-700 border-slate-300"
                       }`}
                     >
                       📦 Almacén 5
@@ -5478,7 +5478,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`text-[10px] px-2 py-0.5 rounded-md border font-semibold cursor-pointer transition-all ${
                         loteForm.UBICACION === "Tolva de Recepción"
                           ? "bg-slate-200 text-slate-950 border-white font-bold shadow"
-                          : "bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border-slate-300"
                       }`}
                     >
                       Tolva Recepción
@@ -5489,7 +5489,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       className={`text-[10px] px-2 py-0.5 rounded-md border font-semibold cursor-pointer transition-all ${
                         loteForm.UBICACION === "Silo Pulmón 01"
                           ? "bg-slate-200 text-slate-950 border-white font-bold shadow"
-                          : "bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700"
+                          : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border-slate-300"
                       }`}
                     >
                       Silo Pulmón 01
@@ -5499,7 +5499,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Observaciones */}
                 <div>
-                  <label className="block text-slate-300 font-semibold mb-1">Observaciones</label>
+                  <label className="block text-slate-700 font-semibold mb-1">Observaciones</label>
                   <input
                     type="text"
                     placeholder="Detalles sobre vehículo, humedad preliminar, etc."
@@ -5509,17 +5509,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       setLoteForm({ ...loteForm, OBSERVACIONES: val });
                       setAnalisisForm((prev) => ({ ...prev, OBSERVACIONES: val }));
                     }}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500"
                   />
                 </div>
               </div>
 
               {/* Botones de navegación y guardado rápido */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-750 flex-wrap gap-2">
+              <div className="flex items-center justify-between pt-4 border-t border-slate-200 flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setLoteForm(getEmptyLoteState())}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Vaciar Campos
@@ -5551,21 +5551,21 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
           {/* PASO 2: HOJA ÚNICA DE CALIDAD (14 CALADAS DE HUMEDAD + ANÁLISIS FÍSICO) */}
           {(formStep === "step_calidad" || formStep === "step_humedad" || formStep === "step_analisis" || formStep === "step_todo") && (
-            <div className="bg-slate-850 border border-slate-750 rounded-2xl p-5 shadow-lg space-y-5">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-lg space-y-5">
               {/* Encabezado General de la Hoja de Calidad */}
-              <div className="flex items-center justify-between border-b border-slate-750 pb-3 flex-wrap gap-2">
-                <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm">
-                  <FlaskConical className="w-5 h-5 text-emerald-400" />
+              <div className="flex items-center justify-between border-b border-slate-200 pb-3 flex-wrap gap-2">
+                <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
+                  <FlaskConical className="w-5 h-5 text-emerald-700" />
                   <span>Hoja Única de Calidad: Muestreo de Humedad (14 Caladas) & Análisis Físico</span>
-                  <span className="text-[10px] bg-emerald-950/80 text-emerald-300 border border-emerald-800 px-2 py-0.5 rounded font-mono font-bold">
+                  <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-300 px-2 py-0.5 rounded font-mono font-bold">
                     Ficha Técnica Integral
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-cyan-300 font-mono bg-cyan-950/80 border border-cyan-800 px-2 py-0.5 rounded flex items-center gap-1">
+                  <span className="text-[10px] text-cyan-700 font-mono bg-cyan-50 border border-cyan-300 px-2 py-0.5 rounded flex items-center gap-1">
                     <span>⚡ Enter continuo: M1 a M14 y directo a Rendimientos</span>
                   </span>
-                  <span className="text-xs text-slate-400">
+                  <span className="text-xs text-slate-600">
                     {formStep === "step_todo" ? "Sección 2 de 2" : "Paso 2 de 2 (Hoja Unificada)"}
                   </span>
                 </div>
@@ -5575,7 +5575,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               <div className={`p-4 rounded-xl border ${liveEvaluacion.colorEstado} flex flex-col gap-3 text-xs shadow-md transition-all`}>
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-14 h-14 rounded-xl flex flex-col items-center justify-center bg-slate-950 border-2 border-current font-black shrink-0 shadow-inner">
+                    <div className="w-14 h-14 rounded-xl flex flex-col items-center justify-center bg-slate-50 border-2 border-current font-black shrink-0 shadow-inner">
                       <span className="text-lg leading-none">{liveEvaluacion.porcentajeAprobacion}%</span>
                       <span className="text-[8px] uppercase tracking-tight opacity-75">Puntaje</span>
                     </div>
@@ -5583,12 +5583,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       <div className="font-black text-sm flex items-center gap-2 flex-wrap">
                         <span>Dictamen en Tiempo Real: LOTE {liveEvaluacion.estadoAprobacion}</span>
                         {liveEvaluacion.tieneVetoCritico && (
-                          <span className="px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-600 text-[10px] font-black animate-pulse">
+                          <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-600 text-[10px] font-black animate-pulse">
                             ⚠ VETO CRÍTICO
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-300 mt-0.5">
+                      <p className="text-[11px] text-slate-700 mt-0.5">
                         Puntuación obtenida: <strong>{liveEvaluacion.porcentajeAprobacion}%</strong> ({liveEvaluacion.puntajeTotal}/100 pts) • {liveEvaluacion.items.filter(i => i.cumple).length} de 24 parámetros cumplidos
                       </p>
                     </div>
@@ -5598,9 +5598,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setModalFichaLoteId(loteForm.LOTE_ID || selectedLoteId)}
-                      className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg border border-slate-700 flex items-center gap-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-white hover:bg-slate-100 text-slate-900 font-bold rounded-lg border border-slate-300 flex items-center gap-1 cursor-pointer"
                     >
-                      <FileText className="w-3.5 h-3.5 text-amber-400" />
+                      <FileText className="w-3.5 h-3.5 text-amber-700" />
                       <span>Ver Matriz Completa</span>
                     </button>
                   </div>
@@ -5608,17 +5608,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Motivos de Veto Crítico Activos (Humedad <=10% >20%, Bastante Olor, etc.) */}
                 {liveEvaluacion.tieneVetoCritico && liveEvaluacion.motivosVeto.length > 0 && (
-                  <div className="pt-2 border-t border-rose-800/40 space-y-1.5">
-                    <div className="text-[11px] font-bold text-rose-300 flex items-center gap-1.5">
-                      <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+                  <div className="pt-2 border-t border-rose-300 space-y-1.5">
+                    <div className="text-[11px] font-bold text-rose-700 flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
                       <span>El lote obtiene {liveEvaluacion.porcentajeAprobacion}% pero queda RECHAZADO por los siguientes motivos de veto:</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       {liveEvaluacion.motivosVeto.map((m, mIdx) => (
-                        <div key={mIdx} className="bg-rose-950/60 border border-rose-700/60 rounded-lg p-2 text-rose-200 text-[11px]">
-                          <div className="font-bold text-rose-300">{m.parametro}</div>
-                          <div className="text-[10px] text-rose-200/90">{m.descripcion}</div>
-                          <div className="text-[9px] text-rose-400 font-mono mt-0.5">
+                        <div key={mIdx} className="bg-rose-50 border border-rose-300 rounded-lg p-2 text-rose-800 text-[11px]">
+                          <div className="font-bold text-rose-700">{m.parametro}</div>
+                          <div className="text-[10px] text-rose-800">{m.descripcion}</div>
+                          <div className="text-[9px] text-rose-600 font-mono mt-0.5">
                             Detectado: <strong>{m.valorDetectado}</strong> | Límite: {m.limitePermitido}
                           </div>
                         </div>
@@ -5629,30 +5629,30 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               </div>
 
               {/* Info Banner: Humedad calculada sincronizada */}
-              <div className="bg-slate-900/90 border border-cyan-800/50 p-2.5 rounded-xl flex items-center justify-between text-xs flex-wrap gap-2">
-                <div className="flex items-center gap-2 text-cyan-300">
-                  <Droplet className="w-4 h-4 text-cyan-400 shrink-0" />
+              <div className="bg-white/95 border border-cyan-300 p-2.5 rounded-xl flex items-center justify-between text-xs flex-wrap gap-2">
+                <div className="flex items-center gap-2 text-cyan-700">
+                  <Droplet className="w-4 h-4 text-cyan-700 shrink-0" />
                   <span>
                     Humedad de Muestreo Sincronizada: <strong>{promedioHumedad > 0 ? `${promedioHumedad.toFixed(2)}%` : "Pendiente de Caladas"}</strong>
-                    {desvHumedad > 0 && <span className="text-slate-400 ml-1.5 font-mono">(Desv: ±{desvHumedad.toFixed(2)}%)</span>}
+                    {desvHumedad > 0 && <span className="text-slate-600 ml-1.5 font-mono">(Desv: ±{desvHumedad.toFixed(2)}%)</span>}
                   </span>
                 </div>
-                <div className="flex items-center gap-3 text-slate-300">
-                  <span className="text-[11px] text-slate-400">Total Quebrados (%Q. INT + %Q. BL): <strong className="text-amber-400 font-mono font-bold">{totalQuebrado.toFixed(1)}%</strong></span>
-                  <span className="text-[11px] text-slate-400">Muestras: <strong className="text-cyan-300 font-mono">{caladasCount}/{totalCaladasSlots}</strong></span>
+                <div className="flex items-center gap-3 text-slate-700">
+                  <span className="text-[11px] text-slate-600">Total Quebrados (%Q. INT + %Q. BL): <strong className="text-amber-700 font-mono font-bold">{totalQuebrado.toFixed(1)}%</strong></span>
+                  <span className="text-[11px] text-slate-600">Muestras: <strong className="text-cyan-700 font-mono">{caladasCount}/{totalCaladasSlots}</strong></span>
                 </div>
               </div>
 
               {/* SUB-SECCIÓN 1: MUESTREO DE CALADAS DE HUMEDAD (M1 - M14 + ADICIONALES) */}
-              <div className="space-y-3 pt-2 border-t border-slate-800">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-2 flex-wrap gap-2">
-                  <div className="flex items-center gap-2 text-cyan-400 font-bold text-xs uppercase tracking-wider flex-wrap">
-                    <Droplet className="w-4 h-4 text-cyan-400" />
+              <div className="space-y-3 pt-2 border-t border-slate-200">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-2 flex-wrap gap-2">
+                  <div className="flex items-center gap-2 text-cyan-700 font-bold text-xs uppercase tracking-wider flex-wrap">
+                    <Droplet className="w-4 h-4 text-cyan-700" />
                     <span>
                       1. Muestreo de {totalCaladasSlots} Caladas de Humedad (M1 - M{totalCaladasSlots})
                     </span>
                     {totalCaladasSlots > 14 && (
-                      <span className="px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700 text-[10px] font-mono">
+                      <span className="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 border border-cyan-300 text-[10px] font-mono">
                         +{totalCaladasSlots - 14} adicional{totalCaladasSlots - 14 > 1 ? "es" : ""} por precaución
                       </span>
                     )}
@@ -5661,17 +5661,17 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     <button
                       type="button"
                       onClick={handleAddCaladaSlot}
-                      className="px-3 py-1 bg-cyan-600/20 hover:bg-cyan-600/35 text-cyan-300 border border-cyan-500/50 text-[11px] font-bold rounded-md flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
+                      className="px-3 py-1 bg-cyan-100 hover:bg-cyan-100 text-cyan-700 border border-cyan-300 text-[11px] font-bold rounded-md flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
                       title="Agregar una medición de humedad adicional por precaución"
                     >
-                      <Plus className="w-3.5 h-3.5 text-cyan-400" />
+                      <Plus className="w-3.5 h-3.5 text-cyan-700" />
                       <span>Agregar Humedad (M{totalCaladasSlots + 1})</span>
                     </button>
                     {totalCaladasSlots > 14 && (
                       <button
                         type="button"
                         onClick={() => handleRemoveCaladaSlot()}
-                        className="px-2.5 py-1 bg-slate-900 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-700/60 text-[11px] font-semibold rounded-md flex items-center gap-1 cursor-pointer transition-colors"
+                        className="px-2.5 py-1 bg-white hover:bg-rose-100 text-slate-700 hover:text-rose-800 border border-slate-300 hover:border-rose-300 text-[11px] font-semibold rounded-md flex items-center gap-1 cursor-pointer transition-colors"
                         title={`Quitar la última casilla adicional (M${totalCaladasSlots})`}
                       >
                         <X className="w-3 h-3" />
@@ -5684,35 +5684,35 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         setCaladas(getEmptyCaladas());
                         setTotalCaladasSlots(14);
                       }}
-                      className="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-750 text-[11px] rounded-md flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-2.5 py-1 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-800 border border-slate-200 text-[11px] rounded-md flex items-center gap-1 cursor-pointer transition-colors"
                       title="Reiniciar los valores de las caladas a las 14 estándar"
                     >
                       <RotateCcw className="w-3 h-3" />
                       Vaciar Caladas
                     </button>
-                    <span className="text-[10px] text-slate-400 font-mono">{totalCaladasSlots} Mediciones</span>
+                    <span className="text-[10px] text-slate-600 font-mono">{totalCaladasSlots} Mediciones</span>
                   </div>
                 </div>
 
                 {/* Humidity Calculations Summary with <=10% and <17% metric */}
-                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 bg-slate-900 p-3 rounded-xl border border-cyan-900/50">
+                <div className="grid grid-cols-2 sm:grid-cols-6 gap-2.5 bg-white p-3 rounded-xl border border-cyan-300">
                   <div className="text-center">
-                    <div className="text-[10px] text-slate-400">Promedio Calculado</div>
-                    <div className="text-xl font-black text-cyan-400">
+                    <div className="text-[10px] text-slate-600">Promedio Calculado</div>
+                    <div className="text-xl font-black text-cyan-700">
                       {promedioHumedad > 0 ? `${promedioHumedad.toFixed(2)}%` : "---"}
                     </div>
                   </div>
 
                   <div className="text-center">
-                    <div className="text-[10px] text-slate-400">Desviación Estándar</div>
-                    <div className="text-lg font-bold text-slate-200">
+                    <div className="text-[10px] text-slate-600">Desviación Estándar</div>
+                    <div className="text-lg font-bold text-slate-800">
                       {desvHumedad > 0 ? `±${desvHumedad.toFixed(2)}%` : "---"}
                     </div>
                   </div>
 
                   <div className="text-center">
-                    <div className="text-[10px] text-slate-400">Rango (Mín / Máx)</div>
-                    <div className="text-xs font-bold text-slate-300 mt-1">
+                    <div className="text-[10px] text-slate-600">Rango (Mín / Máx)</div>
+                    <div className="text-xs font-bold text-slate-700 mt-1">
                       {minHumedad > 0 ? `${minHumedad}% - ${maxHumedad}%` : "---"}
                     </div>
                   </div>
@@ -5720,36 +5720,36 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   {/* Medidas Menores o Iguales a 10% (Regla Crítica de Rechazo >20%) */}
                   <div className={`text-center p-1.5 rounded-lg border transition-all ${
                     isVetoHumedad10 
-                      ? "bg-rose-950/70 border-rose-500 shadow-md shadow-rose-950/50" 
+                      ? "bg-rose-50 border-rose-500 shadow-md shadow-rose-500/20" 
                       : countMenores10 > 0 
-                        ? "bg-amber-950/40 border-amber-500/40" 
-                        : "bg-slate-950/70 border-slate-750"
+                        ? "bg-amber-50 border-amber-300" 
+                        : "bg-slate-50 border-slate-200"
                   }`}>
-                    <div className={`text-[10px] font-semibold ${isVetoHumedad10 ? "text-rose-300 font-bold" : "text-slate-400"}`}>
+                    <div className={`text-[10px] font-semibold ${isVetoHumedad10 ? "text-rose-700 font-bold" : "text-slate-600"}`}>
                       Muestras ≤ 10%
                     </div>
-                    <div className={`text-lg font-black ${isVetoHumedad10 ? "text-rose-400" : countMenores10 > 0 ? "text-amber-400" : "text-slate-300"}`}>
-                      {countMenores10} <span className="text-xs text-slate-400 font-normal">/ {caladasCount}</span>
+                    <div className={`text-lg font-black ${isVetoHumedad10 ? "text-rose-600" : countMenores10 > 0 ? "text-amber-700" : "text-slate-700"}`}>
+                      {countMenores10} <span className="text-xs text-slate-600 font-normal">/ {caladasCount}</span>
                     </div>
-                    <div className={`text-[10px] font-bold leading-tight ${isVetoHumedad10 ? "text-rose-300 animate-pulse" : "text-slate-400"}`}>
+                    <div className={`text-[10px] font-bold leading-tight ${isVetoHumedad10 ? "text-rose-700 animate-pulse" : "text-slate-600"}`}>
                       {pctMenores10.toFixed(1)}% {isVetoHumedad10 ? "⚠ RECHAZO" : "(Tolerancia ≤20%)"}
                     </div>
                   </div>
 
                   {/* Medidas Menores a 17% y Porcentaje */}
-                  <div className="text-center bg-slate-950/70 p-1.5 rounded-lg border border-amber-500/30">
-                    <div className="text-[10px] text-amber-300 font-semibold">Medidas &lt; 17%</div>
-                    <div className="text-lg font-black text-amber-400">
-                      {countMenores17} <span className="text-xs text-slate-400 font-normal">/ {caladasCount}</span>
+                  <div className="text-center bg-slate-50 p-1.5 rounded-lg border border-amber-300">
+                    <div className="text-[10px] text-amber-700 font-semibold">Medidas &lt; 17%</div>
+                    <div className="text-lg font-black text-amber-700">
+                      {countMenores17} <span className="text-xs text-slate-600 font-normal">/ {caladasCount}</span>
                     </div>
-                    <div className="text-[10px] text-amber-300 font-bold leading-tight">
+                    <div className="text-[10px] text-amber-700 font-bold leading-tight">
                       {pctMenores17.toFixed(1)}% del total
                     </div>
                   </div>
 
                   <div className="text-center">
-                    <div className="text-[10px] text-slate-400">Muestras Registradas</div>
-                    <div className="text-lg font-bold text-cyan-300">
+                    <div className="text-[10px] text-slate-600">Muestras Registradas</div>
+                    <div className="text-lg font-bold text-cyan-700">
                       {caladasCount} / {totalCaladasSlots}
                     </div>
                   </div>
@@ -5757,16 +5757,16 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                 {/* Banner de Veto Crítico por Humedades <= 10% */}
                 {isVetoHumedad10 && (
-                  <div className="p-3.5 rounded-xl bg-rose-950/80 border border-rose-600 text-rose-200 text-xs flex items-start gap-3 shadow-lg animate-in fade-in duration-200">
-                    <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-600 text-rose-800 text-xs flex items-start gap-3 shadow-lg animate-in fade-in duration-200">
+                    <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
                     <div className="space-y-1">
-                      <div className="font-black text-rose-300 flex items-center gap-2">
+                      <div className="font-black text-rose-700 flex items-center gap-2">
                         <span>DICTAMEN OBLIGATORIO: LOTE RECHAZADO POR VETO CRÍTICO</span>
-                        <span className="px-2 py-0.5 rounded bg-rose-900 border border-rose-700 text-[10px] font-black text-rose-200">
+                        <span className="px-2 py-0.5 rounded bg-rose-100 border border-rose-300 text-[10px] font-black text-rose-800">
                           HUMEDADES ≤ 10% &gt; 20%
                         </span>
                       </div>
-                      <p className="text-[11px] text-rose-200/90 leading-relaxed">
+                      <p className="text-[11px] text-rose-800 leading-relaxed">
                         El lote tiene <strong>{countMenores10} de {caladasCount} muestras con humedad ≤ 10.0%</strong> ({pctMenores10.toFixed(1)}% del total). Al superar el límite máximo permitido del 20.0%, <strong>el dictamen final será RECHAZADO</strong>, aunque se conserve la puntuación técnica calculada.
                       </p>
                     </div>
@@ -5777,26 +5777,26 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 {caladasCount > 0 && !isVetoHumedad10 && (
                   <div className={`p-2.5 rounded-xl border flex items-center justify-between text-xs ${
                     countMenores17 > 0
-                      ? "bg-amber-950/30 border-amber-600/40 text-amber-200"
-                      : "bg-slate-900 border-slate-700 text-slate-300"
+                      ? "bg-amber-50 border-amber-300 text-amber-900"
+                      : "bg-white border-slate-300 text-slate-700"
                   }`}>
                     <div className="flex items-center gap-2">
-                      <Droplet className="w-4 h-4 text-amber-400 shrink-0" />
+                      <Droplet className="w-4 h-4 text-amber-700 shrink-0" />
                       <span>
                         Total de medidas menores a 17%: <strong>{countMenores17} de {caladasCount} muestras</strong> ({pctMenores17.toFixed(1)}% del total tomado).
                       </span>
                     </div>
-                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-900 border border-slate-700">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-slate-300">
                       {countMenores17 === 0 ? "Todas ≥ 17%" : `${countMenores17} caladas bajas`}
                     </span>
                   </div>
                 )}
 
                 {/* Barra de Acciones Rápidas para Caladas */}
-                <div className="flex items-center justify-between gap-2 flex-wrap bg-slate-950/80 p-2 rounded-xl border border-slate-800 text-xs">
+                <div className="flex items-center justify-between gap-2 flex-wrap bg-slate-50 p-2 rounded-xl border border-slate-200 text-xs">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="text-[11px] font-bold text-slate-300 flex items-center gap-1">
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                    <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-700" />
                       Relleno Rápido de Caladas:
                     </span>
                     {[13.5, 14.0, 14.5, 15.0].map((val) => (
@@ -5811,7 +5811,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           }
                           setCaladas(newCal);
                         }}
-                        className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-mono text-[11px] font-bold cursor-pointer transition-colors"
+                        className="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-amber-700 border border-slate-300 font-mono text-[11px] font-bold cursor-pointer transition-colors"
                       >
                         ~{val}%
                       </button>
@@ -5822,7 +5822,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     <button
                       type="button"
                       onClick={handleAddCaladaSlot}
-                      className="px-2.5 py-0.5 rounded bg-cyan-950/80 hover:bg-cyan-900 text-cyan-300 border border-cyan-600/60 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-2.5 py-0.5 rounded bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-300 text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3 h-3" />
                       <span>+ Agregar Humedad (M{totalCaladasSlots + 1})</span>
@@ -5833,7 +5833,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         setCaladas({});
                         setTotalCaladasSlots(14);
                       }}
-                      className="px-2 py-0.5 rounded bg-slate-850 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-700 text-[11px] font-medium cursor-pointer transition-colors"
+                      className="px-2 py-0.5 rounded bg-slate-50 hover:bg-rose-100 text-slate-600 hover:text-rose-800 border border-slate-300 text-[11px] font-medium cursor-pointer transition-colors"
                     >
                       Vaciar Caladas
                     </button>
@@ -5852,25 +5852,25 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     return (
                       <div
                         key={key}
-                        className={`bg-slate-900 p-2.5 rounded-lg border transition-all relative ${
+                        className={`bg-white p-2.5 rounded-lg border transition-all relative ${
                           isUnder10 
-                            ? "border-rose-500 bg-rose-950/30 ring-1 ring-rose-500/40" 
+                            ? "border-rose-500 bg-rose-50 ring-1 ring-rose-500/40" 
                             : isUnder17 
-                              ? "border-amber-500/70 bg-amber-950/20" 
+                              ? "border-amber-300 bg-amber-50" 
                               : isExtraSlot
-                                ? "border-cyan-500/50 bg-cyan-950/15"
-                                : "border-slate-700/80"
+                                ? "border-cyan-300 bg-cyan-50"
+                                : "border-slate-300"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1">
-                          <label className={`block text-[11px] font-bold text-center w-full ${isUnder10 ? "text-rose-300" : "text-cyan-300"}`}>
+                          <label className={`block text-[11px] font-bold text-center w-full ${isUnder10 ? "text-rose-700" : "text-cyan-700"}`}>
                             Muestra {idx} (%)
                           </label>
                           {isExtraSlot && (
                             <button
                               type="button"
                               onClick={() => handleRemoveCaladaSlot(idx)}
-                              className="text-slate-500 hover:text-rose-400 p-0.5 rounded cursor-pointer transition-colors"
+                              className="text-slate-500 hover:text-rose-800 p-0.5 rounded cursor-pointer transition-colors"
                               title={`Quitar Muestra ${idx}`}
                             >
                               <X className="w-3 h-3" />
@@ -5886,21 +5886,21 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           onChange={(e) => setCaladas({ ...caladas, [key]: e.target.value })}
                           onFocus={(e) => e.target.select()}
                           onKeyDown={(e) => handleCaladaKeyDown(e, idx)}
-                          className={`w-full bg-slate-950 border rounded px-2 py-1 text-center font-mono font-bold focus:outline-none focus:border-cyan-500 ${
+                          className={`w-full bg-white border rounded px-2 py-1 text-center font-mono font-bold focus:outline-none focus:border-cyan-500 ${
                             isUnder10 
-                              ? "border-rose-500 text-rose-300 bg-rose-950/40" 
+                              ? "border-rose-500 text-rose-700 bg-rose-50" 
                               : isUnder17 
-                                ? "border-amber-500/70 text-amber-300" 
-                                : "border-slate-700 text-white"
+                                ? "border-amber-300 text-amber-700" 
+                                : "border-slate-300 text-slate-900"
                           }`}
                         />
                         {isUnder10 && (
-                          <div className="text-[9px] text-rose-400 font-bold text-center mt-1">
+                          <div className="text-[9px] text-rose-600 font-bold text-center mt-1">
                             ≤ 10% (Veto)
                           </div>
                         )}
                         {isUnder17 && (
-                          <div className="text-[9px] text-amber-300 font-bold text-center mt-1">
+                          <div className="text-[9px] text-amber-700 font-bold text-center mt-1">
                             &lt; 17%
                           </div>
                         )}
@@ -5912,14 +5912,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   <button
                     type="button"
                     onClick={handleAddCaladaSlot}
-                    className="bg-slate-900/60 hover:bg-cyan-950/40 border border-dashed border-cyan-500/50 hover:border-cyan-400 rounded-lg p-2.5 flex flex-col items-center justify-center gap-1 text-cyan-300 hover:text-cyan-200 transition-all cursor-pointer min-h-[72px]"
+                    className="bg-white hover:bg-cyan-100 border border-dashed border-cyan-300 hover:border-cyan-400 rounded-lg p-2.5 flex flex-col items-center justify-center gap-1 text-cyan-700 hover:text-cyan-800 transition-all cursor-pointer min-h-[72px]"
                     title="Agregar una muestra de humedad adicional por precaución"
                   >
-                    <Plus className="w-4 h-4 text-cyan-400" />
+                    <Plus className="w-4 h-4 text-cyan-700" />
                     <span className="text-[11px] font-bold leading-tight text-center">
                       + Agregar Humedad (M{totalCaladasSlots + 1})
                     </span>
-                    <span className="text-[9px] text-slate-400 leading-none">
+                    <span className="text-[9px] text-slate-600 leading-none">
                       Por precaución
                     </span>
                   </button>
@@ -5927,10 +5927,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               </div>
 
               {/* SUB-SECCIÓN 2: RENDIMIENTOS Y CALIDAD (16 PARÁMETROS) */}
-              <div className="space-y-2.5 pt-3 border-t border-slate-800">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-1.5 flex-wrap gap-2">
-                  <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                    <FlaskConical className="w-4 h-4 text-emerald-400" />
+              <div className="space-y-2.5 pt-3 border-t border-slate-200">
+                <div className="flex items-center justify-between border-b border-slate-200 pb-1.5 flex-wrap gap-2">
+                  <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <FlaskConical className="w-4 h-4 text-emerald-700" />
                     <span>2. Rendimientos & Defectos de Calidad</span>
                   </span>
                   <div className="flex items-center gap-2 flex-wrap">
@@ -5955,29 +5955,29 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           GV: 0.6
                         });
                       }}
-                      className="px-2.5 py-1 rounded bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 border border-emerald-700/60 text-[10px] font-bold flex items-center gap-1 shadow-sm cursor-pointer transition-colors"
+                      className="px-2.5 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 text-[10px] font-bold flex items-center gap-1 shadow-sm cursor-pointer transition-colors"
                       title="Rellenar automáticamente con valores de laboratorio típicos estándar"
                     >
-                      <Sparkles className="w-3 h-3 text-emerald-400" />
+                      <Sparkles className="w-3 h-3 text-emerald-700" />
                       <span>⚡ Valores Típicos de Laboratorio</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setAnalisisForm({})}
-                      className="px-2 py-1 rounded bg-slate-850 hover:bg-rose-950 text-slate-400 hover:text-rose-300 border border-slate-700 text-[10px] font-medium cursor-pointer transition-colors"
+                      className="px-2 py-1 rounded bg-slate-50 hover:bg-rose-100 text-slate-600 hover:text-rose-800 border border-slate-300 text-[10px] font-medium cursor-pointer transition-colors"
                     >
                       Limpiar
                     </button>
-                    <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">16 Parámetros</span>
+                    <span className="text-[10px] text-slate-600 font-mono hidden sm:inline">16 Parámetros</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2.5 text-xs">
                   {/* 1. R. INTEGRAL (R. I) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">R. INTEGRAL</span>
-                      <span className="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-800 px-1 py-0.2 rounded">R. I</span>
+                      <span className="text-[11px] font-bold text-slate-900">R. INTEGRAL</span>
+                      <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-1 py-0.2 rounded">R. I</span>
                     </div>
                     <input
                       id="input-rend-RI"
@@ -5988,15 +5988,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, RI: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-RI")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-emerald-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 2. R. BLANCO (R. B) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">R. BLANCO</span>
-                      <span className="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-800 px-1 py-0.2 rounded">R. B</span>
+                      <span className="text-[11px] font-bold text-slate-900">R. BLANCO</span>
+                      <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-1 py-0.2 rounded">R. B</span>
                     </div>
                     <input
                       id="input-rend-RB"
@@ -6007,22 +6007,22 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, RB: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-RB")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-emerald-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 3. %REMOCION (% REM.) - Cálculo Automático */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-cyan-800/40 bg-cyan-950/10">
+                  <div className="bg-white p-2.5 rounded-lg border border-cyan-300 bg-cyan-50">
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1">
-                        <span className="text-[11px] font-bold text-white">%REMOCION</span>
+                        <span className="text-[11px] font-bold text-slate-900">%REMOCION</span>
                         <span title="Cálculo automático bloqueado">
-                          <Lock className="w-2.5 h-2.5 text-cyan-400" />
+                          <Lock className="w-2.5 h-2.5 text-cyan-700" />
                         </span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="text-[8px] font-bold text-cyan-400 bg-cyan-950 border border-cyan-800/60 px-1 py-0.2 rounded uppercase">Auto</span>
-                        <span className="text-[9px] font-mono font-bold text-cyan-400 bg-cyan-950/70 border border-cyan-800 px-1 py-0.2 rounded">% REM.</span>
+                        <span className="text-[8px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-300 px-1 py-0.2 rounded uppercase">Auto</span>
+                        <span className="text-[9px] font-mono font-bold text-cyan-700 bg-cyan-50 border border-cyan-300 px-1 py-0.2 rounded">% REM.</span>
                       </div>
                     </div>
                     <input
@@ -6030,9 +6030,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       readOnly
                       tabIndex={-1}
                       value={autoRemocion !== undefined && !isNaN(autoRemocion) ? `${autoRemocion}%` : "— (Ingrese R.I y R.B)"}
-                      className="w-full bg-slate-950/90 border border-cyan-800/50 rounded px-2 py-1 text-cyan-300 font-mono font-bold cursor-not-allowed select-none shadow-inner"
+                      className="w-full bg-white border border-cyan-300 rounded px-2 py-1 text-cyan-700 font-mono font-bold cursor-not-allowed select-none shadow-inner"
                     />
-                    <div className="flex items-center justify-between mt-1 text-[9px] text-cyan-400/80 font-medium">
+                    <div className="flex items-center justify-between mt-1 text-[9px] text-cyan-700 font-medium">
                       <span>Fórmula: R.I - R.B</span>
                       {autoRemocion !== undefined && (
                         <span className="font-mono">{analisisForm.RI ?? "?"} - {analisisForm.RB ?? "?"}</span>
@@ -6041,10 +6041,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   </div>
 
                   {/* 4. QUEBRADO INTEGRAL (%Q. INT.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">QUEBRADO INTEGRAL</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-400 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">%Q. INT.</span>
+                      <span className="text-[11px] font-bold text-slate-900">QUEBRADO INTEGRAL</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">%Q. INT.</span>
                     </div>
                     <input
                       id="input-rend-QI"
@@ -6055,15 +6055,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, QI: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-QI")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 5. QUEBRADO BLANCO (% Q. BL.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">QUEBRADO BLANCO</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-400 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">% Q. BL.</span>
+                      <span className="text-[11px] font-bold text-slate-900">QUEBRADO BLANCO</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">% Q. BL.</span>
                     </div>
                     <input
                       id="input-rend-QB"
@@ -6074,22 +6074,22 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, QB: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-QB")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-amber-300 font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-amber-700 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 6. % DE GRANO ENTERO (% ENTERO) - Cálculo Automático */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-emerald-800/40 bg-emerald-950/10">
+                  <div className="bg-white p-2.5 rounded-lg border border-emerald-300 bg-emerald-50">
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-1">
-                        <span className="text-[11px] font-bold text-white">% DE GRANO ENTERO</span>
+                        <span className="text-[11px] font-bold text-slate-900">% DE GRANO ENTERO</span>
                         <span title="Cálculo automático bloqueado">
-                          <Lock className="w-2.5 h-2.5 text-emerald-400" />
+                          <Lock className="w-2.5 h-2.5 text-emerald-700" />
                         </span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <span className="text-[8px] font-bold text-emerald-400 bg-emerald-950 border border-emerald-800/60 px-1 py-0.2 rounded uppercase">Auto</span>
-                        <span className="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-800 px-1 py-0.2 rounded">% ENTERO</span>
+                        <span className="text-[8px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-1 py-0.2 rounded uppercase">Auto</span>
+                        <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-1 py-0.2 rounded">% ENTERO</span>
                       </div>
                     </div>
                     <input
@@ -6097,9 +6097,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       readOnly
                       tabIndex={-1}
                       value={autoEntero !== undefined && !isNaN(autoEntero) ? `${autoEntero}%` : "— (Ingrese R.B y Quebrado)"}
-                      className="w-full bg-slate-950/90 border border-emerald-800/50 rounded px-2 py-1 text-emerald-300 font-mono font-bold cursor-not-allowed select-none shadow-inner"
+                      className="w-full bg-white border border-emerald-300 rounded px-2 py-1 text-emerald-700 font-mono font-bold cursor-not-allowed select-none shadow-inner"
                     />
-                    <div className="flex items-center justify-between mt-1 text-[9px] text-emerald-400/80 font-medium">
+                    <div className="flex items-center justify-between mt-1 text-[9px] text-emerald-700 font-medium">
                       <span>Fórmula: R.B - % Quebrado</span>
                       {autoEntero !== undefined && (
                         <span className="font-mono">{analisisForm.RB ?? "?"} - {quebradoBlancoForm ?? "?"}</span>
@@ -6108,10 +6108,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   </div>
 
                   {/* 7. TIZA TOTAL (% T. TOT.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">TIZA TOTAL</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-300 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">% T. TOT.</span>
+                      <span className="text-[11px] font-bold text-slate-900">TIZA TOTAL</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">% T. TOT.</span>
                     </div>
                     <input
                       id="input-rend-TT"
@@ -6122,15 +6122,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, TT: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-TT")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 8. TIZA PARCIAL (%T. PARC.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">TIZA PARCIAL</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-300 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">%T. PARC.</span>
+                      <span className="text-[11px] font-bold text-slate-900">TIZA PARCIAL</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">%T. PARC.</span>
                     </div>
                     <input
                       id="input-rend-TP"
@@ -6141,15 +6141,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, TP: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-TP")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 9. TIZA PUNTUAL (%T. PUNT.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">TIZA PUNTUAL</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-300 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">%T. PUNT.</span>
+                      <span className="text-[11px] font-bold text-slate-900">TIZA PUNTUAL</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">%T. PUNT.</span>
                     </div>
                     <input
                       id="input-rend-TPUNT"
@@ -6160,15 +6160,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, "T. PUNT.": parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-TPUNT")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 10. MANCHA (% M) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">MANCHA</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-300 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">% M</span>
+                      <span className="text-[11px] font-bold text-slate-900">MANCHA</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">% M</span>
                     </div>
                     <input
                       id="input-rend-M"
@@ -6182,15 +6182,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       }}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-M")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 11. TRIZADO (% TZ) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">TRIZADO</span>
-                      <span className="text-[9px] font-mono font-bold text-rose-400 bg-rose-950/70 border border-rose-800 px-1 py-0.2 rounded">% TZ</span>
+                      <span className="text-[11px] font-bold text-slate-900">TRIZADO</span>
+                      <span className="text-[9px] font-mono font-bold text-rose-600 bg-rose-50 border border-rose-300 px-1 py-0.2 rounded">% TZ</span>
                     </div>
                     <input
                       id="input-rend-TZ"
@@ -6201,15 +6201,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, TZ: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-TZ")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-rose-300 font-mono font-bold focus:border-rose-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-rose-700 font-mono font-bold focus:border-rose-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 12. GRANO ROJO (% G. R) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">GRANO ROJO</span>
-                      <span className="text-[9px] font-mono font-bold text-rose-300 bg-rose-950/70 border border-rose-800 px-1 py-0.2 rounded">% G. R</span>
+                      <span className="text-[11px] font-bold text-slate-900">GRANO ROJO</span>
+                      <span className="text-[9px] font-mono font-bold text-rose-700 bg-rose-50 border border-rose-300 px-1 py-0.2 rounded">% G. R</span>
                     </div>
                     <input
                       id="input-rend-GR"
@@ -6220,15 +6220,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, GR: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-GR")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-rose-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-rose-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 13. GRANO INMADURO (% G. INM.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">GRANO INMADURO</span>
-                      <span className="text-[9px] font-mono font-bold text-amber-300 bg-amber-950/70 border border-amber-800 px-1 py-0.2 rounded">% G. INM.</span>
+                      <span className="text-[11px] font-bold text-slate-900">GRANO INMADURO</span>
+                      <span className="text-[9px] font-mono font-bold text-amber-700 bg-amber-50 border border-amber-300 px-1 py-0.2 rounded">% G. INM.</span>
                     </div>
                     <input
                       id="input-rend-GI"
@@ -6239,15 +6239,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, GI: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-GI")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-amber-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-amber-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 14. GRANO VERDE (% G. V) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">GRANO VERDE</span>
-                      <span className="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-800 px-1 py-0.2 rounded">% G. V</span>
+                      <span className="text-[11px] font-bold text-slate-900">GRANO VERDE</span>
+                      <span className="text-[9px] font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-1 py-0.2 rounded">% G. V</span>
                     </div>
                     <input
                       id="input-rend-GV"
@@ -6258,15 +6258,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, GV: parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-GV")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-emerald-300 font-mono font-bold focus:border-emerald-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-emerald-700 font-mono font-bold focus:border-emerald-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 15. BLANCURA INTEGRAL (BL. INT.) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">BLANCURA INTEGRAL</span>
-                      <span className="text-[9px] font-mono font-bold text-cyan-300 bg-cyan-950/70 border border-cyan-800 px-1 py-0.2 rounded">BL. INT.</span>
+                      <span className="text-[11px] font-bold text-slate-900">BLANCURA INTEGRAL</span>
+                      <span className="text-[9px] font-mono font-bold text-cyan-700 bg-cyan-50 border border-cyan-300 px-1 py-0.2 rounded">BL. INT.</span>
                     </div>
                     <input
                       id="input-rend-BINTEGRAL"
@@ -6277,15 +6277,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, "B.INTEGRAL": parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-BINTEGRAL")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-white font-mono font-bold focus:border-cyan-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-slate-900 font-mono font-bold focus:border-cyan-500 focus:outline-none"
                     />
                   </div>
 
                   {/* 16. BLANCURA DE PULIDO (B. PULIDO) */}
-                  <div className="bg-slate-900 p-2.5 rounded-lg border border-slate-750">
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-200">
                     <div className="flex items-center justify-between mb-1">
-                      <span className="text-[11px] font-bold text-white">BLANCURA DE PULIDO</span>
-                      <span className="text-[9px] font-mono font-bold text-cyan-400 bg-cyan-950/70 border border-cyan-800 px-1 py-0.2 rounded">B. PULIDO</span>
+                      <span className="text-[11px] font-bold text-slate-900">BLANCURA DE PULIDO</span>
+                      <span className="text-[9px] font-mono font-bold text-cyan-700 bg-cyan-50 border border-cyan-300 px-1 py-0.2 rounded">B. PULIDO</span>
                     </div>
                     <input
                       id="input-rend-BPULIDO"
@@ -6296,23 +6296,23 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       onChange={(e) => setAnalisisForm({ ...analisisForm, "B. PULIDO": parseOptionalNumber(e.target.value) })}
                       onFocus={(e) => e.target.select()}
                       onKeyDown={(e) => handleRendimientoKeyDown(e, "input-rend-BPULIDO")}
-                      className="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-cyan-300 font-mono font-bold focus:border-cyan-500 focus:outline-none"
+                      className="w-full bg-white border border-slate-300 rounded px-2 py-1 text-cyan-700 font-mono font-bold focus:border-cyan-500 focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               {/* SUB-SECCIÓN 2: PARÁMETROS ORGANOLÉPTICOS (6 PARÁMETROS) */}
-              <div className="space-y-2.5 pt-2 border-t border-slate-800">
-                <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-800 pb-1.5">
-                  <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+              <div className="space-y-2.5 pt-2 border-t border-slate-200">
+                <div className="flex flex-wrap items-center justify-between gap-1 border-b border-slate-200 pb-1.5">
+                  <span className="text-xs font-bold text-amber-700 uppercase tracking-wider">
                     2. Parámetros Organolépticos
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/70 border border-emerald-800 px-2 py-0.5 rounded shadow-sm">
+                    <span className="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded shadow-sm">
                       Regla: N = Ninguno = NP (No Presenta)
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">6 Parámetros Oficiales</span>
+                    <span className="text-[10px] text-slate-600 font-mono hidden sm:inline">6 Parámetros Oficiales</span>
                   </div>
                 </div>
 
@@ -6386,8 +6386,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               </div>
 
               {/* Observaciones */}
-              <div className="pt-2 border-t border-slate-800">
-                <label className="block text-slate-300 font-semibold mb-1 text-xs">Observaciones de Calidad / Laboratorio</label>
+              <div className="pt-2 border-t border-slate-200">
+                <label className="block text-slate-700 font-semibold mb-1 text-xs">Observaciones de Calidad / Laboratorio</label>
                 <input
                   type="text"
                   placeholder="Detalles sobre uniformidad, dictamen de calidad, etc."
@@ -6397,19 +6397,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     setAnalisisForm({ ...analisisForm, OBSERVACIONES: val });
                     setLoteForm((prev) => ({ ...prev, OBSERVACIONES: val }));
                   }}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-white placeholder-slate-500 text-xs"
+                  className="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-slate-900 placeholder-slate-400 text-xs"
                 />
               </div>
 
               {/* Final Complete Save Button */}
-              <div className="flex items-center justify-between pt-4 border-t border-slate-750 flex-wrap gap-2">
+              <div className="flex items-center justify-between pt-4 border-t border-slate-200 flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setFormStep("step_lote");
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-lg cursor-pointer"
                 >
                   ← Volver a Datos de Balanza
                 </button>
@@ -6422,7 +6422,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       setTotalCaladasSlots(14);
                       setAnalisisForm(getEmptyAnalisisState(loteForm.LOTE_ID, loteForm.VARIEDAD));
                     }}
-                    className="px-3.5 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
+                    className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200/70 text-slate-700 font-bold text-xs rounded-lg flex items-center gap-1 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Vaciar Hoja
@@ -6467,10 +6467,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         } as Lote;
                         setLoteAEliminar(target);
                       }}
-                      className="px-3.5 py-2 bg-rose-950/70 hover:bg-rose-900 text-rose-300 hover:text-white border border-rose-800/80 font-bold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer transition"
+                      className="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 hover:text-slate-900 border border-rose-300 font-bold text-xs rounded-lg flex items-center gap-1.5 cursor-pointer transition"
                       title="Eliminar este lote y todos sus registros asociados"
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                      <Trash2 className="w-3.5 h-3.5 text-rose-600" />
                       <span>Eliminar Lote</span>
                     </button>
                   )}
@@ -6538,37 +6538,37 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
       {/* DIÁLOGO INFORMATIVO CUANDO EL USUARIO NO TIENE PERMISO */}
       {noticeAccessDenied && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-slate-900 border border-slate-750 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-amber-950/80 border border-amber-800 rounded-xl text-amber-400">
+              <div className="p-3 bg-amber-50 border border-amber-300 rounded-xl text-amber-700">
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-base text-white">Permiso Restringido</h4>
-                <p className="text-xs text-amber-300">Exclusivo Jefe de Área o Programador</p>
+                <h4 className="font-bold text-base text-slate-900">Permiso Restringido</h4>
+                <p className="text-xs text-amber-700">Exclusivo Jefe de Área o Programador</p>
               </div>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               El cambio de un lote con dictamen <strong>DESAPROBADO</strong> a modo <strong>EXPERIMENTAL</strong> requiere autorización de alto nivel técnico con sustento obligatorio.
             </p>
-            <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 text-xs">
+            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Lote solicitado:</span>
-                <span className="font-mono font-bold text-orange-400">{noticeAccessDenied.loteId}</span>
+                <span className="text-slate-600">Lote solicitado:</span>
+                <span className="font-mono font-bold text-orange-600">{noticeAccessDenied.loteId}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Su rol actual:</span>
-                <span className="font-mono font-bold text-white bg-slate-800 px-2 py-0.5 rounded">{noticeAccessDenied.userRol}</span>
+                <span className="text-slate-600">Su rol actual:</span>
+                <span className="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">{noticeAccessDenied.userRol}</span>
               </div>
               <div className="pt-1 text-[11px] text-slate-500">
-                Roles facultados: <strong className="text-emerald-400">JEFE_PLANTA</strong>, <strong className="text-emerald-400">JEFE_VAPORIZADO</strong>, <strong className="text-emerald-400">PROGRAMADOR</strong> o <strong className="text-emerald-400">ADMIN</strong>.
+                Roles facultados: <strong className="text-emerald-700">JEFE_PLANTA</strong>, <strong className="text-emerald-700">JEFE_VAPORIZADO</strong>, <strong className="text-emerald-700">PROGRAMADOR</strong> o <strong className="text-emerald-700">ADMIN</strong>.
               </div>
             </div>
             <div className="flex justify-end pt-2">
               <button
                 onClick={() => setNoticeAccessDenied(null)}
-                className="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl transition cursor-pointer"
+                className="px-5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold text-xs rounded-xl transition cursor-pointer"
               >
                 Entendido
               </button>
@@ -6581,46 +6581,46 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
       {loteAEliminar && (
         <div 
           id="modal-confirmar-eliminar-lote"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-150"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-in fade-in duration-150"
         >
-          <div className="bg-slate-900 border border-rose-600/80 rounded-2xl max-w-md w-full shadow-2xl p-6 space-y-4">
+          <div className="bg-white border border-rose-300 rounded-2xl max-w-md w-full shadow-2xl p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="p-3 bg-rose-950/80 border border-rose-800 rounded-xl text-rose-400">
+              <div className="p-3 bg-rose-50 border border-rose-300 rounded-xl text-rose-600">
                 <Trash2 className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">¿Eliminar Lote Definitivamente?</h3>
-                <p className="text-xs text-rose-300 font-mono">Código: {loteAEliminar.LOTE_ID}</p>
+                <h3 className="text-base font-bold text-slate-900">¿Eliminar Lote Definitivamente?</h3>
+                <p className="text-xs text-rose-700 font-mono">Código: {loteAEliminar.LOTE_ID}</p>
               </div>
             </div>
 
-            <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs space-y-2">
-              <div className="flex justify-between text-slate-300">
+            <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-2">
+              <div className="flex justify-between text-slate-700">
                 <span className="text-slate-500">Cliente:</span>
-                <span className="font-semibold text-white">{loteAEliminar.CLIENTE || "---"}</span>
+                <span className="font-semibold text-slate-900">{loteAEliminar.CLIENTE || "---"}</span>
               </div>
-              <div className="flex justify-between text-slate-300">
+              <div className="flex justify-between text-slate-700">
                 <span className="text-slate-500">Variedad:</span>
-                <span className="font-semibold text-amber-400">{loteAEliminar.VARIEDAD || "---"}</span>
+                <span className="font-semibold text-amber-700">{loteAEliminar.VARIEDAD || "---"}</span>
               </div>
-              <div className="flex justify-between text-slate-300">
+              <div className="flex justify-between text-slate-700">
                 <span className="text-slate-500">Volumen:</span>
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-slate-900">
                   {loteAEliminar.SACOS || 0} sacos ({loteAEliminar.PESO_KG ? (Number(loteAEliminar.PESO_KG) / 1000).toFixed(1) + " TN" : "---"})
                 </span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-300 leading-relaxed">
-              ⚠️ Esta acción eliminará permanentemente el lote y todos sus registros vinculados: humedades, análisis de laboratorio físico, presecado y programaciones. <strong className="text-rose-400">Esta acción no se puede deshacer.</strong>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              ⚠️ Esta acción eliminará permanentemente el lote y todos sus registros vinculados: humedades, análisis de laboratorio físico, presecado y programaciones. <strong className="text-rose-600">Esta acción no se puede deshacer.</strong>
             </p>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
               <button
                 type="button"
                 disabled={isDeletingLote}
                 onClick={() => setLoteAEliminar(null)}
-                className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-xl cursor-pointer transition disabled:opacity-50"
+                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl cursor-pointer transition disabled:opacity-50"
               >
                 Cancelar
               </button>
@@ -6646,7 +6646,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     setIsDeletingLote(false);
                   }
                 }}
-                className="px-5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black rounded-xl flex items-center gap-2 shadow-lg shadow-rose-900/40 cursor-pointer transition disabled:opacity-50"
+                className="px-5 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-black rounded-xl flex items-center gap-2 shadow-lg shadow-rose-500/20 cursor-pointer transition disabled:opacity-50"
               >
                 {isDeletingLote ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 <span>{isDeletingLote ? "Eliminando..." : "Sí, Eliminar Lote"}</span>
@@ -6660,25 +6660,25 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
       {solicitudFaltantes && solicitudFaltantes.isOpen && (
         <div 
           id="modal-solicitud-faltantes-foto" 
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/85 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/50 backdrop-blur-md animate-in fade-in duration-200"
         >
-          <div className="bg-slate-900 border-2 border-amber-500/70 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+          <div className="bg-white border-2 border-amber-300 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             {/* Header */}
-            <div className="bg-gradient-to-r from-amber-950/80 via-slate-900 to-slate-900 border-b border-amber-500/40 p-4 sm:p-5 flex items-start justify-between gap-3">
+            <div className="bg-gradient-to-r from-amber-50 via-slate-50 to-slate-50 border-b border-amber-300 p-4 sm:p-5 flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="p-3 bg-amber-500/20 border border-amber-500/40 rounded-xl text-amber-400 shrink-0">
+                <div className="p-3 bg-amber-100 border border-amber-300 rounded-xl text-amber-700 shrink-0">
                   <Camera className="w-6 h-6" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-base sm:text-lg font-black text-white">
+                    <h2 className="text-base sm:text-lg font-black text-slate-900">
                       Carga de Ingreso por Fotografía
                     </h2>
                     <span className="px-2 py-0.5 bg-amber-500 text-slate-950 font-black text-[10px] rounded-md uppercase tracking-wide">
                       Información Requerida
                     </span>
                   </div>
-                  <p className="text-xs text-amber-200/80 mt-0.5">
+                  <p className="text-xs text-amber-900 mt-0.5">
                     Se debe completar la información faltante obligatoria antes de guardar el ingreso en el sistema.
                   </p>
                 </div>
@@ -6686,7 +6686,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSolicitudFaltantes(null)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer"
+                className="p-1.5 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition cursor-pointer"
                 title="Cerrar ventana"
               >
                 <X className="w-5 h-5" />
@@ -6697,23 +6697,23 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs">
               {/* ALERTA CRÍTICA DE DUPLICIDAD DE CÓDIGO */}
               {solicitudFaltantes.isCodigoDuplicado && (
-                <div className="p-4 bg-red-950/90 border-2 border-red-500 rounded-xl text-red-200 space-y-3 shadow-xl">
+                <div className="p-4 bg-red-50 border-2 border-red-500 rounded-xl text-red-800 space-y-3 shadow-xl">
                   <div className="flex items-start gap-3">
-                    <div className="p-2 bg-red-900/90 border border-red-500 rounded-lg text-red-200 shrink-0">
+                    <div className="p-2 bg-red-100 border border-red-500 rounded-lg text-red-800 shrink-0">
                       <AlertCircle className="w-6 h-6" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="text-sm font-black text-white uppercase tracking-wide">
+                      <h4 className="text-sm font-black text-slate-900 uppercase tracking-wide">
                         ⛔ Código Ya Registrado en el Sistema
                       </h4>
-                      <p className="text-xs text-red-100 leading-relaxed">
-                        El código <strong className="font-mono bg-red-900/80 px-2 py-0.5 rounded text-white border border-red-400">{solicitudFaltantes.rawLoteId || solicitudFaltantes.loteId}</strong> extraído de la fotografía física ya existe en la base de datos de recepción. <strong>No se permite crear dos ingresos con el mismo código.</strong>
+                      <p className="text-xs text-red-800 leading-relaxed">
+                        El código <strong className="font-mono bg-red-100 px-2 py-0.5 rounded text-slate-900 border border-red-400">{solicitudFaltantes.rawLoteId || solicitudFaltantes.loteId}</strong> extraído de la fotografía física ya existe en la base de datos de recepción. <strong>No se permite crear dos ingresos con el mismo código.</strong>
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-3 bg-slate-950/80 border border-red-500/50 rounded-lg space-y-2">
-                    <label className="block text-slate-300 font-bold text-xs">
+                  <div className="p-3 bg-slate-50 border border-red-300 rounded-lg space-y-2">
+                    <label className="block text-slate-700 font-bold text-xs">
                       Rectifique o asigne un nuevo código único para este ingreso:
                     </label>
                     <div className="flex items-center gap-2">
@@ -6722,7 +6722,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         value={solicitudFaltantes.loteId}
                         onChange={(e) => handleCorregirCodigoEnSolicitud(e.target.value)}
                         placeholder="Ingrese código de lote único (ej. 8393, LT-2026-001)"
-                        className="flex-1 bg-slate-900 border border-red-400 focus:border-amber-400 rounded-lg px-3 py-1.5 text-white font-mono font-bold text-xs outline-none"
+                        className="flex-1 bg-white border border-red-400 focus:border-amber-400 rounded-lg px-3 py-1.5 text-slate-900 font-mono font-bold text-xs outline-none"
                       />
                       <button
                         type="button"
@@ -6737,55 +6737,55 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               )}
 
               {/* Resumen de Datos Extraídos por la IA */}
-              <div className="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-slate-400 font-semibold flex items-center gap-1.5 text-[11px]">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span className="text-slate-600 font-semibold flex items-center gap-1.5 text-[11px]">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                     Datos reconocidos de la fotografía (sin autogeneración de valores):
                   </span>
-                  <span className="text-[10px] text-emerald-400 font-mono font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/80">
+                  <span className="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-300">
                     {solicitudFaltantes.formatoNombre}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono">
-                  <div className={`p-2 rounded border ${solicitudFaltantes.isCodigoDuplicado ? 'bg-red-950/80 border-red-500 text-red-200' : 'bg-slate-900/90 border-slate-800'}`}>
+                  <div className={`p-2 rounded border ${solicitudFaltantes.isCodigoDuplicado ? 'bg-red-50 border-red-500 text-red-800' : 'bg-white/95 border-slate-200'}`}>
                     <span className="text-slate-500 text-[10px] block font-sans">Lote:</span>
-                    <strong className={`font-bold ${solicitudFaltantes.isCodigoDuplicado ? 'text-red-300' : 'text-white'}`}>
+                    <strong className={`font-bold ${solicitudFaltantes.isCodigoDuplicado ? 'text-red-700' : 'text-slate-900'}`}>
                       {solicitudFaltantes.loteId}
                     </strong>
                   </div>
-                  <div className="bg-slate-900/90 p-2 rounded border border-slate-800">
+                  <div className="bg-white/95 p-2 rounded border border-slate-200">
                     <span className="text-slate-500 text-[10px] block font-sans">Cliente:</span>
-                    <strong className="text-white truncate block" title={solicitudFaltantes.cliente || "Por ingresar"}>
+                    <strong className="text-slate-900 truncate block" title={solicitudFaltantes.cliente || "Por ingresar"}>
                       {solicitudFaltantes.cliente || "Por ingresar"}
                     </strong>
                   </div>
-                  <div className="bg-slate-900/90 p-2 rounded border border-slate-800">
+                  <div className="bg-white/95 p-2 rounded border border-slate-200">
                     <span className="text-slate-500 text-[10px] block font-sans">Variedad:</span>
-                    <strong className="text-amber-300">{solicitudFaltantes.variedad || "Tinajones Extra"}</strong>
+                    <strong className="text-amber-700">{solicitudFaltantes.variedad || "Tinajones Extra"}</strong>
                   </div>
-                  <div className="bg-slate-900/90 p-2 rounded border border-slate-800">
+                  <div className="bg-white/95 p-2 rounded border border-slate-200">
                     <span className="text-slate-500 text-[10px] block font-sans">Sacos:</span>
-                    <strong className="text-emerald-400">{solicitudFaltantes.sacos ? `${solicitudFaltantes.sacos} sacos` : "Por ingresar"}</strong>
+                    <strong className="text-emerald-700">{solicitudFaltantes.sacos ? `${solicitudFaltantes.sacos} sacos` : "Por ingresar"}</strong>
                   </div>
                 </div>
 
                 {/* Indicador de rendimientos y cálculos automáticos */}
                 {solicitudFaltantes.analisis && (
-                  <div className="mt-2 pt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <div className="flex items-center flex-wrap gap-2 text-slate-400 font-mono">
-                      <span>RI: <strong className="text-purple-300">{solicitudFaltantes.analisis.RI ?? "—"}%</strong></span>
-                      <span>RB: <strong className="text-emerald-300">{solicitudFaltantes.analisis.RB ?? "—"}%</strong></span>
-                      <span>Q: <strong className="text-amber-300">{solicitudFaltantes.analisis.QB ?? solicitudFaltantes.analisis.QI ?? "—"}%</strong></span>
-                      <span className="text-cyan-400 bg-cyan-950/70 border border-cyan-800/80 px-2 py-0.5 rounded font-bold">
-                        % REMOCIÓN: {solicitudFaltantes.analisis.RI && solicitudFaltantes.analisis.RB ? `${(Number(solicitudFaltantes.analisis.RI) - Number(solicitudFaltantes.analisis.RB)).toFixed(2)}%` : "Auto"} <span className="text-[9px] font-normal text-cyan-300">(Auto)</span>
+                  <div className="mt-2 pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center flex-wrap gap-2 text-slate-600 font-mono">
+                      <span>RI: <strong className="text-purple-700">{solicitudFaltantes.analisis.RI ?? "—"}%</strong></span>
+                      <span>RB: <strong className="text-emerald-700">{solicitudFaltantes.analisis.RB ?? "—"}%</strong></span>
+                      <span>Q: <strong className="text-amber-700">{solicitudFaltantes.analisis.QB ?? solicitudFaltantes.analisis.QI ?? "—"}%</strong></span>
+                      <span className="text-cyan-700 bg-cyan-50 border border-cyan-300 px-2 py-0.5 rounded font-bold">
+                        % REMOCIÓN: {solicitudFaltantes.analisis.RI && solicitudFaltantes.analisis.RB ? `${(Number(solicitudFaltantes.analisis.RI) - Number(solicitudFaltantes.analisis.RB)).toFixed(2)}%` : "Auto"} <span className="text-[9px] font-normal text-cyan-700">(Auto)</span>
                       </span>
-                      <span className="text-emerald-400 bg-emerald-950/70 border border-emerald-800/80 px-2 py-0.5 rounded font-bold">
-                        % GRANO ENTERO: {solicitudFaltantes.analisis.RB && (solicitudFaltantes.analisis.QB ?? solicitudFaltantes.analisis.QI) ? `${(Number(solicitudFaltantes.analisis.RB) - Number(solicitudFaltantes.analisis.QB ?? solicitudFaltantes.analisis.QI)).toFixed(2)}%` : "Auto"} <span className="text-[9px] font-normal text-emerald-300">(Auto)</span>
+                      <span className="text-emerald-700 bg-emerald-50 border border-emerald-300 px-2 py-0.5 rounded font-bold">
+                        % GRANO ENTERO: {solicitudFaltantes.analisis.RB && (solicitudFaltantes.analisis.QB ?? solicitudFaltantes.analisis.QI) ? `${(Number(solicitudFaltantes.analisis.RB) - Number(solicitudFaltantes.analisis.QB ?? solicitudFaltantes.analisis.QI)).toFixed(2)}%` : "Auto"} <span className="text-[9px] font-normal text-emerald-700">(Auto)</span>
                       </span>
                     </div>
-                    <span className="text-[10px] text-cyan-300/80 font-sans italic flex items-center gap-1">
-                      <Lock className="w-3 h-3 text-cyan-400" />
+                    <span className="text-[10px] text-cyan-700 font-sans italic flex items-center gap-1">
+                      <Lock className="w-3 h-3 text-cyan-700" />
                       % Entero y % Remoción son automáticos por fórmula (no se digitan)
                     </span>
                   </div>
@@ -6794,20 +6794,20 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
               {/* Fotografía Adjunta del Ingreso */}
               {solicitudFaltantes.imagenPreview && (
-                <div className="p-3 bg-slate-950/90 rounded-xl border border-amber-500/40 flex items-center justify-between gap-3">
+                <div className="p-3 bg-slate-50 rounded-xl border border-amber-300 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <img
                       src={solicitudFaltantes.imagenPreview}
                       alt="Ticket o Ficha escaneada"
                       onClick={() => setShowPhotoZoomModal(solicitudFaltantes.imagenPreview!)}
-                      className="w-14 h-14 object-cover rounded-lg border border-slate-700 cursor-pointer hover:opacity-85 transition shadow"
+                      className="w-14 h-14 object-cover rounded-lg border border-slate-300 cursor-pointer hover:opacity-85 transition shadow"
                     />
                     <div>
-                      <div className="text-xs font-bold text-white flex items-center gap-1.5">
-                        <Camera className="w-3.5 h-3.5 text-amber-400" />
+                      <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+                        <Camera className="w-3.5 h-3.5 text-amber-700" />
                         <span>Fotografía del Documento Cargada</span>
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-[11px] text-slate-600 mt-0.5">
                         Verifique el documento físico para cotejar casillas vacías, peso y rendimientos.
                       </p>
                     </div>
@@ -6816,15 +6816,15 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowPhotoZoomModal(solicitudFaltantes.imagenPreview!)}
-                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-200 text-xs font-medium rounded-lg flex items-center gap-1.5 border border-slate-700 cursor-pointer transition"
+                      className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs font-medium rounded-lg flex items-center gap-1.5 border border-slate-300 cursor-pointer transition"
                     >
-                      <Eye className="w-3.5 h-3.5 text-amber-400" />
+                      <Eye className="w-3.5 h-3.5 text-amber-700" />
                       <span>Ampliar Foto</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => directPhotoInputRef.current?.click()}
-                      className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-750 text-slate-400 hover:text-white text-xs rounded-lg border border-slate-750 cursor-pointer transition"
+                      className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-600 hover:text-slate-900 text-xs rounded-lg border border-slate-200 cursor-pointer transition"
                       title="Cambiar fotografía"
                     >
                       Cambiar
@@ -6835,19 +6835,19 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
               {/* Error de validación si intenta guardar incompleto */}
               {solicitudFaltantes.errorValidacion && (
-                <div className="p-3 bg-red-950/60 border-2 border-red-500 rounded-xl text-red-200 flex items-start gap-2.5 animate-shake">
-                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                <div className="p-3 bg-red-50 border-2 border-red-500 rounded-xl text-red-800 flex items-start gap-2.5 animate-shake">
+                  <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                   <div className="space-y-0.5">
-                    <span className="font-bold text-white block">Información Faltante Obligatoria:</span>
+                    <span className="font-bold text-slate-900 block">Información Faltante Obligatoria:</span>
                     <span className="text-xs">{solicitudFaltantes.errorValidacion}</span>
                   </div>
                 </div>
               )}
 
               {/* Formulario de Campos Faltantes */}
-              <div className="bg-slate-850/80 border border-amber-500/40 rounded-xl p-4 space-y-3.5">
-                <div className="flex items-center gap-2 text-amber-300 font-bold text-xs pb-1 border-b border-amber-500/20">
-                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+              <div className="bg-slate-50 border border-amber-300 rounded-xl p-4 space-y-3.5">
+                <div className="flex items-center gap-2 text-amber-700 font-bold text-xs pb-1 border-b border-amber-300">
+                  <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
                   <span>Campos que deben ingresarse para autorizar el guardado:</span>
                 </div>
 
@@ -6855,21 +6855,21 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   {/* Peso Total Balanza (Kg) - OBLIGATORIO */}
                   <div className={`sm:col-span-2 p-3 rounded-xl space-y-1.5 transition-all ${
                     !solicitudFaltantes.pesoKg || Number(solicitudFaltantes.pesoKg) <= 0
-                      ? "bg-red-950/30 border-2 border-red-500 ring-2 ring-red-500/30"
-                      : "bg-slate-900 border-2 border-emerald-500/60"
+                      ? "bg-red-50 border-2 border-red-500 ring-2 ring-red-500/30"
+                      : "bg-white border-2 border-emerald-300"
                   }`}>
-                    <label className="block text-white font-black text-xs flex items-center justify-between">
+                    <label className="block text-slate-900 font-black text-xs flex items-center justify-between">
                       <span className="flex items-center gap-1.5">
-                        <Scale className="w-4 h-4 text-amber-400" />
+                        <Scale className="w-4 h-4 text-amber-700" />
                         <span>Peso Total Balanza (Kg) *</span>
                       </span>
                       {!solicitudFaltantes.pesoKg || Number(solicitudFaltantes.pesoKg) <= 0 ? (
-                        <span className="text-[10px] text-red-400 bg-red-950 px-2 py-0.5 rounded font-bold border border-red-700 animate-pulse">
+                        <span className="text-[10px] text-red-600 bg-red-50 px-2 py-0.5 rounded font-bold border border-red-300 animate-pulse">
                           ⚠️ Casilla en rojo: Complete Peso
                         </span>
                       ) : (
-                        <span className="text-[10px] text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded font-bold border border-emerald-700 flex items-center gap-1">
-                          <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                        <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold border border-emerald-300 flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                           <span>Peso Registrado</span>
                         </span>
                       )}
@@ -6895,21 +6895,21 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           }
                         }
                       }}
-                      className={`w-full bg-slate-950 rounded-lg px-3 py-2 text-white font-mono text-sm font-bold placeholder-slate-500 outline-none transition-all ${
+                      className={`w-full bg-white rounded-lg px-3 py-2 text-slate-900 font-mono text-sm font-bold placeholder-slate-400 outline-none transition-all ${
                         !solicitudFaltantes.pesoKg || Number(solicitudFaltantes.pesoKg) <= 0
                           ? "border-2 border-red-500 focus:border-red-400 focus:ring-1 focus:ring-red-400"
-                          : "border border-emerald-500/60 focus:border-emerald-400"
+                          : "border border-emerald-300 focus:border-emerald-400"
                       }`}
                     />
-                    <span className="text-[11px] text-slate-400 block">
+                    <span className="text-[11px] text-slate-600 block">
                       Peso registrado por la báscula de tolva/plataforma al momento de ingreso a planta.
                     </span>
                   </div>
 
                   {/* Procedencia / Zona */}
-                  <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1.5">
-                    <label className="block text-slate-200 font-bold text-xs flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                    <label className="block text-slate-800 font-bold text-xs flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-cyan-700" />
                       <span>Procedencia / Zona de Origen</span>
                     </label>
                     <input
@@ -6932,7 +6932,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           }
                         }
                       }}
-                      className="w-full bg-slate-950 border border-slate-750 focus:border-cyan-400 rounded-lg px-3 py-1.5 text-white font-medium text-xs outline-none"
+                      className="w-full bg-white border border-slate-200 focus:border-cyan-400 rounded-lg px-3 py-1.5 text-slate-900 font-medium text-xs outline-none"
                     />
                     <datalist id="zonas-faltantes-list">
                       {zonasGuardadas.map(z => <option key={z} value={z} />)}
@@ -6944,7 +6944,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           key={z}
                           type="button"
                           onClick={() => setSolicitudFaltantes(prev => prev ? ({ ...prev, zona: z }) : null)}
-                          className="px-2 py-0.5 bg-slate-800 hover:bg-slate-750 text-slate-300 text-[10px] rounded border border-slate-700 cursor-pointer"
+                          className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-[10px] rounded border border-slate-300 cursor-pointer"
                         >
                           {z}
                         </button>
@@ -6953,9 +6953,9 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   </div>
 
                   {/* Ubicación en Planta */}
-                  <div className="p-3 bg-slate-900 rounded-xl border border-slate-800 space-y-1.5">
-                    <label className="block text-slate-200 font-bold text-xs flex items-center gap-1.5">
-                      <Building className="w-3.5 h-3.5 text-amber-400" />
+                  <div className="p-3 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                    <label className="block text-slate-800 font-bold text-xs flex items-center gap-1.5">
+                      <Building className="w-3.5 h-3.5 text-amber-700" />
                       <span>Ubicación / Silo Asignado</span>
                     </label>
                     <input
@@ -6975,7 +6975,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           if (saveBtn) saveBtn.focus();
                         }
                       }}
-                      className="w-full bg-slate-950 border border-slate-750 focus:border-amber-400 rounded-lg px-3 py-1.5 text-white font-medium text-xs outline-none"
+                      className="w-full bg-white border border-slate-200 focus:border-amber-400 rounded-lg px-3 py-1.5 text-slate-900 font-medium text-xs outline-none"
                     />
                     <datalist id="ubicaciones-faltantes-list">
                       {ubicacionesGuardadas.map(u => <option key={u} value={u} />)}
@@ -6987,7 +6987,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           key={u}
                           type="button"
                           onClick={() => setSolicitudFaltantes(prev => prev ? ({ ...prev, ubicacion: u }) : null)}
-                          className="px-2 py-0.5 bg-slate-800 hover:bg-slate-750 text-slate-300 text-[10px] rounded border border-slate-700 cursor-pointer"
+                          className="px-2 py-0.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-[10px] rounded border border-slate-300 cursor-pointer"
                         >
                           {u}
                         </button>
@@ -6997,8 +6997,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
                   {/* Si falta Cliente o Sacos, mostrar inputs dedicados */}
                   {(!solicitudFaltantes.cliente || !solicitudFaltantes.cliente.trim()) && (
-                    <div className="sm:col-span-2 p-3 bg-slate-900 rounded-xl border border-amber-500/40 space-y-1.5">
-                      <label className="block text-white font-bold text-xs">
+                    <div className="sm:col-span-2 p-3 bg-white rounded-xl border border-amber-300 space-y-1.5">
+                      <label className="block text-slate-900 font-bold text-xs">
                         Cliente / Productor *
                       </label>
                       <input
@@ -7007,14 +7007,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                         placeholder="Nombre completo o razón social del cliente"
                         value={solicitudFaltantes.cliente}
                         onChange={(e) => setSolicitudFaltantes(prev => prev ? ({ ...prev, cliente: e.target.value, errorValidacion: null }) : null)}
-                        className="w-full bg-slate-950 border border-amber-500/60 rounded-lg px-3 py-1.5 text-white text-xs outline-none"
+                        className="w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-slate-900 text-xs outline-none"
                       />
                     </div>
                   )}
 
                   {(!solicitudFaltantes.sacos || Number(solicitudFaltantes.sacos) <= 0) && (
-                    <div className="p-3 bg-slate-900 rounded-xl border border-amber-500/40 space-y-1.5">
-                      <label className="block text-white font-bold text-xs">
+                    <div className="p-3 bg-white rounded-xl border border-amber-300 space-y-1.5">
+                      <label className="block text-slate-900 font-bold text-xs">
                         Cantidad de Sacos *
                       </label>
                       <input
@@ -7027,7 +7027,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           const val = e.target.value === "" ? "" : Number(e.target.value);
                           setSolicitudFaltantes(prev => prev ? ({ ...prev, sacos: val, errorValidacion: null }) : null);
                         }}
-                        className="w-full bg-slate-950 border border-amber-500/60 rounded-lg px-3 py-1.5 text-white font-mono text-xs outline-none"
+                        className="w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-slate-900 font-mono text-xs outline-none"
                       />
                     </div>
                   )}
@@ -7036,14 +7036,14 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
               {/* SECCIÓN 2: CONFIRMACIÓN DE CASILLAS VACÍAS EN LA FOTOGRAFÍA (LA IA NO INVENTA VALORES) */}
               {solicitudFaltantes.parametrosVacios && solicitudFaltantes.parametrosVacios.length > 0 && (
-                <div className="bg-slate-850/90 border border-amber-500/50 rounded-xl p-4 space-y-3.5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-amber-500/20">
+                <div className="bg-slate-50 border border-amber-300 rounded-xl p-4 space-y-3.5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-amber-300">
                     <div className="space-y-0.5">
-                      <div className="flex items-center gap-2 text-amber-300 font-bold text-xs">
-                        <FileSpreadsheet className="w-4 h-4 text-amber-400 shrink-0" />
+                      <div className="flex items-center gap-2 text-amber-700 font-bold text-xs">
+                        <FileSpreadsheet className="w-4 h-4 text-amber-700 shrink-0" />
                         <span>2. Confirmación de Casillas Vacías en la Fotografía ({solicitudFaltantes.parametrosVacios.length}):</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-slate-600">
                         La IA no ha inventado ningún valor. Indique si cada casilla vacía es <strong>Cero (0.00)</strong> o si se <strong>olvidaron de registrar</strong> para digitar el valor correspondiente.
                       </p>
                     </div>
@@ -7052,16 +7052,16 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                       <button
                         type="button"
                         onClick={handleMarcarTodosDefectosCero}
-                        className="px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-300 text-[11px] font-bold rounded-lg border border-emerald-700/80 transition cursor-pointer flex items-center gap-1"
+                        className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold rounded-lg border border-emerald-300 transition cursor-pointer flex items-center gap-1"
                         title="Marcar todos los defectos vacíos como Cero"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
                         <span>Defectos vacíos = Cero (0.00)</span>
                       </button>
                       <button
                         type="button"
                         onClick={handleRestablecerParametrosVacios}
-                        className="px-2 py-1 bg-slate-800 hover:bg-slate-750 text-slate-400 text-[10px] rounded-lg border border-slate-700 transition cursor-pointer"
+                        className="px-2 py-1 bg-slate-100 hover:bg-slate-200/70 text-slate-600 text-[10px] rounded-lg border border-slate-300 transition cursor-pointer"
                         title="Restablecer a pendiente"
                       >
                         Limpiar
@@ -7081,41 +7081,41 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                           key={param.campo}
                           className={`p-3 rounded-xl border transition-all space-y-2 ${
                             isZero
-                              ? "bg-emerald-950/30 border-emerald-600/70"
+                              ? "bg-emerald-50 border-emerald-300"
                               : isEntered
-                              ? "bg-sky-950/30 border-sky-600/70"
+                              ? "bg-sky-50 border-sky-300"
                               : isPendingLab
-                              ? "bg-slate-900 border-slate-700"
-                              : "bg-slate-900/90 border-amber-500/50"
+                              ? "bg-white border-slate-300"
+                              : "bg-white/95 border-amber-300"
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-white text-xs flex items-center gap-1.5">
+                            <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                               <span>{param.label}</span>
-                              <span className="text-[10px] text-slate-400 font-normal">({param.unidad})</span>
+                              <span className="text-[10px] text-slate-600 font-normal">({param.unidad})</span>
                             </span>
                             
                             {isZero ? (
-                              <span className="px-2 py-0.5 bg-emerald-950 text-emerald-300 border border-emerald-600 rounded text-[10px] font-mono font-bold flex items-center gap-1">
-                                <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                              <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-600 rounded text-[10px] font-mono font-bold flex items-center gap-1">
+                                <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                                 0.00 (Cero)
                               </span>
                             ) : isEntered ? (
-                              <span className="px-2 py-0.5 bg-sky-950 text-sky-300 border border-sky-600 rounded text-[10px] font-mono font-bold">
+                              <span className="px-2 py-0.5 bg-sky-50 text-sky-700 border border-sky-600 rounded text-[10px] font-mono font-bold">
                                 {param.valor} {param.unidad}
                               </span>
                             ) : isPendingLab ? (
-                              <span className="px-2 py-0.5 bg-slate-800 text-slate-300 border border-slate-700 rounded text-[10px] font-mono">
+                              <span className="px-2 py-0.5 bg-slate-100 text-slate-700 border border-slate-300 rounded text-[10px] font-mono">
                                 Pendiente Lab
                               </span>
                             ) : (
-                              <span className="px-2 py-0.5 bg-amber-950/80 text-amber-300 border border-amber-600 rounded text-[10px] font-bold animate-pulse">
+                              <span className="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-600 rounded text-[10px] font-bold animate-pulse">
                                 Por Confirmar
                               </span>
                             )}
                           </div>
 
-                          <div className="text-[11px] text-slate-400">
+                          <div className="text-[11px] text-slate-600">
                             {param.motivo || "Casilla vacía en el documento físico."}
                           </div>
 
@@ -7127,10 +7127,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                               className={`flex-1 py-1 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 cursor-pointer border ${
                                 isZero
                                   ? "bg-emerald-600 text-white border-emerald-500 shadow"
-                                  : "bg-slate-800 hover:bg-slate-750 text-slate-300 border-slate-700"
+                                  : "bg-slate-100 hover:bg-slate-200/70 text-slate-700 border-slate-300"
                               }`}
                             >
-                              <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                              <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                               <span>Es Cero (0.00)</span>
                             </button>
 
@@ -7141,10 +7141,10 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                                 placeholder="Digitar valor..."
                                 value={param.estado === "INGRESADO" ? (param.valor ?? "") : ""}
                                 onChange={(e) => handleIngresarValorParametro(param.campo, e.target.value)}
-                                className={`w-full bg-slate-950 border rounded-lg px-2 py-1 text-white font-mono text-xs outline-none transition ${
+                                className={`w-full bg-white border rounded-lg px-2 py-1 text-slate-900 font-mono text-xs outline-none transition ${
                                   isEntered
-                                    ? "border-sky-500 bg-sky-950/20"
-                                    : "border-slate-750 focus:border-amber-400"
+                                    ? "border-sky-500 bg-sky-50"
+                                    : "border-slate-200 focus:border-amber-400"
                                 }`}
                               />
                             </div>
@@ -7155,8 +7155,8 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                                 onClick={() => handleDejarPendienteLaboratorio(param.campo)}
                                 className={`py-1 px-2 rounded-lg text-[10px] font-medium transition cursor-pointer border ${
                                   isPendingLab
-                                    ? "bg-slate-700 text-white border-slate-600"
-                                    : "bg-slate-800 hover:bg-slate-750 text-slate-400 border-slate-700"
+                                    ? "bg-slate-200 text-slate-900 border-slate-300"
+                                    : "bg-slate-100 hover:bg-slate-200/70 text-slate-600 border-slate-300"
                                 }`}
                                 title="Dejar pendiente para posterior registro de laboratorio"
                               >
@@ -7173,12 +7173,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
             </div>
 
             {/* Footer Actions */}
-            <div className="bg-slate-950 border-t border-slate-800 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="bg-slate-50 border-t border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
               <button
                 id="btn-continuar-formulario-completo"
                 type="button"
                 onClick={handleContinuarEnFormularioDetallado}
-                className="w-full sm:w-auto px-4 py-2.5 bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer border border-slate-700"
+                className="w-full sm:w-auto px-4 py-2.5 bg-slate-100 hover:bg-slate-200/70 text-slate-700 hover:text-slate-900 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer border border-slate-300"
               >
                 <span>Revisar en Formulario Completo</span>
                 <ChevronRight className="w-4 h-4" />
@@ -7188,7 +7188,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setSolicitudFaltantes(null)}
-                  className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 rounded-xl text-xs font-semibold transition cursor-pointer border border-slate-800"
+                  className="px-4 py-2.5 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-800 rounded-xl text-xs font-semibold transition cursor-pointer border border-slate-200"
                 >
                   Cancelar
                 </button>
@@ -7200,7 +7200,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
                   onClick={handleGuardarDesdeSolicitudFaltantes}
                   className={`w-full sm:w-auto px-6 py-2.5 text-xs font-black rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer ${
                     solicitudFaltantes.isCodigoDuplicado
-                      ? "bg-red-900/60 text-red-300 border border-red-700 cursor-not-allowed opacity-80"
+                      ? "bg-red-100 text-red-700 border border-red-300 cursor-not-allowed opacity-80"
                       : "bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 hover:shadow-amber-500/20"
                   }`}
                   title={solicitudFaltantes.isCodigoDuplicado ? "No se puede guardar: El código ya existe en el sistema" : "Guardar ingreso"}
@@ -7226,12 +7226,12 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
 
       {/* TOAST / BANNER DE CONFIRMACIÓN */}
       {successBannerMsg && (
-        <div className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-emerald-950 to-slate-900 border border-emerald-600 text-emerald-200 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold animate-in slide-in-from-bottom-5">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+        <div className="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-emerald-50 to-slate-50 border border-emerald-600 text-emerald-800 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold animate-in slide-in-from-bottom-5">
+          <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
           <span>{successBannerMsg}</span>
           <button 
             onClick={() => setSuccessBannerMsg(null)}
-            className="ml-2 text-emerald-400 hover:text-white p-1"
+            className="ml-2 text-emerald-700 hover:text-slate-900 p-1"
           >
             <X className="w-4 h-4" />
           </button>
@@ -7241,22 +7241,22 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
       {/* LIGHTBOX MODAL DE ZOOM DE FOTOGRAFÍA / TICKET */}
       {showPhotoZoomModal && (
         <div
-          className="fixed inset-0 z-60 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 cursor-pointer animate-in fade-in duration-150"
+          className="fixed inset-0 z-60 bg-slate-900/50 backdrop-blur-md flex flex-col items-center justify-center p-4 cursor-pointer animate-in fade-in duration-150"
           onClick={() => setShowPhotoZoomModal(null)}
         >
           <div
-            className="relative max-w-4xl max-h-[90vh] w-full flex flex-col bg-slate-900 border border-slate-750 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl max-h-[90vh] w-full flex flex-col bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-3.5 bg-slate-850 border-b border-slate-750 flex items-center justify-between text-white">
+            <div className="p-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between text-slate-900">
               <div className="flex items-center gap-2 text-xs font-bold">
-                <Camera className="w-4 h-4 text-emerald-400" />
+                <Camera className="w-4 h-4 text-emerald-700" />
                 <span>Fotografía del Documento / Ticket de Recepción</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowPhotoZoomModal(null)}
-                className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 rounded-lg transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -7300,27 +7300,27 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
       {/* MODAL GUÍA: SIGNIFICADO DE TRIÁNGULOS, OBSERVACIONES, 1 ERROR Y 35 TN */}
       {showGuiaSignificados && (
         <div 
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200"
           onClick={() => setShowGuiaSignificados(false)}
         >
           <div 
-            className="bg-slate-900 border border-slate-700 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-6 text-slate-200 animate-in zoom-in-95 duration-200"
+            className="bg-white border border-slate-300 w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-6 text-slate-800 animate-in zoom-in-95 duration-200"
             onClick={e => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="p-5 bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 border-b border-slate-700 flex items-center justify-between">
+            <div className="p-5 bg-gradient-to-r from-white via-slate-50 to-slate-50 border-b border-slate-300 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                <div className="p-2.5 rounded-xl bg-amber-100 text-amber-700 border border-amber-300">
                   <HelpCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                     <span>Guía Operativa del Sistema</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-300">
                       Planta APIT
                     </span>
                   </h3>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs text-slate-600">
                     Significado de los Triángulos de Advertencia (⚠️), Observaciones, 1 Error y Capacidad 35 TN
                   </p>
                 </div>
@@ -7328,7 +7328,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               <button 
                 type="button"
                 onClick={() => setShowGuiaSignificados(false)}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer"
+                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition cursor-pointer"
                 title="Cerrar guía"
               >
                 <X className="w-5 h-5" />
@@ -7339,32 +7339,32 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
             <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto text-xs leading-relaxed">
               
               {/* SECCIÓN 1: LOS TRIÁNGULOS AMARILLOS (⚠️) */}
-              <div className="bg-amber-950/20 border border-amber-500/40 rounded-xl p-4 space-y-3">
-                <div className="flex items-center gap-2.5 text-amber-300 font-bold text-sm">
-                  <div className="p-1.5 bg-amber-500/20 rounded-lg">
-                    <AlertTriangle className="w-4 h-4 text-amber-400" />
+              <div className="bg-amber-50 border border-amber-300 rounded-xl p-4 space-y-3">
+                <div className="flex items-center gap-2.5 text-amber-700 font-bold text-sm">
+                  <div className="p-1.5 bg-amber-100 rounded-lg">
+                    <AlertTriangle className="w-4 h-4 text-amber-700" />
                   </div>
                   <span>1. ¿Qué significan los Triángulos de Advertencia (⚠️)?</span>
                 </div>
-                <p className="text-slate-300">
+                <p className="text-slate-700">
                   El triángulo amarillo <strong>NO significa que el sistema esté dañado ni que el software tenga un error</strong>. Es un indicador agronómico e industrial preventivo para el operador de planta:
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-                  <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
-                    <div className="font-bold text-amber-300 flex items-center gap-1.5">
+                  <div className="bg-white/95 border border-slate-200 p-3 rounded-lg">
+                    <div className="font-bold text-amber-700 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       En la Recepción de Lotes:
                     </div>
-                    <p className="text-slate-400 mt-1 text-[11px]">
+                    <p className="text-slate-600 mt-1 text-[11px]">
                       Indica que el lote tiene la condición de <strong>"OBSERVADO"</strong>. Calificó entre 91% y 96% de aprobación, o tiene ligeras desviaciones de humedad o grano verde. El lote <strong>SÍ se puede procesar</strong>, pero requiere atención en los tiempos de vaporizado.
                     </p>
                   </div>
-                  <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg">
-                    <div className="font-bold text-amber-300 flex items-center gap-1.5">
+                  <div className="bg-white/95 border border-slate-200 p-3 rounded-lg">
+                    <div className="font-bold text-amber-700 flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-amber-400"></span>
                       En la Programación de Batches:
                     </div>
-                    <p className="text-slate-400 mt-1 text-[11px]">
+                    <p className="text-slate-600 mt-1 text-[11px]">
                       Aparece cuando los lotes sumados difieren de la <strong>capacidad de 35 TN</strong> (35,000 kg), o cuando se intentan mezclar lotes de diferentes clientes o variedades sin autorización expresa de mezcla.
                     </p>
                   </div>
@@ -7372,80 +7372,80 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
               </div>
 
               {/* SECCIÓN 2: EL "1 ERROR" / LOTES DESAPROBADOS POR VETO */}
-              <div className="bg-rose-950/20 border border-rose-500/40 rounded-xl p-4 space-y-3">
-                <div className="flex items-center gap-2.5 text-rose-300 font-bold text-sm">
-                  <div className="p-1.5 bg-rose-500/20 rounded-lg">
-                    <XCircle className="w-4 h-4 text-rose-400" />
+              <div className="bg-rose-50 border border-rose-300 rounded-xl p-4 space-y-3">
+                <div className="flex items-center gap-2.5 text-rose-700 font-bold text-sm">
+                  <div className="p-1.5 bg-rose-100 rounded-lg">
+                    <XCircle className="w-4 h-4 text-rose-600" />
                   </div>
                   <span>2. ¿Por qué figura "1 Error / Desaprobado"? (Veto Crítico de Calidad)</span>
                 </div>
-                <p className="text-slate-300">
+                <p className="text-slate-700">
                   En el módulo de evaluación, un lote recibe la condición de <strong>Desaprobado (marcado en rojo como 1 caso)</strong> cuando no alcanza el 86% de calidad o cuando infringe una regla técnica innegociable de la norma APIT:
                 </p>
-                <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg space-y-2 text-[11px]">
-                  <div className="text-rose-200 font-semibold">Parámetros que provocan el estado Desaprobado:</div>
-                  <ul className="list-disc list-inside space-y-1 text-slate-400">
+                <div className="bg-white/95 border border-slate-200 p-3 rounded-lg space-y-2 text-[11px]">
+                  <div className="text-rose-800 font-semibold">Parámetros que provocan el estado Desaprobado:</div>
+                  <ul className="list-disc list-inside space-y-1 text-slate-600">
                     <li><strong>Rendimiento Integral (RI) menor a 75%:</strong> Si el análisis físico reporta por ejemplo 70% de RI, el sistema lo desaprueba por bajo rendimiento industrial.</li>
                     <li><strong>Grano Verde (GV) mayor a 10%:</strong> Exceso de clorofila que mancharía el arroz vaporizado final.</li>
                     <li><strong>Grano Inmaduro (GI) mayor a 5%:</strong> Aumentaría el quebrado en el autoclave.</li>
                   </ul>
-                  <div className="mt-2 pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
-                    <span className="text-amber-300 font-medium">¿Cómo resolverlo si el arroz ingresó a planta?</span>
-                    <span className="text-emerald-400 font-bold">Usa el botón "🧪 Pasar a Experimental"</span>
+                  <div className="mt-2 pt-2 border-t border-slate-200 flex items-center justify-between text-xs">
+                    <span className="text-amber-700 font-medium">¿Cómo resolverlo si el arroz ingresó a planta?</span>
+                    <span className="text-emerald-700 font-bold">Usa el botón "🧪 Pasar a Experimental"</span>
                   </div>
                 </div>
               </div>
 
               {/* SECCIÓN 3: LA CAPACIDAD DE 35 TN (¿POR QUÉ EL NÚMERO 35?) */}
-              <div className="bg-cyan-950/20 border border-cyan-500/40 rounded-xl p-4 space-y-3">
-                <div className="flex items-center gap-2.5 text-cyan-300 font-bold text-sm">
-                  <div className="p-1.5 bg-cyan-500/20 rounded-lg">
-                    <Scale className="w-4 h-4 text-cyan-400" />
+              <div className="bg-cyan-50 border border-cyan-300 rounded-xl p-4 space-y-3">
+                <div className="flex items-center gap-2.5 text-cyan-700 font-bold text-sm">
+                  <div className="p-1.5 bg-cyan-100 rounded-lg">
+                    <Scale className="w-4 h-4 text-cyan-700" />
                   </div>
                   <span>3. ¿Qué representa el número 35 en todo el sistema?</span>
                 </div>
-                <p className="text-slate-300">
+                <p className="text-slate-700">
                   El número <strong>35</strong> corresponde a la <strong>Capacidad Máxima Operativa del Autoclave Industrial APIT y sus Secadoras Cilíndricas (hasta 35 Toneladas = 35,000 kg)</strong>:
                 </p>
-                <div className="bg-slate-900/90 border border-slate-800 p-3 rounded-lg text-[11px] text-slate-300 space-y-1.5">
+                <div className="bg-white/95 border border-slate-200 p-3 rounded-lg text-[11px] text-slate-700 space-y-1.5">
                   <p>
                     • Todo batch de vaporizado óptimo se calcula para completar hasta <strong>35,000 kg</strong> (aproximadamente 470 a 550 sacos de arroz en cáscara según peso por saco).
                   </p>
                   <p>
                     • Si los lotes seleccionados suman más de 35 TN o menos de 22 TN, el sistema muestra el aviso de advertencia para evitar sobrecargar la presión de vapor o secar con cámara vacía.
                   </p>
-                  <p className="text-cyan-300 font-semibold pt-1">
+                  <p className="text-cyan-700 font-semibold pt-1">
                     👉 Consejo útil: En la pestaña "Programación de Batches", presiona el botón <strong>"⚡ Auto-Llenar Batch (35 TN)"</strong> para que el algoritmo seleccione los lotes y balancee los sacos a 35,000 kg exactos sin intervención manual.
                   </p>
                 </div>
               </div>
 
               {/* SECCIÓN 4: RESUMEN DE LOS 4 ESTADOS DE CALIDAD */}
-              <div className="border border-slate-800 rounded-xl p-4 bg-slate-950/50 space-y-3">
-                <div className="text-xs font-bold text-white uppercase tracking-wider">
+              <div className="border border-slate-200 rounded-xl p-4 bg-slate-50 space-y-3">
+                <div className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                   Resumen de Colores e Iconos de Calidad
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                  <div className="flex items-center gap-2 p-2 rounded-lg bg-emerald-950/40 border border-emerald-800/60 text-emerald-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <div className="flex items-center gap-2 p-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-700">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                     <div>
                       <strong>Aprobado (&gt;96%):</strong> Calidad óptima, sin observaciones.
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 p-2 rounded-lg bg-amber-950/40 border border-amber-800/60 text-amber-300">
-                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+                  <div className="flex items-center gap-2 p-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-700">
+                    <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
                     <div>
                       <strong>Observado (91% - 96%):</strong> Desviación leve, ajustar vaporizado.
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 p-2 rounded-lg bg-indigo-950/40 border border-indigo-800/60 text-indigo-300">
-                    <FlaskConical className="w-4 h-4 text-indigo-400 shrink-0" />
+                  <div className="flex items-center gap-2 p-2 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-700">
+                    <FlaskConical className="w-4 h-4 text-indigo-600 shrink-0" />
                     <div>
                       <strong>Experimental (86% - 90%):</strong> Requiere mezcla controlada.
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 p-2 rounded-lg bg-rose-950/40 border border-rose-800/60 text-rose-300">
-                    <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                  <div className="flex items-center gap-2 p-2 rounded-lg bg-rose-50 border border-rose-300 text-rose-700">
+                    <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
                     <div>
                       <strong>Desaprobado (&lt;86%):</strong> Veto crítico, requiere reclasificación.
                     </div>
@@ -7456,7 +7456,7 @@ export const RecepcionLotesView: React.FC<RecepcionLotesViewProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-slate-850 border-t border-slate-750 flex items-center justify-end">
+            <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => setShowGuiaSignificados(false)}

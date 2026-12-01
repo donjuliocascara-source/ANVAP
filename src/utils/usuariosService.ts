@@ -400,86 +400,86 @@ export function obtenerBadgeRol(rol: UserRole): {
     case "ADMIN":
       return {
         label: "Ingeniería / Programador",
-        badgeClass: "bg-purple-900/70 text-purple-200 border-purple-600/60",
+        badgeClass: "bg-purple-100 text-purple-800 border-purple-300",
         bgGradient: "from-purple-600 to-indigo-700",
         iconName: "Code2",
-        borderClass: "border-purple-500/50"
+        borderClass: "border-purple-300"
       };
     case "JEFE_VAPORIZADO":
     case "JEFE_PLANTA":
       return {
         label: "Jefe de Vaporizado",
-        badgeClass: "bg-amber-900/70 text-amber-200 border-amber-600/60",
+        badgeClass: "bg-amber-100 text-amber-900 border-amber-300",
         bgGradient: "from-amber-600 to-orange-700",
         iconName: "Flame",
-        borderClass: "border-amber-500/50"
+        borderClass: "border-amber-300"
       };
     case "JEFE_ACOPIO":
       return {
         label: "Jefe de Acopio",
-        badgeClass: "bg-teal-900/70 text-teal-200 border-teal-600/60",
+        badgeClass: "bg-teal-100 text-teal-800 border-teal-300",
         bgGradient: "from-teal-600 to-emerald-700",
         iconName: "Package",
-        borderClass: "border-teal-500/50"
+        borderClass: "border-teal-300"
       };
     case "JEFE_CALIDAD":
       return {
         label: "Jefe de Calidad",
-        badgeClass: "bg-cyan-900/70 text-cyan-200 border-cyan-600/60",
+        badgeClass: "bg-cyan-100 text-cyan-800 border-cyan-300",
         bgGradient: "from-cyan-600 to-teal-700",
         iconName: "ShieldAlert",
-        borderClass: "border-cyan-500/50"
+        borderClass: "border-cyan-300"
       };
     case "SUPERVISOR":
       return {
         label: "Supervisor de Vaporizado",
-        badgeClass: "bg-blue-900/70 text-blue-200 border-blue-600/60",
+        badgeClass: "bg-blue-100 text-blue-800 border-blue-300",
         bgGradient: "from-blue-600 to-cyan-700",
         iconName: "ShieldCheck",
-        borderClass: "border-blue-500/50"
+        borderClass: "border-blue-300"
       };
     case "ANALISTA_CALIDAD":
     case "CONTROL_CALIDAD":
     case "CALIDAD":
       return {
         label: "Analista de Calidad",
-        badgeClass: "bg-emerald-900/70 text-emerald-200 border-emerald-600/60",
+        badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-300",
         bgGradient: "from-emerald-600 to-teal-700",
         iconName: "Microscope",
-        borderClass: "border-emerald-500/50"
+        borderClass: "border-emerald-300"
       };
     case "OPERARIO":
     case "OPERADOR":
       return {
         label: "Operario de Vaporizado",
-        badgeClass: "bg-amber-950/80 text-amber-300 border-amber-700/60",
-        bgGradient: "from-amber-700 to-yellow-800",
+        badgeClass: "bg-amber-50 text-amber-900 border-amber-300",
+        bgGradient: "from-amber-600 to-orange-700",
         iconName: "Gauge",
-        borderClass: "border-amber-600/50"
+        borderClass: "border-amber-300"
       };
     case "GERENCIA":
       return {
         label: "Gerencia General",
-        badgeClass: "bg-indigo-900/70 text-indigo-200 border-indigo-600/60",
+        badgeClass: "bg-indigo-100 text-indigo-800 border-indigo-300",
         bgGradient: "from-indigo-600 to-blue-800",
         iconName: "Briefcase",
-        borderClass: "border-indigo-500/50"
+        borderClass: "border-indigo-300"
       };
     case "AUDITOR":
       return {
         label: "Auditor de Calidad",
-        badgeClass: "bg-slate-800 text-slate-200 border-slate-600",
-        bgGradient: "from-slate-700 to-slate-800",
+        badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
+        bgGradient: "from-slate-600 to-slate-800",
         iconName: "CheckSquare",
-        borderClass: "border-slate-500/50"
+        borderClass: "border-slate-300"
       };
     default:
       return {
         label: rol,
-        badgeClass: "bg-slate-800 text-slate-300 border-slate-700",
-        bgGradient: "from-slate-700 to-slate-800",
+        badgeClass: "bg-slate-100 text-slate-700 border-slate-300",
+        bgGradient: "from-slate-600 to-slate-800",
         iconName: "User",
-        borderClass: "border-slate-700"
+        borderClass: "border-slate-300"
       };
   }
 }
