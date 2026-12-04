@@ -1,6 +1,7 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {injectSpeedInsights} from '@vercel/speed-insights';
+import {Analytics} from '@vercel/analytics/react';
 
 // Cleanup old legacy test indexedDB caches
 if (typeof window !== 'undefined') {
@@ -28,5 +29,6 @@ injectSpeedInsights();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    <Analytics />
   </StrictMode>,
 );
